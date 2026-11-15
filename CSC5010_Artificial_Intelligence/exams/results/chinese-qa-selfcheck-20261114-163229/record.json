@@ -1,0 +1,35 @@
+{
+  "executor": "root author self-check; not independent verification",
+  "checks": [
+    {
+      "cwd": "assignments/hw02",
+      "command": [
+        "python3",
+        "notes/check_calculations.py"
+      ],
+      "exit_status": 0,
+      "script_sha256": "9ebf3aaddac5696136fdf89cfe011c97e00b15ccce29d153d5e9a183e543d88a",
+      "output": "hw02.txt"
+    },
+    {
+      "cwd": "assignments/hw05",
+      "command": [
+        "python3",
+        "notes/check_logic.py"
+      ],
+      "exit_status": 0,
+      "script_sha256": "211779dea6104cc6c97905c7102c4ee393f2fd21558cb167503455a7fb385b24",
+      "output": "hw05.txt"
+    },
+    {
+      "cwd": "assignments/hw06",
+      "command": [
+        "python3",
+        "notes/check_calculations.py"
+      ],
+      "exit_status": 0,
+      "script_sha256": "378788232a5f8e1b5f83ecd77fa1f6713705bf9e1440d30a2563820ede75b4ef",
+      "output": "hw06.txt"
+    }
+  ]
+}
