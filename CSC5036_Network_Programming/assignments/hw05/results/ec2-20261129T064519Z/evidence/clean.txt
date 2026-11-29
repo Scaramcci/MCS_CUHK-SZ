@@ -1,0 +1,3 @@
+rm -f ./functions.o ./main.o ../rpc_lib/c/src/rpc_connection.o ../rpc_lib/c/src/rpc_server_stub.o ../rpc_lib/c/src/cJSON.o server
+# Clean object files possibly generated in lib dir if using alternative rules
+# rm -f ../rpc_lib/c/src/*.o

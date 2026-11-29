@@ -1,0 +1,100 @@
+{
+  "status": "short_probe_only",
+  "formal_training_runs": 0,
+  "effective_batch": 16,
+  "padded_length": 256,
+  "projection_formula": "ceil(samples/16)*epochs*(8*t_lora+2*t_qlora+2*t_adapter)/60 minutes",
+  "projections": [
+    {
+      "model": "1.5B",
+      "samples": 2000,
+      "epochs": 1,
+      "training_minutes": 38.409389494659585,
+      "source_files": [
+        "repeat-1p5b-lora",
+        "repeat-1p5b-qlora",
+        "repeat-1p5b-adapter"
+      ]
+    },
+    {
+      "model": "1.5B",
+      "samples": 2000,
+      "epochs": 2,
+      "training_minutes": 76.81877898931917,
+      "source_files": [
+        "repeat-1p5b-lora",
+        "repeat-1p5b-qlora",
+        "repeat-1p5b-adapter"
+      ]
+    },
+    {
+      "model": "1.5B",
+      "samples": 5000,
+      "epochs": 1,
+      "training_minutes": 96.17711129462761,
+      "source_files": [
+        "repeat-1p5b-lora",
+        "repeat-1p5b-qlora",
+        "repeat-1p5b-adapter"
+      ]
+    },
+    {
+      "model": "1.5B",
+      "samples": 5000,
+      "epochs": 2,
+      "training_minutes": 192.35422258925522,
+      "source_files": [
+        "repeat-1p5b-lora",
+        "repeat-1p5b-qlora",
+        "repeat-1p5b-adapter"
+      ]
+    },
+    {
+      "model": "0.5B",
+      "samples": 2000,
+      "epochs": 1,
+      "training_minutes": 27.090777224964565,
+      "source_files": [
+        "0p5b-lora",
+        "0p5b-qlora",
+        "0.5b-adapter-fixed"
+      ]
+    },
+    {
+      "model": "0.5B",
+      "samples": 2000,
+      "epochs": 2,
+      "training_minutes": 54.18155444992913,
+      "source_files": [
+        "0p5b-lora",
+        "0p5b-qlora",
+        "0.5b-adapter-fixed"
+      ]
+    },
+    {
+      "model": "0.5B",
+      "samples": 5000,
+      "epochs": 1,
+      "training_minutes": 67.83530617131127,
+      "source_files": [
+        "0p5b-lora",
+        "0p5b-qlora",
+        "0.5b-adapter-fixed"
+      ]
+    },
+    {
+      "model": "0.5B",
+      "samples": 5000,
+      "epochs": 2,
+      "training_minutes": 135.67061234262255,
+      "source_files": [
+        "0p5b-lora",
+        "0p5b-qlora",
+        "0.5b-adapter-fixed"
+      ]
+    }
+  ],
+  "lora_cleanenv_max_loss_difference": 0.0,
+  "qlora_cleanenv_max_loss_difference": 0.0,
+  "adapter_cleanenv_max_loss_difference": 0.0
+}

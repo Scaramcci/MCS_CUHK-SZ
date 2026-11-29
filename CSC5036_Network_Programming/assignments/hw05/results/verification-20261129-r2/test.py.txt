@@ -1,0 +1,36 @@
+
+🔍 Starting RPC Benchmark Tests
+===============================
+
+=== Basic Functionality Test ===
+✓ Integer addition works
+✓ String operation works
+✓ Boolean return works
+✓ Void function works
+All basic functionality tests passed!
+
+=== Argument Validation Test ===
+✓ Correctly caught too many arguments
+✓ Correctly caught missing arguments
+✓ Correctly caught wrong argument types
+✓ Correctly handled negative value for is_positive
+✓ Correctly rejected float arguments for add
+
+=== Error Handling Test ===
+✓ Correctly caught FunctionNotFoundError
+✓ Correctly caught ExecutionError for invalid argument
+✓ Correctly caught ExecutionError for division by zero
+
+=== Reconnection Test ===
+✓ First connection successful: add(5, 7) = 12
+Disconnecting client...
+✓ Correctly failed when disconnected
+Reconnecting client...
+✓ Reconnection successful: add(10, 20) = 30
+
+=== Complex Data Test ===
+✓ Array handling works: sum_array([1, 2, 3, 4, 5]) = 15
+✓ Object handling works: Processed person: Test User, age 30, is a student.
+✓ Complex return handling works: ['Hello, Alice!', 'Hello, Bob!', 'Hello, Charlie!']
+
+✅ All benchmark tests completed!

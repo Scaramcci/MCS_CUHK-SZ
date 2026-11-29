@@ -1,0 +1,35 @@
+{
+  "cbow": {
+    "query_count": 50,
+    "evaluated": 49,
+    "oov": [
+      "realm"
+    ],
+    "cosines_checked_in_original_check": 490,
+    "evaluation_source_sha256": "67627e83b1085d4d75e7e88a67a1af54a7dd290b259f8c15db6e03cd2b06100f",
+    "evaluation_json_sha256": "f4c11787e79bef344a4c07361de5686dd53bd0e2f8fbf0837a19acfef3cdf65c",
+    "previous_numerical_results_unchanged": true
+  },
+  "skipgram": {
+    "query_count": 50,
+    "evaluated": 49,
+    "oov": [
+      "realm"
+    ],
+    "cosines_checked_in_original_check": 490,
+    "evaluation_source_sha256": "67627e83b1085d4d75e7e88a67a1af54a7dd290b259f8c15db6e03cd2b06100f",
+    "evaluation_json_sha256": "424e487d40361dd1cf6e64bae067015651b73e28702623ce9df1d0c479a4404a",
+    "previous_numerical_results_unchanged": true
+  },
+  "sgns": {
+    "query_count": 50,
+    "evaluated": 49,
+    "oov": [
+      "realm"
+    ],
+    "cosines_checked_in_original_check": 490,
+    "evaluation_source_sha256": "67627e83b1085d4d75e7e88a67a1af54a7dd290b259f8c15db6e03cd2b06100f",
+    "evaluation_json_sha256": "52dccbbe5cc015f3a167f785454ae9cebc5a41ef134915772925c2f29d50bb8a",
+    "previous_numerical_results_unchanged": true
+  }
+}

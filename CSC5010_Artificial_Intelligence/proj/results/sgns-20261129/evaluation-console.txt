@@ -1,0 +1,22 @@
+{
+  "model": "sgns",
+  "vector_sha256": "bf5e2fe22993c10954929d18ae428f9948dd1b0d4b535d1ae292a806dd7e13c5",
+  "dimension": 64,
+  "vocabulary": 31081,
+  "selection_seed": 42,
+  "student_id_supplied": false,
+  "knn_evaluated": 49,
+  "knn_oov": [
+    "realm"
+  ],
+  "selected_queries": [
+    "take",
+    "concerned",
+    "reliable",
+    "man"
+  ],
+  "knn_grand_mean": 0.5466304536984892,
+  "source_sha256": "67627e83b1085d4d75e7e88a67a1af54a7dd290b259f8c15db6e03cd2b06100f"
+}
+SimLex: 680 rho 0.1013327120274649 OOV 319
+Analogy: 8591 correct 9 accuracy 0.0010476079618205098 OOV 10953

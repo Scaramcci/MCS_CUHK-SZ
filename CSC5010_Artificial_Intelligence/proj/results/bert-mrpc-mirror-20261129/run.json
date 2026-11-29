@@ -1,0 +1,42 @@
+{
+  "task": "mrpc",
+  "seed": 42,
+  "epochs": 2,
+  "batch_size": 32,
+  "learning_rate": 3e-05,
+  "max_length": 100,
+  "warmup_ratio": 0.0,
+  "python": "3.10.21 (main, Aug 27 2026, 14:42:07) [GCC 14.3.0]",
+  "torch": "2.14.1+cu130",
+  "transformers": "4.57.3",
+  "datasets": "4.4.1",
+  "device": "NVIDIA GeForce RTX 4090 Laptop GPU",
+  "command": [
+    "CSC5010_Artificial_Intelligence/proj/src/run_bert.py",
+    "mrpc",
+    "--run-id",
+    "bert-mrpc-mirror-20261129"
+  ],
+  "started": 1795934098.438255,
+  "source_sha256": "abf10a50500ffecdb8811ee358877412fa0a79523752e6fc2c2ce6e726fd1ccb",
+  "model": "prajjwal1/bert-mini",
+  "dataset": "nyu-mll/glue",
+  "model_revision": "5e123abc2480f0c4b4cac186d3b3f09299c258fc",
+  "label_names": [
+    "not_equivalent",
+    "equivalent"
+  ],
+  "dataset_fingerprints": {
+    "train": "db5b3ec094214c27",
+    "validation": "ef59aa7d7ff20557",
+    "test": "d685481a50db88c7"
+  },
+  "counts": {
+    "train": 3668,
+    "validation": 408,
+    "test": 1725
+  },
+  "status": "completed",
+  "exit_code": 0,
+  "finished": 1795934288.3045294
+}

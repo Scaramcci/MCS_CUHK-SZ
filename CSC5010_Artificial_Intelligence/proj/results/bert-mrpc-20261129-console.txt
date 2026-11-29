@@ -1,0 +1,49 @@
+{
+  "task": "mrpc",
+  "seed": 42,
+  "epochs": 2,
+  "batch_size": 32,
+  "learning_rate": 3e-05,
+  "max_length": 100,
+  "warmup_ratio": 0.0,
+  "python": "3.10.21 (main, Aug 27 2026, 14:42:07) [GCC 14.3.0]",
+  "torch": "2.14.1+cu130",
+  "transformers": "4.57.3",
+  "datasets": "4.4.1",
+  "device": "NVIDIA GeForce RTX 4090 Laptop GPU",
+  "command": [
+    "CSC5010_Artificial_Intelligence/proj/src/run_bert.py",
+    "mrpc",
+    "--run-id",
+    "bert-mrpc-20261129"
+  ],
+  "started": 1795934009.4080894,
+  "source_sha256": "abf10a50500ffecdb8811ee358877412fa0a79523752e6fc2c2ce6e726fd1ccb",
+  "model": "prajjwal1/bert-mini",
+  "dataset": "nyu-mll/glue"
+}
+'(ProtocolError('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer')), '(Request ID: 3b8a0cdf-1095-4da5-ad19-f85d5c542701)')' thrown while requesting HEAD https://huggingface.co/datasets/nyu-mll/glue/resolve/main/README.md
+Retrying in 1s [Retry 1/5].
+'(ProtocolError('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer')), '(Request ID: 58300bc5-7bf3-46b1-acf0-cd70712ee9c6)')' thrown while requesting HEAD https://huggingface.co/datasets/nyu-mll/glue/resolve/main/README.md
+Retrying in 2s [Retry 2/5].
+'(ProtocolError('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer')), '(Request ID: eca5a124-2832-423e-b82e-44d1054aa544)')' thrown while requesting HEAD https://huggingface.co/datasets/nyu-mll/glue/resolve/main/README.md
+Retrying in 4s [Retry 3/5].
+'(ProtocolError('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer')), '(Request ID: 1690ace0-9277-40d1-bce0-a92aa984e39e)')' thrown while requesting HEAD https://huggingface.co/datasets/nyu-mll/glue/resolve/main/README.md
+Retrying in 8s [Retry 4/5].
+'(ProtocolError('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer')), '(Request ID: a3de3380-9b25-4912-a126-0ced7164b447)')' thrown while requesting HEAD https://huggingface.co/datasets/nyu-mll/glue/resolve/main/README.md
+Retrying in 8s [Retry 5/5].
+'(ProtocolError('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer')), '(Request ID: 6e1627d5-c025-4405-ba61-fe3374b79690)')' thrown while requesting HEAD https://huggingface.co/datasets/nyu-mll/glue/resolve/main/README.md
+Traceback (most recent call last):
+  File "/home/scarramcci/Project/MCS_CUHK-SZ/CSC5010_Artificial_Intelligence/proj/src/run_bert.py", line 66, in <module>
+    if __name__=='__main__':main()
+  File "/home/scarramcci/Project/MCS_CUHK-SZ/CSC5010_Artificial_Intelligence/proj/src/run_bert.py", line 30, in main
+    dataset=load_dataset('nyu-mll/glue',a.task,token=False)
+  File "/home/scarramcci/Project/MCS_CUHK-SZ/CSC5010_Artificial_Intelligence/proj/local_artifacts/python-deps/datasets/load.py", line 1397, in load_dataset
+    builder_instance = load_dataset_builder(
+  File "/home/scarramcci/Project/MCS_CUHK-SZ/CSC5010_Artificial_Intelligence/proj/local_artifacts/python-deps/datasets/load.py", line 1137, in load_dataset_builder
+    dataset_module = dataset_module_factory(
+  File "/home/scarramcci/Project/MCS_CUHK-SZ/CSC5010_Artificial_Intelligence/proj/local_artifacts/python-deps/datasets/load.py", line 1036, in dataset_module_factory
+    raise e1 from None
+  File "/home/scarramcci/Project/MCS_CUHK-SZ/CSC5010_Artificial_Intelligence/proj/local_artifacts/python-deps/datasets/load.py", line 956, in dataset_module_factory
+    raise ConnectionError(f"Couldn't reach '{path}' on the Hub ({e.__class__.__name__})") from e
+ConnectionError: Couldn't reach 'nyu-mll/glue' on the Hub (LocalEntryNotFoundError)

@@ -1,0 +1,31 @@
+{
+  "model": "cbow",
+  "seed": 42,
+  "python": "3.10.21 (main, Aug 27 2026, 14:42:07) [GCC 14.3.0]",
+  "torch": "2.14.1+cu130",
+  "nltk": "3.8",
+  "numpy": "1.26.4",
+  "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.43",
+  "device": "NVIDIA GeForce RTX 4090 Laptop GPU",
+  "command": [
+    "CSC5010_Artificial_Intelligence/proj/src/run_word2vec.py",
+    "cbow",
+    "--run-id",
+    "cbow-20261129"
+  ],
+  "started": 1795933831.045717,
+  "files": {
+    "src/word2vec/skipgram.py": "80fb53a9e3747852f3fc9ef63eaa1b03a33ed7bc4e6f0e10ecbbf9831684902e",
+    "src/word2vec/vocab.py": "b5b7459aa89bb5e1cb2b4a8f9e8b0fa47042106651ba8b24c52f6ba159e531d8",
+    "src/word2vec/utils.py": "302f9166d021ebfe622977841f9d8aad6090635c338b541a3d5488b97c145d53",
+    "src/word2vec/sgns.py": "fd446d98607faf5656756b4d1ba15df4c045c889de79cd2aff0b7a7eaeaa7841",
+    "src/word2vec/cbow.py": "1ae0432ac8092b2c3a5ae7f2ce4f4edfd30e40d7218facdc264ff72aeb24a02f"
+  },
+  "dataset_sha256": "9a59a43823f02a6e2777075c989a3dc454e4b6f68e0332ee3c0e8264075b62f5",
+  "epochs": 10,
+  "dimension": 64,
+  "batch_size": 1024,
+  "status": "completed",
+  "exit_code": 0,
+  "finished": 1795933918.6026235
+}

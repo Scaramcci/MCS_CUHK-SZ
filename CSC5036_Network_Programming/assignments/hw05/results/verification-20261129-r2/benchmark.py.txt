@@ -1,0 +1,37 @@
+
+Starting RPC performance benchmark
+
+=== Call Cost by Argument Size ===
+Each case runs for about 0.5 seconds. The return value is checked.
+Test Case                    Calls    Batch    Median (us)      Calls/s
+------------------------------------------------------------------------
+No args/results              26000      200           18.8        51841
+1 arg/result                 24800      200           19.6        49501
+2 args/1 result              24600      200           20.1        49138
+4-byte payload               25200      200           19.0        50227
+40-byte payload              25600      200           19.3        51048
+100-byte payload             24600      200           20.0        49125
+1000-byte payload            19800      200           25.4        39394
+1 word array                 25200      200           19.7        50089
+4 word array                 24800      200           19.6        49251
+10 word array                23400      200           21.1        46435
+40 word array                20800      200           23.2        41512
+100 word array               17000      200           29.5        33719
+
+=== Payload Size ===
+Each size runs for about 0.5 seconds. The echoed length is checked.
+Size (bytes)                 Calls    Batch    Median (us)      Calls/s
+------------------------------------------------------------------------
+10                           26800      200           18.4        53331
+100                          25800      200           19.6        51588
+1000                         20800      200           23.9        41226
+10000                         6600      200           71.2        12877
+100000                         672       28          697.2         1310
+1000000                         64        2         7968.7          124
+
+=== Throughput ===
+Each run lasts about 1 second and counts only calls with the right result.
+add:       50292 calls/s over 50000 calls, median 19.3 us
+echo 1KB:  37542 calls/s over 37600 calls, median 26.2 us
+
+All benchmark cases completed.

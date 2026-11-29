@@ -1,0 +1,12 @@
+qlora 0
+adapter 1
+adapter_retry 1
+0p5b_lora 0
+0p5b_qlora 0
+0p5b_adapter 1
+cleanenv 0
+1.5_adapter_fixed 0
+0.5_adapter_fixed 0
+repeat_lora 0
+repeat_qlora 0
+repeat_adapter 0

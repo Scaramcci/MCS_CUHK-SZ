@@ -1,0 +1,67 @@
+The most famous and central idea of NLP is
+
+     The meaning of a word can be inferred from its context.
+
+
+● J.R. Firth, early NLP authority in his 1957 paper “A Synopsis of Linguistic Theory
+  1930–1955”, wrote:
+
+● “You shall know a word by the company it keeps.”
+● The meaning of a word is determined by its surrounding words (context),
+● Later became the basis for word embeddings (like Word2Vec, GloVe) and modern
+  contextualized language models (like BERT, GPT).
+The word in the center is inferred by the context words on bother sides.
+Skip gram model:
+
+Using a word to infer the occurrence probability of another word
+
+
+
+
+     Use word D to predict word C , bi-gram model (no skip)
+     Use words D and C to predict word B, tri-gram model （no skip)
+     Use word D to predict word B (skip 1 word)
+     Use word D to predict word A (skip 2 word)
+     ……
+    Context window is 2: (wt-1, wt). We use the preceding word wt-1 to predict wt
+
+    Bi-gram word prediction model
+Input is wt-1 , 1-hot presentation
+Output is yt , ideally is 1-hot presentation
+
+
+
+
+                                                  Optimization objective:
+                                                  Go thru all words I in the training text
+                                                  collection, maximize p(wj | wI) of Eq.(4).
+
+
+                                                This pdf NOT to be distributed to Third Party.
+        Context window is C: (wt-2, wt-1, wt, wt+1, wt+2 ).
+        Use preceding and following C words to predict wt
+
+         Input is C words, 1-hot presentation
+         Output is wt , ideally is 1-hot presentation
+
+
+
+
+Optimization objective:
+Go thru all words I in the training text collection, maximize
+                        The skip-gram model
+         Input is wk , 1-hot presentation      Skip gram predict C-1 outputs (models) C=context
+         Output is all other words ,        ideally are 1-hot presentations
+
+
+
+
+Optimization objective:
+Go thru all words I in the training text collection, maximize
+prob all individual context words
+                                                                              C= context window size
+01   Word2Vec   Results
+     Word2Vec
+01
+                More realistic data – not everything is perfect
+

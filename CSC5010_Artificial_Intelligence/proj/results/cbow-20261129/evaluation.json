@@ -1,0 +1,5584 @@
+{
+  "model": "cbow",
+  "vector_sha256": "a0ce51795c5b456cc1ee3e97a5c9b69ada6ec5b4d6c5cd4cd08a013c11b9ea7a",
+  "dimension": 64,
+  "vocabulary": 31081,
+  "selection_seed": 42,
+  "student_id_supplied": false,
+  "queries": [
+    {
+      "query": "july",
+      "neighbors": [
+        {
+          "word": "october",
+          "cosine": 0.6947206258773804
+        },
+        {
+          "word": "june",
+          "cosine": 0.6925662159919739
+        },
+        {
+          "word": "november",
+          "cosine": 0.6686313152313232
+        },
+        {
+          "word": "april",
+          "cosine": 0.6633884906768799
+        },
+        {
+          "word": "august",
+          "cosine": 0.6288722157478333
+        },
+        {
+          "word": "march",
+          "cosine": 0.5862269997596741
+        },
+        {
+          "word": "september",
+          "cosine": 0.5742628574371338
+        },
+        {
+          "word": "atalanta",
+          "cosine": 0.5216729044914246
+        },
+        {
+          "word": "sporting",
+          "cosine": 0.5114140510559082
+        },
+        {
+          "word": "withdrawn",
+          "cosine": 0.5090864896774292
+        }
+      ],
+      "mean": 0.6050843000411987
+    },
+    {
+      "query": "reliable",
+      "neighbors": [
+        {
+          "word": "avenues",
+          "cosine": 0.528239369392395
+        },
+        {
+          "word": "abitibi",
+          "cosine": 0.5014593005180359
+        },
+        {
+          "word": "fits",
+          "cosine": 0.48776865005493164
+        },
+        {
+          "word": "829",
+          "cosine": 0.4730740189552307
+        },
+        {
+          "word": "jewellery",
+          "cosine": 0.47247886657714844
+        },
+        {
+          "word": "differently",
+          "cosine": 0.4701220691204071
+        },
+        {
+          "word": "charged",
+          "cosine": 0.46579962968826294
+        },
+        {
+          "word": "1866",
+          "cosine": 0.4633413255214691
+        },
+        {
+          "word": "handgun",
+          "cosine": 0.46268290281295776
+        },
+        {
+          "word": "crtn",
+          "cosine": 0.46048539876937866
+        }
+      ],
+      "mean": 0.4785451292991638
+    },
+    {
+      "query": "play",
+      "neighbors": [
+        {
+          "word": "affiliated",
+          "cosine": 0.5568724274635315
+        },
+        {
+          "word": "pursue",
+          "cosine": 0.5284550189971924
+        },
+        {
+          "word": "change",
+          "cosine": 0.5065504312515259
+        },
+        {
+          "word": "preempt",
+          "cosine": 0.5043734312057495
+        },
+        {
+          "word": "operate",
+          "cosine": 0.5016437768936157
+        },
+        {
+          "word": "enjoin",
+          "cosine": 0.4982721209526062
+        },
+        {
+          "word": "grouped",
+          "cosine": 0.495157390832901
+        },
+        {
+          "word": "expedite",
+          "cosine": 0.4927985668182373
+        },
+        {
+          "word": "fit",
+          "cosine": 0.48549556732177734
+        },
+        {
+          "word": "improve",
+          "cosine": 0.48384255170822144
+        }
+      ],
+      "mean": 0.5053461194038391
+    },
+    {
+      "query": "willing",
+      "neighbors": [
+        {
+          "word": "attempting",
+          "cosine": 0.605798602104187
+        },
+        {
+          "word": "trying",
+          "cosine": 0.5963573455810547
+        },
+        {
+          "word": "unable",
+          "cosine": 0.5722247958183289
+        },
+        {
+          "word": "unlikely",
+          "cosine": 0.552142858505249
+        },
+        {
+          "word": "intended",
+          "cosine": 0.542768657207489
+        },
+        {
+          "word": "enough",
+          "cosine": 0.5154960751533508
+        },
+        {
+          "word": "interested",
+          "cosine": 0.510030210018158
+        },
+        {
+          "word": "likely",
+          "cosine": 0.5060278177261353
+        },
+        {
+          "word": "optimistic",
+          "cosine": 0.4960530400276184
+        },
+        {
+          "word": "moves",
+          "cosine": 0.4955778121948242
+        }
+      ],
+      "mean": 0.5392477512359619
+    },
+    {
+      "query": "good",
+      "neighbors": [
+        {
+          "word": "revitalise",
+          "cosine": 0.5000462532043457
+        },
+        {
+          "word": "severe",
+          "cosine": 0.4886704087257385
+        },
+        {
+          "word": "reasonably",
+          "cosine": 0.480246365070343
+        },
+        {
+          "word": "constructive",
+          "cosine": 0.4631667137145996
+        },
+        {
+          "word": "peaking",
+          "cosine": 0.45697468519210815
+        },
+        {
+          "word": "formal",
+          "cosine": 0.4546927213668823
+        },
+        {
+          "word": "fieldwork",
+          "cosine": 0.4438748359680176
+        },
+        {
+          "word": "scrip",
+          "cosine": 0.44376909732818604
+        },
+        {
+          "word": "dislocations",
+          "cosine": 0.4390823245048523
+        },
+        {
+          "word": "baring",
+          "cosine": 0.4377467930316925
+        }
+      ],
+      "mean": 0.4608270227909088
+    },
+    {
+      "query": "very",
+      "neighbors": [
+        {
+          "word": ".\"",
+          "cosine": 0.5323415398597717
+        },
+        {
+          "word": "too",
+          "cosine": 0.48446786403656006
+        },
+        {
+          "word": "bit",
+          "cosine": 0.4766530394554138
+        },
+        {
+          "word": "inappropriate",
+          "cosine": 0.46368101239204407
+        },
+        {
+          "word": "parley",
+          "cosine": 0.4589942693710327
+        },
+        {
+          "word": "hundreth",
+          "cosine": 0.4579123854637146
+        },
+        {
+          "word": "extremely",
+          "cosine": 0.4577963054180145
+        },
+        {
+          "word": "weak",
+          "cosine": 0.4531944990158081
+        },
+        {
+          "word": "nebulous",
+          "cosine": 0.4509001672267914
+        },
+        {
+          "word": "semiconducter",
+          "cosine": 0.44994956254959106
+        }
+      ],
+      "mean": 0.4685891270637512
+    },
+    {
+      "query": "patient",
+      "neighbors": [
+        {
+          "word": "rods",
+          "cosine": 0.526764452457428
+        },
+        {
+          "word": "exhcnmage",
+          "cosine": 0.5247755646705627
+        },
+        {
+          "word": "enacted",
+          "cosine": 0.5133328437805176
+        },
+        {
+          "word": "surpluses",
+          "cosine": 0.49180442094802856
+        },
+        {
+          "word": "illusory",
+          "cosine": 0.49057191610336304
+        },
+        {
+          "word": "connection",
+          "cosine": 0.48172396421432495
+        },
+        {
+          "word": "farm",
+          "cosine": 0.46734145283699036
+        },
+        {
+          "word": "advisable",
+          "cosine": 0.46480637788772583
+        },
+        {
+          "word": "41p",
+          "cosine": 0.463593065738678
+        },
+        {
+          "word": "undertaken",
+          "cosine": 0.4593959450721741
+        }
+      ],
+      "mean": 0.488411009311676
+    },
+    {
+      "query": "concerned",
+      "neighbors": [
+        {
+          "word": "surprised",
+          "cosine": 0.5350055694580078
+        },
+        {
+          "word": "pleased",
+          "cosine": 0.5130026340484619
+        },
+        {
+          "word": "nioc",
+          "cosine": 0.49891549348831177
+        },
+        {
+          "word": "sodbuster",
+          "cosine": 0.48780980706214905
+        },
+        {
+          "word": "criticized",
+          "cosine": 0.47811591625213623
+        },
+        {
+          "word": "suggested",
+          "cosine": 0.46843981742858887
+        },
+        {
+          "word": "sceptical",
+          "cosine": 0.46699291467666626
+        },
+        {
+          "word": "fairview",
+          "cosine": 0.46631258726119995
+        },
+        {
+          "word": "reviewing",
+          "cosine": 0.464973509311676
+        },
+        {
+          "word": "324p",
+          "cosine": 0.46487316489219666
+        }
+      ],
+      "mean": 0.48444414138793945
+    },
+    {
+      "query": "important",
+      "neighbors": [
+        {
+          "word": "studying",
+          "cosine": 0.5732869505882263
+        },
+        {
+          "word": "competitive",
+          "cosine": 0.5708404779434204
+        },
+        {
+          "word": "negotiating",
+          "cosine": 0.5433696508407593
+        },
+        {
+          "word": "unlikely",
+          "cosine": 0.5257127285003662
+        },
+        {
+          "word": "seeking",
+          "cosine": 0.5200670957565308
+        },
+        {
+          "word": "taken",
+          "cosine": 0.513221263885498
+        },
+        {
+          "word": "considered",
+          "cosine": 0.5108512043952942
+        },
+        {
+          "word": "difficult",
+          "cosine": 0.49192869663238525
+        },
+        {
+          "word": "needed",
+          "cosine": 0.4894213378429413
+        },
+        {
+          "word": "significant",
+          "cosine": 0.48733651638031006
+        }
+      ],
+      "mean": 0.5226036310195923
+    },
+    {
+      "query": "powerful",
+      "neighbors": [
+        {
+          "word": "trimmed",
+          "cosine": 0.49217867851257324
+        },
+        {
+          "word": "amoco",
+          "cosine": 0.4815179109573364
+        },
+        {
+          "word": "turnaround",
+          "cosine": 0.4759739935398102
+        },
+        {
+          "word": "honoured",
+          "cosine": 0.4687727093696594
+        },
+        {
+          "word": "inspecting",
+          "cosine": 0.46848851442337036
+        },
+        {
+          "word": "borrower",
+          "cosine": 0.46797066926956177
+        },
+        {
+          "word": "excesses",
+          "cosine": 0.4668256938457489
+        },
+        {
+          "word": "decides",
+          "cosine": 0.46584028005599976
+        },
+        {
+          "word": "praised",
+          "cosine": 0.4655553102493286
+        },
+        {
+          "word": "settlem",
+          "cosine": 0.4637219309806824
+        }
+      ],
+      "mean": 0.4716845452785492
+    },
+    {
+      "query": "quickly",
+      "neighbors": [
+        {
+          "word": "haste",
+          "cosine": 0.531936764717102
+        },
+        {
+          "word": "advsiors",
+          "cosine": 0.49425625801086426
+        },
+        {
+          "word": "weir",
+          "cosine": 0.47772878408432007
+        },
+        {
+          "word": "much",
+          "cosine": 0.4606103003025055
+        },
+        {
+          "word": "cecos",
+          "cosine": 0.44540858268737793
+        },
+        {
+          "word": "piling",
+          "cosine": 0.44227930903434753
+        },
+        {
+          "word": "flooding",
+          "cosine": 0.4419313073158264
+        },
+        {
+          "word": "necessarily",
+          "cosine": 0.44155827164649963
+        },
+        {
+          "word": "rates",
+          "cosine": 0.4410656690597534
+        },
+        {
+          "word": "consider",
+          "cosine": 0.4410017728805542
+        }
+      ],
+      "mean": 0.4617777466773987
+    },
+    {
+      "query": "generally",
+      "neighbors": [
+        {
+          "word": "conversations",
+          "cosine": 0.5125658512115479
+        },
+        {
+          "word": "unclear",
+          "cosine": 0.5120923519134521
+        },
+        {
+          "word": "moving",
+          "cosine": 0.49460217356681824
+        },
+        {
+          "word": "dead",
+          "cosine": 0.48327502608299255
+        },
+        {
+          "word": "convinced",
+          "cosine": 0.47603392601013184
+        },
+        {
+          "word": "paying",
+          "cosine": 0.47429487109184265
+        },
+        {
+          "word": "confounded",
+          "cosine": 0.46153366565704346
+        },
+        {
+          "word": "activity",
+          "cosine": 0.4465978443622589
+        },
+        {
+          "word": "kum",
+          "cosine": 0.44648829102516174
+        },
+        {
+          "word": "surprised",
+          "cosine": 0.4428928792476654
+        }
+      ],
+      "mean": 0.47503772377967834
+    },
+    {
+      "query": "gradually",
+      "neighbors": [
+        {
+          "word": "elmo",
+          "cosine": 0.5449075102806091
+        },
+        {
+          "word": "forbearances",
+          "cosine": 0.44871091842651367
+        },
+        {
+          "word": "sanguine",
+          "cosine": 0.44368046522140503
+        },
+        {
+          "word": "marches",
+          "cosine": 0.4342923164367676
+        },
+        {
+          "word": "psg",
+          "cosine": 0.43258440494537354
+        },
+        {
+          "word": "severel",
+          "cosine": 0.4314879775047302
+        },
+        {
+          "word": "thus",
+          "cosine": 0.4308893382549286
+        },
+        {
+          "word": "spread",
+          "cosine": 0.4240927994251251
+        },
+        {
+          "word": "1825",
+          "cosine": 0.42024001479148865
+        },
+        {
+          "word": "rubbing",
+          "cosine": 0.41954731941223145
+        }
+      ],
+      "mean": 0.4430433213710785
+    },
+    {
+      "query": "happy",
+      "neighbors": [
+        {
+          "word": "pleased",
+          "cosine": 0.5528367757797241
+        },
+        {
+          "word": "satisfied",
+          "cosine": 0.5477079153060913
+        },
+        {
+          "word": "negotiating",
+          "cosine": 0.5108264684677124
+        },
+        {
+          "word": "consistent",
+          "cosine": 0.5054545402526855
+        },
+        {
+          "word": "sure",
+          "cosine": 0.5002752542495728
+        },
+        {
+          "word": "compatible",
+          "cosine": 0.4919508993625641
+        },
+        {
+          "word": "saturn",
+          "cosine": 0.48785483837127686
+        },
+        {
+          "word": "steps",
+          "cosine": 0.4852367639541626
+        },
+        {
+          "word": "coincide",
+          "cosine": 0.48279738426208496
+        },
+        {
+          "word": "transferred",
+          "cosine": 0.4807053804397583
+        }
+      ],
+      "mean": 0.5045645833015442
+    },
+    {
+      "query": "able",
+      "neighbors": [
+        {
+          "word": "unable",
+          "cosine": 0.6183837652206421
+        },
+        {
+          "word": "want",
+          "cosine": 0.5987931489944458
+        },
+        {
+          "word": "trying",
+          "cosine": 0.5368579030036926
+        },
+        {
+          "word": "going",
+          "cosine": 0.5270707607269287
+        },
+        {
+          "word": "poised",
+          "cosine": 0.5205898880958557
+        },
+        {
+          "word": "reluctant",
+          "cosine": 0.5053832530975342
+        },
+        {
+          "word": "prepared",
+          "cosine": 0.4992075562477112
+        },
+        {
+          "word": "intend",
+          "cosine": 0.49631500244140625
+        },
+        {
+          "word": "enough",
+          "cosine": 0.496054470539093
+        },
+        {
+          "word": "designed",
+          "cosine": 0.4951595067977905
+        }
+      ],
+      "mean": 0.529381513595581
+    },
+    {
+      "query": "close",
+      "neighbors": [
+        {
+          "word": "function",
+          "cosine": 0.5162224769592285
+        },
+        {
+          "word": "begin",
+          "cosine": 0.5154753923416138
+        },
+        {
+          "word": "enable",
+          "cosine": 0.5137845277786255
+        },
+        {
+          "word": "stay",
+          "cosine": 0.5044807195663452
+        },
+        {
+          "word": "tasks",
+          "cosine": 0.5030364990234375
+        },
+        {
+          "word": "enforce",
+          "cosine": 0.49684539437294006
+        },
+        {
+          "word": "retire",
+          "cosine": 0.4935155510902405
+        },
+        {
+          "word": "telephoned",
+          "cosine": 0.4833237826824188
+        },
+        {
+          "word": "smack",
+          "cosine": 0.4775348901748657
+        },
+        {
+          "word": "fruitful",
+          "cosine": 0.4745652377605438
+        }
+      ],
+      "mean": 0.49787840247154236
+    },
+    {
+      "query": "near",
+      "neighbors": [
+        {
+          "word": "rises",
+          "cosine": 0.4992109537124634
+        },
+        {
+          "word": "medicom",
+          "cosine": 0.4487764835357666
+        },
+        {
+          "word": "foreseeable",
+          "cosine": 0.4484225809574127
+        },
+        {
+          "word": "repreentatives",
+          "cosine": 0.44246384501457214
+        },
+        {
+          "word": "binding",
+          "cosine": 0.44099876284599304
+        },
+        {
+          "word": "richman",
+          "cosine": 0.44084101915359497
+        },
+        {
+          "word": "resubmit",
+          "cosine": 0.4401710629463196
+        },
+        {
+          "word": "villiers",
+          "cosine": 0.43748238682746887
+        },
+        {
+          "word": "fairs",
+          "cosine": 0.43611985445022583
+        },
+        {
+          "word": "chernobyl",
+          "cosine": 0.43350356817245483
+        }
+      ],
+      "mean": 0.446799099445343
+    },
+    {
+      "query": "saturday",
+      "neighbors": [
+        {
+          "word": "accent",
+          "cosine": 0.505570113658905
+        },
+        {
+          "word": "842p",
+          "cosine": 0.49146515130996704
+        },
+        {
+          "word": "nominated",
+          "cosine": 0.4858280420303345
+        },
+        {
+          "word": "december",
+          "cosine": 0.4793057441711426
+        },
+        {
+          "word": "hardy",
+          "cosine": 0.47197479009628296
+        },
+        {
+          "word": "1982",
+          "cosine": 0.47064247727394104
+        },
+        {
+          "word": "sept",
+          "cosine": 0.47010254859924316
+        },
+        {
+          "word": "expenditure",
+          "cosine": 0.470098614692688
+        },
+        {
+          "word": "blew",
+          "cosine": 0.4684740900993347
+        },
+        {
+          "word": "advertisement",
+          "cosine": 0.46570515632629395
+        }
+      ],
+      "mean": 0.4779166281223297
+    },
+    {
+      "query": "friend",
+      "neighbors": [
+        {
+          "word": "eisenberg",
+          "cosine": 0.5292820334434509
+        },
+        {
+          "word": "dawkins",
+          "cosine": 0.5101954936981201
+        },
+        {
+          "word": "request",
+          "cosine": 0.4901251494884491
+        },
+        {
+          "word": "montedision",
+          "cosine": 0.4889828562736511
+        },
+        {
+          "word": "vahid",
+          "cosine": 0.47144487500190735
+        },
+        {
+          "word": "struggled",
+          "cosine": 0.46128541231155396
+        },
+        {
+          "word": "eye",
+          "cosine": 0.4603188633918762
+        },
+        {
+          "word": "hutchison",
+          "cosine": 0.4577273726463318
+        },
+        {
+          "word": "lamb",
+          "cosine": 0.4499906301498413
+        },
+        {
+          "word": "dictated",
+          "cosine": 0.4486163854598999
+        }
+      ],
+      "mean": 0.476796954870224
+    },
+    {
+      "query": "company",
+      "neighbors": [
+        {
+          "word": "firm",
+          "cosine": 0.5327346920967102
+        },
+        {
+          "word": "jewelers",
+          "cosine": 0.5068866610527039
+        },
+        {
+          "word": "partnership",
+          "cosine": 0.47689899802207947
+        },
+        {
+          "word": "shilling",
+          "cosine": 0.4753153920173645
+        },
+        {
+          "word": "island",
+          "cosine": 0.47171419858932495
+        },
+        {
+          "word": "fed",
+          "cosine": 0.4619969129562378
+        },
+        {
+          "word": "rigors",
+          "cosine": 0.4604793190956116
+        },
+        {
+          "word": "les",
+          "cosine": 0.4590827524662018
+        },
+        {
+          "word": "perry",
+          "cosine": 0.45196086168289185
+        },
+        {
+          "word": "ergenc",
+          "cosine": 0.44950392842292786
+        }
+      ],
+      "mean": 0.4746573865413666
+    },
+    {
+      "query": "road",
+      "neighbors": [
+        {
+          "word": "semiconducteurs",
+          "cosine": 0.5587522387504578
+        },
+        {
+          "word": "phaseout",
+          "cosine": 0.5323785543441772
+        },
+        {
+          "word": "shelby",
+          "cosine": 0.509436845779419
+        },
+        {
+          "word": "drafting",
+          "cosine": 0.46738699078559875
+        },
+        {
+          "word": "wondering",
+          "cosine": 0.4647650122642517
+        },
+        {
+          "word": "brunt",
+          "cosine": 0.4620756506919861
+        },
+        {
+          "word": "holland",
+          "cosine": 0.4611068665981293
+        },
+        {
+          "word": "recalled",
+          "cosine": 0.4603472054004669
+        },
+        {
+          "word": "execute",
+          "cosine": 0.45493343472480774
+        },
+        {
+          "word": "sttement",
+          "cosine": 0.45490315556526184
+        }
+      ],
+      "mean": 0.4826086163520813
+    },
+    {
+      "query": "plane",
+      "neighbors": [
+        {
+          "word": "dm",
+          "cosine": 0.5454992651939392
+        },
+        {
+          "word": "827",
+          "cosine": 0.520448625087738
+        },
+        {
+          "word": "interleukin",
+          "cosine": 0.519414484500885
+        },
+        {
+          "word": "bundaberg",
+          "cosine": 0.5177115201950073
+        },
+        {
+          "word": "378",
+          "cosine": 0.4867819845676422
+        },
+        {
+          "word": "rosenthal",
+          "cosine": 0.48428887128829956
+        },
+        {
+          "word": "nomura",
+          "cosine": 0.47715216875076294
+        },
+        {
+          "word": "immature",
+          "cosine": 0.4757567346096039
+        },
+        {
+          "word": "overhauling",
+          "cosine": 0.4720882773399353
+        },
+        {
+          "word": "817",
+          "cosine": 0.4679659903049469
+        }
+      ],
+      "mean": 0.4967108368873596
+    },
+    {
+      "query": "war",
+      "neighbors": [
+        {
+          "word": "distorting",
+          "cosine": 0.5237690210342407
+        },
+        {
+          "word": "govt",
+          "cosine": 0.48825937509536743
+        },
+        {
+          "word": "verging",
+          "cosine": 0.4791923761367798
+        },
+        {
+          "word": "interagency",
+          "cosine": 0.4706795811653137
+        },
+        {
+          "word": "wim",
+          "cosine": 0.47001439332962036
+        },
+        {
+          "word": "nakhimov",
+          "cosine": 0.46690744161605835
+        },
+        {
+          "word": "membership",
+          "cosine": 0.46314406394958496
+        },
+        {
+          "word": "purchaser",
+          "cosine": 0.45748060941696167
+        },
+        {
+          "word": "oilwell",
+          "cosine": 0.45482391119003296
+        },
+        {
+          "word": "malpractice",
+          "cosine": 0.4534769654273987
+        }
+      ],
+      "mean": 0.47277480363845825
+    },
+    {
+      "query": "politics",
+      "neighbors": [
+        {
+          "word": "broadcast",
+          "cosine": 0.5358564257621765
+        },
+        {
+          "word": "tk",
+          "cosine": 0.5113203525543213
+        },
+        {
+          "word": "distribute",
+          "cosine": 0.48248347640037537
+        },
+        {
+          "word": "tokyo",
+          "cosine": 0.4782678782939911
+        },
+        {
+          "word": "sunstates",
+          "cosine": 0.46553468704223633
+        },
+        {
+          "word": "cetec",
+          "cosine": 0.4647744297981262
+        },
+        {
+          "word": "multibillion",
+          "cosine": 0.4625982940196991
+        },
+        {
+          "word": "symbion",
+          "cosine": 0.45626410841941833
+        },
+        {
+          "word": "compressors",
+          "cosine": 0.45566579699516296
+        },
+        {
+          "word": "matures",
+          "cosine": 0.45480597019195557
+        }
+      ],
+      "mean": 0.47675710916519165
+    },
+    {
+      "query": "building",
+      "neighbors": [
+        {
+          "word": "steel",
+          "cosine": 0.5129481554031372
+        },
+        {
+          "word": "owner",
+          "cosine": 0.49607613682746887
+        },
+        {
+          "word": "rebuilds",
+          "cosine": 0.49128013849258423
+        },
+        {
+          "word": "networking",
+          "cosine": 0.45904797315597534
+        },
+        {
+          "word": "containing",
+          "cosine": 0.45859745144844055
+        },
+        {
+          "word": "gemcraft",
+          "cosine": 0.45762866735458374
+        },
+        {
+          "word": "big",
+          "cosine": 0.45066946744918823
+        },
+        {
+          "word": "red",
+          "cosine": 0.44723305106163025
+        },
+        {
+          "word": "segment",
+          "cosine": 0.44663316011428833
+        },
+        {
+          "word": "christi",
+          "cosine": 0.4411456286907196
+        }
+      ],
+      "mean": 0.4661259651184082
+    },
+    {
+      "query": "student",
+      "neighbors": [
+        {
+          "word": "jalc",
+          "cosine": 0.444516658782959
+        },
+        {
+          "word": "paddocks",
+          "cosine": 0.4381873309612274
+        },
+        {
+          "word": "pfd",
+          "cosine": 0.4333692193031311
+        },
+        {
+          "word": "oakite",
+          "cosine": 0.427377849817276
+        },
+        {
+          "word": "grip",
+          "cosine": 0.4205158054828644
+        },
+        {
+          "word": "smoerbukk",
+          "cosine": 0.4184231162071228
+        },
+        {
+          "word": "filtration",
+          "cosine": 0.41362911462783813
+        },
+        {
+          "word": "woodside",
+          "cosine": 0.40718555450439453
+        },
+        {
+          "word": "slack",
+          "cosine": 0.4045047163963318
+        },
+        {
+          "word": "solicitation",
+          "cosine": 0.4010835289955139
+        }
+      ],
+      "mean": 0.4208793044090271
+    },
+    {
+      "query": "university",
+      "neighbors": [
+        {
+          "word": "charterers",
+          "cosine": 0.5464386343955994
+        },
+        {
+          "word": "profile",
+          "cosine": 0.495559424161911
+        },
+        {
+          "word": "cryssen",
+          "cosine": 0.48819971084594727
+        },
+        {
+          "word": "stretch",
+          "cosine": 0.4851648509502411
+        },
+        {
+          "word": "campeau",
+          "cosine": 0.47379934787750244
+        },
+        {
+          "word": "masontown",
+          "cosine": 0.46443602442741394
+        },
+        {
+          "word": "trw",
+          "cosine": 0.46030211448669434
+        },
+        {
+          "word": "commercialization",
+          "cosine": 0.45945510268211365
+        },
+        {
+          "word": "getty",
+          "cosine": 0.4574998617172241
+        },
+        {
+          "word": "fold",
+          "cosine": 0.4530176818370819
+        }
+      ],
+      "mean": 0.4783872961997986
+    },
+    {
+      "query": "realm",
+      "oov": true
+    },
+    {
+      "query": "china",
+      "neighbors": [
+        {
+          "word": "submission",
+          "cosine": 0.5635833144187927
+        },
+        {
+          "word": "mannesmann",
+          "cosine": 0.5491006374359131
+        },
+        {
+          "word": "beet",
+          "cosine": 0.5322694182395935
+        },
+        {
+          "word": "planting",
+          "cosine": 0.5114492774009705
+        },
+        {
+          "word": "brazil",
+          "cosine": 0.5082542896270752
+        },
+        {
+          "word": "hani",
+          "cosine": 0.5066285729408264
+        },
+        {
+          "word": "1954",
+          "cosine": 0.4980824589729309
+        },
+        {
+          "word": "kuwait",
+          "cosine": 0.4917869567871094
+        },
+        {
+          "word": "interchange",
+          "cosine": 0.48714014887809753
+        },
+        {
+          "word": "tuition",
+          "cosine": 0.48195406794548035
+        }
+      ],
+      "mean": 0.5130249261856079
+    },
+    {
+      "query": "experience",
+      "neighbors": [
+        {
+          "word": "undertake",
+          "cosine": 0.5131527185440063
+        },
+        {
+          "word": "floor",
+          "cosine": 0.49912405014038086
+        },
+        {
+          "word": "custom",
+          "cosine": 0.4912971258163452
+        },
+        {
+          "word": "lanka",
+          "cosine": 0.48795944452285767
+        },
+        {
+          "word": "reassure",
+          "cosine": 0.4869236946105957
+        },
+        {
+          "word": "651",
+          "cosine": 0.4756294786930084
+        },
+        {
+          "word": "strengthen",
+          "cosine": 0.46346554160118103
+        },
+        {
+          "word": "10w2",
+          "cosine": 0.4549404978752136
+        },
+        {
+          "word": "extract",
+          "cosine": 0.4514559209346771
+        },
+        {
+          "word": "slip",
+          "cosine": 0.44835853576660156
+        }
+      ],
+      "mean": 0.4772306978702545
+    },
+    {
+      "query": "police",
+      "neighbors": [
+        {
+          "word": "becomleted",
+          "cosine": 0.5588830709457397
+        },
+        {
+          "word": "incapable",
+          "cosine": 0.531338632106781
+        },
+        {
+          "word": "quibble",
+          "cosine": 0.47924157977104187
+        },
+        {
+          "word": "zama",
+          "cosine": 0.4716632068157196
+        },
+        {
+          "word": "foodstuffs",
+          "cosine": 0.45959097146987915
+        },
+        {
+          "word": "length",
+          "cosine": 0.4495444595813751
+        },
+        {
+          "word": "574",
+          "cosine": 0.44837960600852966
+        },
+        {
+          "word": "madison",
+          "cosine": 0.44600820541381836
+        },
+        {
+          "word": "inmont",
+          "cosine": 0.44038820266723633
+        },
+        {
+          "word": "markborough",
+          "cosine": 0.4381757378578186
+        }
+      ],
+      "mean": 0.47232136130332947
+    },
+    {
+      "query": "give",
+      "neighbors": [
+        {
+          "word": "allow",
+          "cosine": 0.5903323292732239
+        },
+        {
+          "word": "make",
+          "cosine": 0.5878698229789734
+        },
+        {
+          "word": "ease",
+          "cosine": 0.5798259973526001
+        },
+        {
+          "word": "accept",
+          "cosine": 0.5550500154495239
+        },
+        {
+          "word": "begin",
+          "cosine": 0.5495731830596924
+        },
+        {
+          "word": "keep",
+          "cosine": 0.534700870513916
+        },
+        {
+          "word": "reach",
+          "cosine": 0.528528094291687
+        },
+        {
+          "word": "reopen",
+          "cosine": 0.5275039672851562
+        },
+        {
+          "word": "obstacle",
+          "cosine": 0.5229305028915405
+        },
+        {
+          "word": "guilty",
+          "cosine": 0.5176307559013367
+        }
+      ],
+      "mean": 0.5493945479393005
+    },
+    {
+      "query": "create",
+      "neighbors": [
+        {
+          "word": "operate",
+          "cosine": 0.5797414779663086
+        },
+        {
+          "word": "trigger",
+          "cosine": 0.5495756268501282
+        },
+        {
+          "word": "entitle",
+          "cosine": 0.530808687210083
+        },
+        {
+          "word": "recoup",
+          "cosine": 0.5218033790588379
+        },
+        {
+          "word": "drain",
+          "cosine": 0.5077872276306152
+        },
+        {
+          "word": "begin",
+          "cosine": 0.501061201095581
+        },
+        {
+          "word": "attend",
+          "cosine": 0.4918598532676697
+        },
+        {
+          "word": "allow",
+          "cosine": 0.4864687919616699
+        },
+        {
+          "word": "hold",
+          "cosine": 0.4855331778526306
+        },
+        {
+          "word": "benefit",
+          "cosine": 0.4816013276576996
+        }
+      ],
+      "mean": 0.5136240720748901
+    },
+    {
+      "query": "tell",
+      "neighbors": [
+        {
+          "word": "get",
+          "cosine": 0.6218569278717041
+        },
+        {
+          "word": "substantiate",
+          "cosine": 0.5502612590789795
+        },
+        {
+          "word": "avoid",
+          "cosine": 0.5372190475463867
+        },
+        {
+          "word": "oppose",
+          "cosine": 0.5303515791893005
+        },
+        {
+          "word": "firstg",
+          "cosine": 0.518889307975769
+        },
+        {
+          "word": "find",
+          "cosine": 0.5175802707672119
+        },
+        {
+          "word": "harland",
+          "cosine": 0.5156713724136353
+        },
+        {
+          "word": "tackle",
+          "cosine": 0.5134711265563965
+        },
+        {
+          "word": "prepare",
+          "cosine": 0.49788981676101685
+        },
+        {
+          "word": "stearin",
+          "cosine": 0.49076879024505615
+        }
+      ],
+      "mean": 0.5293959379196167
+    },
+    {
+      "query": "become",
+      "neighbors": [
+        {
+          "word": "respond",
+          "cosine": 0.5328158140182495
+        },
+        {
+          "word": "freeze",
+          "cosine": 0.525924026966095
+        },
+        {
+          "word": "diminish",
+          "cosine": 0.5192925333976746
+        },
+        {
+          "word": "get",
+          "cosine": 0.5191860795021057
+        },
+        {
+          "word": "make",
+          "cosine": 0.5172342658042908
+        },
+        {
+          "word": "revive",
+          "cosine": 0.5038273334503174
+        },
+        {
+          "word": "indemnify",
+          "cosine": 0.5035295486450195
+        },
+        {
+          "word": "ensure",
+          "cosine": 0.4944760203361511
+        },
+        {
+          "word": "conclude",
+          "cosine": 0.48073306679725647
+        },
+        {
+          "word": "apply",
+          "cosine": 0.4790470004081726
+        }
+      ],
+      "mean": 0.507606565952301
+    },
+    {
+      "query": "lack",
+      "neighbors": [
+        {
+          "word": "duin",
+          "cosine": 0.4857301414012909
+        },
+        {
+          "word": "risks",
+          "cosine": 0.48194944858551025
+        },
+        {
+          "word": "teas",
+          "cosine": 0.47873827815055847
+        },
+        {
+          "word": "pcs",
+          "cosine": 0.4679442346096039
+        },
+        {
+          "word": "incidence",
+          "cosine": 0.46676522493362427
+        },
+        {
+          "word": "downsizing",
+          "cosine": 0.46481016278266907
+        },
+        {
+          "word": "performance",
+          "cosine": 0.46106141805648804
+        },
+        {
+          "word": "indosuez",
+          "cosine": 0.4590897262096405
+        },
+        {
+          "word": "slowness",
+          "cosine": 0.4557059705257416
+        },
+        {
+          "word": "mla",
+          "cosine": 0.45077845454216003
+        }
+      ],
+      "mean": 0.4672573208808899
+    },
+    {
+      "query": "win",
+      "neighbors": [
+        {
+          "word": "defend",
+          "cosine": 0.5236819982528687
+        },
+        {
+          "word": "shift",
+          "cosine": 0.5230317115783691
+        },
+        {
+          "word": "approve",
+          "cosine": 0.4973422586917877
+        },
+        {
+          "word": "alter",
+          "cosine": 0.4903736710548401
+        },
+        {
+          "word": "overshadow",
+          "cosine": 0.4874594211578369
+        },
+        {
+          "word": "want",
+          "cosine": 0.47997140884399414
+        },
+        {
+          "word": "spark",
+          "cosine": 0.4705105721950531
+        },
+        {
+          "word": "upbeat",
+          "cosine": 0.4682224988937378
+        },
+        {
+          "word": "maximise",
+          "cosine": 0.4666736125946045
+        },
+        {
+          "word": "show",
+          "cosine": 0.4644352197647095
+        }
+      ],
+      "mean": 0.4871702194213867
+    },
+    {
+      "query": "help",
+      "neighbors": [
+        {
+          "word": "adjust",
+          "cosine": 0.5792040228843689
+        },
+        {
+          "word": "climbs",
+          "cosine": 0.5011102557182312
+        },
+        {
+          "word": "raise",
+          "cosine": 0.4928569793701172
+        },
+        {
+          "word": "ease",
+          "cosine": 0.47950947284698486
+        },
+        {
+          "word": "failed",
+          "cosine": 0.47581595182418823
+        },
+        {
+          "word": "clo",
+          "cosine": 0.46739330887794495
+        },
+        {
+          "word": "cover",
+          "cosine": 0.4655340313911438
+        },
+        {
+          "word": "curtail",
+          "cosine": 0.45729100704193115
+        },
+        {
+          "word": "grip",
+          "cosine": 0.4559571444988251
+        },
+        {
+          "word": "cooperate",
+          "cosine": 0.44879257678985596
+        }
+      ],
+      "mean": 0.48234644532203674
+    },
+    {
+      "query": "gain",
+      "neighbors": [
+        {
+          "word": "charge",
+          "cosine": 0.6453793048858643
+        },
+        {
+          "word": "gains",
+          "cosine": 0.5768515467643738
+        },
+        {
+          "word": "ubks",
+          "cosine": 0.5012895464897156
+        },
+        {
+          "word": "charges",
+          "cosine": 0.4895559847354889
+        },
+        {
+          "word": "medal",
+          "cosine": 0.47540920972824097
+        },
+        {
+          "word": "spain",
+          "cosine": 0.4738829433917999
+        },
+        {
+          "word": "hrw",
+          "cosine": 0.47124916315078735
+        },
+        {
+          "word": "income",
+          "cosine": 0.4645894765853882
+        },
+        {
+          "word": "colman",
+          "cosine": 0.45391735434532166
+        },
+        {
+          "word": "cleanup",
+          "cosine": 0.44973689317703247
+        }
+      ],
+      "mean": 0.5001862049102783
+    },
+    {
+      "query": "get",
+      "neighbors": [
+        {
+          "word": "tell",
+          "cosine": 0.6218569278717041
+        },
+        {
+          "word": "abandon",
+          "cosine": 0.6064927577972412
+        },
+        {
+          "word": "leave",
+          "cosine": 0.5667355060577393
+        },
+        {
+          "word": "retain",
+          "cosine": 0.5628666281700134
+        },
+        {
+          "word": "lose",
+          "cosine": 0.5478441715240479
+        },
+        {
+          "word": "withdraw",
+          "cosine": 0.5260742902755737
+        },
+        {
+          "word": "exceed",
+          "cosine": 0.5208762884140015
+        },
+        {
+          "word": "become",
+          "cosine": 0.5191860795021057
+        },
+        {
+          "word": "pursue",
+          "cosine": 0.5144917368888855
+        },
+        {
+          "word": "ensure",
+          "cosine": 0.5134034156799316
+        }
+      ],
+      "mean": 0.5499827265739441
+    },
+    {
+      "query": "take",
+      "neighbors": [
+        {
+          "word": "bring",
+          "cosine": 0.5787304639816284
+        },
+        {
+          "word": "alter",
+          "cosine": 0.559629499912262
+        },
+        {
+          "word": "provide",
+          "cosine": 0.5505008101463318
+        },
+        {
+          "word": "face",
+          "cosine": 0.5183372497558594
+        },
+        {
+          "word": "translate",
+          "cosine": 0.5161508321762085
+        },
+        {
+          "word": "make",
+          "cosine": 0.5125437378883362
+        },
+        {
+          "word": "conduct",
+          "cosine": 0.49552932381629944
+        },
+        {
+          "word": "support",
+          "cosine": 0.4909535348415375
+        },
+        {
+          "word": "unveils",
+          "cosine": 0.4890160858631134
+        },
+        {
+          "word": "prop",
+          "cosine": 0.4885876476764679
+        }
+      ],
+      "mean": 0.5199979543685913
+    },
+    {
+      "query": "use",
+      "neighbors": [
+        {
+          "word": "saffron",
+          "cosine": 0.48265600204467773
+        },
+        {
+          "word": "nationalised",
+          "cosine": 0.4798503816127777
+        },
+        {
+          "word": "filipino",
+          "cosine": 0.4678150415420532
+        },
+        {
+          "word": "injection",
+          "cosine": 0.4576096534729004
+        },
+        {
+          "word": "search",
+          "cosine": 0.4556470811367035
+        },
+        {
+          "word": "6438",
+          "cosine": 0.4536535143852234
+        },
+        {
+          "word": "unload",
+          "cosine": 0.4522842764854431
+        },
+        {
+          "word": "myfra",
+          "cosine": 0.4521298408508301
+        },
+        {
+          "word": "decline",
+          "cosine": 0.448102742433548
+        },
+        {
+          "word": "businesses",
+          "cosine": 0.4480839967727661
+        }
+      ],
+      "mean": 0.45978325605392456
+    },
+    {
+      "query": "set",
+      "neighbors": [
+        {
+          "word": "displayed",
+          "cosine": 0.5232909917831421
+        },
+        {
+          "word": "odds",
+          "cosine": 0.5222535729408264
+        },
+        {
+          "word": "signed",
+          "cosine": 0.5075695514678955
+        },
+        {
+          "word": "suspended",
+          "cosine": 0.5050949454307556
+        },
+        {
+          "word": "locked",
+          "cosine": 0.49047982692718506
+        },
+        {
+          "word": "massive",
+          "cosine": 0.47911345958709717
+        },
+        {
+          "word": "questionnaire",
+          "cosine": 0.45512956380844116
+        },
+        {
+          "word": "amendment",
+          "cosine": 0.4542320668697357
+        },
+        {
+          "word": "positive",
+          "cosine": 0.4540014863014221
+        },
+        {
+          "word": "took",
+          "cosine": 0.45208942890167236
+        }
+      ],
+      "mean": 0.48432549834251404
+    },
+    {
+      "query": "find",
+      "neighbors": [
+        {
+          "word": "leave",
+          "cosine": 0.5741646885871887
+        },
+        {
+          "word": "postpone",
+          "cosine": 0.5657202005386353
+        },
+        {
+          "word": "tell",
+          "cosine": 0.5175802707672119
+        },
+        {
+          "word": "apply",
+          "cosine": 0.49866750836372375
+        },
+        {
+          "word": "impose",
+          "cosine": 0.49744081497192383
+        },
+        {
+          "word": "participate",
+          "cosine": 0.49705684185028076
+        },
+        {
+          "word": "reintroduce",
+          "cosine": 0.4950757324695587
+        },
+        {
+          "word": "reject",
+          "cosine": 0.4929960370063782
+        },
+        {
+          "word": "carry",
+          "cosine": 0.48775428533554077
+        },
+        {
+          "word": "transmitted",
+          "cosine": 0.4797256588935852
+        }
+      ],
+      "mean": 0.510618269443512
+    },
+    {
+      "query": "increase",
+      "neighbors": [
+        {
+          "word": "rise",
+          "cosine": 0.5284123420715332
+        },
+        {
+          "word": "fall",
+          "cosine": 0.48404139280319214
+        },
+        {
+          "word": "haefner",
+          "cosine": 0.4792492091655731
+        },
+        {
+          "word": "3657",
+          "cosine": 0.47907787561416626
+        },
+        {
+          "word": "widen",
+          "cosine": 0.47129374742507935
+        },
+        {
+          "word": "soyproducts",
+          "cosine": 0.46833470463752747
+        },
+        {
+          "word": "impair",
+          "cosine": 0.4618839621543884
+        },
+        {
+          "word": "lift",
+          "cosine": 0.4566442370414734
+        },
+        {
+          "word": "chungjin",
+          "cosine": 0.45535993576049805
+        },
+        {
+          "word": "2427",
+          "cosine": 0.4530390202999115
+        }
+      ],
+      "mean": 0.47373366355895996
+    },
+    {
+      "query": "difficult",
+      "neighbors": [
+        {
+          "word": "legally",
+          "cosine": 0.5653889179229736
+        },
+        {
+          "word": "prepared",
+          "cosine": 0.5152918100357056
+        },
+        {
+          "word": "looking",
+          "cosine": 0.5143781304359436
+        },
+        {
+          "word": "admission",
+          "cosine": 0.4952823221683502
+        },
+        {
+          "word": "substantiate",
+          "cosine": 0.4945330023765564
+        },
+        {
+          "word": "extremely",
+          "cosine": 0.4929931163787842
+        },
+        {
+          "word": "important",
+          "cosine": 0.49192869663238525
+        },
+        {
+          "word": "wish",
+          "cosine": 0.4890561103820801
+        },
+        {
+          "word": "tread",
+          "cosine": 0.4875175356864929
+        },
+        {
+          "word": "studying",
+          "cosine": 0.48675820231437683
+        }
+      ],
+      "mean": 0.5033127665519714
+    },
+    {
+      "query": "go",
+      "neighbors": [
+        {
+          "word": "depend",
+          "cosine": 0.5848326683044434
+        },
+        {
+          "word": "operate",
+          "cosine": 0.5625864863395691
+        },
+        {
+          "word": "grow",
+          "cosine": 0.5469813942909241
+        },
+        {
+          "word": "went",
+          "cosine": 0.5366407632827759
+        },
+        {
+          "word": "decide",
+          "cosine": 0.5285009145736694
+        },
+        {
+          "word": "occur",
+          "cosine": 0.5242374539375305
+        },
+        {
+          "word": "specify",
+          "cosine": 0.522685170173645
+        },
+        {
+          "word": "apply",
+          "cosine": 0.5209516882896423
+        },
+        {
+          "word": "reaan",
+          "cosine": 0.5161761045455933
+        },
+        {
+          "word": "compete",
+          "cosine": 0.513555645942688
+        }
+      ],
+      "mean": 0.5357148051261902
+    },
+    {
+      "query": "man",
+      "neighbors": [
+        {
+          "word": "invitation",
+          "cosine": 0.4810619354248047
+        },
+        {
+          "word": "kdi",
+          "cosine": 0.48073017597198486
+        },
+        {
+          "word": "signaling",
+          "cosine": 0.47362205386161804
+        },
+        {
+          "word": "628",
+          "cosine": 0.4680808186531067
+        },
+        {
+          "word": "fendt",
+          "cosine": 0.4617385268211365
+        },
+        {
+          "word": "erupting",
+          "cosine": 0.45022958517074585
+        },
+        {
+          "word": "heidweiler",
+          "cosine": 0.4495828449726105
+        },
+        {
+          "word": "urgently",
+          "cosine": 0.44599825143814087
+        },
+        {
+          "word": "stevens",
+          "cosine": 0.4422914981842041
+        },
+        {
+          "word": "kelman",
+          "cosine": 0.44187381863594055
+        }
+      ],
+      "mean": 0.45952096581459045
+    },
+    {
+      "query": "ten",
+      "neighbors": [
+        {
+          "word": "30",
+          "cosine": 0.5853059887886047
+        },
+        {
+          "word": "three",
+          "cosine": 0.5738611221313477
+        },
+        {
+          "word": "10",
+          "cosine": 0.5537939071655273
+        },
+        {
+          "word": "20",
+          "cosine": 0.5465774536132812
+        },
+        {
+          "word": "six",
+          "cosine": 0.5166143178939819
+        },
+        {
+          "word": "89",
+          "cosine": 0.5110663175582886
+        },
+        {
+          "word": "56",
+          "cosine": 0.5079777836799622
+        },
+        {
+          "word": "70",
+          "cosine": 0.504558801651001
+        },
+        {
+          "word": "5195",
+          "cosine": 0.4899481236934662
+        },
+        {
+          "word": "harland",
+          "cosine": 0.485850065946579
+        }
+      ],
+      "mean": 0.5275553464889526
+    },
+    {
+      "query": "year",
+      "neighbors": [
+        {
+          "word": "month",
+          "cosine": 0.6486631631851196
+        },
+        {
+          "word": "week",
+          "cosine": 0.5894550085067749
+        },
+        {
+          "word": "ransom",
+          "cosine": 0.5104643106460571
+        },
+        {
+          "word": "yr",
+          "cosine": 0.4998829662799835
+        },
+        {
+          "word": "surpassing",
+          "cosine": 0.4902966022491455
+        },
+        {
+          "word": "season",
+          "cosine": 0.48720264434814453
+        },
+        {
+          "word": "weekend",
+          "cosine": 0.4677998721599579
+        },
+        {
+          "word": "night",
+          "cosine": 0.46351590752601624
+        },
+        {
+          "word": "argo",
+          "cosine": 0.44372960925102234
+        },
+        {
+          "word": "alaskan",
+          "cosine": 0.4360737204551697
+        }
+      ],
+      "mean": 0.5037083625793457
+    }
+  ],
+  "knn_evaluated": 49,
+  "knn_oov": [
+    "realm"
+  ],
+  "selected_queries": [
+    "take",
+    "concerned",
+    "reliable",
+    "man"
+  ],
+  "knn_grand_mean": 0.4925447343563547,
+  "simlex": {
+    "evaluated": 680,
+    "oov": 319,
+    "spearman": 0.09340699724719898,
+    "pvalue": 0.01482589707589503,
+    "sample": [
+      {
+        "a": "collect",
+        "b": "save",
+        "gold": 6.67,
+        "cosine": 0.2118503302335739,
+        "scaled": 6.05925165116787
+      },
+      {
+        "a": "floor",
+        "b": "ceiling",
+        "gold": 1.73,
+        "cosine": 0.12324865162372589,
+        "scaled": 5.6162432581186295
+      },
+      {
+        "a": "apparent",
+        "b": "obvious",
+        "gold": 8.47,
+        "cosine": 0.15925873816013336,
+        "scaled": 5.796293690800667
+      },
+      {
+        "a": "death",
+        "b": "catastrophe",
+        "gold": 4.13,
+        "cosine": 0.2536974549293518,
+        "scaled": 6.268487274646759
+      },
+      {
+        "a": "corporation",
+        "b": "business",
+        "gold": 9.02,
+        "cosine": 0.21078422665596008,
+        "scaled": 6.0539211332798
+      },
+      {
+        "a": "wealth",
+        "b": "poverty",
+        "gold": 1.27,
+        "cosine": 0.20371945202350616,
+        "scaled": 6.018597260117531
+      },
+      {
+        "a": "tower",
+        "b": "bell",
+        "gold": 1.9,
+        "cosine": 0.29011204838752747,
+        "scaled": 6.450560241937637
+      },
+      {
+        "a": "sea",
+        "b": "ocean",
+        "gold": 8.27,
+        "cosine": 0.04098060354590416,
+        "scaled": 5.204903017729521
+      },
+      {
+        "a": "create",
+        "b": "build",
+        "gold": 8.48,
+        "cosine": 0.2218610793352127,
+        "scaled": 6.1093053966760635
+      },
+      {
+        "a": "navy",
+        "b": "army",
+        "gold": 6.43,
+        "cosine": 0.10740875452756882,
+        "scaled": 5.537043772637844
+      },
+      {
+        "a": "agree",
+        "b": "please",
+        "gold": 4.13,
+        "cosine": 0.24947258830070496,
+        "scaled": 6.247362941503525
+      },
+      {
+        "a": "dinner",
+        "b": "chicken",
+        "gold": 2.85,
+        "cosine": -0.024711184203624725,
+        "scaled": 4.876444078981876
+      },
+      {
+        "a": "big",
+        "b": "broad",
+        "gold": 6.73,
+        "cosine": 0.16805553436279297,
+        "scaled": 5.840277671813965
+      },
+      {
+        "a": "large",
+        "b": "big",
+        "gold": 9.55,
+        "cosine": 0.04438778758049011,
+        "scaled": 5.221938937902451
+      },
+      {
+        "a": "winter",
+        "b": "summer",
+        "gold": 2.38,
+        "cosine": 0.25016412138938904,
+        "scaled": 6.250820606946945
+      },
+      {
+        "a": "pain",
+        "b": "harm",
+        "gold": 5.38,
+        "cosine": 0.32952412962913513,
+        "scaled": 6.647620648145676
+      },
+      {
+        "a": "cloud",
+        "b": "weather",
+        "gold": 4.87,
+        "cosine": 0.14866667985916138,
+        "scaled": 5.743333399295807
+      },
+      {
+        "a": "understand",
+        "b": "know",
+        "gold": 7.47,
+        "cosine": 0.2870711386203766,
+        "scaled": 6.435355693101883
+      },
+      {
+        "a": "owe",
+        "b": "lend",
+        "gold": 2.32,
+        "cosine": 0.17120295763015747,
+        "scaled": 5.856014788150787
+      },
+      {
+        "a": "nice",
+        "b": "generous",
+        "gold": 5.0,
+        "cosine": 0.29564350843429565,
+        "scaled": 6.478217542171478
+      }
+    ]
+  },
+  "analogy": {
+    "evaluated": 8591,
+    "oov": 10953,
+    "correct": 42,
+    "accuracy": 0.0048888371551623795,
+    "categories": {
+      "capital-common-countries": {
+        "evaluated": 342,
+        "oov": 164,
+        "correct": 3,
+        "accuracy": 0.008771929824561403
+      },
+      "capital-world": {
+        "evaluated": 863,
+        "oov": 3661,
+        "correct": 3,
+        "accuracy": 0.0034762456546929316
+      },
+      "currency": {
+        "evaluated": 236,
+        "oov": 630,
+        "correct": 1,
+        "accuracy": 0.00423728813559322
+      },
+      "city-in-state": {
+        "evaluated": 1630,
+        "oov": 837,
+        "correct": 1,
+        "accuracy": 0.0006134969325153375
+      },
+      "family": {
+        "evaluated": 20,
+        "oov": 486,
+        "correct": 0,
+        "accuracy": 0.0
+      },
+      "gram1-adjective-to-adverb": {
+        "evaluated": 552,
+        "oov": 440,
+        "correct": 0,
+        "accuracy": 0.0
+      },
+      "gram2-opposite": {
+        "evaluated": 272,
+        "oov": 540,
+        "correct": 5,
+        "accuracy": 0.01838235294117647
+      },
+      "gram3-comparative": {
+        "evaluated": 1056,
+        "oov": 276,
+        "correct": 4,
+        "accuracy": 0.003787878787878788
+      },
+      "gram4-superlative": {
+        "evaluated": 380,
+        "oov": 742,
+        "correct": 0,
+        "accuracy": 0.0
+      },
+      "gram5-present-participle": {
+        "evaluated": 552,
+        "oov": 504,
+        "correct": 0,
+        "accuracy": 0.0
+      },
+      "gram6-nationality-adjective": {
+        "evaluated": 906,
+        "oov": 693,
+        "correct": 25,
+        "accuracy": 0.02759381898454746
+      },
+      "gram7-past-tense": {
+        "evaluated": 1056,
+        "oov": 504,
+        "correct": 0,
+        "accuracy": 0.0
+      },
+      "gram8-plural": {
+        "evaluated": 306,
+        "oov": 1026,
+        "correct": 0,
+        "accuracy": 0.0
+      },
+      "gram9-plural-verbs": {
+        "evaluated": 420,
+        "oov": 450,
+        "correct": 0,
+        "accuracy": 0.0
+      }
+    },
+    "sample": [
+      {
+        "category": "city-in-state",
+        "words": [
+          "seattle",
+          "washington",
+          "baltimore",
+          "maryland"
+        ],
+        "prediction": "tentative",
+        "correct": false,
+        "cosine": 0.5034713745117188
+      },
+      {
+        "category": "capital-world",
+        "words": [
+          "athens",
+          "greece",
+          "helsinki",
+          "finland"
+        ],
+        "prediction": "roro",
+        "correct": false,
+        "cosine": 0.5128577351570129
+      },
+      {
+        "category": "gram3-comparative",
+        "words": [
+          "old",
+          "older",
+          "big",
+          "bigger"
+        ],
+        "prediction": "resolute",
+        "correct": false,
+        "cosine": 0.5022043585777283
+      },
+      {
+        "category": "gram3-comparative",
+        "words": [
+          "cheap",
+          "cheaper",
+          "cool",
+          "cooler"
+        ],
+        "prediction": "sapiens",
+        "correct": false,
+        "cosine": 0.5001077055931091
+      },
+      {
+        "category": "gram2-opposite",
+        "words": [
+          "acceptable",
+          "unacceptable",
+          "responsible",
+          "irresponsible"
+        ],
+        "prediction": "becker",
+        "correct": false,
+        "cosine": 0.5218341946601868
+      },
+      {
+        "category": "city-in-state",
+        "words": [
+          "cleveland",
+          "ohio",
+          "honolulu",
+          "hawaii"
+        ],
+        "prediction": "miyazaki",
+        "correct": false,
+        "cosine": 0.44536545872688293
+      },
+      {
+        "category": "city-in-state",
+        "words": [
+          "indianapolis",
+          "indiana",
+          "cincinnati",
+          "ohio"
+        ],
+        "prediction": "otaibi",
+        "correct": false,
+        "cosine": 0.5407917499542236
+      },
+      {
+        "category": "currency",
+        "words": [
+          "usa",
+          "dollar",
+          "nigeria",
+          "naira"
+        ],
+        "prediction": "slightly",
+        "correct": false,
+        "cosine": 0.5551867485046387
+      },
+      {
+        "category": "gram7-past-tense",
+        "words": [
+          "falling",
+          "fell",
+          "jumping",
+          "jumped"
+        ],
+        "prediction": "718",
+        "correct": false,
+        "cosine": 0.5150076746940613
+      },
+      {
+        "category": "capital-world",
+        "words": [
+          "bucharest",
+          "romania",
+          "canberra",
+          "australia"
+        ],
+        "prediction": "abstaining",
+        "correct": false,
+        "cosine": 0.5091065764427185
+      }
+    ],
+    "plots": [
+      {
+        "category": "capital-common-countries",
+        "words": [
+          "tokyo",
+          "japan",
+          "beijing",
+          "china"
+        ],
+        "prediction": "788",
+        "correct": false,
+        "cosine": 0.49036768078804016,
+        "predicted_vector": [
+          -1.485300064086914,
+          -0.40080004930496216,
+          -1.1985000371932983,
+          0.310499906539917,
+          -2.0550999641418457,
+          1.7949000597000122,
+          -0.527400016784668,
+          -0.33399999141693115,
+          -0.015299990773200989,
+          0.10799998044967651,
+          -0.3699999451637268,
+          2.5176000595092773,
+          -1.614799976348877,
+          -0.4396999478340149,
+          0.24859993159770966,
+          -0.12250006198883057,
+          0.43879997730255127,
+          0.1340000033378601,
+          1.455399990081787,
+          -1.069200038909912,
+          0.2192000150680542,
+          0.9448999762535095,
+          1.7486000061035156,
+          -2.742300033569336,
+          -1.730299949645996,
+          -1.7576000690460205,
+          -1.0130000114440918,
+          -3.566800117492676,
+          -0.09850002825260162,
+          -2.094599962234497,
+          0.5333999991416931,
+          2.928799867630005,
+          -0.44220003485679626,
+          -1.7721999883651733,
+          -3.4019999504089355,
+          -1.3929998874664307,
+          0.9623000025749207,
+          0.6362001895904541,
+          -1.3763999938964844,
+          -2.9922001361846924,
+          0.41759997606277466,
+          -0.8092999458312988,
+          0.9392001032829285,
+          -0.7136000394821167,
+          -0.6289000511169434,
+          3.8828001022338867,
+          -2.075900077819824,
+          -1.5149998664855957,
+          1.1326000690460205,
+          1.0902000665664673,
+          -2.1344001293182373,
+          -1.3640999794006348,
+          -1.8738000392913818,
+          -1.7914999723434448,
+          2.5408999919891357,
+          -0.06529998779296875,
+          0.09459996223449707,
+          -2.310499906539917,
+          1.2304000854492188,
+          3.2179999351501465,
+          -0.4230000078678131,
+          -0.38200002908706665,
+          -0.9162000417709351,
+          2.5371999740600586
+        ],
+        "retrieved_vector": [
+          0.7038000226020813,
+          1.1496000289916992,
+          0.8022000193595886,
+          -0.2231999933719635,
+          -1.2962000370025635,
+          -0.15919999778270721,
+          -0.43880000710487366,
+          0.8039000034332275,
+          -0.6901999711990356,
+          0.5055000185966492,
+          0.08009999990463257,
+          1.4936000108718872,
+          -1.63100004196167,
+          -0.29840001463890076,
+          -0.5921000242233276,
+          -0.32679998874664307,
+          -0.1639000028371811,
+          0.7275999784469604,
+          0.8456000089645386,
+          -0.1639000028371811,
+          0.6875,
+          0.25450000166893005,
+          -0.6033999919891357,
+          -1.4498000144958496,
+          -1.87090003490448,
+          1.1389000415802002,
+          -2.853600025177002,
+          1.1713999509811401,
+          0.25519999861717224,
+          -1.0256999731063843,
+          0.005100000184029341,
+          1.0160000324249268,
+          -0.29739999771118164,
+          -2.8833000659942627,
+          -0.38839998841285706,
+          -0.36570000648498535,
+          1.850100040435791,
+          0.59170001745224,
+          -0.9855999946594238,
+          -1.1196999549865723,
+          -1.9910000562667847,
+          0.42089998722076416,
+          0.5239999890327454,
+          0.03970000147819519,
+          -0.7290999889373779,
+          2.233799934387207,
+          -0.37860000133514404,
+          -1.2479000091552734,
+          -0.11810000240802765,
+          0.6353999972343445,
+          -0.4180999994277954,
+          -1.92739999294281,
+          0.2827000021934509,
+          0.2854999899864197,
+          0.6593000292778015,
+          0.3361000120639801,
+          0.9153000116348267,
+          -0.5529999732971191,
+          1.7380000352859497,
+          2.047499895095825,
+          0.6225000023841858,
+          1.309399962425232,
+          -1.149899959564209,
+          -0.3190999925136566
+        ],
+        "target_vector": [
+          1.0134999752044678,
+          -1.934399962425232,
+          1.801800012588501,
+          2.8643999099731445,
+          -0.2554999887943268,
+          1.9805999994277954,
+          0.8791999816894531,
+          1.034600019454956,
+          -0.12690000236034393,
+          0.7113000154495239,
+          -1.3899999856948853,
+          0.12219999730587006,
+          -0.02539999969303608,
+          -0.8141999840736389,
+          -1.2755999565124512,
+          -1.0321999788284302,
+          1.3645000457763672,
+          -0.22310000658035278,
+          1.816499948501587,
+          0.186599999666214,
+          -0.9240999817848206,
+          -0.09279999881982803,
+          0.2402999997138977,
+          -2.6765999794006348,
+          0.156700000166893,
+          1.2877999544143677,
+          -1.6647000312805176,
+          -1.8284000158309937,
+          -1.057800054550171,
+          1.1854000091552734,
+          -0.16699999570846558,
+          0.02630000002682209,
+          -0.34220001101493835,
+          0.23999999463558197,
+          -0.3727000057697296,
+          -0.9212999939918518,
+          -0.17399999499320984,
+          -0.8980000019073486,
+          0.6276999711990356,
+          -1.0634000301361084,
+          -0.20730000734329224,
+          0.5873000025749207,
+          -0.07769999653100967,
+          -2.4451000690460205,
+          0.5777999758720398,
+          -0.882099986076355,
+          -0.43380001187324524,
+          0.8733999729156494,
+          -1.6871000528335571,
+          0.5691999793052673,
+          -0.04439999908208847,
+          -1.8282999992370605,
+          -0.23559999465942383,
+          0.08630000054836273,
+          -1.5347000360488892,
+          -1.9322999715805054,
+          0.9427000284194946,
+          -0.6308000087738037,
+          -0.5034999847412109,
+          1.5110000371932983,
+          0.38339999318122864,
+          -1.056399941444397,
+          0.010700000450015068,
+          0.2583000063896179
+        ]
+      },
+      {
+        "category": "capital-world",
+        "words": [
+          "nicosia",
+          "cyprus",
+          "quito",
+          "ecuador"
+        ],
+        "prediction": "consolidate",
+        "correct": false,
+        "cosine": 0.505770206451416,
+        "predicted_vector": [
+          5.890799522399902,
+          -2.5243000984191895,
+          0.13419997692108154,
+          2.4864001274108887,
+          1.9351999759674072,
+          1.8305001258850098,
+          -0.4663999676704407,
+          -1.457800030708313,
+          0.057200007140636444,
+          1.9092000722885132,
+          0.037799984216690063,
+          -0.11889998614788055,
+          1.7400999069213867,
+          0.12700000405311584,
+          -1.6034001111984253,
+          0.703499972820282,
+          -2.196899890899658,
+          2.523099899291992,
+          -0.1531999707221985,
+          0.1369999647140503,
+          -0.3904000520706177,
+          3.0776000022888184,
+          -0.8353999853134155,
+          0.2180999517440796,
+          3.379500150680542,
+          0.6796000003814697,
+          -3.1552999019622803,
+          1.8645000457763672,
+          -2.5204999446868896,
+          -1.1021000146865845,
+          -2.4474000930786133,
+          -1.8792999982833862,
+          1.8955999612808228,
+          -2.9514999389648438,
+          -2.18149995803833,
+          -1.1089000701904297,
+          2.0332999229431152,
+          2.3434998989105225,
+          2.4011001586914062,
+          -1.1883999109268188,
+          2.266400098800659,
+          1.949199914932251,
+          -2.8580000400543213,
+          -0.07330001890659332,
+          -1.4681000709533691,
+          0.3477998971939087,
+          -0.6929000020027161,
+          0.8377999663352966,
+          -1.5019999742507935,
+          -0.1744999885559082,
+          -0.8037999868392944,
+          -1.1883000135421753,
+          0.05410003662109375,
+          2.2669999599456787,
+          -1.3514000177383423,
+          2.2276999950408936,
+          0.0018999576568603516,
+          -1.2405999898910522,
+          1.3511998653411865,
+          -0.5587999820709229,
+          1.8918999433517456,
+          1.8264000415802002,
+          0.24000000953674316,
+          -0.07940000295639038
+        ],
+        "retrieved_vector": [
+          1.7663999795913696,
+          -1.0951000452041626,
+          0.7663999795913696,
+          0.6585999727249146,
+          0.932699978351593,
+          0.9837999939918518,
+          -1.1984000205993652,
+          0.7062000036239624,
+          0.7937999963760376,
+          0.3935999870300293,
+          -0.9611999988555908,
+          0.6029999852180481,
+          -0.4050999879837036,
+          0.15279999375343323,
+          -2.051100015640259,
+          0.26919999718666077,
+          0.3319999873638153,
+          0.9050999879837036,
+          0.5094000101089478,
+          0.4677000045776367,
+          -0.38179999589920044,
+          0.5462999939918518,
+          -1.1680999994277954,
+          0.6617000102996826,
+          1.510699987411499,
+          0.6603999733924866,
+          -0.6732000112533569,
+          -0.9894999861717224,
+          -2.3601999282836914,
+          -1.0434000492095947,
+          -0.5806000232696533,
+          -0.3560999929904938,
+          -0.30090001225471497,
+          -1.2799999713897705,
+          0.4212000072002411,
+          -0.4318000078201294,
+          -0.3472999930381775,
+          -0.07050000131130219,
+          0.460999995470047,
+          0.5333999991416931,
+          -1.0205999612808228,
+          -0.08240000158548355,
+          -0.6766999959945679,
+          0.47130000591278076,
+          0.5702000260353088,
+          1.2618000507354736,
+          0.40209999680519104,
+          0.12269999831914902,
+          -0.08269999921321869,
+          0.3962000012397766,
+          -1.669600009918213,
+          -0.10540000349283218,
+          1.9735000133514404,
+          1.5477999448776245,
+          -1.1138999462127686,
+          1.3562999963760376,
+          0.40529999136924744,
+          0.0731000006198883,
+          0.09489999711513519,
+          -0.5722000002861023,
+          0.6460999846458435,
+          0.7213000059127808,
+          1.1301000118255615,
+          -1.9565999507904053
+        ],
+        "target_vector": [
+          1.4842000007629395,
+          1.3353999853134155,
+          1.22160005569458,
+          -0.0868000015616417,
+          -1.4006999731063843,
+          1.7546000480651855,
+          0.5047000050544739,
+          0.6448000073432922,
+          -0.31630000472068787,
+          -0.29100000858306885,
+          -1.392300009727478,
+          0.16110000014305115,
+          -0.35109999775886536,
+          1.3985999822616577,
+          -1.4664000272750854,
+          0.0723000019788742,
+          -0.6119999885559082,
+          0.4075999855995178,
+          -0.7275999784469604,
+          -0.1462000012397766,
+          -0.36230000853538513,
+          2.4475998878479004,
+          -1.1726000308990479,
+          -0.044199999421834946,
+          -0.10830000042915344,
+          -0.9132999777793884,
+          -0.8407999873161316,
+          0.26159998774528503,
+          -0.20730000734329224,
+          2.1084001064300537,
+          1.461899995803833,
+          -1.4500000476837158,
+          -1.9845000505447388,
+          3.5601000785827637,
+          -0.27649998664855957,
+          0.8414999842643738,
+          0.6317999958992004,
+          0.5698000192642212,
+          -1.0032999515533447,
+          -1.333799958229065,
+          0.4368000030517578,
+          0.39079999923706055,
+          -1.1161999702453613,
+          0.03420000150799751,
+          -0.9160000085830688,
+          -0.49059998989105225,
+          1.2675000429153442,
+          0.18400000035762787,
+          -1.4347000122070312,
+          -1.1547000408172607,
+          -0.0997999981045723,
+          -1.3285000324249268,
+          -0.590399980545044,
+          0.3686999976634979,
+          -0.38350000977516174,
+          -0.3709000051021576,
+          -0.2596000134944916,
+          -0.14139999449253082,
+          0.6237999796867371,
+          -0.7529000043869019,
+          -0.8402000069618225,
+          1.0401999950408936,
+          0.03280000016093254,
+          -0.5533999800682068
+        ]
+      },
+      {
+        "category": "currency",
+        "words": [
+          "mexico",
+          "peso",
+          "nigeria",
+          "naira"
+        ],
+        "prediction": "sismik",
+        "correct": false,
+        "cosine": 0.5511807799339294,
+        "predicted_vector": [
+          3.668299913406372,
+          1.2916998863220215,
+          -2.3370001316070557,
+          -0.7342000007629395,
+          -1.7857000827789307,
+          -0.577299952507019,
+          0.18800020217895508,
+          1.3064000606536865,
+          0.9736000299453735,
+          0.33229994773864746,
+          1.7005000114440918,
+          -1.1868000030517578,
+          -0.7934001088142395,
+          -1.8717999458312988,
+          -1.3801000118255615,
+          1.588499903678894,
+          -0.3942998945713043,
+          1.219599962234497,
+          -1.7030999660491943,
+          -0.6796000003814697,
+          1.1029000282287598,
+          0.18799996376037598,
+          -1.4783998727798462,
+          -0.3700000047683716,
+          1.9859999418258667,
+          -0.08410000801086426,
+          2.780900001525879,
+          0.9842000007629395,
+          0.029000043869018555,
+          -0.16770000755786896,
+          2.9513001441955566,
+          -1.0082000494003296,
+          0.5419999957084656,
+          -0.6833000183105469,
+          -2.338399887084961,
+          -1.7776000499725342,
+          0.9944000244140625,
+          0.2802000045776367,
+          -2.1586999893188477,
+          0.06430003046989441,
+          -1.0921000242233276,
+          0.09289997816085815,
+          1.3469998836517334,
+          -0.5424000024795532,
+          -0.741300106048584,
+          1.0263999700546265,
+          -0.3474000096321106,
+          1.611299991607666,
+          -0.941100001335144,
+          3.0039000511169434,
+          1.9914000034332275,
+          1.5683999061584473,
+          3.2190001010894775,
+          0.0877000093460083,
+          2.676300048828125,
+          -0.3411998748779297,
+          0.10170000791549683,
+          -0.21450001001358032,
+          2.6956000328063965,
+          1.3457000255584717,
+          1.8406000137329102,
+          2.1976001262664795,
+          2.897599935531616,
+          1.194700002670288
+        ],
+        "retrieved_vector": [
+          1.9009000062942505,
+          0.04859999939799309,
+          -0.1736000031232834,
+          0.08349999785423279,
+          0.5199999809265137,
+          -0.6159999966621399,
+          -0.4878000020980835,
+          -0.2305999994277954,
+          0.863099992275238,
+          -0.3287999927997589,
+          -0.4406000077724457,
+          -0.05169999971985817,
+          1.0643999576568604,
+          0.9199000000953674,
+          -1.2589000463485718,
+          -0.7971000075340271,
+          0.9175999760627747,
+          0.34299999475479126,
+          -0.7889000177383423,
+          -0.6899999976158142,
+          0.2833999991416931,
+          1.2882000207901,
+          -0.2680000066757202,
+          0.3630000054836273,
+          1.5514999628067017,
+          0.37290000915527344,
+          0.337799996137619,
+          0.3718999922275543,
+          0.1054999977350235,
+          0.053300000727176666,
+          1.5357999801635742,
+          -0.828499972820282,
+          0.5443999767303467,
+          -1.9455000162124634,
+          -0.4805999994277954,
+          -1.8792999982833862,
+          -1.1484999656677246,
+          -0.1850000023841858,
+          -2.078000068664551,
+          -0.22259999811649323,
+          -0.8442000150680542,
+          -0.43220001459121704,
+          -0.48840001225471497,
+          -0.9876999855041504,
+          -0.5415999889373779,
+          0.030500000342726707,
+          0.5679000020027161,
+          1.0318000316619873,
+          -0.5684000253677368,
+          1.5615999698638916,
+          0.5522000193595886,
+          0.9807000160217285,
+          2.3517000675201416,
+          0.2969000041484833,
+          -0.18960000574588776,
+          0.1120000034570694,
+          -1.4210000038146973,
+          -0.09799999743700027,
+          1.1801999807357788,
+          -1.3335000276565552,
+          0.6373999714851379,
+          2.4189999103546143,
+          0.08699999749660492,
+          0.8406000137329102
+        ],
+        "target_vector": [
+          -1.5667999982833862,
+          1.460800051689148,
+          1.4266999959945679,
+          -1.7918000221252441,
+          -0.4952999949455261,
+          0.45500001311302185,
+          0.8428000211715698,
+          1.2410999536514282,
+          -0.19619999825954437,
+          0.10840000212192535,
+          2.634399890899658,
+          0.08709999918937683,
+          0.155799999833107,
+          -1.4156999588012695,
+          0.07289999723434448,
+          0.9825999736785889,
+          -0.5674999952316284,
+          -0.881600022315979,
+          -1.3868000507354736,
+          -0.7419999837875366,
+          1.5683000087738037,
+          0.48590001463890076,
+          -1.226699948310852,
+          1.2333999872207642,
+          0.20309999585151672,
+          -0.30809998512268066,
+          -0.7264000177383423,
+          -0.19269999861717224,
+          -0.7214999794960022,
+          -0.006899999920278788,
+          -1.632200002670288,
+          2.1440000534057617,
+          -0.5812000036239624,
+          1.208400011062622,
+          1.073799967765808,
+          0.4025999903678894,
+          -0.335099995136261,
+          1.701300024986267,
+          1.8121000528335571,
+          -1.0216000080108643,
+          1.305299997329712,
+          1.551800012588501,
+          0.9103999733924866,
+          -0.26159998774528503,
+          2.184999942779541,
+          -2.028700113296509,
+          -2.6287999153137207,
+          0.2718999981880188,
+          -0.5597000122070312,
+          -0.6195999979972839,
+          1.146399974822998,
+          0.75,
+          1.117400050163269,
+          0.5960000157356262,
+          -0.2957000136375427,
+          1.6446000337600708,
+          -0.08590000122785568,
+          0.6233000159263611,
+          0.6266999840736389,
+          1.2581000328063965,
+          -0.4916999936103821,
+          2.1270999908447266,
+          -1.4611999988555908,
+          -0.6830000281333923
+        ]
+      },
+      {
+        "category": "city-in-state",
+        "words": [
+          "lubbock",
+          "texas",
+          "louisville",
+          "kentucky"
+        ],
+        "prediction": "germany",
+        "correct": false,
+        "cosine": 0.5968645215034485,
+        "predicted_vector": [
+          1.0647000074386597,
+          3.1468000411987305,
+          -1.684800148010254,
+          -0.08710002899169922,
+          0.9754999876022339,
+          -0.9724999666213989,
+          5.076299667358398,
+          -1.5608999729156494,
+          0.6012001037597656,
+          -4.18149995803833,
+          1.8259000778198242,
+          -0.3089999854564667,
+          1.5162999629974365,
+          0.7958999872207642,
+          -0.7706999778747559,
+          -2.1247000694274902,
+          3.563199758529663,
+          -1.141200065612793,
+          -1.9586999416351318,
+          1.2412998676300049,
+          2.8580000400543213,
+          4.103399753570557,
+          -1.335900068283081,
+          0.606200098991394,
+          3.1676998138427734,
+          1.8193000555038452,
+          -1.36899995803833,
+          1.5414999723434448,
+          -1.3753999471664429,
+          0.23100000619888306,
+          -1.7744001150131226,
+          4.323699951171875,
+          1.3926000595092773,
+          1.9117000102996826,
+          0.19279998540878296,
+          -1.6777000427246094,
+          0.046800002455711365,
+          -2.5722999572753906,
+          2.9328999519348145,
+          -0.08249998092651367,
+          2.2535998821258545,
+          2.430000066757202,
+          -2.609100103378296,
+          -3.808799982070923,
+          4.167799949645996,
+          -0.04989999532699585,
+          -2.384200096130371,
+          2.286799907684326,
+          -4.191999912261963,
+          -2.7874999046325684,
+          -4.9257001876831055,
+          0.8068000078201294,
+          -1.9564000368118286,
+          0.1699000597000122,
+          -3.28439998626709,
+          0.46529996395111084,
+          -0.957099974155426,
+          -0.008000075817108154,
+          -0.07820010185241699,
+          -1.1547999382019043,
+          1.0943999290466309,
+          -2.1324000358581543,
+          -2.1557998657226562,
+          0.803600013256073
+        ],
+        "retrieved_vector": [
+          0.2175000011920929,
+          0.3427000045776367,
+          2.0810000896453857,
+          1.4128999710083008,
+          -1.0535000562667847,
+          1.5119999647140503,
+          0.30309998989105225,
+          2.990799903869629,
+          2.4102001190185547,
+          -3.0862998962402344,
+          -0.7156999707221985,
+          0.010599999688565731,
+          -0.8314999938011169,
+          -0.10360000282526016,
+          -0.17030000686645508,
+          -2.6517999172210693,
+          0.23680000007152557,
+          0.8927000164985657,
+          -1.9726999998092651,
+          -0.41040000319480896,
+          2.3078999519348145,
+          2.0692999362945557,
+          -2.8596999645233154,
+          0.8004999756813049,
+          0.8995000123977661,
+          1.1865999698638916,
+          -2.222399950027466,
+          0.8539999723434448,
+          0.6450999975204468,
+          -2.1285998821258545,
+          -0.9526000022888184,
+          0.3443000018596649,
+          0.9412999749183655,
+          0.1273999959230423,
+          1.3062000274658203,
+          -0.2736999988555908,
+          -0.6478000283241272,
+          -2.8485000133514404,
+          1.2661999464035034,
+          2.098400115966797,
+          0.44940000772476196,
+          2.4865000247955322,
+          -3.2497000694274902,
+          -3.1247000694274902,
+          2.2613000869750977,
+          -0.6116999983787537,
+          0.09220000356435776,
+          1.1087000370025635,
+          -4.328000068664551,
+          -3.185800075531006,
+          -3.1835999488830566,
+          0.21119999885559082,
+          -2.5497000217437744,
+          -1.1261999607086182,
+          -2.4677000045776367,
+          -3.156599998474121,
+          -1.356600046157837,
+          0.008899999782443047,
+          1.8107000589370728,
+          1.100000023841858,
+          1.1265000104904175,
+          0.8277000188827515,
+          -2.6015000343322754,
+          0.2897000014781952
+        ],
+        "target_vector": [
+          -0.43470001220703125,
+          0.1987999975681305,
+          1.254699945449829,
+          -1.3592000007629395,
+          -1.0146000385284424,
+          -0.1607999950647354,
+          1.4431999921798706,
+          -0.44350001215934753,
+          -0.8098000288009644,
+          -1.7842999696731567,
+          -0.32919999957084656,
+          -0.6438000202178955,
+          0.45329999923706055,
+          0.0024999999441206455,
+          -0.6543999910354614,
+          0.06859999895095825,
+          -0.7559000253677368,
+          -0.8863000273704529,
+          0.9581999778747559,
+          -0.6376000046730042,
+          0.054999999701976776,
+          0.0820000022649765,
+          -1.5651999711990356,
+          -0.7443000078201294,
+          -0.3587000072002411,
+          0.1704999953508377,
+          -0.46059998869895935,
+          -0.28540000319480896,
+          -0.06830000132322311,
+          -1.0915000438690186,
+          -1.0937999486923218,
+          1.3271000385284424,
+          0.3702999949455261,
+          -1.7098000049591064,
+          -0.8424999713897705,
+          -0.2872999906539917,
+          0.05810000002384186,
+          1.358299970626831,
+          0.15760000050067902,
+          1.4807000160217285,
+          0.09319999814033508,
+          0.2295999974012375,
+          -0.5791000127792358,
+          -0.9199000000953674,
+          1.069200038909912,
+          2.2527999877929688,
+          -0.16740000247955322,
+          -1.385599970817566,
+          -1.5099999904632568,
+          -0.7253999710083008,
+          -0.4146000146865845,
+          -0.05510000139474869,
+          0.4153999984264374,
+          -0.3393000066280365,
+          -0.7447999715805054,
+          -0.1881999969482422,
+          1.166100025177002,
+          -0.7803000211715698,
+          -1.684999942779541,
+          1.0233999490737915,
+          0.39750000834465027,
+          1.3420000076293945,
+          -0.4690000116825104,
+          1.1770999431610107
+        ]
+      },
+      {
+        "category": "family",
+        "words": [
+          "brother",
+          "sister",
+          "king",
+          "queen"
+        ],
+        "prediction": "oilfield",
+        "correct": false,
+        "cosine": 0.4707174599170685,
+        "predicted_vector": [
+          -1.0129998922348022,
+          -0.39239999651908875,
+          -0.5987999439239502,
+          -0.6832000017166138,
+          -3.1305999755859375,
+          2.2618000507354736,
+          0.8198000192642212,
+          -2.2437000274658203,
+          0.2945999801158905,
+          1.6319999694824219,
+          1.7613999843597412,
+          1.1353000402450562,
+          -1.7357999086380005,
+          0.9144999980926514,
+          -4.06220006942749,
+          -2.4250998497009277,
+          -2.0104000568389893,
+          -1.7616000175476074,
+          -1.056999921798706,
+          -1.7231000661849976,
+          4.402899742126465,
+          -0.6861000061035156,
+          2.712599992752075,
+          3.325899839401245,
+          -1.6875,
+          -1.0743000507354736,
+          -0.42329996824264526,
+          2.26039981842041,
+          -1.3379000425338745,
+          -1.6370999813079834,
+          2.1308000087738037,
+          2.326200008392334,
+          -0.4997999966144562,
+          3.149899959564209,
+          -2.6982998847961426,
+          -0.39340001344680786,
+          0.4828000068664551,
+          0.914099931716919,
+          -1.379699945449829,
+          -1.9444000720977783,
+          -0.014599986374378204,
+          2.8946001529693604,
+          0.7337000370025635,
+          -1.1784000396728516,
+          0.1998000144958496,
+          -0.7233999967575073,
+          -0.38790005445480347,
+          -1.3740999698638916,
+          -2.369800090789795,
+          -3.8745999336242676,
+          0.771399974822998,
+          -2.976799964904785,
+          1.4318000078201294,
+          4.375200271606445,
+          2.6862998008728027,
+          1.453200101852417,
+          -3.197999954223633,
+          -0.7770999670028687,
+          0.9781999588012695,
+          -2.3984997272491455,
+          1.9463000297546387,
+          -1.6822000741958618,
+          -0.9455999135971069,
+          0.35380005836486816
+        ],
+        "retrieved_vector": [
+          -0.4812000095844269,
+          0.8489000201225281,
+          -0.9696000218391418,
+          1.0597000122070312,
+          0.07190000265836716,
+          1.4656000137329102,
+          -0.5302000045776367,
+          -0.013799999840557575,
+          -0.18199999630451202,
+          0.8180000185966492,
+          0.39500001072883606,
+          -0.5189999938011169,
+          0.8442000150680542,
+          0.3425999879837036,
+          -2.742300033569336,
+          -0.7806000113487244,
+          1.2116999626159668,
+          -0.6215000152587891,
+          -0.7504000067710876,
+          -0.20200000703334808,
+          1.9911999702453613,
+          -0.6305999755859375,
+          -1.6943000555038452,
+          1.2900999784469604,
+          -0.7985000014305115,
+          1.1304999589920044,
+          0.18440000712871552,
+          0.21729999780654907,
+          0.10459999740123749,
+          -0.4018000066280365,
+          1.8724000453948975,
+          0.5705000162124634,
+          0.5302000045776367,
+          0.29750001430511475,
+          -1.4723999500274658,
+          -1.7922999858856201,
+          -0.4675999879837036,
+          -0.24650000035762787,
+          -0.026900000870227814,
+          -0.6334999799728394,
+          -0.26589998602867126,
+          0.11330000311136246,
+          -0.37790000438690186,
+          -0.78329998254776,
+          -1.8314000368118286,
+          -1.281499981880188,
+          0.7088000178337097,
+          -0.45419999957084656,
+          -0.8342999815940857,
+          -0.5734999775886536,
+          0.3614000082015991,
+          -1.2259999513626099,
+          1.211300015449524,
+          0.34130001068115234,
+          1.3042999505996704,
+          0.86080002784729,
+          -0.4002000093460083,
+          -0.6894000172615051,
+          1.364300012588501,
+          0.678600013256073,
+          0.4514999985694885,
+          0.47589999437332153,
+          0.4050999879837036,
+          -0.6323000192642212
+        ],
+        "target_vector": [
+          1.347499966621399,
+          -1.448199987411499,
+          -0.9549000263214111,
+          -0.9247999787330627,
+          0.4341000020503998,
+          -0.015599999576807022,
+          1.4182000160217285,
+          -1.1226999759674072,
+          1.2037999629974365,
+          0.37059998512268066,
+          0.9545000195503235,
+          -1.4797999858856201,
+          -1.5297000408172607,
+          -0.4740999937057495,
+          -0.8224999904632568,
+          -1.1638000011444092,
+          -1.0271999835968018,
+          -0.7285000085830688,
+          -0.299699991941452,
+          -0.4625999927520752,
+          -0.2809000015258789,
+          0.6427000164985657,
+          -0.09809999912977219,
+          0.5644000172615051,
+          -0.711899995803833,
+          -0.8980000019073486,
+          -0.4097000062465668,
+          -2.1131999492645264,
+          0.07649999856948853,
+          0.5271999835968018,
+          -0.25769999623298645,
+          1.5140999555587769,
+          -0.1437000036239624,
+          -2.012500047683716,
+          -0.9807999730110168,
+          0.20069999992847443,
+          -0.43140000104904175,
+          1.562999963760376,
+          -0.7534999847412109,
+          -0.19660000503063202,
+          -1.6253999471664429,
+          0.09210000187158585,
+          -1.5371999740600586,
+          1.0115000009536743,
+          0.5228000283241272,
+          0.0035000001080334187,
+          -1.042199969291687,
+          -0.3774999976158142,
+          0.9807999730110168,
+          -0.6032999753952026,
+          -1.9541000127792358,
+          0.08739999681711197,
+          -0.5504000186920166,
+          0.9577000141143799,
+          -0.14509999752044678,
+          0.250900000333786,
+          -1.107699990272522,
+          -1.8791999816894531,
+          1.187999963760376,
+          -0.6704999804496765,
+          0.18569999933242798,
+          0.3856000006198883,
+          -1.020400047302246,
+          0.5662000179290771
+        ]
+      },
+      {
+        "category": "gram1-adjective-to-adverb",
+        "words": [
+          "immediate",
+          "immediately",
+          "free",
+          "freely"
+        ],
+        "prediction": "positioning",
+        "correct": false,
+        "cosine": 0.45590779185295105,
+        "predicted_vector": [
+          1.532599925994873,
+          -0.9419999718666077,
+          1.7468998432159424,
+          0.9750000238418579,
+          -1.5257999897003174,
+          -0.9943000674247742,
+          -0.21339988708496094,
+          -0.4783000946044922,
+          -3.6689999103546143,
+          -1.2163000106811523,
+          1.6238999366760254,
+          -1.5841000080108643,
+          -0.7958000302314758,
+          1.9284000396728516,
+          -2.627000093460083,
+          1.7863999605178833,
+          -0.9115999937057495,
+          1.5000001192092896,
+          -0.5829001665115356,
+          -0.2671000361442566,
+          -0.9902999997138977,
+          1.0414999723434448,
+          -1.7486000061035156,
+          -1.940000057220459,
+          1.84250009059906,
+          0.2586999833583832,
+          -0.3308999538421631,
+          4.586600303649902,
+          -0.7818000316619873,
+          -3.5613999366760254,
+          -2.511399984359741,
+          0.6163999438285828,
+          -0.315000057220459,
+          1.7439000606536865,
+          -0.40289998054504395,
+          -0.5765999555587769,
+          1.7822000980377197,
+          2.7735002040863037,
+          0.9954999685287476,
+          -2.157400131225586,
+          0.9617999792098999,
+          -0.23100006580352783,
+          -1.669800043106079,
+          -0.4323999881744385,
+          -2.014400005340576,
+          -0.8956999778747559,
+          -1.3505001068115234,
+          4.963900089263916,
+          -0.3809000253677368,
+          -0.4545001983642578,
+          0.7232000231742859,
+          -1.4358999729156494,
+          3.2331998348236084,
+          -6.175600051879883,
+          -3.553999900817871,
+          2.4971001148223877,
+          0.17729997634887695,
+          0.09720003604888916,
+          2.5322000980377197,
+          2.2450997829437256,
+          0.19479995965957642,
+          -1.337499976158142,
+          -2.159599781036377,
+          1.6053999662399292
+        ],
+        "retrieved_vector": [
+          -0.302700012922287,
+          0.4339999854564667,
+          -1.4101999998092651,
+          -0.0794999971985817,
+          -0.7975999712944031,
+          0.9753000140190125,
+          -0.2761000096797943,
+          0.40369999408721924,
+          -1.0721999406814575,
+          0.7106000185012817,
+          2.4860999584198,
+          0.3582000136375427,
+          -0.17890000343322754,
+          0.8852999806404114,
+          -1.6095000505447388,
+          0.9243000149726868,
+          -0.09149999916553497,
+          0.298799991607666,
+          1.6970000267028809,
+          -1.010200023651123,
+          -1.2598999738693237,
+          1.3954999446868896,
+          -0.9681000113487244,
+          -2.460599899291992,
+          -0.694599986076355,
+          -0.2703999876976013,
+          0.09790000319480896,
+          1.496500015258789,
+          2.2386999130249023,
+          0.061400000005960464,
+          -0.7123000025749207,
+          2.061000108718872,
+          -0.01549999974668026,
+          0.8489000201225281,
+          0.7573999762535095,
+          -0.29910001158714294,
+          -0.032099999487400055,
+          1.7898000478744507,
+          1.8516000509262085,
+          0.7354999780654907,
+          -0.7631000280380249,
+          -0.4302000105381012,
+          -0.8395000100135803,
+          -0.41749998927116394,
+          -0.8349000215530396,
+          -2.1159000396728516,
+          -2.818000078201294,
+          2.4068000316619873,
+          -0.7401999831199646,
+          -0.07109999656677246,
+          0.5722000002861023,
+          0.30239999294281006,
+          0.9362000226974487,
+          0.2087000012397766,
+          -0.9739000201225281,
+          -1.0132999420166016,
+          -0.17479999363422394,
+          1.07260000705719,
+          0.17030000686645508,
+          0.7250999808311462,
+          -0.6111000180244446,
+          -1.2455999851226807,
+          -2.0587000846862793,
+          1.7273000478744507
+        ],
+        "target_vector": [
+          -0.6474999785423279,
+          -0.33889999985694885,
+          -0.20980000495910645,
+          -0.33180001378059387,
+          -0.5963000059127808,
+          -0.39910000562667847,
+          1.2102999687194824,
+          -0.3124000132083893,
+          0.5527999997138977,
+          1.8056000471115112,
+          1.930899977684021,
+          -0.4855000078678131,
+          -0.16220000386238098,
+          0.7738999724388123,
+          -0.928600013256073,
+          0.2890999913215637,
+          1.5882999897003174,
+          0.5601000189781189,
+          1.4180999994277954,
+          0.8557999730110168,
+          1.329800009727478,
+          -1.3996000289916992,
+          -0.3467000126838684,
+          0.6766999959945679,
+          1.7941999435424805,
+          -0.7921000123023987,
+          -1.0054999589920044,
+          1.3314000368118286,
+          -0.921500027179718,
+          -0.23000000417232513,
+          0.724399983882904,
+          0.6068000197410583,
+          -1.2022000551223755,
+          -1.8860000371932983,
+          -0.48989999294281006,
+          -0.17839999496936798,
+          -0.011699999682605267,
+          0.6049000024795532,
+          0.3418999910354614,
+          -0.3368000090122223,
+          0.6478000283241272,
+          -0.19840000569820404,
+          0.10859999805688858,
+          -2.5606000423431396,
+          -0.3192000091075897,
+          0.1704999953508377,
+          -1.766700029373169,
+          -0.20329999923706055,
+          1.2094999551773071,
+          0.3188000023365021,
+          0.5060999989509583,
+          -0.7585999965667725,
+          1.6100000143051147,
+          -0.3100999891757965,
+          -0.5889000296592712,
+          0.21699999272823334,
+          0.6678000092506409,
+          1.0233999490737915,
+          -0.5566999912261963,
+          1.8016999959945679,
+          -0.32350000739097595,
+          0.37720000743865967,
+          0.3450999855995178,
+          0.35199999809265137
+        ]
+      },
+      {
+        "category": "gram2-opposite",
+        "words": [
+          "clear",
+          "unclear",
+          "rational",
+          "irrational"
+        ],
+        "prediction": "profound",
+        "correct": false,
+        "cosine": 0.5034341812133789,
+        "predicted_vector": [
+          2.583899974822998,
+          2.4767000675201416,
+          2.4077000617980957,
+          -0.23979997634887695,
+          1.2937999963760376,
+          3.305300235748291,
+          -0.4187999963760376,
+          3.464200019836426,
+          -2.0834999084472656,
+          -2.2564001083374023,
+          -0.8007999658584595,
+          -0.5567000508308411,
+          1.1718000173568726,
+          2.9946999549865723,
+          -3.1659998893737793,
+          3.754000186920166,
+          -0.6053000092506409,
+          -0.1412999927997589,
+          1.7132999897003174,
+          -0.5686999559402466,
+          -0.1351001262664795,
+          1.9221000671386719,
+          1.0259000062942505,
+          0.758400022983551,
+          3.6743998527526855,
+          -2.141900062561035,
+          -1.673799991607666,
+          1.8782999515533447,
+          0.23080003261566162,
+          1.007200002670288,
+          0.7150999307632446,
+          -1.6120001077651978,
+          1.09089994430542,
+          1.9306999444961548,
+          1.7283999919891357,
+          -0.4274999797344208,
+          1.0074999332427979,
+          2.303100109100342,
+          -1.338499903678894,
+          1.8473999500274658,
+          -2.4380998611450195,
+          -2.225299835205078,
+          -0.4790000021457672,
+          -1.3011999130249023,
+          1.277999997138977,
+          -1.0576999187469482,
+          0.2954000234603882,
+          1.2380001544952393,
+          -0.44290003180503845,
+          -0.7981998920440674,
+          -0.7009999752044678,
+          -1.2857999801635742,
+          -3.169400215148926,
+          -0.6855999231338501,
+          -4.17110013961792,
+          2.1579999923706055,
+          -2.3022000789642334,
+          -2.421600103378296,
+          -2.3154001235961914,
+          -1.3399999141693115,
+          0.8819000124931335,
+          0.30889999866485596,
+          1.330299973487854,
+          3.5942001342773438
+        ],
+        "retrieved_vector": [
+          -0.7922999858856201,
+          0.4262999892234802,
+          1.0994999408721924,
+          -0.3614000082015991,
+          -0.2574999928474426,
+          1.6718000173568726,
+          0.29649999737739563,
+          2.0699000358581543,
+          -0.6990000009536743,
+          0.19850000739097595,
+          0.3806999921798706,
+          -0.15649999678134918,
+          -0.027300000190734863,
+          0.885699987411499,
+          -0.37940001487731934,
+          1.1971999406814575,
+          -0.7516999840736389,
+          0.06400000303983688,
+          0.41920000314712524,
+          0.09880000352859497,
+          1.6153000593185425,
+          -0.03889999911189079,
+          1.2920000553131104,
+          0.5356000065803528,
+          0.1242000013589859,
+          -0.522599995136261,
+          0.07329999655485153,
+          1.3107999563217163,
+          -0.7998999953269958,
+          1.205399990081787,
+          1.0622999668121338,
+          -0.30570000410079956,
+          -0.1981000006198883,
+          2.1839001178741455,
+          -0.2393999993801117,
+          -0.8982999920845032,
+          0.2728999853134155,
+          1.3514000177383423,
+          0.09790000319480896,
+          1.2026000022888184,
+          -2.059999942779541,
+          -1.302299976348877,
+          -0.36480000615119934,
+          -0.6187999844551086,
+          0.28940001130104065,
+          -0.7239999771118164,
+          -0.15489999949932098,
+          -0.5336999893188477,
+          -0.5353999733924866,
+          0.11270000040531158,
+          0.33169999718666077,
+          -0.4620000123977661,
+          -0.2685999870300293,
+          -0.3089999854564667,
+          0.05909999832510948,
+          1.38919997215271,
+          0.6019999980926514,
+          -1.5013999938964844,
+          0.5001999735832214,
+          -0.5609999895095825,
+          -0.7468000054359436,
+          1.0334999561309814,
+          -0.5551999807357788,
+          -0.7329000234603882
+        ],
+        "target_vector": [
+          -0.16920000314712524,
+          -0.2786000072956085,
+          0.0560000017285347,
+          0.37040001153945923,
+          1.2506999969482422,
+          0.22269999980926514,
+          2.8817999362945557,
+          1.1220999956130981,
+          -2.8406999111175537,
+          0.6557999849319458,
+          0.4442000091075897,
+          -2.3722000122070312,
+          -2.148099899291992,
+          -0.23960000276565552,
+          -0.08470000326633453,
+          -0.015599999576807022,
+          0.06440000236034393,
+          -0.1378999948501587,
+          1.360700011253357,
+          0.04430000111460686,
+          -0.31929999589920044,
+          0.6427000164985657,
+          0.8059999942779541,
+          0.18799999356269836,
+          -0.24150000512599945,
+          0.16359999775886536,
+          0.7750999927520752,
+          -0.10019999742507935,
+          1.0317000150680542,
+          -0.9352999925613403,
+          -0.5429999828338623,
+          0.0414000004529953,
+          -1.257099986076355,
+          0.859000027179718,
+          -0.4059999883174896,
+          -0.4117000102996826,
+          1.5419000387191772,
+          -0.4823000133037567,
+          0.3817000091075897,
+          2.504499912261963,
+          -0.6959999799728394,
+          -1.2640000581741333,
+          -1.9321999549865723,
+          -0.5601999759674072,
+          -0.14470000565052032,
+          0.737500011920929,
+          0.12800000607967377,
+          0.1582999974489212,
+          -0.06949999928474426,
+          1.5383000373840332,
+          -1.2161999940872192,
+          -1.583400011062622,
+          1.1073999404907227,
+          0.17520000040531158,
+          -1.1821000576019287,
+          -1.1128000020980835,
+          2.4170000553131104,
+          -1.5161000490188599,
+          -1.9408999681472778,
+          0.925599992275238,
+          0.06509999930858612,
+          1.6964999437332153,
+          -0.5393000245094299,
+          -0.8428999781608582
+        ]
+      },
+      {
+        "category": "gram3-comparative",
+        "words": [
+          "easy",
+          "easier",
+          "heavy",
+          "heavier"
+        ],
+        "prediction": "fractional",
+        "correct": false,
+        "cosine": 0.5161155462265015,
+        "predicted_vector": [
+          -2.1726999282836914,
+          -0.7202999591827393,
+          -2.0141000747680664,
+          -0.11810001730918884,
+          0.10009998083114624,
+          0.8427000045776367,
+          2.0422000885009766,
+          1.5712000131607056,
+          -0.9786999821662903,
+          1.8666000366210938,
+          -2.8694000244140625,
+          3.4365997314453125,
+          -2.316499948501587,
+          1.5214000940322876,
+          -3.5696001052856445,
+          -0.6546000242233276,
+          2.926799774169922,
+          -4.151599884033203,
+          1.4021000862121582,
+          1.0324000120162964,
+          0.4374999701976776,
+          -1.0484000444412231,
+          -1.7405999898910522,
+          0.6487999558448792,
+          1.3863999843597412,
+          -0.7502999305725098,
+          -0.11029994487762451,
+          -0.5999000072479248,
+          -0.6353000402450562,
+          -2.6535000801086426,
+          -0.8768000602722168,
+          -0.1777999997138977,
+          3.7395999431610107,
+          0.7448000311851501,
+          -1.0433000326156616,
+          -0.45170003175735474,
+          -4.764499664306641,
+          -0.46949994564056396,
+          0.44339996576309204,
+          -0.8926999568939209,
+          -0.7320999503135681,
+          -1.534600019454956,
+          0.7976999878883362,
+          -3.954400062561035,
+          0.808899998664856,
+          0.17869992554187775,
+          0.4117000102996826,
+          0.025100000202655792,
+          0.5737000107765198,
+          -1.351199984550476,
+          -1.055999994277954,
+          -0.9850000143051147,
+          0.8848999738693237,
+          0.2348000407218933,
+          -1.0095999240875244,
+          -0.9038000702857971,
+          -1.5379000902175903,
+          2.511699914932251,
+          -0.18960005044937134,
+          0.09439992904663086,
+          2.159299850463867,
+          2.0069000720977783,
+          -1.3881001472473145,
+          -0.08529996871948242
+        ],
+        "retrieved_vector": [
+          -2.1203999519348145,
+          -0.18569999933242798,
+          -1.266800045967102,
+          1.8042000532150269,
+          0.21070000529289246,
+          1.5816999673843384,
+          2.764400005340576,
+          1.542099952697754,
+          -0.5684999823570251,
+          0.7530999779701233,
+          -1.4175000190734863,
+          1.966599941253662,
+          -2.0418999195098877,
+          0.8363999724388123,
+          0.5386999845504761,
+          -1.5556000471115112,
+          0.9510999917984009,
+          0.4456000030040741,
+          0.9851999878883362,
+          0.5336999893188477,
+          1.0716999769210815,
+          0.1324000060558319,
+          -1.6510000228881836,
+          -1.3924000263214111,
+          -0.24120000004768372,
+          0.26840001344680786,
+          -0.7476999759674072,
+          0.8004999756813049,
+          -0.054099999368190765,
+          0.6960999965667725,
+          0.9355999827384949,
+          0.14659999310970306,
+          0.9959999918937683,
+          0.05530000105500221,
+          1.1826000213623047,
+          -0.704200029373169,
+          -1.5283000469207764,
+          -0.8748000264167786,
+          0.28459998965263367,
+          0.17419999837875366,
+          -0.8537999987602234,
+          -2.008699893951416,
+          0.32420000433921814,
+          -1.299299955368042,
+          -0.3190999925136566,
+          0.19040000438690186,
+          -1.7627999782562256,
+          0.6449000239372253,
+          0.7177000045776367,
+          -1.3573999404907227,
+          0.26499998569488525,
+          0.5151000022888184,
+          0.5644000172615051,
+          -0.6535000205039978,
+          -0.08829999715089798,
+          -0.0723000019788742,
+          -0.5432000160217285,
+          1.1420999765396118,
+          -1.8975000381469727,
+          0.6578999757766724,
+          -0.7857000231742859,
+          0.645799994468689,
+          -1.5986000299453735,
+          0.0502999983727932
+        ],
+        "target_vector": [
+          1.079699993133545,
+          2.0109000205993652,
+          -0.819100022315979,
+          0.2551000118255615,
+          0.05389999970793724,
+          0.7860999703407288,
+          2.4651999473571777,
+          -2.4419000148773193,
+          0.04780000075697899,
+          0.03720000013709068,
+          -0.786899983882904,
+          0.7236999869346619,
+          -1.43149995803833,
+          1.6771999597549438,
+          -0.6079999804496765,
+          0.9591000080108643,
+          -0.5703999996185303,
+          0.6748999953269958,
+          -0.786899983882904,
+          2.172100067138672,
+          -0.5824999809265137,
+          1.1864999532699585,
+          -0.637499988079071,
+          1.4765000343322754,
+          -1.5570000410079956,
+          -0.5180000066757202,
+          0.5605000257492065,
+          1.829800009727478,
+          0.328000009059906,
+          -0.04340000078082085,
+          0.2815999984741211,
+          0.8783000111579895,
+          -0.45719999074935913,
+          -1.0428999662399292,
+          0.08889999985694885,
+          -0.8176000118255615,
+          0.8082000017166138,
+          -1.3948999643325806,
+          0.4596000015735626,
+          0.7408999800682068,
+          -0.16189999878406525,
+          1.142199993133545,
+          1.1345000267028809,
+          0.5390999913215637,
+          0.32109999656677246,
+          -0.1111999973654747,
+          0.48190000653266907,
+          1.1690000295639038,
+          -0.6650999784469604,
+          -0.3614000082015991,
+          -1.1344000101089478,
+          -0.043699998408555984,
+          0.957099974155426,
+          1.1778000593185425,
+          -1.0032999515533447,
+          0.9391999840736389,
+          0.15850000083446503,
+          0.17260000109672546,
+          0.7071999907493591,
+          0.304500013589859,
+          -0.8170999884605408,
+          0.9020000100135803,
+          0.8295999765396118,
+          0.6388000249862671
+        ]
+      },
+      {
+        "category": "gram4-superlative",
+        "words": [
+          "strong",
+          "strongest",
+          "bright",
+          "brightest"
+        ],
+        "prediction": "entitlements",
+        "correct": false,
+        "cosine": 0.4655284285545349,
+        "predicted_vector": [
+          0.6043001413345337,
+          -0.14969998598098755,
+          0.33229994773864746,
+          0.2911999225616455,
+          -2.043600082397461,
+          -0.785599946975708,
+          2.0601999759674072,
+          0.7300000190734863,
+          1.3944000005722046,
+          -0.6978999376296997,
+          1.1024999618530273,
+          -1.1069000959396362,
+          -0.9748998880386353,
+          -1.1085000038146973,
+          -2.884999990463257,
+          0.2257000207901001,
+          -0.19179996848106384,
+          1.7243999242782593,
+          0.6890999674797058,
+          -2.4214999675750732,
+          4.0106000900268555,
+          -0.32519999146461487,
+          0.06559991836547852,
+          1.5892999172210693,
+          -4.210299968719482,
+          -0.29909998178482056,
+          3.581199884414673,
+          0.24270004034042358,
+          0.8535999655723572,
+          1.6542000770568848,
+          -2.7402000427246094,
+          0.9569000005722046,
+          -1.3584001064300537,
+          2.434799909591675,
+          0.16859999299049377,
+          -1.117799997329712,
+          0.35519999265670776,
+          -2.055500030517578,
+          -1.096500039100647,
+          -1.751500129699707,
+          -2.166299819946289,
+          -0.12410008907318115,
+          -0.5780999064445496,
+          -2.7838997840881348,
+          2.6050000190734863,
+          -0.2494000345468521,
+          -2.9200000762939453,
+          0.943600058555603,
+          -0.954800009727478,
+          -0.10119998455047607,
+          -2.4616000652313232,
+          4.062099933624268,
+          -0.9154000282287598,
+          -1.0313999652862549,
+          -1.4742999076843262,
+          -2.1423001289367676,
+          -1.6520999670028687,
+          1.3746000528335571,
+          -3.840599775314331,
+          -0.1151999682188034,
+          2.131999969482422,
+          -2.7616000175476074,
+          1.504699945449829,
+          -0.20409999787807465
+        ],
+        "retrieved_vector": [
+          0.7562999725341797,
+          0.11739999800920486,
+          0.4699000120162964,
+          0.3544999957084656,
+          -0.6917999982833862,
+          -0.31929999589920044,
+          0.3749000132083893,
+          1.6881999969482422,
+          -0.47870001196861267,
+          -0.21580000221729279,
+          2.1070001125335693,
+          -0.9081000089645386,
+          0.38350000977516174,
+          1.406999945640564,
+          -1.8401000499725342,
+          0.399399995803833,
+          -2.209700107574463,
+          1.166599988937378,
+          0.7821000218391418,
+          -1.503999948501587,
+          1.2767000198364258,
+          0.911899983882904,
+          0.45019999146461487,
+          0.36010000109672546,
+          -0.4390000104904175,
+          0.26269999146461487,
+          1.960800051689148,
+          1.3660999536514282,
+          0.4733000099658966,
+          -0.10100000351667404,
+          -1.3331999778747559,
+          0.08900000154972076,
+          -1.3590999841690063,
+          1.3082000017166138,
+          0.7222999930381775,
+          -1.2817000150680542,
+          1.5530999898910522,
+          0.5404999852180481,
+          -1.235200047492981,
+          0.4675000011920929,
+          -0.07270000129938126,
+          0.04390000179409981,
+          -0.5335999727249146,
+          -1.5777000188827515,
+          -0.2249000072479248,
+          -1.6265000104904175,
+          -0.7908999919891357,
+          0.9739999771118164,
+          -1.7067999839782715,
+          -1.492799997329712,
+          1.0458999872207642,
+          -0.013799999840557575,
+          0.1412999927997589,
+          -0.7387999892234802,
+          -2.646399974822998,
+          -0.17550000548362732,
+          0.715399980545044,
+          0.20010000467300415,
+          -1.6464999914169312,
+          -0.7239000201225281,
+          -0.2361000031232834,
+          0.7907999753952026,
+          -0.125900000333786,
+          0.4320000112056732
+        ],
+        "target_vector": [
+          1.4385000467300415,
+          0.7213000059127808,
+          -1.4306999444961548,
+          -0.6366000175476074,
+          1.5856000185012817,
+          1.340499997138977,
+          -1.0987000465393066,
+          0.21879999339580536,
+          0.03420000150799751,
+          1.8967000246047974,
+          0.10859999805688858,
+          1.2577999830245972,
+          0.8245999813079834,
+          -0.11720000207424164,
+          -1.2029999494552612,
+          1.3172999620437622,
+          0.0828000009059906,
+          -0.6421999931335449,
+          -0.9767000079154968,
+          0.8819000124931335,
+          -0.7473999857902527,
+          0.7777000069618225,
+          -1.1353000402450562,
+          -0.6312999725341797,
+          0.7459999918937683,
+          -1.1331000328063965,
+          -0.2615000009536743,
+          1.3767000436782837,
+          -0.36880001425743103,
+          -0.33730000257492065,
+          0.9674999713897705,
+          0.28690001368522644,
+          -0.34619998931884766,
+          -1.018399953842163,
+          0.2964000105857849,
+          -1.3503999710083008,
+          1.4258999824523926,
+          0.08550000190734863,
+          -1.7345000505447388,
+          -0.5281000137329102,
+          -0.5971999764442444,
+          -0.310699999332428,
+          0.22660000622272491,
+          0.608299970626831,
+          -0.2962000072002411,
+          -1.409500002861023,
+          -0.23270000517368317,
+          -0.07410000264644623,
+          1.2431999444961548,
+          0.8665000200271606,
+          -0.02370000071823597,
+          -0.8736000061035156,
+          -1.544700026512146,
+          0.6492000222206116,
+          0.779699981212616,
+          -0.11789999902248383,
+          0.16179999709129333,
+          -2.362799882888794,
+          -1.4772000312805176,
+          1.5820000171661377,
+          -0.5097000002861023,
+          -1.2132999897003174,
+          1.000100016593933,
+          -0.5194000005722046
+        ]
+      },
+      {
+        "category": "gram5-present-participle",
+        "words": [
+          "generate",
+          "generating",
+          "fly",
+          "flying"
+        ],
+        "prediction": "marketer",
+        "correct": false,
+        "cosine": 0.44446778297424316,
+        "predicted_vector": [
+          -2.12719988822937,
+          -0.5234000086784363,
+          1.1638000011444092,
+          -2.0404000282287598,
+          -1.0583999156951904,
+          -1.3254001140594482,
+          1.2339999675750732,
+          -4.452600002288818,
+          3.653900146484375,
+          2.5587000846862793,
+          0.4314000606536865,
+          -1.2846999168395996,
+          -1.8519999980926514,
+          0.4275999963283539,
+          -2.1076998710632324,
+          2.3921000957489014,
+          0.8722000122070312,
+          -2.8914999961853027,
+          -0.34960001707077026,
+          -0.12379992008209229,
+          -1.9363999366760254,
+          -1.7533998489379883,
+          -0.49220001697540283,
+          1.4297000169754028,
+          -3.1180999279022217,
+          -1.228600025177002,
+          -0.5946999788284302,
+          -0.0765000581741333,
+          0.42139995098114014,
+          -0.9104999899864197,
+          -1.6455999612808228,
+          0.4789999723434448,
+          -0.8007999658584595,
+          -0.15550000965595245,
+          1.2051000595092773,
+          0.44670000672340393,
+          0.6759999990463257,
+          -2.7481000423431396,
+          1.948599934577942,
+          -0.7309999465942383,
+          -0.8051999807357788,
+          -0.27180004119873047,
+          2.195499897003174,
+          -0.577299952507019,
+          4.228899955749512,
+          -2.3292999267578125,
+          0.16200000047683716,
+          0.6337000131607056,
+          -1.1877000331878662,
+          -0.6926000118255615,
+          -0.7037000060081482,
+          0.2384999543428421,
+          0.2470998764038086,
+          1.2466999292373657,
+          -1.1025999784469604,
+          0.3372999429702759,
+          -0.3194999694824219,
+          0.016100049018859863,
+          1.9311000108718872,
+          1.0758999586105347,
+          -2.9107000827789307,
+          -2.3310999870300293,
+          0.7024000287055969,
+          -1.6847000122070312
+        ],
+        "retrieved_vector": [
+          -0.6207000017166138,
+          0.9197999835014343,
+          1.978700041770935,
+          -0.49160000681877136,
+          -1.1434999704360962,
+          1.6268999576568604,
+          -0.6137999892234802,
+          0.30469998717308044,
+          1.4816999435424805,
+          2.1145999431610107,
+          1.2085000276565552,
+          -0.10289999842643738,
+          -0.21310000121593475,
+          1.1138999462127686,
+          -0.870199978351593,
+          0.31040000915527344,
+          -0.09229999780654907,
+          -1.752500057220459,
+          0.03290000185370445,
+          -0.5092999935150146,
+          -0.39329999685287476,
+          -0.5123999714851379,
+          -0.6984000205993652,
+          -1.3172999620437622,
+          -1.3359999656677246,
+          -1.5707000494003296,
+          -1.7755000591278076,
+          0.5285999774932861,
+          0.8274000287055969,
+          -1.5666999816894531,
+          -1.638200044631958,
+          -0.25690001249313354,
+          -1.073099970817566,
+          -0.08659999817609787,
+          1.0285999774932861,
+          -0.6090999841690063,
+          -0.18719999492168427,
+          0.4602000117301941,
+          2.563999891281128,
+          -1.742300033569336,
+          -0.7771999835968018,
+          0.7860000133514404,
+          -0.3720000088214874,
+          -0.8738999962806702,
+          0.25110000371932983,
+          1.4356000423431396,
+          -0.6406999826431274,
+          -0.5163999795913696,
+          -1.086300015449524,
+          -2.1819000244140625,
+          0.2791999876499176,
+          0.41339999437332153,
+          1.7058000564575195,
+          0.6154000163078308,
+          -1.9180999994277954,
+          -0.6154000163078308,
+          -0.1362999975681305,
+          -0.03290000185370445,
+          2.166800022125244,
+          -0.5220000147819519,
+          -0.5834000110626221,
+          -1.1022000312805176,
+          -0.14169999957084656,
+          -1.038699984550476
+        ],
+        "target_vector": [
+          -1.3966000080108643,
+          -0.42750000953674316,
+          0.10939999669790268,
+          -1.260599970817566,
+          0.22280000150203705,
+          1.2480000257492065,
+          -1.5231000185012817,
+          1.2293000221252441,
+          0.19200000166893005,
+          -0.02590000070631504,
+          -0.6478999853134155,
+          -1.5090999603271484,
+          -0.02879999950528145,
+          0.869700014591217,
+          -1.52839994430542,
+          0.7559999823570251,
+          2.218100070953369,
+          0.6468999981880188,
+          -1.784500002861023,
+          -1.6442999839782715,
+          -1.1533000469207764,
+          -0.40959998965263367,
+          -1.524999976158142,
+          0.8295999765396118,
+          -0.23929999768733978,
+          0.805899977684021,
+          -1.3446999788284302,
+          1.2807999849319458,
+          -1.4738999605178833,
+          1.940000057220459,
+          0.7287999987602234,
+          3.1208999156951904,
+          0.7159000039100647,
+          -1.2403000593185425,
+          -0.4652000069618225,
+          0.5860999822616577,
+          0.04010000079870224,
+          1.4845999479293823,
+          0.6969000101089478,
+          -0.9858999848365784,
+          -0.9045000076293945,
+          1.3846999406814575,
+          -0.3659000098705292,
+          -1.6102999448776245,
+          1.2654999494552612,
+          -0.9710000157356262,
+          0.10289999842643738,
+          1.3186999559402466,
+          -0.051500000059604645,
+          1.7446999549865723,
+          0.5315999984741211,
+          0.9509999752044678,
+          0.5835999846458435,
+          0.8848999738693237,
+          1.353700041770935,
+          1.0573999881744385,
+          0.4528000056743622,
+          -1.4013999700546265,
+          -0.3386000096797943,
+          1.1008000373840332,
+          -1.7134000062942505,
+          1.2330000400543213,
+          0.060600001364946365,
+          0.9682999849319458
+        ]
+      },
+      {
+        "category": "gram6-nationality-adjective",
+        "words": [
+          "peru",
+          "peruvian",
+          "brazil",
+          "brazilian"
+        ],
+        "prediction": "peoria",
+        "correct": false,
+        "cosine": 0.5465684533119202,
+        "predicted_vector": [
+          -1.7963999509811401,
+          -0.8504999876022339,
+          -1.145900011062622,
+          1.5515000820159912,
+          0.585800051689148,
+          -2.75,
+          -1.500499963760376,
+          -0.3930000066757202,
+          -0.9047000408172607,
+          1.2603000402450562,
+          -0.7345000505447388,
+          -0.289000004529953,
+          -1.6233999729156494,
+          1.738200068473816,
+          0.46559998393058777,
+          -0.9934999346733093,
+          -0.6884999871253967,
+          -0.5851000547409058,
+          4.103799819946289,
+          -1.0484999418258667,
+          0.5566000938415527,
+          -1.0801000595092773,
+          -0.5354999899864197,
+          2.227099895477295,
+          1.243299961090088,
+          2.603600025177002,
+          -2.408400058746338,
+          -1.8385000228881836,
+          -1.246500015258789,
+          2.5046000480651855,
+          0.375499963760376,
+          0.30890005826950073,
+          -0.25530004501342773,
+          0.17479997873306274,
+          -1.7879999876022339,
+          0.2911999225616455,
+          -0.3662000000476837,
+          1.9763998985290527,
+          0.8974000215530396,
+          -1.5663999319076538,
+          -0.04719996452331543,
+          0.5236000418663025,
+          -0.006399989128112793,
+          0.9427999258041382,
+          1.1842000484466553,
+          0.8012000322341919,
+          0.40849998593330383,
+          1.1825000047683716,
+          -0.9857000708580017,
+          1.6402000188827515,
+          -0.6788000464439392,
+          -1.1445999145507812,
+          -1.1873000860214233,
+          1.0643999576568604,
+          -2.0688998699188232,
+          0.3706999719142914,
+          -0.048600077629089355,
+          0.5843999981880188,
+          1.3243999481201172,
+          0.6050999164581299,
+          0.673799991607666,
+          -0.9564000368118286,
+          -0.24539999663829803,
+          -4.0218000411987305
+        ],
+        "retrieved_vector": [
+          0.9894999861717224,
+          0.8054999709129333,
+          -0.5260000228881836,
+          1.257099986076355,
+          0.8097000122070312,
+          -2.0820999145507812,
+          -1.2148000001907349,
+          -0.5691999793052673,
+          -0.22920000553131104,
+          -0.6158999800682068,
+          -2.0144999027252197,
+          -1.2178000211715698,
+          -1.9818999767303467,
+          1.9948999881744385,
+          -1.0119999647140503,
+          -0.06419999897480011,
+          0.631600022315979,
+          -0.448199987411499,
+          2.6001999378204346,
+          -1.7105000019073486,
+          -1.1330000162124634,
+          -0.3515999913215637,
+          0.49470001459121704,
+          -0.019899999722838402,
+          0.10559999942779541,
+          -0.05079999938607216,
+          -0.04430000111460686,
+          -0.4309000074863434,
+          -0.4359000027179718,
+          0.4339999854564667,
+          0.5109000205993652,
+          -0.6366000175476074,
+          -0.8694999814033508,
+          1.6859999895095825,
+          -0.9280999898910522,
+          -1.3271000385284424,
+          0.21140000224113464,
+          1.7238999605178833,
+          0.8543999791145325,
+          -1.0491000413894653,
+          -1.3838000297546387,
+          0.09380000084638596,
+          -0.4237000048160553,
+          0.020500000566244125,
+          0.3693000078201294,
+          1.3214999437332153,
+          0.0215000007301569,
+          1.8154000043869019,
+          -2.0450000762939453,
+          -0.0027000000700354576,
+          -1.1656999588012695,
+          0.9236000180244446,
+          1.3101999759674072,
+          -0.26109999418258667,
+          -0.5758000016212463,
+          0.5241000056266785,
+          -1.8217999935150146,
+          0.13670000433921814,
+          1.9809999465942383,
+          0.7871000170707703,
+          1.1132999658584595,
+          1.0333000421524048,
+          0.4867999851703644,
+          -2.5385000705718994
+        ],
+        "target_vector": [
+          1.482100009918213,
+          1.9854999780654907,
+          -0.17630000412464142,
+          1.9657000303268433,
+          0.5024999976158142,
+          1.2669999599456787,
+          0.7825999855995178,
+          -1.132699966430664,
+          -0.010499999858438969,
+          0.08240000158548355,
+          1.0683000087738037,
+          -1.5576000213623047,
+          -0.05310000106692314,
+          0.8374999761581421,
+          0.006399999838322401,
+          -0.25920000672340393,
+          0.49079999327659607,
+          0.011800000444054604,
+          0.7937999963760376,
+          2.3524999618530273,
+          -1.1319999694824219,
+          1.340999960899353,
+          0.35120001435279846,
+          -1.3732999563217163,
+          -2.2453999519348145,
+          1.5377000570297241,
+          0.58160001039505,
+          -1.3809000253677368,
+          -1.572700023651123,
+          -1.986199975013733,
+          -1.190999984741211,
+          0.4383000135421753,
+          -0.16750000417232513,
+          0.8102999925613403,
+          -0.8007000088691711,
+          -1.1222000122070312,
+          0.7717999815940857,
+          0.03500000014901161,
+          2.338599920272827,
+          -0.42910000681877136,
+          -1.0957000255584717,
+          -2.202399969100952,
+          -0.7109000086784363,
+          -0.6561999917030334,
+          0.33640000224113464,
+          -0.8420000076293945,
+          -0.17970000207424164,
+          0.7886000275611877,
+          0.4853000044822693,
+          3.018699884414673,
+          1.4311000108718872,
+          0.3188999891281128,
+          -1.3529000282287598,
+          1.2178000211715698,
+          -0.37860000133514404,
+          -1.964400053024292,
+          -0.38580000400543213,
+          0.8605999946594238,
+          1.0470999479293823,
+          -0.07050000131130219,
+          -2.1161999702453613,
+          0.8388000130653381,
+          -0.8202000260353088,
+          -0.9050999879837036
+        ]
+      },
+      {
+        "category": "gram7-past-tense",
+        "words": [
+          "going",
+          "went",
+          "knowing",
+          "knew"
+        ],
+        "prediction": "donalda",
+        "correct": false,
+        "cosine": 0.48465365171432495,
+        "predicted_vector": [
+          1.3013999462127686,
+          0.8577999472618103,
+          1.3529998064041138,
+          -2.7232000827789307,
+          -0.23190000653266907,
+          0.6212999820709229,
+          0.6168000102043152,
+          1.0313999652862549,
+          0.25290006399154663,
+          0.07899999618530273,
+          -0.8704000115394592,
+          -1.1179999113082886,
+          -2.2065999507904053,
+          -2.5886001586914062,
+          1.3600000143051147,
+          -1.5945000648498535,
+          1.9534000158309937,
+          0.44760000705718994,
+          0.23269999027252197,
+          1.7601001262664795,
+          1.3479000329971313,
+          0.6995999813079834,
+          -0.6152999997138977,
+          -1.194000005722046,
+          -0.001999884843826294,
+          -0.3285999894142151,
+          2.497999906539917,
+          -2.5963001251220703,
+          0.6859999895095825,
+          -2.314500331878662,
+          -0.01430000364780426,
+          2.0584001541137695,
+          0.654999852180481,
+          -2.610100030899048,
+          -0.3674999475479126,
+          1.0880000591278076,
+          -2.177500009536743,
+          -0.9226999282836914,
+          2.294300079345703,
+          -0.6906999945640564,
+          2.7090001106262207,
+          0.034399986267089844,
+          -6.567299842834473,
+          -0.4133000373840332,
+          1.1085000038146973,
+          1.7692999839782715,
+          0.6145999431610107,
+          -0.2488999366760254,
+          -1.0973999500274658,
+          1.9062000513076782,
+          2.1767001152038574,
+          3.4388999938964844,
+          -1.5730000734329224,
+          1.145900011062622,
+          -0.4998999536037445,
+          -3.4711999893188477,
+          1.5048000812530518,
+          -4.578000068664551,
+          1.8293999433517456,
+          -0.6602998971939087,
+          4.124899864196777,
+          2.919300079345703,
+          1.9023001194000244,
+          -0.6419999599456787
+        ],
+        "retrieved_vector": [
+          0.8920000195503235,
+          1.2436000108718872,
+          -0.18070000410079956,
+          0.7871999740600586,
+          -0.364300012588501,
+          0.09709999710321426,
+          1.660099983215332,
+          -0.5608000159263611,
+          0.11079999804496765,
+          0.6485999822616577,
+          -0.5641999840736389,
+          -1.2304999828338623,
+          -1.888700008392334,
+          0.12870000302791595,
+          0.7603999972343445,
+          -0.3621000051498413,
+          0.5365999937057495,
+          0.7904999852180481,
+          1.8020000457763672,
+          0.25369998812675476,
+          0.250900000333786,
+          -0.44029998779296875,
+          0.3273000121116638,
+          0.2409999966621399,
+          -0.05420000106096268,
+          0.7283999919891357,
+          0.9732000231742859,
+          -0.02710000053048134,
+          0.36469998955726624,
+          1.0425000190734863,
+          0.24160000681877136,
+          1.486899971961975,
+          -0.9223999977111816,
+          0.09120000153779984,
+          0.6467000246047974,
+          0.5740000009536743,
+          -1.4466999769210815,
+          0.5629000067710876,
+          -1.3034000396728516,
+          -0.8389999866485596,
+          1.055799961090088,
+          -0.699400007724762,
+          -1.320199966430664,
+          -1.0418000221252441,
+          1.687399983406067,
+          -0.6635000109672546,
+          -1.1253999471664429,
+          -0.5185999870300293,
+          -0.5343000292778015,
+          1.2520999908447266,
+          0.10320000350475311,
+          2.361799955368042,
+          1.048200011253357,
+          0.7192000150680542,
+          -0.046799998730421066,
+          -1.5442999601364136,
+          0.15940000116825104,
+          -0.506600022315979,
+          1.0607000589370728,
+          -1.3345999717712402,
+          1.9394999742507935,
+          0.17919999361038208,
+          1.0942000150680542,
+          0.014800000004470348
+        ],
+        "target_vector": [
+          -1.1196000576019287,
+          2.0028998851776123,
+          0.532800018787384,
+          -0.05270000174641609,
+          -0.14869999885559082,
+          -1.3937000036239624,
+          2.8148000240325928,
+          0.5120000243186951,
+          1.829699993133545,
+          0.6963000297546387,
+          0.006099999882280827,
+          1.6058000326156616,
+          0.19200000166893005,
+          0.427700012922287,
+          -0.1995999962091446,
+          1.003600001335144,
+          -1.0893000364303589,
+          -0.37720000743865967,
+          1.1627999544143677,
+          -0.5539000034332275,
+          0.05119999870657921,
+          0.17520000040531158,
+          -1.2304999828338623,
+          0.7886000275611877,
+          0.27639999985694885,
+          0.42559999227523804,
+          1.5311000347137451,
+          -0.4970000088214874,
+          -0.7580000162124634,
+          -0.7088000178337097,
+          0.7028999924659729,
+          1.7802000045776367,
+          -2.0499000549316406,
+          0.772599995136261,
+          -0.9581999778747559,
+          0.5291000008583069,
+          0.7731999754905701,
+          -1.4172999858856201,
+          -0.21310000121593475,
+          -0.3695000112056732,
+          -1.4404000043869019,
+          0.40139999985694885,
+          0.2809000015258789,
+          -1.360200047492981,
+          0.7053999900817871,
+          -0.6567999720573425,
+          0.49480000138282776,
+          0.09860000014305115,
+          -1.152400016784668,
+          -1.1409000158309937,
+          1.2080999612808228,
+          1.576200008392334,
+          -3.0409998893737793,
+          0.4462999999523163,
+          1.7964999675750732,
+          -0.5306000113487244,
+          -0.3614000082015991,
+          -0.2451999932527542,
+          0.2021999955177307,
+          -1.2062000036239624,
+          0.38679999113082886,
+          -0.40689998865127563,
+          0.07010000199079514,
+          -0.35679998993873596
+        ]
+      },
+      {
+        "category": "gram8-plural",
+        "words": [
+          "building",
+          "buildings",
+          "eye",
+          "eyes"
+        ],
+        "prediction": "blast",
+        "correct": false,
+        "cosine": 0.491859495639801,
+        "predicted_vector": [
+          -0.03139999508857727,
+          0.0360000804066658,
+          1.393399953842163,
+          -2.7929000854492188,
+          0.35520005226135254,
+          -2.348599910736084,
+          -0.305400013923645,
+          -0.5121000409126282,
+          -1.3675000667572021,
+          1.4017000198364258,
+          1.2736999988555908,
+          0.5038000345230103,
+          2.583400249481201,
+          -0.6953999996185303,
+          1.9143000841140747,
+          -0.44179999828338623,
+          -2.182499885559082,
+          1.3989999294281006,
+          0.3702999949455261,
+          2.4767000675201416,
+          -1.8215999603271484,
+          -0.6854000091552734,
+          -0.5771999359130859,
+          -2.307299852371216,
+          0.724299967288971,
+          -0.25099998712539673,
+          -3.5631000995635986,
+          0.016099989414215088,
+          0.8091000318527222,
+          2.5167999267578125,
+          2.231600046157837,
+          2.431999921798706,
+          2.376199960708618,
+          -1.4226999282836914,
+          1.2648999691009521,
+          -4.158100128173828,
+          -0.87909996509552,
+          1.6690000295639038,
+          0.9503000974655151,
+          -1.3743000030517578,
+          -0.43609991669654846,
+          2.4242000579833984,
+          -1.7777999639511108,
+          1.9855999946594238,
+          -0.894599974155426,
+          -3.544800043106079,
+          -0.4811999797821045,
+          0.640999972820282,
+          -2.3838000297546387,
+          -0.4958999752998352,
+          -0.3070000112056732,
+          -0.7049000263214111,
+          1.4500999450683594,
+          3.4341001510620117,
+          -2.807800054550171,
+          3.1613998413085938,
+          -0.5753000378608704,
+          -1.6937000751495361,
+          0.9790999889373779,
+          -0.7408999800682068,
+          0.9882999658584595,
+          2.7207000255584717,
+          -1.0159999132156372,
+          0.41909998655319214
+        ],
+        "retrieved_vector": [
+          1.6682000160217285,
+          0.4733999967575073,
+          0.15219999849796295,
+          0.00279999990016222,
+          -0.8792999982833862,
+          -0.6155999898910522,
+          1.0184999704360962,
+          -1.2167999744415283,
+          -0.5016000270843506,
+          -0.04899999871850014,
+          -0.10819999873638153,
+          -0.8841999769210815,
+          1.7279000282287598,
+          0.09730000048875809,
+          1.0053999423980713,
+          -0.6980000138282776,
+          -0.9222000241279602,
+          0.8027999997138977,
+          -1.5758999586105347,
+          0.37059998512268066,
+          -2.1238999366760254,
+          0.13580000400543213,
+          -1.7064000368118286,
+          -2.5215001106262207,
+          0.5249999761581421,
+          -0.4162999987602234,
+          -1.1374000310897827,
+          -1.4016000032424927,
+          -0.48350000381469727,
+          0.17829999327659607,
+          0.22120000422000885,
+          0.6624000072479248,
+          1.5658999681472778,
+          -1.3968000411987305,
+          -0.1972000002861023,
+          0.0649000033736229,
+          1.6628999710083008,
+          0.8758999705314636,
+          1.0357999801635742,
+          0.44449999928474426,
+          -0.17110000550746918,
+          0.8087999820709229,
+          0.766700029373169,
+          -0.7145000100135803,
+          -0.3774000108242035,
+          -0.9591000080108643,
+          -0.23739999532699585,
+          0.13300000131130219,
+          -0.7098000049591064,
+          -0.3249000012874603,
+          0.42289999127388,
+          1.017799973487854,
+          2.265899896621704,
+          -0.42969998717308044,
+          -0.7656999826431274,
+          2.41510009765625,
+          -0.3124000132083893,
+          -1.6338000297546387,
+          -0.010700000450015068,
+          0.6190999746322632,
+          2.176800012588501,
+          1.2486000061035156,
+          -1.6562999486923218,
+          -1.1433000564575195
+        ],
+        "target_vector": [
+          0.1404000073671341,
+          -0.3176000118255615,
+          -0.006500000134110451,
+          -1.5736000537872314,
+          -0.14830000698566437,
+          -0.29269999265670776,
+          0.4027000069618225,
+          -0.17569999396800995,
+          0.3000999987125397,
+          -1.479200005531311,
+          1.207200050354004,
+          -0.6187000274658203,
+          0.09989999979734421,
+          1.2793999910354614,
+          -1.5936000347137451,
+          0.017999999225139618,
+          -0.781000018119812,
+          -0.05290000140666962,
+          -0.10760000348091125,
+          -0.6912999749183655,
+          0.5044999718666077,
+          -0.17679999768733978,
+          -0.23999999463558197,
+          -0.6421999931335449,
+          -1.632599949836731,
+          -0.0414000004529953,
+          -1.513700008392334,
+          0.1800999939441681,
+          0.22439999878406525,
+          2.789599895477295,
+          -1.1207000017166138,
+          -0.06930000334978104,
+          -0.6583999991416931,
+          0.9860000014305115,
+          0.11050000041723251,
+          0.18170000612735748,
+          -0.515500009059906,
+          0.09759999811649323,
+          1.2421000003814697,
+          0.000699999975040555,
+          0.0551999993622303,
+          0.769599974155426,
+          -0.5964999794960022,
+          -0.26840001344680786,
+          1.9772000312805176,
+          -2.171999931335449,
+          0.6930000185966492,
+          0.10570000112056732,
+          0.2558000087738037,
+          0.2596000134944916,
+          1.2359999418258667,
+          -0.025100000202655792,
+          1.4752000570297241,
+          -0.1678999960422516,
+          -0.052000001072883606,
+          0.27950000762939453,
+          0.6953999996185303,
+          -2.1796000003814697,
+          -0.11699999868869781,
+          1.1949000358581543,
+          -0.31060001254081726,
+          -0.5056999921798706,
+          -1.3234000205993652,
+          0.15320000052452087
+        ]
+      },
+      {
+        "category": "gram9-plural-verbs",
+        "words": [
+          "slow",
+          "slows",
+          "enhance",
+          "enhances"
+        ],
+        "prediction": "stiffer",
+        "correct": false,
+        "cosine": 0.4926081597805023,
+        "predicted_vector": [
+          -2.4809999465942383,
+          1.16510009765625,
+          0.28859999775886536,
+          0.5142999887466431,
+          -0.0699000358581543,
+          0.9221000075340271,
+          -1.391200065612793,
+          1.9499000310897827,
+          -0.7983999848365784,
+          1.0707000494003296,
+          -1.0211000442504883,
+          -2.149199962615967,
+          -0.37279999256134033,
+          1.4957000017166138,
+          -2.395900011062622,
+          -0.6158000230789185,
+          -2.531100034713745,
+          0.6913000345230103,
+          -0.011900007724761963,
+          -0.08160001039505005,
+          1.713900089263916,
+          -1.8538000583648682,
+          -0.7582999467849731,
+          0.700999915599823,
+          2.3278000354766846,
+          1.0145000219345093,
+          2.016400098800659,
+          1.1568999290466309,
+          0.11810004711151123,
+          2.2646000385284424,
+          -0.8774998784065247,
+          1.3359999656677246,
+          0.34220004081726074,
+          2.6677000522613525,
+          -0.16040004789829254,
+          -1.9060001373291016,
+          -1.3614000082015991,
+          0.24849992990493774,
+          -0.438400000333786,
+          -1.2137000560760498,
+          -0.08939987421035767,
+          0.8095999360084534,
+          0.6080999374389648,
+          0.08269999921321869,
+          -2.1266000270843506,
+          -0.4663999676704407,
+          -2.3480000495910645,
+          1.4648998975753784,
+          0.8660998344421387,
+          0.014899969100952148,
+          0.5080000162124634,
+          -0.9018999934196472,
+          -0.9296000599861145,
+          0.22079998254776,
+          -1.1686999797821045,
+          2.2562999725341797,
+          2.1777000427246094,
+          1.2211999893188477,
+          -1.0928999185562134,
+          2.0936999320983887,
+          1.2263000011444092,
+          -1.1691999435424805,
+          1.4745999574661255,
+          -0.13980001211166382
+        ],
+        "retrieved_vector": [
+          -0.46939998865127563,
+          0.8863999843597412,
+          -0.9453999996185303,
+          0.3562999963760376,
+          -0.09769999980926514,
+          -0.8496999740600586,
+          -0.8863000273704529,
+          -0.23420000076293945,
+          -0.19539999961853027,
+          0.5386000275611877,
+          -2.1440000534057617,
+          -0.026100000366568565,
+          -0.6669999957084656,
+          0.9524000287055969,
+          -0.33070001006126404,
+          0.9438999891281128,
+          -1.0829999446868896,
+          0.17489999532699585,
+          0.6080999970436096,
+          0.1370999962091446,
+          0.6140000224113464,
+          -1.2075999975204468,
+          -0.40070000290870667,
+          1.53410005569458,
+          2.377000093460083,
+          0.8324000239372253,
+          -0.760200023651123,
+          1.2482000589370728,
+          0.17100000381469727,
+          0.03629999980330467,
+          0.012000000104308128,
+          -0.05530000105500221,
+          0.017400000244379044,
+          2.713900089263916,
+          1.0264999866485596,
+          -0.6381000280380249,
+          -2.3197999000549316,
+          -0.5667999982833862,
+          1.454699993133545,
+          -1.30649995803833,
+          -0.2840999960899353,
+          -1.773900032043457,
+          0.3675999939441681,
+          -1.2106000185012817,
+          -0.011800000444054604,
+          -0.4120999872684479,
+          -2.033600091934204,
+          0.4341000020503998,
+          -0.7954999804496765,
+          -1.027899980545044,
+          0.5235999822616577,
+          1.1197999715805054,
+          -2.3773000240325928,
+          1.705199956893921,
+          -0.006599999964237213,
+          0.890999972820282,
+          -0.2549999952316284,
+          1.5276000499725342,
+          0.7817000150680542,
+          0.6481999754905701,
+          1.5478999614715576,
+          -0.7947999835014343,
+          0.18369999527931213,
+          -0.16099999845027924
+        ],
+        "target_vector": [
+          -0.022099999710917473,
+          -0.67330002784729,
+          -0.788100004196167,
+          -0.6564000248908997,
+          0.2939999997615814,
+          1.2538000345230103,
+          0.704200029373169,
+          -0.1527000069618225,
+          -0.22630000114440918,
+          0.5335000157356262,
+          -0.5181999802589417,
+          2.261199951171875,
+          -0.9480000138282776,
+          -1.4793000221252441,
+          -0.9021999835968018,
+          0.758899986743927,
+          -1.1893999576568604,
+          0.29010000824928284,
+          -0.795199990272522,
+          0.7099000215530396,
+          0.05770000070333481,
+          0.996399998664856,
+          -1.3030999898910522,
+          0.4099000096321106,
+          0.8847000002861023,
+          0.15309999883174896,
+          1.4158999919891357,
+          -0.4413999915122986,
+          0.8986999988555908,
+          1.1576000452041626,
+          -1.4133000373840332,
+          -0.040800001472234726,
+          -0.5130000114440918,
+          1.1996999979019165,
+          0.9510999917984009,
+          -0.249099999666214,
+          -1.659999966621399,
+          -0.00279999990016222,
+          -0.44600000977516174,
+          -0.2434999942779541,
+          0.38580000400543213,
+          -0.8162000179290771,
+          0.16349999606609344,
+          0.8059999942779541,
+          -0.36640000343322754,
+          0.4943000078201294,
+          0.014399999752640724,
+          -0.7961999773979187,
+          1.0687999725341797,
+          0.9491000175476074,
+          -1.749500036239624,
+          -1.9469000101089478,
+          0.40389999747276306,
+          0.5378000140190125,
+          0.9297000169754028,
+          0.7940999865531921,
+          -0.7271999716758728,
+          1.149999976158142,
+          0.9649999737739563,
+          -0.39259999990463257,
+          0.4431999921798706,
+          -0.5612000226974487,
+          0.25450000166893005,
+          1.4174000024795532
+        ]
+      }
+    ]
+  },
+  "source_sha256": "67627e83b1085d4d75e7e88a67a1af54a7dd290b259f8c15db6e03cd2b06100f"
+}

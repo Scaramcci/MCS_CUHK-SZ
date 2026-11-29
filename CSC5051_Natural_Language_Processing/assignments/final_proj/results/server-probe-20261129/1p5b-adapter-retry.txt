@@ -1,0 +1,161 @@
+`torch_dtype` is deprecated! Use `dtype` instead!
+There are adapters available but none are activated for the forward pass.
+{"step": 0, "seconds": 2.242954045534134, "loss": 1.8189378082752228}
+{"step": 1, "seconds": 1.4892024276778102, "loss": 0.27674392238259315}
+{"step": 2, "seconds": 1.4873708356171846, "loss": 1.5358178243041039}
+{"step": 3, "seconds": 1.4756011310964823, "loss": 0.5189895778894424}
+{"step": 4, "seconds": 1.4818445900455117, "loss": 0.055957535514608026}
+{"step": 5, "seconds": 1.6650847755372524, "loss": 0.37980048917233944}
+{"step": 6, "seconds": 1.4876805394887924, "loss": 0.28518607118166983}
+{"step": 7, "seconds": 1.4849992543458939, "loss": 0.2654758933931589}
+{"step": 8, "seconds": 1.4765912489965558, "loss": 0.11974933929741383}
+{"step": 9, "seconds": 1.4931798046454787, "loss": 0.22529604565352201}
+{"step": 10, "seconds": 1.4900342216715217, "loss": 0.26943834498524666}
+{"step": 11, "seconds": 1.4900047508999705, "loss": 0.2914281729608774}
+{"step": 12, "seconds": 1.4869336048141122, "loss": 0.09244971629232168}
+{"step": 13, "seconds": 1.486479364335537, "loss": 0.06466426141560078}
+{"step": 14, "seconds": 1.4950495269149542, "loss": 0.12349264184013009}
+{"step": 15, "seconds": 1.4826444238424301, "loss": 0.06706317281350493}
+{"step": 16, "seconds": 1.490441221743822, "loss": 0.16014129540417343}
+{"step": 17, "seconds": 1.4900683602318168, "loss": 0.07320936815813184}
+Traceback (most recent call last):
+  File "/226040255/nlp_b9_probe/src/benchmark_server.py", line 146, in <module>
+    main()
+  File "/226040255/nlp_b9_probe/src/benchmark_server.py", line 128, in main
+    model.generate(**inputs, max_new_tokens=4, do_sample=False, use_cache=True, pad_token_id=tokenizer.pad_token_id)
+  File "/226040255/nlp_b9_probe/.venv/lib/python3.11/site-packages/torch/utils/_contextlib.py", line 116, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/226040255/nlp_b9_probe/.venv/lib/python3.11/site-packages/transformers/generation/utils.py", line 2566, in generate
+    result = decoding_method(
+             ^^^^^^^^^^^^^^^^
+  File "/226040255/nlp_b9_probe/.venv/lib/python3.11/site-packages/transformers/generation/utils.py", line 2786, in _sample
+    outputs = self(**model_inputs, return_dict=True)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/226040255/nlp_b9_probe/.venv/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/226040255/nlp_b9_probe/.venv/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/226040255/nlp_b9_probe/.venv/lib/python3.11/site-packages/adapters/context.py", line 182, in wrapper_func
+    results = ctx._call_forward(self, f, *args, **kwargs)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/226040255/nlp_b9_probe/.venv/lib/python3.11/site-packages/adapters/context.py", line 115, in _call_forward
+    results = f(model, *args, **kwargs)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/226040255/nlp_b9_probe/.venv/lib/python3.11/site-packages/adapters/model_mixin.py", line 2660, in forward
+    return super().forward(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/226040255/nlp_b9_probe/.venv/lib/python3.11/site-packages/transformers/utils/generic.py", line 918, in wrapper
+    output = func(self, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/226040255/nlp_b9_probe/.venv/lib/python3.11/site-packages/transformers/models/qwen2/modeling_qwen2.py", line 449, in forward
+    outputs: BaseModelOutputWithPast = self.model(
+                                       ^^^^^^^^^^^
+  File "/226040255/nlp_b9_probe/.venv/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/226040255/nlp_b9_probe/.venv/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/226040255/nlp_b9_probe/.venv/lib/python3.11/site-packages/adapters/context.py", line 168, in wrapper_func
+    return f(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/226040255/nlp_b9_probe/.venv/lib/python3.11/site-packages/adapters/model_mixin.py", line 2070, in forward
+    return super().forward(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/226040255/nlp_b9_probe/.venv/lib/python3.11/site-packages/transformers/utils/generic.py", line 1072, in wrapper
+    outputs = func(self, *args, **kwargs)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/226040255/nlp_b9_probe/.venv/lib/python3.11/site-packages/transformers/models/qwen2/modeling_qwen2.py", line 384, in forward
+    hidden_states = decoder_layer(
+                    ^^^^^^^^^^^^^^
+  File "/226040255/nlp_b9_probe/.venv/lib/python3.11/site-packages/transformers/modeling_layers.py", line 94, in __call__
+    return super().__call__(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/226040255/nlp_b9_probe/.venv/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/226040255/nlp_b9_probe/.venv/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1857, in _call_impl
+    return inner()
+           ^^^^^^^
+  File "/226040255/nlp_b9_probe/.venv/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1805, in inner
+    result = forward_call(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/226040255/nlp_b9_probe/.venv/lib/python3.11/site-packages/transformers/utils/deprecation.py", line 172, in wrapped_func
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/226040255/nlp_b9_probe/.venv/lib/python3.11/site-packages/transformers/models/qwen2/modeling_qwen2.py", line 249, in forward
+    hidden_states = self.mlp(hidden_states)
+                    ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/226040255/nlp_b9_probe/.venv/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/226040255/nlp_b9_probe/.venv/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/226040255/nlp_b9_probe/.venv/lib/python3.11/site-packages/transformers/models/qwen2/modeling_qwen2.py", line 46, in forward
+    down_proj = self.down_proj(self.act_fn(self.gate_proj(x)) * self.up_proj(x))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/226040255/nlp_b9_probe/.venv/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/226040255/nlp_b9_probe/.venv/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1857, in _call_impl
+    return inner()
+           ^^^^^^^
+  File "/226040255/nlp_b9_probe/.venv/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1818, in inner
+    hook_result = hook(self, args, result)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/226040255/nlp_b9_probe/.venv/lib/python3.11/site-packages/adapters/methods/bottleneck.py", line 409, in hook_fn
+    return adapter_layer(output, residual_input, layer_norm)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/226040255/nlp_b9_probe/.venv/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/226040255/nlp_b9_probe/.venv/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/226040255/nlp_b9_probe/.venv/lib/python3.11/site-packages/adapters/methods/bottleneck.py", line 395, in forward
+    return self.bottleneck_layer_forward(hidden_states, residual_input, layer_norm)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/226040255/nlp_b9_probe/.venv/lib/python3.11/site-packages/adapters/methods/bottleneck.py", line 371, in bottleneck_layer_forward
+    state = self.compose(adapter_setup, state)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/226040255/nlp_b9_probe/.venv/lib/python3.11/site-packages/adapters/methods/adapter_layer_base.py", line 600, in compose
+    state = composition_func(adapter_setup, state, lvl=0)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/226040255/nlp_b9_probe/.venv/lib/python3.11/site-packages/adapters/methods/adapter_layer_base.py", line 395, in compose_stack
+    state = self.compose_single(adapter_stack_layer, state, lvl=lvl + 1)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/226040255/nlp_b9_probe/.venv/lib/python3.11/site-packages/adapters/methods/bottleneck.py", line 243, in compose_single
+    layer_output = adapter_layer(
+                   ^^^^^^^^^^^^^^
+  File "/226040255/nlp_b9_probe/.venv/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/226040255/nlp_b9_probe/.venv/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/226040255/nlp_b9_probe/.venv/lib/python3.11/site-packages/adapters/methods/modeling.py", line 211, in forward
+    down = self.adapter_down(x)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/226040255/nlp_b9_probe/.venv/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/226040255/nlp_b9_probe/.venv/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/226040255/nlp_b9_probe/.venv/lib/python3.11/site-packages/torch/nn/modules/container.py", line 240, in forward
+    input = module(input)
+            ^^^^^^^^^^^^^
+  File "/226040255/nlp_b9_probe/.venv/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/226040255/nlp_b9_probe/.venv/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/226040255/nlp_b9_probe/.venv/lib/python3.11/site-packages/torch/nn/modules/linear.py", line 125, in forward
+    return F.linear(input, self.weight, self.bias)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: mat1 and mat2 must have the same dtype, but got BFloat16 and Float

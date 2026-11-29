@@ -1,0 +1,4 @@
+Collecting uv
+  Downloading uv-0.13.10-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (17.7 MB)
+Installing collected packages: uv
+Successfully installed uv-0.13.10

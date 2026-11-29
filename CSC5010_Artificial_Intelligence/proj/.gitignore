@@ -1,0 +1,33 @@
+# Teacher archives contain dataset records; keep complete local originals.
+/requirements/Project1or2.rar
+/requirements/TransformerALL.zip
+# Extracted data and model copies in final local packages remain local.
+/submission/**/checkpoints/
+/submission/**/data/
+/submission/**/requirements/TransformerALL.zip
+/submission/**/requirements/Project1or2.rar
+/report/logs/
+
+# Full misclassified sentence records are local data.
+*.misclassified
+
+# Superseded local submission candidates (contain data and vectors).
+/results/submission-history/
+
+# Reviewer extracted copies are local review artifacts.
+/results/review/Project*/
+
+# Personalized deliverables stay local; source generators remain trackable.
+/report/Project*_Report.pdf
+/report/Project*_Report.html
+/report/assets/*-20261129-output-*.png
+/results/*/evaluation-personalized*
+/results/verification/personalization/
+/results/review/personalized/
+/notes/verification-personalization.md
+/notes/review-personalization.md
+/submission/Project*/README.md
+/submission/Project*/report/
+/submission/Project*/results/*/evaluation.json
+/submission/Project*/results/*/evaluation-console.txt
+/submission/Project*/evidence/*-evaluation.json

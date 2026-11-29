@@ -1,0 +1,62 @@
+{
+  "task": "mrpc",
+  "seed": 42,
+  "epochs": 2,
+  "batch_size": 32,
+  "learning_rate": 3e-05,
+  "max_length": 100,
+  "warmup_ratio": 0.0,
+  "python": "3.10.21 (main, Aug 27 2026, 14:42:07) [GCC 14.3.0]",
+  "torch": "2.14.1+cu130",
+  "transformers": "4.57.3",
+  "datasets": "4.4.1",
+  "device": "NVIDIA GeForce RTX 4090 Laptop GPU",
+  "command": [
+    "CSC5010_Artificial_Intelligence/proj/src/run_bert.py",
+    "mrpc",
+    "--run-id",
+    "bert-mrpc-mirror-20261129"
+  ],
+  "started": 1795934098.438255,
+  "source_sha256": "abf10a50500ffecdb8811ee358877412fa0a79523752e6fc2c2ce6e726fd1ccb",
+  "model": "prajjwal1/bert-mini",
+  "dataset": "nyu-mll/glue"
+}
+
+Generating train split:   0%|          | 0/3668 [00:00<?, ? examples/s]
+Generating train split: 100%|██████████| 3668/3668 [00:00<00:00, 1044234.51 examples/s]
+
+Generating validation split:   0%|          | 0/408 [00:00<?, ? examples/s]
+Generating validation split: 100%|██████████| 408/408 [00:00<00:00, 422850.51 examples/s]
+
+Generating test split:   0%|          | 0/1725 [00:00<?, ? examples/s]
+Generating test split: 100%|██████████| 1725/1725 [00:00<00:00, 1150449.10 examples/s]
+Some weights of BertForSequenceClassification were not initialized from the model checkpoint at prajjwal1/bert-mini and are newly initialized: ['classifier.bias', 'classifier.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+Parameter 'function'=<function main.<locals>.tokenize at 0x7665782ebf40> of the transform datasets.arrow_dataset.Dataset._map_single couldn't be hashed properly, a random hash was used instead. Make sure your transforms and parameters are serializable with pickle or dill for the dataset fingerprinting and caching to work. If you reuse this transform, the caching mechanism will consider it to be different from the previous calls and recompute everything. This warning is only shown once. Subsequent hashing failures won't be shown.
+
+Map:   0%|          | 0/3668 [00:00<?, ? examples/s]
+Map:  27%|██▋       | 1000/3668 [00:00<00:00, 7704.74 examples/s]
+Map:  55%|█████▍    | 2000/3668 [00:00<00:00, 8578.21 examples/s]
+Map: 100%|██████████| 3668/3668 [00:00<00:00, 9816.20 examples/s]
+Map: 100%|██████████| 3668/3668 [00:00<00:00, 9370.81 examples/s]
+
+Map:   0%|          | 0/408 [00:00<?, ? examples/s]
+Map: 100%|██████████| 408/408 [00:00<00:00, 10417.65 examples/s]
+
+Map:   0%|          | 0/1725 [00:00<?, ? examples/s]
+Map: 100%|██████████| 1725/1725 [00:00<00:00, 10360.35 examples/s]
+Map: 100%|██████████| 1725/1725 [00:00<00:00, 10244.60 examples/s]
+{'loss': 0.6158, 'grad_norm': 1.3141546249389648, 'learning_rate': 1.5130434782608695e-05, 'epoch': 1.0}
+{'eval_loss': 0.5933137536048889, 'eval_accuracy': 0.6936274509803921, 'eval_f1': 0.8153618906942393, 'eval_runtime': 0.0723, 'eval_samples_per_second': 5644.181, 'eval_steps_per_second': 179.839, 'epoch': 1.0}
+{'loss': 0.5882, 'grad_norm': 1.368706464767456, 'learning_rate': 1.3043478260869566e-07, 'epoch': 2.0}
+{'eval_loss': 0.5812204480171204, 'eval_accuracy': 0.7034313725490197, 'eval_f1': 0.8180451127819549, 'eval_runtime': 0.1058, 'eval_samples_per_second': 3855.649, 'eval_steps_per_second': 122.852, 'epoch': 2.0}
+{'train_runtime': 3.7547, 'train_samples_per_second': 1953.81, 'train_steps_per_second': 61.256, 'train_loss': 0.6020143591839334, 'epoch': 2.0}
+{'eval_loss': 0.5812204480171204, 'eval_accuracy': 0.7034313725490197, 'eval_f1': 0.8180451127819549, 'eval_runtime': 0.1026, 'eval_samples_per_second': 3978.444, 'eval_steps_per_second': 126.764, 'epoch': 2.0}
+FINAL VALIDATION {"eval_loss": 0.5812204480171204, "eval_accuracy": 0.7034313725490197, "eval_f1": 0.8180451127819549, "eval_runtime": 0.1026, "eval_samples_per_second": 3978.444, "eval_steps_per_second": 126.764, "epoch": 2.0}
+PRACTICAL EXAMPLES (training examples, not held-out evaluation)
+{"train_index": 25, "texts": ["I wanted to bring the most beautiful people into the most beautiful building , he said Sunday inside the Grand Central concourse .", "\" I wanted to bring the most beautiful people into the most beautiful building , \" Tunick said Sunday ."], "label": 1, "prediction": 1, "correct": true}
+{"train_index": 26, "texts": ["The broad Standard & Poor 's 500 < .SPX > fell 10.75 points , or 1.02 percent , to 1,039.32 .", "The S & P 500 index was up 1.26 , or 0.1 percent , to 1,039.32 after sinking 10.75 yesterday ."], "label": 0, "prediction": 0, "correct": true}
+{"train_index": 27, "texts": ["Duque will return to Earth Oct. 27 with the station 's current crew , U.S. astronaut Ed Lu and Russian cosmonaut Yuri Malenchenko .", "Currently living onboard the space station are American astronaut Ed Lu and Russian cosmonaut Yuri Malenchenko ."], "label": 0, "prediction": 1, "correct": false}
+{"train_index": 28, "texts": ["Singapore is already the United States ' 12th-largest trading partner , with two-way trade totaling more than $ 34 billion .", "Although a small city-state , Singapore is the 12th-largest trading partner of the United States , with trade volume of $ 33.4 billion last year ."], "label": 1, "prediction": 1, "correct": true}
+{"train_index": 29, "texts": ["The largest gains were seen in prices , new orders , inventories and exports .", "Sub-indexes measuring prices , new orders , inventories and exports increased ."], "label": 1, "prediction": 1, "correct": true}

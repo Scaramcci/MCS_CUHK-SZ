@@ -1,0 +1,26 @@
+{
+  "executor": "root author",
+  "status": "v3: subtitle removal compiled, visually checked and independently reviewed; mathematical content unchanged",
+  "date": "2026-11-29",
+  "python": "3.14.7",
+  "latex": "pdfTeX 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian)",
+  "files": {
+    "requirements/Assignment_2_Questions.pdf": "fc15219ccc74a8ef18830e6c2f7f284d29c98e6b571108aee267481424d05d36",
+    "src/check_answers.py": "6674837f1644cc25d0608e4da1c04157e533e5f9eace8826a7afceecade4c003",
+    "report/answers.tex": "9a243573d1c987bc6523f20c3cd5cd0bae5acb58cb82a9d9365d7a1f838ab032",
+    "report/replacement-tables.tex": "71bccfb899accf4fe040eefb4e6493fb4fb8a17b7da13dd1b40f30a828a13a01",
+    "report/226040255-Assg2.pdf": "7f60bced39df3d56d76ec9bc0b998757fd50c3a0f0149d6d3612be30d943bba5",
+    "results/self-check-v1.json": "a43e7bad13279622b1f5db35f796f20c83d61def2f4ec8e0abfa9aaf1d853717"
+  },
+  "commands": [
+    {
+      "command": "pdflatex -interaction=nonstopmode -halt-on-error -output-directory=../results answers.tex > ../results/compile-v3.txt",
+      "cwd": "hw02/report",
+      "exit_code": 0
+    }
+  ],
+  "rendering": "First page rendered and visually checked; four pages remain; body unchanged.",
+  "earlier_failed_attempt": "Initial compile invoked from repository root with ../results redirection; shell failed (directory absent), exit 1; no compilation took place. Corrected working directory and ran successfully.",
+  "changes": "Removed title subtitle at explicit user request; answers unchanged.",
+  "review": "notes/review.md"
+}

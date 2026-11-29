@@ -1,0 +1,65 @@
+  NLP Project 4
+BERT
+(Bi-directional Encoder Representation from Transformers)
+Haoran Li
+2025.4.22
+Overview
+● There will be 4 projects in total:
+   ● Project 1 and 2: Word2Vec (TA: Yue Lin)
+      ● Project 1: CBOW; Project 2: Skip-Gram
+      ● (We will continue to use materials from previous years, but GLoVe will
+        not be included.)
+   ● Project 3: Transformer (TA: Haoran Li)
+   ● Project 4: BERT (TA: Haoran Li)
+BERT
+● BERT (Bidirectional Encoder Representations from Transformers) is a
+ groundbreaking pre-trained language model developed by Google in 2018.
+ Based on the Transformer architecture, it captures deep bidirectional context by
+ training on large text corpora using masked language modeling (MLM) and next
+ sentence prediction (NSP). Unlike previous models, BERT dynamically
+ generates contextualized word embeddings, enabling superior performance in
+ NLP tasks like text classification, question answering, and named entity
+ recognition. Its variants (e.g., BERT-Large, DistilBERT) balance power and
+ efficiency, making it a cornerstone of modern NLP.
+
+ We down load a small pretrained Bert model with 4 encoder layers.
+ We then fine tune the model, i.e., train the model starting Bert parameters
+ on new data sets. So the model parameters changed slightly, more aligned
+ with the new data set.
+Dataset
+● The Stanford Sentiment Treebank (SST) is a benchmark dataset for fine-grained
+ sentiment analysis, providing sentiment labels at both sentence and phrase levels.
+Dataset
+● Microsoft Research Paraphrase Corpus consists of sentence pairs
+ automatically extracted from online news sources, with human annotations for
+ whether the sentences in the pair are semantically equivalent, 1 means
+ equivalent while 0 means not. Some examples are as follows:
+Training Task
+● The two Python files are named after the tasks and serve as the runner of the Bert
+ model on their corresponding tasks. They will automatically download the task datasets
+ and a small pretrained Bert model with 4 encoder layers from the internet, finetune the
+ model for 2 epochs on the training set, and evaluate its performance (accuracy for mrpc,
+ accuracy, and F1 for sst2) on the evaluation set at the end of each epoch. The progress
+ bar on the command line shows the progress of the whole training process, not a single
+ epoch. The model will be saved to the local path after training. Finally, 5 practical
+ examples are provided where the trained model is used to solve the task.
+Evaluation&Output
+Evaluation&Output
+What you need to do?
+● Configure the relevant environment according to the requirements in the document and complete
+   the corresponding training tasks
+
+● P l e a s e i n c l u d e t h e p e r f o r ma n c e a f t e r t h e f i n a l e p o c h o n t h e e va l u a t i o n s e t a n d t h e s c r e e n s h o t o f t h e
+   p r a c t i c a l e xa m p l e s i n yo u r r e p o r t , a s n o t e s t s e t i s a va i l a b l e d u e t o n o a u t h o r i z a t i o n . A l s o n o t e t h a t t h e
+   t r a i n i n g s e t o f m r p c i s r a t h e r s m a l l c o m p a r e d t o t h a t o f s s t 2 , s o i t s h o u l d b e t h e f i r s t c h o i c e f o r yo u t o r u n t o
+   e xa m i n e t h e p r o g r a m' s f u n c t i o n a l i t y.
+
+
+
+
+● R u n n i n g t h e m o d e l s u c c e s s fu l l y : 4 0 % o f g r a d e s ,
+
+● E va l u a t i o n o f t wo n l p t a s k s , e a c h i s 3 0 % o f g r a d e s .
+
+● To t a l g r a d e s o f p r o j e c t 4 c o u n ts 1 0 % c o u r s e g r a d e s .
+

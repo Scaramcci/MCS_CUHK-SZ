@@ -1,0 +1,56 @@
+{
+  "Project1_CBOW.zip": {
+    "sha256": "01f964131bf80b48b378728f558d8813920dcca371ecf6fbd66e96f2109aa1f4",
+    "bad_manifest": [],
+    "unmanifested": [],
+    "missing": [],
+    "changes": [
+      "README.md",
+      "SHA256SUMS.json",
+      "evidence/input-manifest.json",
+      "src/run_word2vec.py"
+    ],
+    "wrapper_logic_unchanged": true,
+    "punkt_documented": true
+  },
+  "Project2_SkipGram.zip": {
+    "sha256": "cab97b0d905b2488fb3b34f72095d7ae760a0b7d08dffdcca4eee317e95c67a6",
+    "bad_manifest": [],
+    "unmanifested": [],
+    "missing": [],
+    "changes": [
+      "README.md",
+      "SHA256SUMS.json",
+      "evidence/input-manifest.json",
+      "src/run_word2vec.py"
+    ],
+    "wrapper_logic_unchanged": true,
+    "punkt_documented": true
+  },
+  "Project3_Transformer.zip": {
+    "sha256": "9a1a2f42ca3d47c68a4ab35a9168bfbed865ae07b1e34837eb8470f547dfd012",
+    "bad_manifest": [],
+    "unmanifested": [],
+    "missing": [],
+    "changes": [
+      "README.md",
+      "SHA256SUMS.json",
+      "evidence/input-manifest.json",
+      "requirements/TransformerALL.zip"
+    ],
+    "nested_entries": [
+      "run.py"
+    ],
+    "run_py_equals_original": true
+  },
+  "Project4_BERT.zip": {
+    "sha256": "ed08562ba1c3af5642b15056c12a2ba4c42181996c738c9fe46b7015837ecfe8",
+    "bad_manifest": [],
+    "unmanifested": [],
+    "missing": [],
+    "changes": [
+      "SHA256SUMS.json",
+      "evidence/input-manifest.json"
+    ]
+  }
+}

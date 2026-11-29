@@ -1,0 +1,230 @@
+NLP Project 3
+Transformer
+
+Chris Ding, Haoran Li and Dazhi Zhu
+2 0 2 5 . 11 . 2 0
+Overview
+● There will be 4 projects in total:
+   ● Project 1 and 2: Word2Vec (TA: Yue Lin)
+      ● Project 1: CBOW; Project 2: Skip-Gram
+      ● (We will continue to use materials from previous years, but GLoVe will
+        not be included.)
+   ● Project 3: Transformer (TA: Haoran Li)
+   ● Project 4: BERT (TA: Haoran Li)
+            Detailed tasks in Project 3
+
+
+
+
+30% grade
+Transformer
+● The Transformer is a revolutionary deep learning architecture introduced in the
+ 2017 paper Attention Is All You Need by Vaswani et al. from Google. It replaces
+ traditional recurrent (RNN/LSTM) and convolutional (CNN) layers with a self-
+ attention mechanism, enabling unprecedented performance in sequence
+ modeling tasks like machine translation, text generation, and more.
+Transformer
+
+Can solve following NLP tasks
+● Translation，e.g., Chinese to English
+
+● Named entity recognition
+
+● Text classification
+
+● Text summarization
+
+● Question and answering
+
+● Dialogue generation
+
+
+
+
+                                         4
+An attention function can be described as mapping
+a query and a set of key-value pairs to an output,
+w h e r e t h e q u e r y, k e y s , v a l u e s , a n d o u t p u t a r e a l l
+vectors. The output is computed as a weighted sum
+of the values, where the weight assigned to each
+value is computed by a compatibility function of the
+q u e r y w i t h t h e c o r r e s p o n d i n g k e y.
+High-level architecture
+
+● Will only look
+  at the
+  ENCODER(s)
+  part in detail
+The encoders are all identical in structure (yet
+they do not share weights). Each one is broken
+down into two sub-layers
+
+
+
+
+                                                   outputs of the self-attention are
+                                                   fed to a feed-forward neural
+                                                   network. The exact same one is
+                                                   independently applied to each
+                                                   position.
+
+                                                   helps the encoder look at
+                                                   other words in the input
+                                                   sentence as it encodes a
+                                                   specific word.
+Key property of
+Transformer: word in
+each position flows
+through its own path in
+the encoder.
+
+● There are dependencies
+ between these paths in
+ the self-attention layer.
+
+● Feed-forward layer does
+ not have those
+ dependencies =>
+ various paths can be
+ executed in parallel !
+
+
+
+
+                             Word embeddings
+Visually clearer on
+two words
+● dependencies in self-
+  attention layer.
+
+● No dependencies in
+  Feed-forward layer
+
+
+
+
+                          Word embeddings
+The Decoder Side
+ ● Relies on most of the concepts on the encoder side
+
+ ● See animation on https://jalammar.github.io/illustrated-transformer/
+       Multi-head Attention                                                                           At each step the model is
+                                                                                                      auto-regressive
+                                                                                                      [10], consuming the
+                                                                                                      previously generated
+                                                                                                      symbols as additional input
+                                                                                                      when generating the next.
+The Transformer uses multi-head attention in three different ways:                                     The autoregressive model
+●   In "encoder-decoder attention" layers, the queries come from the previous decoder layer,          specifies that the output
+                                                                                                      variable depends linearly on
+and the memory keys and values come from the output of the encoder. This allows every
+                                                                                                      its own previous values and
+position in the decoder to attend over all positions in the input sequence. This mimics the           on a stochastic term (an
+typical encoder-decoder attention mechanisms in sequence-to-sequence models such as                   imperfectly predictable term);
+[38, 2, 9].
+
+●   The encoder contains self-attention layers. In a self-attention layer all of the keys, values
+
+and queries come from the same place, in this case, the output of the previous layer in the
+
+encoder. Each position in the encoder can attend to all positions in the previous layer of the
+
+encoder.
+
+●   Similarly, self-attention layers in the decoder allow each position in the decoder to attend to
+
+all positions in the decoder up to and including that position. We need to prevent leftward
+
+information flow in the decoder to preserve the auto-regressive property. We implement this
+
+inside of scaled dot-product attention by masking out (setting to infinity) all values in the input
+
+of the softmax which correspond to illegal connections. See Figure 2.
+Positional Encodings
+Key Innovations
+● Self-Attention Mechanism
+   ● Dynamically weighs relationships between all words in a sequence, capturing long-range
+     dependencies regardless of distance (e.g., linking pronouns to their referents).
+   ● Computed as Scaled Dot-Product Attention:
+
+
+
+
+   where Q (Query), K (Key), and V (Value) are learned matrices.
+● Multi-Head Attention
+   ● Parallel attention "heads" learn diverse contextual relationships, improving model
+     expressiveness.
+● Positional Encoding
+   ● Injects positional information into input embeddings (via sine/cosine functions) since
+     Transformers lack innate sequence awareness.
+Core Components
+● Layer Normalization and Residual Connections: Stabilize training in deep
+ networks.
+
+● Feed-Forward Networks: Applied per position for non-linear feature
+ transformation.
+
+● Masking: Prevents the decoder from "peeking" at future tokens during
+ autoregressive generation.
+Advantages Over RNNs/CNNs
+● Long-range dependency modeling (no vanishing gradients).
+● Superior computational efficiency (parallelizable).
+● Scalability: Foundation for models like GPT (decoder-only), BERT
+ (encoder-only), and multimodal systems (e.g., Vision Transformers).
+Dataset used in Project 3
+● THUCNews is a Chinese news text classification dataset developed by Tsinghua
+ University's NLP Lab (THUNLP). It contains approximately 740,000 news articles from
+ Sina News, categorized into 10 classes (e.g., sports, finance, technology). Widely used
+ as a benchmark for Chinese NLP tasks, it provides balanced, high-quality labeled data
+ for training and evaluating text classification models (e.g., BERT, CNN). Its
+ standardized structure makes it a popular choice for both research and practical
+ applications.
+
+● The task in this project is to classify sentences of news in Chinese into 10 categories
+ namely 财经, 房产, 股票, 教育, 科技, 社会, 时政, 体育, 游戏, and 娱乐. Each of the
+ categories is represented by an integer from 0 to 9 in the given order.
+Training Task
+● The transformer model will be trained, evaluated, and tested on a truncated
+ version of the THUCNews dataset with 50000 sentences of news and their
+ categories, where 90% are in the training set and 5% are in the evaluation set
+ (also known as the validation or development set) and test set respectively. To
+ ensure the validity of evaluation and test results, these three sets should not
+ have any shared content.
+Training Task
+● To run the transformer model, simply run the run.py file in the directory. The program
+ will automatically train the model for 6 epochs and evaluate its performance (loss and
+ accuracy) on the evaluation set at the end of each epoch. The evaluation can provide a
+ reference for when to terminate training. After the training terminates, the model will run
+ on the test set for a final evaluation. There are also some classification cases at the
+ end of the program to provide an intuitive perception of the model's performance. You
+ should include a screenshot of the whole running outputs and the model's loss and total
+ accuracy on the test set in your report.
+Evaluation
+● The model evaluation criteria for this project are the classification accuracy and
+ confusion matrix of various types of data on the test set.
+What you need to do?
+● Using various fine-tuning techniques to improve the accuracy of your model
+
+● Method
+    ● Data Preprocessing(Required)
+            ● Ta s k A : u s e o r i g i n a l d a t a w i t h o u t p r e p r o c e s s i n g , d o t r a i n i n g a n d t e s t i n g g e t a c c u r a c y.
+            ● Ta s k B : d o t e x t p r e p r o c e s s i n g ( r e m o v e p u c t u a t i o n e t c . ) , t h e n d o t h e t r a i n i n g a n d t e s t i n g .
+            ● Compare the test accuracy in task a and task b.
+            ● output taskA.misclassified(all sentences that been misclassfied)
+            ● output taskB.misclassified
+            ● finding 3 sentences in taskA.misclassified but not in taskB.misclassifieied, Expalin why?
+            ● finding 3 sentences in taskB.misclassified but not in taskA.misclassifieied, Expalin why?
+
+    ● Architecture Adjustments(Optional)
+    ● For example:
+            ● Classifier Head: Replace the default head with a Dropout + Linear layer for 10-class output.
+            ● Pooling: Use [CLS] token output or mean/max pooling of token embeddings.
+    ● ( O p t i o n a l ) Tr a i n i n g S t r a t e g i e s ( f o r e x a m p l e ) : l i n e a r d e c a y w i t h w a r m u p , E a r l y S t o p p i n g
+    ● ( O p t i o n a l ) A d v a n c e d Tr i c k s ( f o r e x a m p l e ) : L a y e r - w i s e L R D e c a y, F o c a l L o s s , D a t a A u g m e n t a t i o n
+    In the task details, we suggested students could do the final additional /optional tasks:
+
+
+
+
+One student did the following additional tasks
+

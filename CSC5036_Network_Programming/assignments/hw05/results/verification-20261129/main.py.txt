@@ -1,0 +1,12 @@
+add(10, 5) = 15
+greet('World') = Hello, World!
+is_positive(-2.5) = False
+echo(...) = This is a test string.
+no_return() = None
+Expected error: Function not found
+Expected error: Execution error: invalid arguments or execution failed
+
+--- Complex Types ---
+sum_array([1, 2, 3, 4, 5, -1]) = 14
+process_person({'name': 'Alice', 'age': 30, 'is_student': False}) = Processed person: Alice, age 30, is not a student.
+get_greetings(['Bob', 'Charlie']) = ['Hello, Bob!', 'Hello, Charlie!']

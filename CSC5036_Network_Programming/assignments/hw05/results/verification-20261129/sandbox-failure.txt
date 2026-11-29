@@ -1,0 +1,1 @@
+First run of run.py in workspace sandbox failed before testing: socket() failed: Operation not permitted. Server exited. Retried same command with approved local socket escalation.

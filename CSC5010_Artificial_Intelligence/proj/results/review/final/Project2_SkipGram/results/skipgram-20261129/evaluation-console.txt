@@ -1,0 +1,22 @@
+{
+  "model": "skipgram",
+  "vector_sha256": "2c6176c739a56a76749be2abcb9abcc2703b24ec5b89e0ecde2181b398f5df42",
+  "dimension": 64,
+  "vocabulary": 31081,
+  "selection_seed": 42,
+  "student_id_supplied": false,
+  "knn_evaluated": 49,
+  "knn_oov": [
+    "realm"
+  ],
+  "selected_queries": [
+    "take",
+    "concerned",
+    "reliable",
+    "man"
+  ],
+  "knn_grand_mean": 0.5044717071007709,
+  "source_sha256": "67627e83b1085d4d75e7e88a67a1af54a7dd290b259f8c15db6e03cd2b06100f"
+}
+SimLex: 680 rho 0.10658921492632728 OOV 319
+Analogy: 8591 correct 51 accuracy 0.005936445116982889 OOV 10953

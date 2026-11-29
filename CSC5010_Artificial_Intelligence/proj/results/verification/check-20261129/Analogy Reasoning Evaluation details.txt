@@ -1,0 +1,22 @@
+                               Analogy Reasoning Evaluation details
+
+
+
+
+Vec(king) – vec(queen) = vec(man)-vec(woman)            Vec(walking) – vec(walked) = vec(man)-vec(woman)
+
+
+
+
+          Vec(china) – vec(beijing) = vec(russia)-vec(moscow) [Note: this relation is usually not exact]
+
+          In analogy reasoning evaluation, we first compute the prediction vector:
+                vec_pred = vec(china) – vec(beijing) + vec(moscow)
+          Then in the list of words, we search the word-embedding-vectors to find the closest word.
+          If the searched word is “russia”, the analogy for these words grouping is correct. Otherwise, it’s false..
+
+          We suggest to plot the two embedding vectors, vec_pred, vec(russia) in a figure,:
+              x-axis = dimension (total 64 or 128 dimensions), y-axis=value of each a vector in this dimension
+          It's better to use --- lines to connect all values in one vector, thus you have two lines, representing
+          two vectors.
+

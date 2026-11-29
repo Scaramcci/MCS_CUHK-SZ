@@ -1,0 +1,22 @@
+{
+  "model": "cbow",
+  "vector_sha256": "a0ce51795c5b456cc1ee3e97a5c9b69ada6ec5b4d6c5cd4cd08a013c11b9ea7a",
+  "dimension": 64,
+  "vocabulary": 31081,
+  "selection_seed": 42,
+  "student_id_supplied": false,
+  "knn_evaluated": 49,
+  "knn_oov": [
+    "realm"
+  ],
+  "selected_queries": [
+    "take",
+    "concerned",
+    "reliable",
+    "man"
+  ],
+  "knn_grand_mean": 0.4925447343563547,
+  "source_sha256": "67627e83b1085d4d75e7e88a67a1af54a7dd290b259f8c15db6e03cd2b06100f"
+}
+SimLex: 680 rho 0.09340699724719898 OOV 319
+Analogy: 8591 correct 42 accuracy 0.0048888371551623795 OOV 10953

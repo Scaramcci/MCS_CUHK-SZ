@@ -1,0 +1,2 @@
+PASS wrappers, 1 MB echo, UTF-8, invalid requests, fragmented frames, EOF recovery
+PASS malformed-response ProtocolError and closed-peer ConnectionError

@@ -1,0 +1,2 @@
+Function already registered: echo
+PASS registry boundaries, JSON ownership 2000 calls, partial I/O 1 MiB, EOF, failed send (ASan/UBSan/LSan)

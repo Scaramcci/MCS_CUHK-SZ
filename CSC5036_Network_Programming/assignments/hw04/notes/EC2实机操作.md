@@ -1,3 +1,5 @@
+git
+
 # hw04 实机操作
 
 准备好课程 AWS Academy 账号、本机终端和与实例匹配的 SSH 私钥。作业一讲义第 9 页介绍课程 Lab 入口，第 20–26、31、39–40 页介绍密钥、实例公网地址和文件传输。本次实例配置、测试和提交格式以 [hw04 教师要求](../requirements/Assignment-4.md) 为准。截止时间为北京时间 2026-11-15 23:59。
@@ -8,14 +10,14 @@
 
 选课程允许的 Region。若有自己的旧实例，同时满足 t3.small、Ubuntu Server 24.04 LTS、64-bit x86 (AMD64)，可选中它并执行 **Instance state → Start instance**。否则点 **Launch instances**，按下表创建一台。
 
-| 设置 | 选择 |
-| --- | --- |
-| Name | hw04-chord |
-| AMI | Ubuntu Server 24.04 LTS，64-bit (x86) |
-| Instance type / Number of instances | t3.small / 1 |
-| Key pair | 选当前 Region 中与本机 .pem 匹配的密钥对；若重新创建，下载 .pem 并保存在本机 |
-| Network settings | 本机直连 SSH 用可分配公网 IPv4 的子网，启用公网 IPv4，入站允许 SSH / TCP 22，来源 My IP |
-| Storage | 保留该 AMI 默认根卷大小 |
+| 设置                                | 选择                                                                                    |
+| ----------------------------------- | --------------------------------------------------------------------------------------- |
+| Name                                | hw04-chord                                                                              |
+| AMI                                 | Ubuntu Server 24.04 LTS，64-bit (x86)                                                   |
+| Instance type / Number of instances | t3.small / 1                                                                            |
+| Key pair                            | 选当前 Region 中与本机 .pem 匹配的密钥对；若重新创建，下载 .pem 并保存在本机            |
+| Network settings                    | 本机直连 SSH 用可分配公网 IPv4 的子网，启用公网 IPv4，入站允许 SSH / TCP 22，来源 My IP |
+| Storage                             | 保留该 AMI 默认根卷大小                                                                 |
 
 若课程 Lab 无法选择 t3.small，请联系助教。等实例显示 **Running**，状态检查通过，点开实例，复制本次的 **Public IPv4 address**。即使复用旧实例，也用控制台当前显示的地址。5001、5002、5003、5004 和 5010 由同一实例内部的节点使用，安全组只需配置 SSH。
 
@@ -69,11 +71,11 @@ echo "$RUN"
 再看两处实际数据。节点 30 加入后，SHA-1 哈希模 32 落在 24–30 的键应由节点 1 迁到 30，其他键留在原属节点，每键只出现一次。节点 15 停止后，最后一组 finger table 按第 1 至第 5 项应如下。基础功能与故障恢复加分项分别检查。
 
 | 节点 | 故障恢复后的五个 finger ID |
-| --- | --- |
-| 1 | 8, 8, 8, 23, 23 |
-| 8 | 23, 23, 23, 23, 30 |
-| 23 | 30, 30, 30, 1, 8 |
-| 30 | 1, 1, 8, 8, 23 |
+| ---- | -------------------------- |
+| 1    | 8, 8, 8, 23, 23            |
+| 8    | 23, 23, 23, 23, 30         |
+| 23   | 30, 30, 30, 1, 8           |
+| 30   | 1, 1, 8, 8, 23             |
 
 在 SSH 窗口输入 `exit` 回到刚才的本机终端。将下面 REMOTE_RUN 改成上一步显示的实际路径。
 

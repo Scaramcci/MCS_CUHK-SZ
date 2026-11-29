@@ -1,0 +1,50 @@
+{
+  "task": "A",
+  "seed": 42,
+  "epochs": 6,
+  "batch_size": 128,
+  "learning_rate": 0.0005,
+  "dim": 300,
+  "heads": 5,
+  "layers": 2,
+  "ffn": 1024,
+  "dropout": 0.5,
+  "max_length": 32,
+  "vocab_size": 4205,
+  "splits": {
+    "test": {
+      "original": 2500,
+      "retained": 2500,
+      "sha256": "6f66015ca2a88b89928fd6e7de5a679cd38749d470363c1e54b4b376a06a8161"
+    },
+    "dev": {
+      "original": 2500,
+      "retained": 2499,
+      "sha256": "8314df49a6eea874e85897262157c3b2b4a4629fdc1c79b14d76f99d564909ed"
+    },
+    "train": {
+      "original": 45000,
+      "retained": 44873,
+      "sha256": "fafe928b2dc0a62bfcc64fcd32ae5ec1f2fb042f744629c8ed038c5bd9f71fd7"
+    }
+  },
+  "python": "3.10.21 (main, Aug 27 2026, 14:42:07) [GCC 14.3.0]",
+  "torch": "2.14.1+cu130",
+  "device": "cuda",
+  "hardware": "NVIDIA GeForce RTX 4090 Laptop GPU",
+  "started": 1795933967.2257721,
+  "command": [
+    "CSC5010_Artificial_Intelligence/proj/src/run_transformer.py",
+    "--task",
+    "A",
+    "--run-id",
+    "transformer-A-20261129"
+  ],
+  "source_sha256": {
+    "run_transformer.py": "48bc8a58425a715f0958864f669bea20cfe13e3a71deec018d61a226b52dde7b",
+    "teacher_transformer.py": "2ae127f16c417b25a89a3b6541af98e0e65a3b9ff7331b2e55b7f513ea131fa1"
+  },
+  "status": "completed",
+  "exit_code": 0,
+  "finished": 1795933992.815074
+}

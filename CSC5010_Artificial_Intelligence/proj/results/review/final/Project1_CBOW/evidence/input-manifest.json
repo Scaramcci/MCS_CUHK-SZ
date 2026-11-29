@@ -1,0 +1,78 @@
+{
+  "data/nltk/corpora/reuters.zip": {
+    "bytes": 6378691,
+    "sha256": "9a59a43823f02a6e2777075c989a3dc454e4b6f68e0332ee3c0e8264075b62f5"
+  },
+  "data/nltk/tokenizers/punkt_tab.zip": {
+    "bytes": 4319076,
+    "sha256": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106"
+  },
+  "data/THUCNews/data/train.txt": {
+    "bytes": 2532066,
+    "sha256": "fafe928b2dc0a62bfcc64fcd32ae5ec1f2fb042f744629c8ed038c5bd9f71fd7"
+  },
+  "data/THUCNews/data/class.txt": {
+    "bytes": 69,
+    "sha256": "740ee23a944ec3af9122aa332514e6277e1302007f9c716e531471391ff7af89"
+  },
+  "data/THUCNews/data/dev.txt": {
+    "bytes": 139557,
+    "sha256": "8314df49a6eea874e85897262157c3b2b4a4629fdc1c79b14d76f99d564909ed"
+  },
+  "data/THUCNews/data/test.txt": {
+    "bytes": 144249,
+    "sha256": "6f66015ca2a88b89928fd6e7de5a679cd38749d470363c1e54b4b376a06a8161"
+  },
+  "data/originals/Project1or2/simlex-999.txt": {
+    "bytes": 18024,
+    "sha256": "405394ffb7d25f6d0e3c041f87c9f27d29dc6b047506769953e85c4523b11685"
+  },
+  "data/originals/Project1or2/Read Me.txt": {
+    "bytes": 3522,
+    "sha256": "b1153c288b4a5bb3f09fa093068e6844b71ca1f6ff15567d78d8113521791266"
+  },
+  "data/originals/Project1or2/analogical reasoning task.txt": {
+    "bytes": 623511,
+    "sha256": "c5512ba1808d1dfe2b73f49276fe57a5b87482c6b617407a531912fec63194c1"
+  },
+  "data/huggingface/hub/models--prajjwal1--bert-mini/snapshots/a673a9d68ec94aa4429ab26e79f756e60b1cdd88/model.safetensors": {
+    "bytes": 45084768,
+    "sha256": "d07ef6c8ddf291b1f1444fe62e18b856a320d4f699876363b840713cb488438f"
+  },
+  "data/huggingface/hub/models--prajjwal1--bert-mini/snapshots/5e123abc2480f0c4b4cac186d3b3f09299c258fc/config.json": {
+    "bytes": 286,
+    "sha256": "d32ac9faf7e47097bea0395fd2e0cc8afc9ce038ad7fa41bdffa37386972b524"
+  },
+  "data/huggingface/hub/models--prajjwal1--bert-mini/snapshots/5e123abc2480f0c4b4cac186d3b3f09299c258fc/pytorch_model.bin": {
+    "bytes": 45106985,
+    "sha256": "f7902e759e678cf77852a40a710e79bb83acb475c44c177773246d610818a5db"
+  },
+  "data/huggingface/hub/models--google-bert--bert-base-uncased/snapshots/86b5e0934494bd15c9632b12f734a8a67f723594/tokenizer_config.json": {
+    "bytes": 48,
+    "sha256": "a025160ef0431f1a392f6f050c1310f4c5d9fb6f275932dbccba73c4d214bf10"
+  },
+  "data/huggingface/hub/models--google-bert--bert-base-uncased/snapshots/86b5e0934494bd15c9632b12f734a8a67f723594/config.json": {
+    "bytes": 570,
+    "sha256": "7160e1553ad2ca51d8c1cb066be533db31826e12d173824c1bb0cb1a4f187d20"
+  },
+  "data/huggingface/hub/models--google-bert--bert-base-uncased/snapshots/86b5e0934494bd15c9632b12f734a8a67f723594/vocab.txt": {
+    "bytes": 231508,
+    "sha256": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3"
+  },
+  "data/huggingface/hub/models--google-bert--bert-base-uncased/snapshots/86b5e0934494bd15c9632b12f734a8a67f723594/tokenizer.json": {
+    "bytes": 466062,
+    "sha256": "ce64fce797c24f68df90b40a3f74f579b336a493db14bd583fd520ea0d8c9a98"
+  },
+  "data/huggingface/hub/datasets--nyu-mll--glue/snapshots/bcdcba79d07bc864c1c254ccfcedcce55bcc9a8c/README.md": {
+    "bytes": 35296,
+    "sha256": "073f689c80fc6b3366d583eb570a05be2140b01ff2fdd706c416e14d0d2d5d5a"
+  },
+  "data/nltk/tokenizers/punkt/english.pickle": {
+    "bytes": 433305,
+    "sha256": "dda37972ae88998a6fd3e3ec002697a6bd362b32d050fda7d7ca5276873092aa"
+  },
+  "data/nltk/tokenizers/punkt/PY3/english.pickle": {
+    "bytes": 406697,
+    "sha256": "5cad3758596392364e3be9803dbd7ebeda384b68937b488a01365f5551bb942c"
+  }
+}

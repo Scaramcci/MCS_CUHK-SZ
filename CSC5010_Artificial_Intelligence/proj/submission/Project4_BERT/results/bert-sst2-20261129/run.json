@@ -1,0 +1,42 @@
+{
+  "task": "sst2",
+  "seed": 42,
+  "epochs": 2,
+  "batch_size": 32,
+  "learning_rate": 3e-05,
+  "max_length": 64,
+  "warmup_ratio": 0.1,
+  "python": "3.10.21 (main, Aug 27 2026, 14:42:07) [GCC 14.3.0]",
+  "torch": "2.14.1+cu130",
+  "transformers": "4.57.3",
+  "datasets": "4.4.1",
+  "device": "NVIDIA GeForce RTX 4090 Laptop GPU",
+  "command": [
+    "CSC5010_Artificial_Intelligence/proj/src/run_bert.py",
+    "sst2",
+    "--run-id",
+    "bert-sst2-20261129"
+  ],
+  "started": 1795934179.4378178,
+  "source_sha256": "abf10a50500ffecdb8811ee358877412fa0a79523752e6fc2c2ce6e726fd1ccb",
+  "model": "prajjwal1/bert-mini",
+  "dataset": "nyu-mll/glue",
+  "model_revision": "5e123abc2480f0c4b4cac186d3b3f09299c258fc",
+  "label_names": [
+    "negative",
+    "positive"
+  ],
+  "dataset_fingerprints": {
+    "train": "e0f6962d602757cb",
+    "validation": "0e2b00033b48693f",
+    "test": "7b9bed4ec843b4a3"
+  },
+  "counts": {
+    "train": 67349,
+    "validation": 872,
+    "test": 1821
+  },
+  "status": "completed",
+  "exit_code": 0,
+  "finished": 1795934324.3550653
+}

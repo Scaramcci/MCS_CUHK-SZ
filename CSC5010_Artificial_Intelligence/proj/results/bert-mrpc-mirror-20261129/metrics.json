@@ -1,0 +1,132 @@
+{
+  "final_validation": {
+    "eval_loss": 0.5812204480171204,
+    "eval_accuracy": 0.7034313725490197,
+    "eval_f1": 0.8180451127819549,
+    "eval_runtime": 0.1026,
+    "eval_samples_per_second": 3978.444,
+    "eval_steps_per_second": 126.764,
+    "epoch": 2.0
+  },
+  "history": [
+    {
+      "loss": 0.6158,
+      "grad_norm": 1.3141546249389648,
+      "learning_rate": 1.5130434782608695e-05,
+      "epoch": 1.0,
+      "step": 115
+    },
+    {
+      "eval_loss": 0.5933137536048889,
+      "eval_accuracy": 0.6936274509803921,
+      "eval_f1": 0.8153618906942393,
+      "eval_runtime": 0.0723,
+      "eval_samples_per_second": 5644.181,
+      "eval_steps_per_second": 179.839,
+      "epoch": 1.0,
+      "step": 115
+    },
+    {
+      "loss": 0.5882,
+      "grad_norm": 1.368706464767456,
+      "learning_rate": 1.3043478260869566e-07,
+      "epoch": 2.0,
+      "step": 230
+    },
+    {
+      "eval_loss": 0.5812204480171204,
+      "eval_accuracy": 0.7034313725490197,
+      "eval_f1": 0.8180451127819549,
+      "eval_runtime": 0.1058,
+      "eval_samples_per_second": 3855.649,
+      "eval_steps_per_second": 122.852,
+      "epoch": 2.0,
+      "step": 230
+    },
+    {
+      "train_runtime": 3.7547,
+      "train_samples_per_second": 1953.81,
+      "train_steps_per_second": 61.256,
+      "total_flos": 14198936572800.0,
+      "train_loss": 0.6020143591839334,
+      "epoch": 2.0,
+      "step": 230
+    },
+    {
+      "eval_loss": 0.5812204480171204,
+      "eval_accuracy": 0.7034313725490197,
+      "eval_f1": 0.8180451127819549,
+      "eval_runtime": 0.1026,
+      "eval_samples_per_second": 3978.444,
+      "eval_steps_per_second": 126.764,
+      "epoch": 2.0,
+      "step": 230
+    }
+  ],
+  "confusion_matrix": [
+    [
+      15,
+      114
+    ],
+    [
+      7,
+      272
+    ]
+  ],
+  "examples": [
+    {
+      "train_index": 25,
+      "texts": [
+        "I wanted to bring the most beautiful people into the most beautiful building , he said Sunday inside the Grand Central concourse .",
+        "\" I wanted to bring the most beautiful people into the most beautiful building , \" Tunick said Sunday ."
+      ],
+      "label": 1,
+      "prediction": 1,
+      "correct": true
+    },
+    {
+      "train_index": 26,
+      "texts": [
+        "The broad Standard & Poor 's 500 < .SPX > fell 10.75 points , or 1.02 percent , to 1,039.32 .",
+        "The S & P 500 index was up 1.26 , or 0.1 percent , to 1,039.32 after sinking 10.75 yesterday ."
+      ],
+      "label": 0,
+      "prediction": 0,
+      "correct": true
+    },
+    {
+      "train_index": 27,
+      "texts": [
+        "Duque will return to Earth Oct. 27 with the station 's current crew , U.S. astronaut Ed Lu and Russian cosmonaut Yuri Malenchenko .",
+        "Currently living onboard the space station are American astronaut Ed Lu and Russian cosmonaut Yuri Malenchenko ."
+      ],
+      "label": 0,
+      "prediction": 1,
+      "correct": false
+    },
+    {
+      "train_index": 28,
+      "texts": [
+        "Singapore is already the United States ' 12th-largest trading partner , with two-way trade totaling more than $ 34 billion .",
+        "Although a small city-state , Singapore is the 12th-largest trading partner of the United States , with trade volume of $ 33.4 billion last year ."
+      ],
+      "label": 1,
+      "prediction": 1,
+      "correct": true
+    },
+    {
+      "train_index": 29,
+      "texts": [
+        "The largest gains were seen in prices , new orders , inventories and exports .",
+        "Sub-indexes measuring prices , new orders , inventories and exports increased ."
+      ],
+      "label": 1,
+      "prediction": 1,
+      "correct": true
+    }
+  ],
+  "label_names": [
+    "not_equivalent",
+    "equivalent"
+  ]
+}

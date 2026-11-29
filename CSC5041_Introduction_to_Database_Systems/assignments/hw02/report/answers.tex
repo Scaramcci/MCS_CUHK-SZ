@@ -1,0 +1,229 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=18mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,array,tikz,enumitem}
+\usetikzlibrary{arrows.meta,positioning}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlist[itemize]{leftmargin=*,itemsep=2pt,topsep=2pt}
+\newcommand{\cl}[1]{\{#1\}^{+}}
+\begin{document}
+\begin{center}
+{\Large\bfseries CSC5041 Assignment 2}
+\end{center}
+\section*{Question 1: Functional dependencies}
+\subsection*{(1) Closure and candidate keys}
+Starting with $\{P,Q\}$, no left-hand side in $F$ is contained in the current
+set. Thus $\cl{P,Q}=\{P,Q\}$, so $F\not\models PQ\to U$.
+
+The attributes $P,V,X$ never occur on a right-hand side, so every key contains
+all three. Adding $T$ gives
+\[
+\{P,T,V,X\}\xrightarrow{PT\to SW}\{P,T,V,X,S,W\}
+\xrightarrow{PS\to Q,\ QS\to U,\ PTW\to O}R.
+\]
+Adding $W$ instead yields $T$ by $PW\to T$ and then all remaining attributes.
+Consequently, the candidate keys are
+\[
+\boxed{\{P,T,V,X\},\qquad\{P,W,V,X\}.}
+\]
+Both are minimal: $P,V,X$ cannot be removed, and $\cl{P,V,X}=\{P,V,X\}$.
+For completeness, a set containing neither $T$ nor $W$ cannot derive either:
+the only rule producing $T$ requires $W$, and every rule producing $W$
+requires $T$. Every key therefore contains $T$ or $W$, and any additional
+attributes would make it a nonminimal superkey.
+
+\subsection*{(2) Highest normal form}
+The prime attributes are $P,T,V,W,X$; the nonprime attributes are $Q,O,S,U$.
+The dependency $PT\to S$ makes the nonprime attribute $S$ depend on the
+proper subset $\{P,T\}$ of the candidate key $\{P,T,V,X\}$.
+Hence $R$ violates 2NF. Since atomic values are given, its highest normal form
+is \boxed{\text{1NF}}.
+
+\subsection*{(3) Minimal cover and 3NF decomposition}
+One minimal cover is
+\[
+\boxed{F_m=\{PS\to Q,\ QS\to U,\ QT\to W,\ PT\to S,\ PW\to T,\ PT\to O\}.}
+\]
+To obtain it, split $PT\to SW$. The attribute $W$ in $PTW\to O$ is
+extraneous because $PT$ already determines $W$, giving $PT\to O$.
+Then remove $PT\to W$: it follows from $PT\to S$, $PS\to Q$, and $QT\to W$.
+Conversely, $F_m$ derives both original rules $PT\to SW$ and $PTW\to O$;
+the other original dependencies are retained. Thus the covers are equivalent.
+
+No singleton on the left of any rule can derive its right-hand side, so no
+left-hand attribute is extraneous. Removing each rule individually from $F_m$ gives the following closure of its
+left-hand side under the remaining rules (columns follow the displayed order):
+\[
+\begin{array}{c|cccccc}
+\text{Removed RHS}&Q&U&W&S&T&O\\ \hline
+\text{Closure}&PS&QS&QT&PTO&PW&PQSTUW
+\end{array}
+\]
+In each case the removed right-hand attribute is absent, proving irredundancy.
+
+3NF synthesis, grouping the two rules with determinant $PT$, gives
+\[
+\boxed{(P,S,Q),\ (Q,S,U),\ (Q,T,W),\ (P,T,S,O),\ (P,W,T),\ (P,T,V,X).}
+\]
+Each dependency of $F_m$ can be enforced within one of these relations,
+so the decomposition preserves $F$. The first five relations are the
+synthesis relations, and the last contains a candidate key of $R$;
+the 3NF synthesis theorem therefore gives a lossless decomposition.
+All attributes are covered. The six relations are in fact individually in BCNF:
+their determinants are keys (in $PWT$, both $PW$ and $PT$ are keys);
+$PTVX$ has no nontrivial projected dependency.
+
+\newpage
+\section*{Question 1 (continued)}
+\subsection*{(4) The given decomposition}
+Let $R_1=PQSXO$, $R_2=QSUW$, and $R_3=QTOV$.
+A basis for each projected dependency set is
+\[
+\pi_{R_1}(F):\ PS\to Q,\qquad
+\pi_{R_2}(F):\ QS\to U,\qquad
+\pi_{R_3}(F):\ \varnothing
+\]
+where trivial dependencies are omitted. To see completeness, within $R_1$
+neither $T$ nor $W$ can be generated, so the only new local attribute obtainable
+is $Q$ from $PS$. Within $R_2$ there is no $P$ or $T$, leaving only $QS\to U$;
+within $R_3$, $QT$ can generate $W$, but this produces no new attribute of $R_3$.
+
+\textbf{Dependency preservation: no.} For the union
+$G=\{PS\to Q,QS\to U\}$, the closure of $PT$ is just $PT$.
+Thus $PT\to S$, which is implied by $F$, cannot be enforced by $G$.
+
+\textbf{Lossless join: no.} Use a chase tableau. Write $a_A$ for the
+distinguished symbol in column $A$, and let every $b_{iA}$ be a different symbol.
+The initial tableau is
+\begin{center}\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{c|ccccccccc}
+ &P&Q&O&S&T&U&V&W&X\\\hline
+$R_1$&$a_P$&$a_Q$&$a_O$&$a_S$&$b_{1T}$&$b_{1U}$&$b_{1V}$&$b_{1W}$&$a_X$\\
+$R_2$&$b_{2P}$&$a_Q$&$b_{2O}$&$a_S$&$b_{2T}$&$a_U$&$b_{2V}$&$a_W$&$b_{2X}$\\
+$R_3$&$b_{3P}$&$a_Q$&$a_O$&$b_{3S}$&$a_T$&$b_{3U}$&$a_V$&$b_{3W}$&$b_{3X}$
+\end{tabular}
+\end{center}
+Rows 1 and 2 agree on $QS$, so $QS\to U$ replaces $b_{1U}$ by $a_U$.
+No further change is possible: all $P$ entries are distinct, all $T$ entries
+are distinct, and row 3 does not agree with the other rows on $QS$.
+The chase terminates without a row consisting entirely of distinguished symbols.
+Therefore the decomposition is lossy.
+
+\subsection*{(5) A BCNF decomposition}
+Use the following successive binary decompositions:
+\[
+\begin{aligned}
+R&\longrightarrow QSU,\ PQOSTVWX &&(QS\to U),\\
+PQOSTVWX&\longrightarrow PSQ,\ POSTVWX &&(PS\to Q),\\
+POSTVWX&\longrightarrow PTSO,\ PTVWX &&(PT\to SO),\\
+PTVWX&\longrightarrow PTW,\ PTVX &&(PT\to W).
+\end{aligned}
+\]
+The intersections are, respectively, $QS$, $PS$, $PT$, and $PT$; each
+determines the first child. Every split is therefore lossless, and so is
+\[
+\boxed{(Q,S,U),\ (P,S,Q),\ (P,T,S,O),\ (P,T,W),\ (P,T,V,X).}
+\]
+The projected dependency bases are $QS\to U$, $PS\to Q$, $PT\to SO$,
+$\{PT\to W,PW\to T\}$, and the empty set, respectively.
+All their nontrivial determinants are superkeys of their own relations,
+so every relation is in BCNF.
+
+This decomposition \textbf{does not preserve all dependencies}.
+Let $H$ be the union of those projected bases. Then
+$\cl{Q,T}_H=\{Q,T\}$, so $QT\to W$ is not preserved. The other original
+dependencies follow from $H$.
+
+This does not assert that every BCNF decomposition loses a dependency:
+the decomposition in part (3), which includes an additional $QTW$ relation,
+is both BCNF and dependency-preserving.
+
+\newpage
+\section*{Question 2: Transactions and locking}
+\subsection*{(1) Conflict serializability}
+The precedence graph has an edge in both directions between each pair:
+\begin{center}
+\begin{tikzpicture}[>=Stealth, every node/.style={circle,draw,minimum size=8mm}]
+\node (a) at (0,0) {$T_1$};\node (b) at (3,0) {$T_2$};\node (c) at (1.5,1.2) {$T_3$};
+\draw[<->] (a)--(b);\draw[<->] (a)--(c);\draw[<->] (b)--(c);
+\end{tikzpicture}
+\end{center}
+For $x$, $R_1(x)$ at $t_1$ precedes $W_3(x)$ at $t_{10}$, giving $T_1\to T_3$;
+$R_3(x)$ at $t_6$ precedes $W_1(x)$ at $t_8$, giving $T_3\to T_1$.
+For $y$, $R_1(y)$ at $t_4$ precedes $W_2(y)$ at $t_9$, while $R_2(y)$ at $t_3$
+precedes $W_1(y)$ at $t_{11}$, giving both $T_1\leftrightarrow T_2$.
+For $z$, $R_2(z)$ at $t_5$ precedes $W_3(z)$ at $t_7$, while $R_3(z)$ at $t_2$
+precedes $W_2(z)$ at $t_{12}$, giving both $T_2\leftrightarrow T_3$.
+Thus the graph contains, for example, $T_1\to T_3\to T_1$;
+the schedule is \textbf{not conflict-serializable}.
+
+\subsection*{(2) Rigorous 2PL sequences}
+Here each $X$ is an upgrade from the shared lock already held on that item;
+$C_i$ denotes commit and $U_i$ releases all locks of $T_i$.
+\[
+\begin{aligned}
+T_1:\ &S_1(x);R_1(x);S_1(y);R_1(y);X_1(x);W_1(x);X_1(y);W_1(y);C_1;U_1.\\
+T_2:\ &S_2(y);R_2(y);S_2(z);R_2(z);X_2(y);W_2(y);X_2(z);W_2(z);C_2;U_2.\\
+T_3:\ &S_3(z);R_3(z);S_3(x);R_3(x);X_3(z);W_3(z);X_3(x);W_3(x);C_3;U_3.
+\end{aligned}
+\]
+These are the intended per-transaction sequences; a request must be granted
+before its following operation executes. In a completing execution, the
+lock-acquisition (growing) stage ends at the lock point: the successful final
+upgrades $X_1(y)$, $X_2(z)$, and $X_3(x)$, respectively.
+All locks remain held until commit; the shrinking stage starts with $U_i$.
+Under the actual interleaving below, no transaction reaches its lock point or commit.
+
+\subsection*{(3) Lock waits and deadlock}
+The six reads complete with compatible shared locks:
+$T_1$ holds $S(x),S(y)$; $T_2$ holds $S(y),S(z)$;
+$T_3$ holds $S(z),S(x)$.
+\begin{center}\small
+\begin{tabular}{ccll}
+\toprule
+Slot & Upgrade requested & Blocking lock & Wait-for edge\\\midrule
+$t_7$ & $X_3(z)$ & $S_2(z)$ & $T_3\to T_2$\\
+$t_8$ & $X_1(x)$ & $S_3(x)$ & $T_1\to T_3$\\
+$t_9$ & $X_2(y)$ & $S_1(y)$ & $T_2\to T_1$\\\bottomrule
+\end{tabular}
+\end{center}
+\begin{center}
+\begin{tikzpicture}[>=Stealth,every node/.style={circle,draw,minimum size=8mm}]
+\node(a)at(0,0){$T_1$};\node(c)at(2.8,0){$T_3$};\node(b)at(5.6,0){$T_2$};
+\draw[->](a)--(c);\draw[->](c)--(b);\draw[->](b)to[bend left=25](a);
+\end{tikzpicture}
+\end{center}
+At $t_9$ the cycle $T_1\to T_3\to T_2\to T_1$ creates a \textbf{deadlock}.
+None of the three writes requested at $t_7,t_8,t_9$ has executed.
+Each transaction retains its shared locks while waiting; its later operations
+and commit cannot execute at their nominal slots. Progress requires intervention,
+such as aborting a deadlock victim and releasing its locks.
+
+\newpage
+\section*{Question 3: Buffer replacement}
+The tables show fixed frame positions after each reference. A digit $i$ denotes
+$P_i$; ``--'' denotes an empty frame or no eviction. H = hit; M = miss.
+Each pool starts empty with three frames. Hits update recency for LRU and MRU,
+but do not change FIFO arrival order.
+\input{replacement-tables.tex}
+\subsection*{(4) Fault counts and LRU--FIFO comparison}
+\[
+\boxed{\text{LRU: }10\qquad\text{MRU: }10\qquad\text{FIFO: }10.}
+\]
+All three have six hits and ten misses, including the initial loads.
+LRU and FIFO therefore have equal total disk-read counts under the stated model,
+but their individual replacement decisions differ:
+\begin{itemize}
+\item At request 10 ($P_5$), LRU evicts $P_1$, whereas FIFO evicts $P_4$.
+The hit on $P_4$ at request 9 made it most recent for LRU, while FIFO still
+regards it as the oldest arrival (loaded at request 4).
+\item At request 12 ($P_1$), LRU misses and evicts $P_4$; FIFO hits.
+\item At request 13 ($P_3$), both miss: LRU evicts $P_5$ and FIFO evicts $P_1$.
+\item At request 15 ($P_1$), LRU hits; FIFO misses and evicts $P_2$.
+This offsets LRU's extra miss at request 12.
+\item At request 16 ($P_4$), both miss: LRU evicts $P_3$, FIFO evicts $P_5$.
+\end{itemize}
+Their hit/miss outcomes differ only at requests 12 and 15. Different victims
+at other steps do not necessarily imply different total fault counts.
+\end{document}

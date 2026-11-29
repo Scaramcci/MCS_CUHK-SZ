@@ -1,0 +1,26 @@
+{
+  "Project1_CBOW.zip": {
+    "sha256": "01f964131bf80b48b378728f558d8813920dcca371ecf6fbd66e96f2109aa1f4",
+    "bytes": 9710349,
+    "entries": 48,
+    "integrity": "passed"
+  },
+  "Project2_SkipGram.zip": {
+    "sha256": "cab97b0d905b2488fb3b34f72095d7ae760a0b7d08dffdcca4eee317e95c67a6",
+    "bytes": 19712689,
+    "entries": 78,
+    "integrity": "passed"
+  },
+  "Project3_Transformer.zip": {
+    "sha256": "9a1a2f42ca3d47c68a4ab35a9168bfbed865ae07b1e34837eb8470f547dfd012",
+    "bytes": 4899410,
+    "entries": 38,
+    "integrity": "passed"
+  },
+  "Project4_BERT.zip": {
+    "sha256": "ed08562ba1c3af5642b15056c12a2ba4c42181996c738c9fe46b7015837ecfe8",
+    "bytes": 1542631,
+    "entries": 21,
+    "integrity": "passed"
+  }
+}

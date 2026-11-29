@@ -1,0 +1,74 @@
+{
+  "executor": "/root/technical_verifier",
+  "started": 1795934422.8838959,
+  "python": "3.10.21 (main, Aug 27 2026, 14:42:07) [GCC 14.3.0]",
+  "executable": "/home/scarramcci/Project/MCS_CUHK-SZ/CSC5010_Artificial_Intelligence/proj/results/verification/check-20261129/venv/bin/python",
+  "venv_prefix": "/home/scarramcci/Project/MCS_CUHK-SZ/CSC5010_Artificial_Intelligence/proj/results/verification/check-20261129/venv",
+  "base_prefix": "/home/scarramcci/miniconda3/envs/NLP",
+  "isolation": "fresh venv with system-site-packages; reused installed torch and project dependency directory, not full dependency reinstall",
+  "checks": {
+    "mrpc": {
+      "validation_n": 408,
+      "metrics": {
+        "accuracy": 0.7034313725490197,
+        "f1": 0.8180451127819549,
+        "loss": 0.5812204036058164
+      },
+      "all_predictions_match": true,
+      "practical_examples_recomputed": 5,
+      "epochs_evaluated": [
+        1,
+        2
+      ],
+      "label_names": [
+        "not_equivalent",
+        "equivalent"
+      ],
+      "checkpoint_sha256": {
+        "model.safetensors": "e864810e96755267d3217135c011280911b5c15fd0d97bdbfaaff89ee0f6a224",
+        "special_tokens_map.json": "b6d346be366a7d1d48332dbc9fdf3bf8960b5d879522b7799ddba59e76237ee3",
+        "tokenizer_config.json": "1f92c93d2e31974acffab86d48e80a9357acb18c68346c5472ef1d12c72d5d77",
+        "training_args.bin": "0d350cfad72052f6803f6d0e345ed6343e5a53af74e4ac47f7c695cd53ddb9a9",
+        "config.json": "d767635391808972d04e0cf4aa950788e65a6242a84b037277d5b41cd7f3aff4",
+        "vocab.txt": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3",
+        "tokenizer.json": "e4ebd7610598db020d19646362da013e3f70968845cda6a0de8ba3bb4602369e"
+      },
+      "validation_arrow_sha256": "e9136b50592fd5b4fd9b072ce7fc5d8b8119868c6003f41cfba51ce3c41f518b",
+      "source_sha256": "abf10a50500ffecdb8811ee358877412fa0a79523752e6fc2c2ce6e726fd1ccb",
+      "training_source_matches": true
+    },
+    "sst2": {
+      "validation_n": 872,
+      "metrics": {
+        "accuracy": 0.841743119266055,
+        "f1": 0.847682119205298,
+        "loss": 0.38547113209689426
+      },
+      "all_predictions_match": true,
+      "practical_examples_recomputed": 5,
+      "epochs_evaluated": [
+        1,
+        2
+      ],
+      "label_names": [
+        "negative",
+        "positive"
+      ],
+      "checkpoint_sha256": {
+        "model.safetensors": "00e39f421cb5a7e2633416e83bfb852e42e935ee18f1fd109ab59d6d658dcfec",
+        "special_tokens_map.json": "b6d346be366a7d1d48332dbc9fdf3bf8960b5d879522b7799ddba59e76237ee3",
+        "tokenizer_config.json": "1f92c93d2e31974acffab86d48e80a9357acb18c68346c5472ef1d12c72d5d77",
+        "training_args.bin": "c8a4d76373197469fc4eb85adb45a6908ac632560e1ac4380347ed91d84513c9",
+        "config.json": "d767635391808972d04e0cf4aa950788e65a6242a84b037277d5b41cd7f3aff4",
+        "vocab.txt": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3",
+        "tokenizer.json": "41b9d12a4c559e4098f30173bc0f76d092c43d7b1f873e7027da45a256f30f87"
+      },
+      "validation_arrow_sha256": "77c5c84bd3d2df77c59baf475022480bed3ea8f56fa12c1eab69a63e5371384e",
+      "source_sha256": "abf10a50500ffecdb8811ee358877412fa0a79523752e6fc2c2ce6e726fd1ccb",
+      "training_source_matches": true
+    }
+  },
+  "finished": 1795934425.3309593,
+  "status": "passed",
+  "exit_code": 0
+}

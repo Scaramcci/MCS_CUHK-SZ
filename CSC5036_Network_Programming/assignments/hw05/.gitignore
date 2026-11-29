@@ -1,0 +1,8 @@
+# Compiled executables and objects remain local.
+*.o
+server
+harness
+# Isolated verification source copies are reproducible from the recorded hashes.
+/results/verification-*/Assignment-5/
+
+harness-all

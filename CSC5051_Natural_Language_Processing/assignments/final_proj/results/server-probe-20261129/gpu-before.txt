@@ -1,0 +1,2 @@
+name, memory.total [MiB], utilization.gpu [%], memory.used [MiB], driver_version
+NVIDIA RTX A6000, 49140 MiB, 0 %, 466 MiB, 570.124.06

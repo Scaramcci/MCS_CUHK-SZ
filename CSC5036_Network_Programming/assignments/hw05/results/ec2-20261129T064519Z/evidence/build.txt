@@ -1,0 +1,6 @@
+gcc -std=c17 -Wall -Wextra -I../rpc_lib/c/include -c functions.c -o functions.o
+gcc -std=c17 -Wall -Wextra -I../rpc_lib/c/include -c main.c -o main.o
+gcc -std=c17 -Wall -Wextra -I../rpc_lib/c/include -c ../rpc_lib/c/src/rpc_connection.c -o ../rpc_lib/c/src/rpc_connection.o
+gcc -std=c17 -Wall -Wextra -I../rpc_lib/c/include -c ../rpc_lib/c/src/rpc_server_stub.c -o ../rpc_lib/c/src/rpc_server_stub.o
+gcc -std=c17 -Wall -Wextra -I../rpc_lib/c/include -c ../rpc_lib/c/src/cJSON.c -o ../rpc_lib/c/src/cJSON.o
+gcc -std=c17 -Wall -Wextra -o server functions.o main.o ../rpc_lib/c/src/rpc_connection.o ../rpc_lib/c/src/rpc_server_stub.o ../rpc_lib/c/src/cJSON.o -lpthread

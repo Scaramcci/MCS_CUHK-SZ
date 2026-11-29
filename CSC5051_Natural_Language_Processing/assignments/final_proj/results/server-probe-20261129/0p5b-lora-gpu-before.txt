@@ -1,0 +1,2 @@
+utilization.gpu [%], memory.used [MiB]
+100 %, 30233 MiB

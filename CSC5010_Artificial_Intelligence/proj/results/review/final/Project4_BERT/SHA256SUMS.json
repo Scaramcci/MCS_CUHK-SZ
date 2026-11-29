@@ -1,0 +1,22 @@
+{
+  "README.md": "093eab34c4250ecd303499070d2d3153a65740632933442bc1f1565c861f2eb3",
+  "data/predictions/bert-mrpc-mirror-20261129/predictions.json": "d50e4572f9fd915a497e683fad858274287182dab17b73f72b9859fd8e5bec81",
+  "data/predictions/bert-sst2-20261129/predictions.json": "b6d92a4f08b710c1dad56838e0c875e351a5c0550b2a5c21f69f65f64d334991",
+  "evidence/environment-base.json": "c9b7a85172cb77c04a415bb8bdd0496ca496009eed9069ea25b671087671f4ac",
+  "evidence/environment-bert.json": "235bc995e9de87fce7acfba814360babb7824cbc55c0bce1b5887aacedb0803c",
+  "evidence/input-manifest.json": "e6a89a1c02e7f5c452de0925413aa45de4681f4bc6cfd295e133e39d7a928833",
+  "report/Project4_Report.html": "4086db45939689ebc2146848a6c3385e7e51c97139b36da66659cbc4d8d1fffc",
+  "report/Project4_Report.pdf": "4177c85dd948d3f22aeedd33c83fb99434c6fd33630a09845f9f510f123adc9a",
+  "report/assets/bert-mrpc-mirror-20261129-output-01.png": "49a35f58909745a916bc0211446f8fc229b8710178351df69c595d2118505811",
+  "report/assets/bert-mrpc-mirror-20261129-output-02.png": "65e5a822e06cf44d02c3c1f49790f9634743d3449b197e5cf548246a28eee6ce",
+  "report/assets/bert-sst2-20261129-output-01.png": "3d40ea1914a12094f89ca52aeeaf5f473ddf80bd4de6c2da5c5b97167da0d84c",
+  "report/assets/bert-sst2-20261129-output-02.png": "6dba6fe1bf8a5fde422bc90e019e96548c0ca89a26a58457a5f2c9114783cc01",
+  "requirements-runtime.txt": "1354371ebd00365539019a0485e3b5e6f9605651b2ae78df7b91dc89f1c35423",
+  "results/bert-mrpc-mirror-20261129/metrics.json": "2620cd68e4a97346dafc2c4ff7906a6c95e620b542923c167c7e8219c9d8d0bf",
+  "results/bert-mrpc-mirror-20261129/run.json": "b3a6e8e0e41c837df2673795aa7ab17f6ffc068190103bd20e7b67f4f249af06",
+  "results/bert-mrpc-mirror-20261129-console.txt": "17ba2c5c5395fc10b28b98d757df037764ce93e3fb641151ff386021bba7919a",
+  "results/bert-sst2-20261129/metrics.json": "3c4d3d7fda56b14f1c03f81e8e5291bd18eaad388ea6594d30bd7851b19133ca",
+  "results/bert-sst2-20261129/run.json": "87b68eaa8c6fef0f426599bfa8be788906b648e75163111e540bf88e9a6d00de",
+  "results/bert-sst2-20261129-console.txt": "a48b0fe2b8fd7e7b2e4f2f7f41e30bb39a00fd82a8ff115f7501c607f14ce564",
+  "src/run_bert.py": "abf10a50500ffecdb8811ee358877412fa0a79523752e6fc2c2ce6e726fd1ccb"
+}

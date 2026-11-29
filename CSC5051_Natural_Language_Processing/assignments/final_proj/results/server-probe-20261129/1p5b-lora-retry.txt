@@ -1,0 +1,29 @@
+
+Generating train split:   0%|          | 0/67349 [00:00<?, ? examples/s]
+Generating train split: 100%|██████████| 67349/67349 [00:00<00:00, 1214945.77 examples/s]
+
+Generating validation split:   0%|          | 0/872 [00:00<?, ? examples/s]
+Generating validation split: 100%|██████████| 872/872 [00:00<00:00, 305218.48 examples/s]
+
+Generating test split:   0%|          | 0/1821 [00:00<?, ? examples/s]
+Generating test split: 100%|██████████| 1821/1821 [00:00<00:00, 694979.76 examples/s]
+`torch_dtype` is deprecated! Use `dtype` instead!
+{"step": 0, "seconds": 4.93942094873637, "loss": 1.411496102809906}
+{"step": 1, "seconds": 1.6019121734425426, "loss": 0.989462360739708}
+{"step": 2, "seconds": 1.2988372957333922, "loss": 0.5335788354277611}
+{"step": 3, "seconds": 1.294859005138278, "loss": 0.151215348392725}
+{"step": 4, "seconds": 1.29795316234231, "loss": 0.039412940852344036}
+{"step": 5, "seconds": 1.2850397331640124, "loss": 0.12364678969606757}
+{"step": 6, "seconds": 1.274492864497006, "loss": 0.15789461589884013}
+{"step": 7, "seconds": 1.6388364033773541, "loss": 0.24001162871718407}
+{"step": 8, "seconds": 1.301659039221704, "loss": 0.14782326854765415}
+{"step": 9, "seconds": 1.2778060073032975, "loss": 0.15266667492687702}
+{"step": 10, "seconds": 1.3780179768800735, "loss": 0.05501638981513679}
+{"step": 11, "seconds": 1.2974041644483805, "loss": 0.04039740329608321}
+{"step": 12, "seconds": 1.2823359165340662, "loss": 0.1306332188542001}
+{"step": 13, "seconds": 1.2962261075153947, "loss": 0.13024415652034804}
+{"step": 14, "seconds": 1.4966414235532284, "loss": 0.08085714987828396}
+{"step": 15, "seconds": 1.28257021214813, "loss": 0.20711538058822043}
+{"step": 16, "seconds": 1.3023009952157736, "loss": 0.3060451149358414}
+{"step": 17, "seconds": 1.3019035523757339, "loss": 0.39627447992097586}
+RESULT {"config": {"model": "Qwen/Qwen2.5-1.5B", "method": "lora", "output": "results/1p5b-lora.json", "batch": 4, "accumulation": 4, "length": 256, "warmup": 3, "steps": 15}, "model_revision": "8faed761d45a263340a0528343f099c05c9a4323", "dataset_revision": "8d51e7e4887a4caaa95b3fbebbf53c0490b58bbb", "input_sha256": "e9aa04b7403c03cb6b8bba8364134d990093291f9c73a99e1913d5bf4f2f1235", "script_sha256": "f56c653bf952a1320dea3bd3c644f013b2aa76bee6bd4e95d36033f2b2719ce9", "gpu": "NVIDIA RTX A6000", "cuda": "12.6", "python": "3.11.18", "versions": {"torch": "2.7.1", "transformers": "4.57.6", "peft": "0.18.0", "adapters": "1.3.0", "bitsandbytes": "0.50.2", "datasets": "3.5.0", "accelerate": "1.16.0"}, "trainable_parameters": 9232384, "uniform_lora_budget": 9232384, "load_seconds": 185.25202608853579, "step_seconds": [1.294859005138278, 1.29795316234231, 1.2850397331640124, 1.274492864497006, 1.6388364033773541, 1.301659039221704, 1.2778060073032975, 1.3780179768800735, 1.2974041644483805, 1.2823359165340662, 1.2962261075153947, 1.4966414235532284, 1.28257021214813, 1.3023009952157736, 1.3019035523757339], "step_mean": 1.3338697709143161, "step_std": 0.10156047684854505, "window_means": [1.358236233703792, 1.3074446208775043, 1.3359284581616522], "peak_allocated_gib": 4.860262870788574, "peak_reserved_gib": 5.26953125, "losses": [0.151215348392725, 0.039412940852344036, 0.12364678969606757, 0.15789461589884013, 0.24001162871718407, 0.14782326854765415, 0.15266667492687702, 0.05501638981513679, 0.04039740329608321, 0.1306332188542001, 0.13024415652034804, 0.08085714987828396, 0.20711538058822043, 0.3060451149358414, 0.39627447992097586], "eval_seconds_per_example": 0.024689833307638763, "notes": "Timing probe only; fixed padded length; evaluation uses synthetic short prompts, not accuracy. No full fine-tuning or independent verification."}

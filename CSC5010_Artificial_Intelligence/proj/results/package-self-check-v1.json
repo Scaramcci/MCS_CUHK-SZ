@@ -1,0 +1,26 @@
+{
+  "Project1_CBOW.zip": {
+    "sha256": "2de63157515b49c5fc963afcf4608d8871eab353abb1a9e2bcf167826989ae07",
+    "bytes": 9710225,
+    "files": 48,
+    "status": "self-check passed; awaiting independent review"
+  },
+  "Project2_SkipGram.zip": {
+    "sha256": "1655109dee802f25cd1f5e2ac4cff018c40880abb5ed22f59dfa1a57987e573e",
+    "bytes": 19712561,
+    "files": 78,
+    "status": "self-check passed; awaiting independent review"
+  },
+  "Project4_BERT.zip": {
+    "sha256": "7f175f18254c6fbe577eef80f83da0c7cf383fae64f6f1056f552ab31885cb15",
+    "bytes": 1542517,
+    "files": 21,
+    "status": "self-check passed; awaiting independent review"
+  },
+  "Project3_Transformer.zip": {
+    "sha256": "b5367e1bdc1e1947eba1b32dda4299235052d299252143e576fe8230d1498eeb",
+    "bytes": 6477257,
+    "files": 38,
+    "status": "self-check passed; awaiting independent review"
+  }
+}

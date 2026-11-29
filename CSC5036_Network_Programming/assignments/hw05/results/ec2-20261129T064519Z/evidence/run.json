@@ -1,0 +1,86 @@
+{
+  "executor": "/root",
+  "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+  "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "source_sha256": {
+    "client_app/benchmark.py": "eb194b8ea246ffe7c6e24cb8db6752f5cfb1e4653c543dd926f1a6f9670cc892",
+    "client_app/main.py": "45c7119868f9770491131154dd5c6429f437e4aa9a8f4b8a48a119c822e5f884",
+    "client_app/test.py": "9c5109bf0115a26d77d332051002d866de7aab4643c8d054e0ee7f235d5d9be9",
+    "rpc_lib/c/include/cJSON.h": "0bab90765c05095a91b726c418beb470f733e6e4ed9a39ed35a0f44cab5a9872",
+    "rpc_lib/c/include/rpc_connection.h": "1ed377f0942335e3cec5cbd4641a7b4c4eb1af66a6d6bfb692fb753da1e32019",
+    "rpc_lib/c/include/rpc_server_stub.h": "f6b3e961af4e78232732beda40150c71d7dde0b0ddc0decda1aa54058aefaf98",
+    "rpc_lib/c/src/cJSON.c": "03bbec479b4f2c59a0a3e682cd8c9b48ed6336e4925144377a60d858bf389e39",
+    "rpc_lib/c/src/rpc_connection.c": "74472033a98566cb04da06cb04ca3bbd6a5587750c055b8cd91fce101977f58b",
+    "rpc_lib/c/src/rpc_server_stub.c": "78072b6f4d9d5e7dd60435132117eef6db92c199d70e79158ed247eddd42f11c",
+    "rpc_lib/python/rpc_client_stub.py": "e9c6780580b8e3501f1c4ba874a2ab3a846866140d11bde301ccedac4559e661",
+    "rpc_lib/python/rpc_exceptions.py": "34734a5ab09638c01c3a310a67b780773fa9eddbad26c4a048d9e9c3e7a23a8f",
+    "server_app/Makefile": "5761caf9fe1570ed2851a05a7fe8c622e13bdc0e760c26a5659e5d073e3f6472",
+    "server_app/functions.c": "2f2bd595d744c692cc5bfc5ed783d7f794cfc1418ee45fbfb42d06ac6e3a0382",
+    "server_app/functions.h": "c9063c5fe6c5db308c3b815486aa124aa818ac2ada62fb25bce42345f35b4e20",
+    "server_app/main.c": "f59be9a86eadea205e76bd626fb70df8f615b4fcc468c7b7fc870142b86ffcc7"
+  },
+  "commands": [
+    {
+      "command": [
+        "sh",
+        "-c",
+        "cat /etc/os-release; uname -m; cat /sys/devices/virtual/dmi/id/product_name; gcc --version; make --version; /usr/bin/python3 --version"
+      ],
+      "cwd": "/home/ubuntu/hw05-runs/ec2-20261129T064519Z/Assignment-5",
+      "exit_code": 0,
+      "output": "environment.txt"
+    },
+    {
+      "command": [
+        "make",
+        "clean"
+      ],
+      "cwd": "/home/ubuntu/hw05-runs/ec2-20261129T064519Z/Assignment-5/server_app",
+      "exit_code": 0,
+      "output": "clean.txt"
+    },
+    {
+      "command": [
+        "make"
+      ],
+      "cwd": "/home/ubuntu/hw05-runs/ec2-20261129T064519Z/Assignment-5/server_app",
+      "exit_code": 0,
+      "output": "build.txt"
+    },
+    {
+      "command": [
+        "/usr/bin/python3",
+        "client_app/main.py",
+        "127.0.0.1",
+        "5001"
+      ],
+      "cwd": "/home/ubuntu/hw05-runs/ec2-20261129T064519Z/Assignment-5",
+      "exit_code": 0,
+      "output": "main.py.txt"
+    },
+    {
+      "command": [
+        "/usr/bin/python3",
+        "client_app/test.py",
+        "127.0.0.1",
+        "5001"
+      ],
+      "cwd": "/home/ubuntu/hw05-runs/ec2-20261129T064519Z/Assignment-5",
+      "exit_code": 0,
+      "output": "test.py.txt"
+    },
+    {
+      "command": [
+        "/usr/bin/python3",
+        "client_app/benchmark.py",
+        "127.0.0.1",
+        "5001"
+      ],
+      "cwd": "/home/ubuntu/hw05-runs/ec2-20261129T064519Z/Assignment-5",
+      "exit_code": 0,
+      "output": "benchmark.py.txt"
+    }
+  ],
+  "status": "completed; inspect returned values and environment separately",
+  "server_exit": -15
+}

@@ -1,0 +1,46 @@
+{
+  "task": "sst2",
+  "seed": 42,
+  "epochs": 2,
+  "batch_size": 32,
+  "learning_rate": 3e-05,
+  "max_length": 64,
+  "warmup_ratio": 0.1,
+  "python": "3.10.21 (main, Aug 27 2026, 14:42:07) [GCC 14.3.0]",
+  "torch": "2.14.1+cu130",
+  "transformers": "4.57.3",
+  "datasets": "4.4.1",
+  "device": "NVIDIA GeForce RTX 4090 Laptop GPU",
+  "command": [
+    "CSC5010_Artificial_Intelligence/proj/src/run_bert.py",
+    "sst2",
+    "--run-id",
+    "bert-sst2-20261129"
+  ],
+  "started": 1795934179.4378178,
+  "source_sha256": "abf10a50500ffecdb8811ee358877412fa0a79523752e6fc2c2ce6e726fd1ccb",
+  "model": "prajjwal1/bert-mini",
+  "dataset": "nyu-mll/glue"
+}
+Generating train split:   0%|          | 0/67349 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 67349/67349 [00:00<00:00, 4438961.30 examples/s]
+Generating validation split:   0%|          | 0/872 [00:00<?, ? examples/s]Generating validation split: 100%|██████████| 872/872 [00:00<00:00, 724100.79 examples/s]
+Generating test split:   0%|          | 0/1821 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 1821/1821 [00:00<00:00, 1470509.74 examples/s]
+Some weights of BertForSequenceClassification were not initialized from the model checkpoint at prajjwal1/bert-mini and are newly initialized: ['classifier.bias', 'classifier.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+Parameter 'function'=<function main.<locals>.tokenize at 0x74b74626f400> of the transform datasets.arrow_dataset.Dataset._map_single couldn't be hashed properly, a random hash was used instead. Make sure your transforms and parameters are serializable with pickle or dill for the dataset fingerprinting and caching to work. If you reuse this transform, the caching mechanism will consider it to be different from the previous calls and recompute everything. This warning is only shown once. Subsequent hashing failures won't be shown.
+Map:   0%|          | 0/67349 [00:00<?, ? examples/s]Map:   6%|▌         | 4000/67349 [00:00<00:02, 26376.49 examples/s]Map:  12%|█▏        | 8000/67349 [00:00<00:03, 17319.46 examples/s]Map:  18%|█▊        | 12000/67349 [00:00<00:02, 20572.46 examples/s]Map:  24%|██▍       | 16000/67349 [00:00<00:02, 22383.78 examples/s]Map:  30%|██▉       | 20000/67349 [00:00<00:01, 24000.18 examples/s]Map:  36%|███▌      | 24000/67349 [00:01<00:01, 24942.25 examples/s]Map:  40%|████      | 27000/67349 [00:01<00:02, 18939.34 examples/s]Map:  46%|████▌     | 31000/67349 [00:01<00:01, 20715.77 examples/s]Map:  52%|█████▏    | 35000/67349 [00:01<00:01, 21730.99 examples/s]Map:  58%|█████▊    | 39000/67349 [00:01<00:01, 22469.31 examples/s]Map:  64%|██████▍   | 43000/67349 [00:01<00:01, 23197.77 examples/s]Map:  70%|██████▉   | 47000/67349 [00:02<00:00, 24177.74 examples/s]Map:  76%|███████▌  | 51000/67349 [00:02<00:00, 20075.90 examples/s]Map:  82%|████████▏ | 55000/67349 [00:02<00:00, 21962.85 examples/s]Map:  88%|████████▊ | 59000/67349 [00:02<00:00, 23349.40 examples/s]Map:  94%|█████████▎| 63000/67349 [00:02<00:00, 24273.33 examples/s]Map:  99%|█████████▉| 67000/67349 [00:02<00:00, 24983.90 examples/s]Map: 100%|██████████| 67349/67349 [00:02<00:00, 22608.58 examples/s]
+Map:   0%|          | 0/872 [00:00<?, ? examples/s]Map: 100%|██████████| 872/872 [00:00<00:00, 20156.25 examples/s]
+Map:   0%|          | 0/1821 [00:00<?, ? examples/s]Map: 100%|██████████| 1821/1821 [00:00<00:00, 20539.14 examples/s]
+{'loss': 0.4032, 'grad_norm': 5.985523700714111, 'learning_rate': 1.667458432304038e-05, 'epoch': 1.0}
+{'eval_loss': 0.38202914595603943, 'eval_accuracy': 0.8291284403669725, 'eval_f1': 0.8338907469342252, 'eval_runtime': 0.1121, 'eval_samples_per_second': 7777.602, 'eval_steps_per_second': 249.74, 'epoch': 1.0}
+{'loss': 0.258, 'grad_norm': 7.495413303375244, 'learning_rate': 7.917656373713381e-09, 'epoch': 2.0}
+{'eval_loss': 0.3854711353778839, 'eval_accuracy': 0.841743119266055, 'eval_f1': 0.847682119205298, 'eval_runtime': 0.1226, 'eval_samples_per_second': 7112.916, 'eval_steps_per_second': 228.396, 'epoch': 2.0}
+{'train_runtime': 37.0217, 'train_samples_per_second': 3638.355, 'train_steps_per_second': 113.717, 'train_loss': 0.33063867709415823, 'epoch': 2.0}
+{'eval_loss': 0.3854711353778839, 'eval_accuracy': 0.841743119266055, 'eval_f1': 0.847682119205298, 'eval_runtime': 0.1234, 'eval_samples_per_second': 7065.851, 'eval_steps_per_second': 226.885, 'epoch': 2.0}
+FINAL VALIDATION {"eval_loss": 0.3854711353778839, "eval_accuracy": 0.841743119266055, "eval_f1": 0.847682119205298, "eval_runtime": 0.1234, "eval_samples_per_second": 7065.851, "eval_steps_per_second": 226.885, "epoch": 2.0}
+PRACTICAL EXAMPLES (training examples, not held-out evaluation)
+{"train_index": 0, "texts": ["hide new secretions from the parental units "], "label": 0, "prediction": 0, "correct": true}
+{"train_index": 1, "texts": ["contains no wit , only labored gags "], "label": 0, "prediction": 0, "correct": true}
+{"train_index": 2, "texts": ["that loves its characters and communicates something rather beautiful about human nature "], "label": 1, "prediction": 1, "correct": true}
+{"train_index": 3, "texts": ["remains utterly satisfied to remain the same throughout "], "label": 0, "prediction": 1, "correct": false}
+{"train_index": 4, "texts": ["on the worst revenge-of-the-nerds clich\u00e9s the filmmakers could dredge up "], "label": 0, "prediction": 0, "correct": true}
