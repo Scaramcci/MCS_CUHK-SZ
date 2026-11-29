@@ -1,0 +1,32 @@
+{
+  "executor": "root Codex session",
+  "status": "compiled; author self-check, independent review recorded separately",
+  "command": "bash build.sh; 3 XeLaTeX passes",
+  "exit_status": 0,
+  "compiler": "XeTeX 3.141592653-2.6-0.999997 (TeX Live 2025)",
+  "sources": {
+    "main.tex": "3caae47216f12fd73869a7ac982f7185c269ea06a53bec3efecd05e14434a54c",
+    "build.sh": "2c906097913799b3489b9479d4a85e9cf94feafc95dfdfb983e201573ceb5519",
+    "chapters/hw01.tex": "4f91cbeb1da3bcaef63e2c909ef6238495e37fbac0daf319f0a37966e84b7af6",
+    "chapters/hw02.tex": "8d0812a97d31b7ae98e925400e9f30b7639cb4f9239b7a3a993be7f5bd925895",
+    "chapters/hw03.tex": "a95ecffd42177a2fc2da7261b9f0915203f3d51f989233a6af244615d33a5064",
+    "chapters/hw04.tex": "6938f55631b92ad57beaa1d20c86d956ff3247932f70ca618622d7d77e699e9c",
+    "chapters/hw05.tex": "0ba39cef84dec45875e74784030e5df1edd773832e1eea81a946b7d0a42f5b4c",
+    "chapters/hw06.tex": "18483d2c01cda79c05a9a162c75454777bf6447fba33a1139ffd7e2c2a938ad4",
+    "figures/bfs.png": "0a037e4875c2a1a3a0be9a5b8b9058ddf6599d14b51d7af367fab34f62054578",
+    "figures/chess.png": "7da5124d04935a09c190273f288283fe7edb6b26f5ddab71be4c929ff4a59985",
+    "figures/game-tree.png": "69be4e9c2c14734d0ebe8375f1681847fb5d0a704fa4cd1be7e81567158b7b85",
+    "figures/grid.png": "fd98981f7ad7b38b23a5dda45b1329d13c3fec0d65aa14b2e64d3a9fe27a3744",
+    "figures/map.png": "6f72485816c85875905e0ae07b2b33eed31f25dc292ec43812169f1cbab6ea44",
+    "figures/obstacles.png": "a989425682f682b1c5e557707203a8ba08c33ac96605fd94da2689354b37ac18",
+    "figures/sources.json": "4d43955b1f839245e1449859cab71da998340c88e0c2f6e697a3eb515571cd4f",
+    "../../assignments/hw01/requirements/AI-2026-homeWork-Set-1.pdf": "ae277e8b99c0bf890378fa0bb26378a938d3fbbd816d9f6e4679082be273a2cc",
+    "../../assignments/hw02/requirements/BFS-DFS-Dijkstra-Astar-homework.pdf": "2abdc4ff81abedd8a940424ff827e602046dc5f781150cf357fcf90b057261b7",
+    "../../assignments/hw03/requirements/Games-HomeWork Set 3.pdf": "d23acf5fbc604d323f72d68514990c9295eed44d37a0164a51f39e009eebdd33",
+    "../../assignments/hw04/requirements/CSP_Ding_2026-homework.pdf": "ea6d14acdf6bedfe330f671475b1a4f36ceb2c60ea1fd4f41ee9bad31bea4d90",
+    "../../assignments/hw05/requirements/PropLogicHomeWork2026.pdf": "f9e73bbf008a46c623dea96c7bfcf930a1f20f58517ffc86eaed2291caf0fbda",
+    "../../assignments/hw06/requirements/Prob-Reasoning HomeWork.pdf": "9b8caab160c04a572d9ede9ad3e0457463288173b70370b2a38da38a85930d5e"
+  },
+  "output": "CSC5010_考试范围内作业中文题解.pdf",
+  "pdf_sha256": "95b300ca15ca0ece190acbd98db8a2b306b336117b452e00b9cd87dcd574686f"
+}

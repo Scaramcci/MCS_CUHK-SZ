@@ -1,0 +1,314 @@
+\hw{HW2 搜索算法}
+\q{BFS1 八数码的搜索状态数}{q:bfs}{HW2 p.1}
+初始与目标棋盘如下。用 BFS 搜索到目标，假设第 5 层只检查了该层一半的状态，问共检查多少状态？
+\[\text{初始 }\begin{bmatrix}2&8&3\\1&6&4\\7&\square&5\end{bmatrix}\qquad
+\text{目标 }\begin{bmatrix}1&2&3\\8&\square&4\\7&6&5\end{bmatrix}.\]
+根深度为 0，重复状态不重复计数。原题展开图：
+\begin{center}\includegraphics[width=.67\textwidth,height=7.8cm,keepaspectratio]{figures/bfs.png}\end{center}
+\answer
+\textbf{题目在问什么？}不是只问“从起点走到目标要几步”，而是问 BFS 为找到目标，一共检查了多少个棋盘。找到目标前，算法可能看过许多不在最终路线上的棋盘。
+
+\textbf{BFS 是怎么找的？}先检查不移动的初始棋盘，再检查只移动 1 步能到的棋盘，再检查 2 步能到的……像水波一样一层层向外扩散。因此深度 0 就是初始棋盘，深度 1 表示从初始棋盘移动一次。
+
+\textbf{第一步：理解每个棋盘能产生几个下一步。}八数码每次用相邻数字与空格交换：空格在角上有 2 个方向，在边的中间有 3 个方向，在中心有 4 个方向。
+
+起点空格在下边中格，因此第 1 层有 3 个新棋盘：空格分别到左下角、右下角、中心。继续展开时，不把马上退回上一个棋盘算成新状态，也要排除其他重复棋盘。
+
+\textbf{第二步：逐层计数。}
+\begin{center}\begin{tabular}{c|rrrrrr}\toprule 深度&0&1&2&3&4&5\\\midrule
+角位置空格&0&2&0&8&0&20\\边位置空格&1&0&5&0&14&0\\中心空格&0&1&0&2&0&8\\总数&1&3&5&10&14&28\\\bottomrule\end{tabular}\end{center}
+表中“角位置空格”等是在分类这一层的棋盘，并不是额外的层。例如第 1 层的 3 个棋盘中，2 个空格在角上、1 个空格在中心。
+\begin{itemize}
+\item 第 2 层：两个角各有 $2-1=1$ 个新方向，中心有 $4-1=3$ 个新方向，所以 $2\times1+3=5$。减去的 1 就是退回父棋盘的方向。
+\item 第 3 层：第 2 层的 5 个棋盘，空格都在边中，各有 $3-1=2$ 个新方向，因此 $5\times2=10$。
+\item 按图继续统计，第 4 层 14 个，第 5 层 28 个。不能从这里就假定以后每层都翻倍，空格位置和重复情况还会改变。
+\end{itemize}
+\textbf{第三步：按题目说的“第 5 层查一半”求和。}前面第 0--4 层都已检查，第 5 层只检查 $28/2=14$ 个：
+\[N=\underbrace{1+3+5+10+14}_{\text{前五层全部检查}}+\underbrace{14}_{\text{第5层的一半}}=\result{47}.\]
+\note{本题把起点与检查到的目标都计入，共 47；目标在第 5 层只说明最短路径需 5 步，不能据此回答“只检查了 5 个状态”。“生成”是放入待办队列，“检查”是查看是否目标，“扩展”是产生下一步，若换问法要先明确计数对象。}
+\q{DFS1 搜索树与回溯点}{q:dfs1}{HW2 p.2}
+原图是无向图，顶点 $u,v,w,s,t,r$，边为 $uv,us,vt,vw,st,tr,rw$。从 $u$ 做 DFS，画搜索树并找回溯点；区分树边和回边。沿用课件的邻居选择：先 $u\to v\to t\to s$。
+\begin{center}\begin{tikzpicture}[every node/.style={circle,draw,minimum size=8mm},x=2cm,y=.9cm]
+\node(u)at(0,1){u};\node(v)at(1,1){v};\node(w)at(2,1){w};\node(s)at(0,0){s};\node(t)at(1,0){t};\node(r)at(2,0){r};\foreach\a/\b in{u/v,u/s,v/t,v/w,s/t,t/r,r/w}\draw(\a)--(\b);\end{tikzpicture}\end{center}
+\answer
+\begingroup\setlength{\parskip}{3pt}
+\textbf{题目在问什么？}DFS 每次先沿一条路尽量深入，走不下去才回到之前的分叉处。搜索树记录“每个点第一次是从谁那里发现的”，不把原图所有边都画进去。
+
+\textbf{按题目给的顺序走一遍：}
+\begin{enumerate}
+\item 从 u 开始，先去 v；从 v 先去 t；从 t 先去 s，得到 $u\to v\to t\to s$。
+\item s 的邻居 u、t 都已经访问过，没有新点可去。因此结束 s 的处理，回到调用它的 t。
+\item t 还有未访问的 r，于是去 r；r 再去 w。
+\item w 的邻居 v、r 都已访问，结束 w。之后依次结束 r、t、v、u，全部完成。
+\end{enumerate}
+因此第一次发现各点的顺序是 $u,v,t,s,r,w$；第一次带我们去新点的边是
+\[\result{uv,vt,ts,tr,rw}.\]
+\begin{center}\begin{tikzpicture}[>=Stealth,every node/.style={circle,draw,minimum size=8mm},x=1.35cm,y=.9cm]
+\node(u)at(0,0){u};\node(v)at(1,0){v};\node(t)at(2,0){t};\node(s)at(3,1){s};\node(r)at(3,-1){r};\node(w)at(4,-1){w};\foreach\a/\b in{u/v,v/t,t/s,t/r,r/w}\draw[->](\a)--(\b);\end{tikzpicture}\end{center}
+\textbf{为什么回溯点是 t？}我们走到 s 后没有新路，退回 t，再从 t 进入另一条新分支 r。所以按本题“退回后能重新分叉”的口径，回溯点是 $\result{t}$。若泛指每次函数返回，则其他返回动作也叫回溯，答题应说明口径。
+
+\textbf{进入/退出时间怎么填？}每次“第一次进入一个点”或“彻底完成一个点”都把计数加 1。完整事件依次是：
+\[
+\begin{aligned}
+&1\text{进u},2\text{进v},3\text{进t},4\text{进s},5\text{出s},6\text{进r},\\
+&7\text{进w},8\text{出w},9\text{出r},10\text{出t},11\text{出v},12\text{出u}.
+\end{aligned}
+\]
+\begin{center}\begin{tabular}{c|rrrrrr}\toprule 顶点&u&v&t&s&r&w\\\midrule
+进入&1&2&3&4&6&7\\退出&12&11&10&5&9&8\\\bottomrule\end{tabular}\end{center}
+\textbf{树边与回边怎样区分？}树边是首次发现新点用的边；剩下的 su、wv 分别把后代连到之前的祖先，叫回边。这里原图无向，每条无向边只分类一次，不把反过来的方向再算成新边。
+
+\note{“退出 s”只表示 s 的邻居检查完了，继续处理 t 保存的任务。DFS 是在管理待检查事项，不是说图上一定要画出一条标记“退出”的边。}
+\endgroup
+\q{DFS2 进入与退出时间}{q:dfs2}{HW2 p.3}
+给右侧原图各节点标进入/退出时间，并找回溯点。原图无向边为 SA、SD、AB、AD、BC、BE、DE、EF、FG。原题左侧示意树重复画了 $D$；以下按右侧真实图计算，$D$ 只访问一次。补充约定：从 $S$ 开始，邻居按字母序。
+\answer
+\begingroup\setlength{\parskip}{3pt}
+\textbf{题目在问什么？}给每点记下第一次进入、全部处理完毕时的事件编号，不是边长或实际秒数。
+
+\textbf{先按字母序确定搜索树。}从 S 选 A，从 A 选 B，从 B 先选 C。C 没有新邻居，就回 B；B 再选 E。E 的未访问邻居中 D 排在 F 前，所以先 D，回来后才去 F，再去 G。发现顺序为
+\[\result{S,A,B,C,E,D,F,G}.\]
+\begin{center}\begin{tikzpicture}[>=Stealth,every node/.style={circle,draw,minimum size=10mm},x=1.35cm,y=.9cm]
+\node(S)at(0,0){S};\node(A)at(1,0){A};\node(B)at(2,0){B};\node(C)at(3,1){C};\node(E)at(3,-1){E};\node(D)at(4,0){D};\node(F)at(4,-2){F};\node(G)at(5,-2){G};\foreach\a/\b in{S/A,A/B,B/C,B/E,E/D,E/F,F/G}\draw[->](\a)--(\b);\end{tikzpicture}\end{center}
+\textbf{再按进入、退出事件给数字：}
+\begin{center}\begin{tabularx}{\textwidth}{cX}\toprule 计数&发生了什么\\\midrule
+1--4&依次进入 S、A、B、C。\\
+5&退出 C：它没有未访问的邻居。\\
+6--7&从 B 进入 E，再从 E 进入 D。\\
+8&退出 D：它连接的 S、A、E 已经访问。\\
+9--10&回到 E，进入 F，再进入 G。\\
+11--16&依次退出 G、F、E、B、A、S。\\\bottomrule\end{tabularx}\end{center}
+整理成每个点的一对时间：
+\begin{center}\begin{tabular}{c|rrrrrrrr}\toprule 顶点&S&A&B&C&E&D&F&G\\\midrule
+进入&1&2&3&4&6&7&9&10\\退出&16&15&14&5&13&8&12&11\\\bottomrule\end{tabular}\end{center}
+\textbf{回溯后重新分叉在哪里？}C 完成后回 B，再去 E；D 完成后回 E，再去 F。因此按重新分叉口径，答案为 $\result{B,E}$。
+
+\note{左侧示意树重复写了 D，但右侧真实图只有一个 D。我们从 E 访问过 D 后，返回 A 或 S 时不能再把 D 当新点。检查时间表：8 个点各有一进一出，一共正好 16 个事件；祖先一定比后代早进、晚出。}
+\endgroup
+\q{DFS3 网格中继续回溯}{q:dfs3}{HW2 p.4}
+从 $(3,3)$ 找到 $(5,4)$。保留原图已画出的 DFS 路线：它在 $(3,2)$ 遇到死路。继续回溯，标出能转入未访问分支的回溯点，直至到达目标。
+\begin{center}\includegraphics[width=.78\textwidth,height=6.2cm,keepaspectratio]{figures/grid.png}\end{center}
+\answer
+\begingroup\setlength{\parskip}{3pt}
+\textbf{题目在问什么？}保留图中红色路线，从死路 (3,2) 继续 DFS，而不是从头另选路线。
+
+\textbf{先读坐标。}32 简写第3行第2列，即 (3,2)；54 是目标 (5,4)。只允许沿原图连接走，相邻格未必相连。
+
+\textbf{回溯怎么做？}当前点没有未访问邻居，就沿“第一次从谁来到这里”的记录往回退；一直退到某个点还有没试过的岔路，再从那里深入。该点就是本题要标的 bf。
+
+原题没有规定后续方向先后，本解约定：多个未访问邻居中，按行列简写的数字升序选。不同明确顺序可能产生不同合法答案。
+\begin{enumerate}
+\item \textbf{第一处：41。}从死路 32 依次退回 $22,12,11,21,31,41$。前面几个点都没有未试的新路，41 还可以去 51，所以标 $bf_1=(4,1)$。然后探索 $41\to51\to61\to62$，62 又是死路。
+\item \textbf{第二处：42。}从 62 沿父记录退回 $61,51,41,42$。注意 42 是原先路线中 41 的上一层，并不是凭空跨过去。42 还可以去 43，所以标 $bf_2=(4,2)$。接着 $42\to43\to44\to34\to24$，24 又没有新路。
+\item \textbf{第三处：44。}从 24 退回 34、44。44 还可去 54，因此标 $bf_3=(4,4)$，走 $44\to54$ 后到达目标，停止。
+\end{enumerate}
+\[\result{bf_1=(4,1),\quad bf_2=(4,2),\quad bf_3=(4,4)}.\]
+
+\textbf{最终路线与搜索过程要区分。}51、61、62 等点确实被检查过，但它们是试过后放弃的死路，不在最终从起点到目标的路径中。最终只保留目标向起点追溯的父节点链，反向写出：
+\[\begin{aligned}
+33\to23\to13\to14\to15\to25\to35\to45\to55\\
+\to65\to64\to63\to53\to52\to42\to43\to44\to54.
+\end{aligned}\]
+\note{DFS 保证沿合法路线寻找；它优先深入，所以找到的路径通常不保证最短。}
+\endgroup
+\q{DFS4 从 v 出发的有向图遍历}{q:dfs4}{HW2 p.5}
+从 $v$ 开始做 DFS，节点及邻接表按字母序。下表完整重述原图出边；若外层继续遍历，依字母序选尚未访问的根。
+\begin{center}\begin{tabular}{c|l@{\qquad}c|l}\toprule 顶点&出邻居&顶点&出邻居\\\midrule
+q&s,t,w&r&u,y\\s&v&t&x,y\\u&y&v&w\\w&s&x&z\\y&q&z&x\\\bottomrule\end{tabular}\end{center}
+\answer
+\begingroup\setlength{\parskip}{1pt}
+\textbf{题目在问什么？}先从 v 尽量深入；如果这一轮无法到达所有点，再从尚未访问的点中按字母序选新起点，直到所有点都访问过。
+
+\textbf{有向图怎么读表？}$q:s,t,w$ 表示 q 指向 s、t、w，不自动包含反向边；发现新点必须顺箭头。
+
+\textbf{第一轮，从 v 开始。}v 只能去 w，w 只能去 s。s 的出边指向 v，但 v 已在当前搜索链上，不再进入。因此先完成 s，再完成 w，最后完成 v。本轮发现的只有 $v,w,s$。
+
+\textbf{为什么能“从 s 退回 w”？}结束检查 s 后，继续之前保存的 w 的任务，不表示沿 $s\to w$ 移动。如同关掉子文件夹后继续整理上一级，退出只是程序返回。
+
+\textbf{第二轮，以 q 为新起点。}剩余字母最小的是 q。q 的 s 已访问，跳过；进入 t，先探索 $t\to x\to z$，z 指回 x，而 x 已在当前链上，停止向下；完成 z、x 后回 t，再访问 y。y 指向已在当前链上的 q，不重复进入。最后完成 y、t、q。q 最后的邻居 w 早已访问，也跳过。
+
+\textbf{第三轮，以 r 为新起点。}先去 u；u、r 的 y 均已完成，跳过，依次完成 u、r。
+
+因此完整发现顺序为
+\[\result{v,w,s,q,t,x,z,y,r,u}.\]
+只问“从 v 可达哪些点”应答 v、w、s；完整遍历才继续以 q、r 为根。新根不要求连着上一轮最后的点。
+\begin{center}\begin{tabular}{c|rrrrrrrrrr}\toprule 顶点&v&w&s&q&t&x&z&y&r&u\\\midrule
+进入&1&2&3&7&8&9&10&13&17&18\\退出&6&5&4&16&15&12&11&14&20&19\\\bottomrule\end{tabular}\end{center}
+表中进入/退出共20次；退出序为 s、w、v、z、x、y、t、q、u、r。
+
+\textbf{若要求边的类型：}首次发现新点的边是树边；$s\to v,z\to x,y\to q$ 指向当前调用链中的祖先，叫回边；$q\to s,q\to w,u\to y,r\to y$ 指向其他已完成分支，叫交叉边。
+
+\note{本图有环 $v\to w\to s\to v$，不能拓扑排序；退出序倒写也不会变成合法拓扑序。}
+\endgroup
+\q{DFS5 拓扑排序}{q:dfs5}{HW2 p.6}
+求原有向无环图的一组拓扑序。原图用完整出邻接表重述如下；未列顶点 $t,x,z$ 无出边。
+\begin{center}\begin{tabular}{c|l@{\qquad}c|l}\toprule 顶点&出邻居&顶点&出邻居\\\midrule
+p&o,s,z&n&o,q,u\\o&r,s,v&s&r\\m&q,r,x&r&u,y\\y&v&v&w,x\\w&z&u&t\\q&t&&\\\bottomrule\end{tabular}\end{center}
+\answer
+\textbf{题目在问什么？}给所有顶点排一个先后顺序，使每条箭头都从较前的点指向较后的点。例如 $q\to t$ 就要求 q 排在 t 前。这是在排“先修关系”，不是要求沿图走出一条经过所有点的路线，相邻两个输出点之间不一定有边。
+
+\textbf{使用 DFS 的做法：}顺箭头深入；一个点的全部出邻居都处理完后，把这个点记到“退出表”；遍历全部顶点后，把退出表倒过来就是一组拓扑序。前提是图中没有有向环。
+
+\textbf{本解约定起点与邻居均按字母序，实际过程如下。}
+\begin{enumerate}
+\item 先从 m 开始，探索 $m\to q\to t$。t 无出边，记下 t；q 的任务也完成，记下 q。
+\item 回到 m，再去 r。r 先去 u，u 指向的 t 已完成，所以记下 u。
+\item 回 r 再去 y，接着 $y\to v\to w\to z$。先完成 z、再完成 w；回 v 后再去 x，完成 x 后完成 v，然后完成 y、r、m。
+\item 下一位未访问的根是 n。先去 o：r 已完成，接着去 s，s 指向的 r 已完成，因而依次完成 s、o。n 的 q、u 也早已完成，最后完成 n。
+\item 最后以 p 为根，它的 o、s、z 都已完成，记下 p。
+\end{enumerate}
+因此退出表是
+\[t,q,u,z,w,x,v,y,r,m,s,o,n,p.\]
+倒过来得到
+\[\result{p,n,o,s,m,r,y,v,x,w,z,u,q,t}.\]
+
+\textbf{为什么倒过来？}例如 $q\to t$，搜索 q 时先把后面的 t 处理完，所以退出时 t 在 q 前；倒过来后就恢复为 q 在 t 前。无环图的其他边同样满足这个要求。
+
+\textbf{如何检查答案？}按每条箭头逐一检查。例如 p 在 o、s、z 前；o 在 r、s、v 前；m 在 q、r、x 前；r 在 u、y 前；v 在 w、x 前；q 和 u 都在 t 前。全都满足，就是合法拓扑序，通常不只有一组。
+
+\note{“退出 t、回到 q”是程序结束 t 的任务后继续 q，不是逆着箭头走，也不会改变原图方向。}
+\q{Dijkstra1 最短路径与松弛表}{q:dijkstra}{HW2 p.7}
+从 $a$ 开始，完成原无向带权图的 Dijkstra 运算。边权如下，特别注意 $bh=1$。
+\[\begin{aligned}ab&=4,&ah&=8,&bh&=1,&bc&=8,&hi&=7,\\hg&=1,&ic&=2,&ig&=6,&cd&=7,&cf&=4,\\gf&=2,&fd&=14,&fe&=10,&de&=9.\end{aligned}\]
+\answer
+\textbf{题目在问什么？}从固定起点 a 出发，到每个点的最短距离分别是多少？Dijkstra 每轮选择一个“目前已知距离最小、还没确定”的点，检查经过它能否找到更短路线。所有边权非负是此方法的使用条件。
+
+\textbf{先分清两个数字。}边权 $ah=8$ 是 a、h 之间\emph{直接那条边}的长度，始终不变；$d(h)$ 是“从 a 到 h，目前找到的最好路线长度”，它可以从 8 改为 5，因为可以绕经 b：$a\to b\to h$，长度 $4+1=5$。
+
+\textbf{手算步骤：}
+\begin{enumerate}
+\item 起点距离写 0，其他写 $\infty$，表示还没有发现路线。
+\item 从未确定点里取当前距离最小的 u。这里“确定”表示它的最短距离已可固定。
+\item 对 u 的邻居 v 算“先从 a 到 u，再走一条边去 v”，即 $d(u)+w(u,v)$；如果比旧的 $d(v)$ 小就更新，并记下 v 现在是从 u 到达的。
+\item 重复。若有同距离，按本解字母序选点；相同长度不换父节点。
+\end{enumerate}
+
+\textbf{先逐轮算清楚，再看总表：}
+\begin{center}\begin{tabularx}{\textwidth}{cX}\toprule 本轮取点&本轮发生什么、为什么下一轮这样选\\\midrule
+$a$，距离0&发现 b 为 $0+4=4$，h 为 $0+8=8$。b 更小，所以下轮选 b。\\
+$b$，距离4&经 b 到 h 是 $4+1=5<8$，把 h 改为5；到 c 是 $4+8=12$。未确定点里 h 的5最小。\\
+$h$，距离5&到 g 是 $5+1=6$，到 i 是 $5+7=12$。下一轮 g 的6最小。\\
+$g$，距离6&到 f 是 $6+2=8$；到 i 是 $6+6=12$，与旧12相同，不换父节点。下轮选 f。\\
+$f$，距离8&到 e 是 $8+10=18$，到 d 是 $8+14=22$；到 c 是 $8+4=12$，与旧12相同。c、i 都为12，字母序先 c。\\
+$c$，距离12&到 d 是 $12+7=19<22$，更新 d 为19；到 i 是 $12+2=14>12$，不改。下轮选 i。\\
+$i$，距离12&没有发现更短路线。剩余 e=18、d=19，先选 e。\\
+$e$，距离18&经 e 到 d 是 $18+9=27>19$，不改。\\
+$d$，距离19&最后确定 d，没有更短更新，结束。\\\bottomrule\end{tabularx}\end{center}
+
+\textbf{总表怎么读？}每一行是\emph{处理完这一行左侧节点后的快照}；每一列是目的点；所有格子始终从 a 出发。“b 行、h 列”的5表示处理完 b 后，已知 a 到 h 的最好距离是5，\emph{不是 b 到 h 的边长}。
+\begin{center}\small\begin{tabular}{c|rrrrrrrrr}\toprule 确定点&a&b&h&g&f&c&i&e&d\\\midrule
+初始&0&$\infty$&$\infty$&$\infty$&$\infty$&$\infty$&$\infty$&$\infty$&$\infty$\\
+a&0&4&8&$\infty$&$\infty$&$\infty$&$\infty$&$\infty$&$\infty$\\
+b&0&4&5&$\infty$&$\infty$&12&$\infty$&$\infty$&$\infty$\\
+h&0&4&5&6&$\infty$&12&12&$\infty$&$\infty$\\
+g&0&4&5&6&8&12&12&$\infty$&$\infty$\\
+f&0&4&5&6&8&12&12&18&22\\
+c&0&4&5&6&8&12&12&18&19\\
+i&0&4&5&6&8&12&12&18&19\\
+e&0&4&5&6&8&12&12&18&19\\
+d&0&4&5&6&8&12&12&18&19\\\bottomrule\end{tabular}\end{center}
+纵着看 h 列：$\infty\to8\to5\to5\cdots$。旧行的8保留，因为它记录上一轮当时知道的结果，不是忘了更新。
+
+确定顺序：$a,b,h,g,f,c,i,e,d$。最后一行就是所有最短距离。
+
+\textbf{怎样找实际路径？}每次距离变好时，记住“从谁来”，这就是父节点。记录为 $b\leftarrow a$；$h,c\leftarrow b$；$g,i\leftarrow h$；$f\leftarrow g$；$e\leftarrow f$；$d\leftarrow c$。箭头 $h\leftarrow b$ 是说 h 通过 b 到达。
+
+找 d：从 d 倒着追到 $c,b,a$，反向写为
+\[\result{a\to b\to c\to d,\quad4+8+7=19}.\]
+找 e：倒着追 $e,f,g,h,b,a$，得到
+\[\result{a\to b\to h\to g\to f\to e,\quad4+1+1+2+10=18}.\]
+\note{确定 a，只固定 $d(a)=0$；它的邻居 h 当时只是“已发现”，并没有确定，所以之后完全可以从8更新为5。}
+\q{AStar1 启发式 h(B)=16}{q:astar1}{HW2 p.8}
+在原图上从 $A$ 搜索到 $T$，逐轮写出 $g(n)$ 和 $f(n)$。无向边及边权：
+\[AX=17,\ XB=16,\ XC=11,\ CL=20,\ CW=11,\ BW=12,\]
+\[BS=7,\ BT=17,\ SH=6,\ WK=10,\ WT=9.\]
+启发值：
+\begin{center}\begin{tabular}{c|rrrrrrrrrr}\toprule 节点&A&X&B&C&L&W&K&T&S&H\\\midrule
+$h$&30&27&16&17&33&9&19&0&17&22\\\bottomrule\end{tabular}\end{center}
+\answer
+\textbf{题目在问什么？}在寻找 A 到 T 的最短路线时，每一步该优先探索谁？A* 同时考虑“已经花了多少”和“估计还要花多少”。
+\begin{center}\begin{tabularx}{\textwidth}{cX}\toprule 符号&本题中的含义\\\midrule
+$g(n)$&从起点 A 到 n，目前找到的最好累计长度；会随更好路线而更新。\\
+$h(n)$&题目给的、从 n 到目标 T 的剩余长度估计；本轮不自己修改它。\\
+$f(n)=g(n)+h(n)$&经过 n 去目标，估计的总长度。A* 选择这个值最小的点。\\
+OPEN&已发现、等待检查的点的集合。每轮从\textbf{整个 OPEN}里选最小 f，不只看当前点的新邻居。\\
+父节点&目前最好路线中，n 的前一个点；用于最后还原路径。\\\bottomrule\end{tabularx}\end{center}
+
+\textbf{按本题从头走：}
+\begin{enumerate}
+\item 从 A 开始，$g(A)=0$。只有 X 可发现，$g(X)=0+17=17$，$f(X)=17+27=44$，所以取 X。
+\item 经 X 到 B：$g(B)=17+16=33$，$f(B)=33+16=49$；到 C：$g(C)=17+11=28$，$f(C)=28+17=45$。比较 f，45 小于49，取 C，B 仍保留在 OPEN。
+\item 经 C 到 W：$g(W)=28+11=39$，$f(W)=39+9=48$；到 L：$g(L)=28+20=48$，$f(L)=48+33=81$。现在比较的是 W的48、旧B的49、L的81，取 W。
+\item 经 W 到 T：$g(T)=39+9=48$，$f(T)=48+0=48$；到 K：$g(K)=39+10=49$，$f(K)=49+19=68$。W 也连着 B，但新路线到 B 需 $39+12=51$，比旧33差，保留旧路线。
+\item OPEN 中 T 的48最小，取出 T，目标找到，结束。无需为了遍历所有点再去 B、L、K。
+\end{enumerate}
+
+\textbf{表格如何记录？}写 $B(33,49)$ 就是 $B(g,f)$，第二个数字才是排队依据；“取出”列是本轮检查谁，最右列是本轮更新完后剩下的待办点。
+\begin{center}\small\begin{tabularx}{\textwidth}{cXX}\toprule 取出&计算/更新&本轮后 OPEN\\\midrule
+A&$g(X)=17,f(X)=44$&$X(17,44)$\\
+X&$g(B)=33,f(B)=49$；$g(C)=28,f(C)=45$&$C(28,45),B(33,49)$\\
+C&$g(W)=39,f(W)=48$；$g(L)=48,f(L)=81$&$W(39,48),B(33,49),L(48,81)$\\
+W&$g(T)=48,f(T)=48$；$g(K)=49,f(K)=68$；经 W 到 B 为 51，比 33 差，不更新&$T(48,48),B(33,49),K(49,68),L(48,81)$\\
+T&目标取出，停止&其余点无需继续展开\\\bottomrule\end{tabularx}\end{center}
+取出顺序是 $A,X,C,W,T$；父节点依次记录 $X\leftarrow A,C\leftarrow X,W\leftarrow C,T\leftarrow W$。从 T 向前倒着找，再反过来：
+\[\result{A\to X\to C\to W\to T},\qquad\result{17+11+11+9=48}.\]
+
+\textbf{为什么 W 比 B 先？}B 的 $g=33$ 的确小于 W 的39，但 B 估计还要16，W估计只要9，因此 $f(B)=49>f(W)=48$。Dijkstra 只按已走的 g 排，A* 按 g+h 排。
+
+\note{g 必须累加从 A 开始的整段距离，不能只写最后一条边；刚发现目标还不能立即停止，要等目标成为 OPEN 中 f 最小并被取出。比较新旧路线时看 g，选下一位检查对象时看 f。}
+\q{AStar2 将 h(B) 改为 6}{q:astar2}{HW2 p.9}
+图、起终点和其他启发值与 AStar1 相同，仅把 $h(B)=16$ 改为 6。两值均可采纳，是否仍能得到相同最优路径？逐轮计算，并分析算法可能出什么问题。
+\answer
+\textbf{题目在问什么？}把 B 的估计剩余距离从16改成6，A* 会改变探索顺序吗？最短路线会不会丢失？答案是：\textbf{先探索 B，但正确更新后仍得到48；如果错误地忽略已发现节点的新路线，会返回50。}
+
+$g$ 仍是从 A 出发的已知累计长度，$f=g+h$。$h(B)=6$ 只改估计值，没有把边 XB 的16改成6。
+\begin{enumerate}
+\item \textbf{先 A、再 X。}与上一题相同，到 X 的 $g=17,f=44$。
+\item \textbf{现在先选 B。}从 X 到 B 仍是 $g(B)=17+16=33$，但 $f(B)=33+6=39$；C 仍是 $g(C)=28,f(C)=45$。39 小于45，所以先取 B。
+\item \textbf{B 让我们先发现一条到 T 的50路线。}经 B 到 W：$33+12=45$，所以 W 为 $(45,54)$；到 T：$33+17=50$，所以 T 为 $(50,50)$；到 S：$33+7=40$，所以 S 为 $(40,57)$。但旧 C 的 f=45 仍最小，所以下一步是 C，不能刚发现 T 就停。
+\item \textbf{C 发现到 W 的更短路线。}旧路线是 $A\to X\to B\to W$，长度45；新路线是 $A\to X\to C\to W$，长度 $17+11+11=39$。因此把 W 的 $g:45\to39$，$f:54\to48$；父节点从 B 改成 C，意思是当前最好路线经 C 到 W。更新后 W 的48小于 T 的50，所以下一步先取 W。
+\item \textbf{W 又发现到 T 的更短路线。}经 W 到 T 的长度 $39+9=48$，比旧50好；把 T 的 $g:50\to48$、$f:50\to48$，父节点从 B 改成 W。还可发现 K：$g(K)=39+10=49,f(K)=68$；经 W 回 B 的候选长度51比33差，不更新。
+\item \textbf{取出 T，停止。}最优路线仍是 $A\to X\to C\to W\to T$，代价48。
+\end{enumerate}
+\newpage
+下面将上述过程整理为表；每个括号仍为 $(g,f)$：
+\begin{center}\small\begin{tabularx}{\textwidth}{cXX}\toprule 取出&计算/更新&本轮后 OPEN\\\midrule
+A&$g(X)=17,f(X)=44$&$X(17,44)$\\
+X&$g(B)=33,f(B)=39$；$g(C)=28,f(C)=45$&$B(33,39),C(28,45)$\\
+B&$g(W)=45,f(W)=54$；$g(T)=50,f(T)=50$；$g(S)=40,f(S)=57$&$C(28,45),T(50,50),W(45,54),S(40,57)$\\
+C&$g(W):45\to39$，$f(W):54\to48$，父改 C；$g(L)=48,f(L)=81$&$W(39,48),T(50,50),S(40,57),L(48,81)$\\
+W&$g(T):50\to48$，父改 W；$g(K)=49,f(K)=68$；经 W 到 B 为 51，不更新&$T(48,48),S(40,57),K(49,68),L(48,81)$\\
+T&目标取出，停止&--\\\bottomrule\end{tabularx}\end{center}
+\[\result{A\to X\to C\to W\to T,\quad\text{总代价 }48}.\]
+
+\textbf{答案中的“问题”具体是什么？}假如写错了算法，规定“一个点已经在 OPEN 中，以后再看到它就一律跳过”，那么处理 C 时就不会更新 W。于是队列会保留 $T(f=50),W(f=54),S(f=57),L(f=81)$，先取出 T，错误返回 $A\to X\to B\to T$ 的50。\textbf{发现过一个点，不代表到它的最好路线已经确定。}
+
+\textbf{最后两种性质，用白话分开理解：}
+\begin{itemize}
+\item \textbf{可采纳：估计不能报得比真实最短距离还大。}B 到 T 的真实最短距离17，估16或估6都没超过17，因此两者都可采纳。估6更乐观，使 B 更早得到探索机会。
+\item \textbf{一致性：相邻点的估计不能跳变太多。}既然 X 到 B 只花16，而 B 估计余下6，那么 X 的估计就不该大于 $16+6=22$，但题目给27，所以不一致。同理 $h(S)=17>7+6$。
+\item \textbf{重开：让处理过的点重新排队。}CLOSED 是已取出检查过的点。启发值不一致时，后来可能发现到 CLOSED 点的更短路线，通用图搜索需要允许把它放回 OPEN 再处理。本题只改了仍在 OPEN 的 W、T，没有出现这种重开。
+\end{itemize}
+\q{AStar3 多边形障碍中的状态数}{q:astar3}{HW2 p.10；教材题 3.7 的两个指定小问}
+平面上有若干多边形障碍物，求从 S 到 G 的最短路径。(a) 该问题有多少状态？(b) 为什么最短路径会沿多边形边界/顶点通过？
+\begin{center}\includegraphics[width=.85\textwidth,height=5.9cm,keepaspectratio]{figures/obstacles.png}\end{center}
+\answer
+\textbf{题目在问什么？}(a) 平面上有多少个可能的位置？(b) 为什么不用尝试所有位置，也可以借助障碍物的角寻找最短路线？
+
+\textbf{(a) 原问题的位置有无穷多个。}一个状态就是当前位置 $(x,y)$。空白区域中的任意点都可作为位置，坐标还可以不断细分，比如 $(1,2),(1.1,2),(1.01,2)$ 等。因此原始连续状态空间是不可数无限，而不是只有图上标出的角。
+
+\textbf{(b) 把路线想成一根拉紧的绳子。}默认移动者是一个点，按实际直线距离计长度，允许贴着障碍边界走。
+\begin{enumerate}
+\item 在没有障碍的空白处，两点之间直接走直线最短。
+\item 如果路线在空白处绕到一个无必要的转弯点 P，再去下一点，就能把这个弯拉直，变得更短。因此最短路线不会保留这种多余弯折。
+\item 继续拉紧时，绳子会被某些障碍物的角卡住，不能再直接拉直，否则会穿过障碍。因此必要转弯可以限制在障碍物顶点处，两个接触点之间走可见直线。
+\end{enumerate}
+例如从 S 绕过右边的横长方形，如果选择从上方绕，长方形左上角就是可能的转折候选；离开后可以斜着穿过空白区域，不必一直贴着每条边走。
+
+\textbf{怎样变成我们会算的图？}把 S、G 和全部障碍顶点当节点；两节点之间若可直接连线、且不穿障碍内部，就连一条边，边长取直线距离。这叫“可见性图”，之后可用 Dijkstra 或 A* 找最短路。
+
+本图七个障碍的顶点数是
+\[5+3+4+4+4+3+6=29.\]
+加上 S 与 G，一共 $\result{31\text{ 个候选图节点}}$。这是\emph{转化后的有限图}的节点数，不是 (a) 原始平面所有位置的数量。
+
+\note{最短路线可以包含沿障碍边界的线段，也包含横穿空白区域的直线段。结论是“必要转弯可放在顶点”，不是“全程只能贴着障碍边走”。}

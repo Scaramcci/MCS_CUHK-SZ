@@ -1,0 +1,62 @@
+{
+  "开卷参考资料": {
+    "path": "CSC5010_Artificial_Intelligence/exams/开卷参考资料/CSC5010_期中开卷参考.pdf",
+    "sha256": "111352f7b86415ca74b6fa4716cfaa34d9de55101772555da4822ef9b170964b",
+    "pages": 40,
+    "page_count_expected": 40,
+    "unresolved_reference_text": false,
+    "minimum_page_chars": 404,
+    "outlines": 19
+  },
+  "作业中文题解": {
+    "path": "CSC5010_Artificial_Intelligence/exams/作业中文题解/CSC5010_考试范围内作业中文题解.pdf",
+    "sha256": "79a595cce88a53cf106879afb9a70342e4adb4ce04c66791a40318641beb428f",
+    "pages": 45,
+    "page_count_expected": 45,
+    "unresolved_reference_text": false,
+    "minimum_page_chars": 403,
+    "outlines": 12,
+    "previous_candidate_invalidated": "89afb088a3843d7f601e5b6869b40af27bc64b33dc6cc3affe6998aa1328a7b9",
+    "changed_pages_rechecked": [
+      8,
+      9,
+      23,
+      24
+    ],
+    "text_changed_pages": [
+      8,
+      9,
+      23,
+      24
+    ]
+  },
+  "question_count": 30,
+  "chapters_question_counts": {
+    "hw01.tex": 3,
+    "hw02.tex": 10,
+    "hw03.tex": 5,
+    "hw04.tex": 3,
+    "hw05.tex": 4,
+    "hw06.tex": 5
+  },
+  "final_source_hashes": {
+    "CSC5010_Artificial_Intelligence/exams/作业中文题解/main.tex": "83c28e85f865e136e966787a2585e6b09948fb145c52f5a3002c95d013570d8a",
+    "CSC5010_Artificial_Intelligence/exams/作业中文题解/chapters/hw01.tex": "ec594bcfaf4a67548ea969539d5dc7f1ef719d820f58df64b23be7478e3a99d5",
+    "CSC5010_Artificial_Intelligence/exams/作业中文题解/chapters/hw02.tex": "6ce041ecbe10cf73f24a7093940f561c71cd4e73ef31976037cf0287fea543fe",
+    "CSC5010_Artificial_Intelligence/exams/作业中文题解/chapters/hw03.tex": "e80fe861a0473aa88cd9db47eaa65352db5796ae48af62d0ad682fada2016f63",
+    "CSC5010_Artificial_Intelligence/exams/作业中文题解/chapters/hw04.tex": "0f59c7f251c53016a0ad1b2724d277d51da887017a74178a7c8fbbc056091c96",
+    "CSC5010_Artificial_Intelligence/exams/作业中文题解/chapters/hw05.tex": "6d139bd6aa5f8491217efd2927bcf89f6f79417f620414142aad6aa9747d4d4a",
+    "CSC5010_Artificial_Intelligence/exams/作业中文题解/chapters/hw06.tex": "fd0e18f3f73fc3d2766d714777c761630bfaf108140fb533e6b2bc004973c5f7",
+    "CSC5010_Artificial_Intelligence/exams/开卷参考资料/main.tex": "e4fdff291315d6883f5f8b45aae5d962e1db3ab2a34f7abf987920831d694c67",
+    "CSC5010_Artificial_Intelligence/exams/开卷参考资料/chapters/01-intro.tex": "8a92ba804c4a97326ab028125261e8f17074f026d774928f1037b21dd74e4985",
+    "CSC5010_Artificial_Intelligence/exams/开卷参考资料/chapters/02-search.tex": "3c889c63a79fab56b6cab41a65b79ca1bfd135b0b398770f47b6714902bb4826",
+    "CSC5010_Artificial_Intelligence/exams/开卷参考资料/chapters/03-astar.tex": "db4912f37d742d6f6d1d64385a15104864b86ddffe5e616956b60a1d5eaa5cd1",
+    "CSC5010_Artificial_Intelligence/exams/开卷参考资料/chapters/04-games.tex": "71697f2d4fd76507d1d2ea0d7be955d64d0120bec37ed307ffd8cd35ff26eb2f",
+    "CSC5010_Artificial_Intelligence/exams/开卷参考资料/chapters/05-csp.tex": "3c716292801a640f5edc5178b5826399c2f7f2870d9c7225abd72c33a71d51c3",
+    "CSC5010_Artificial_Intelligence/exams/开卷参考资料/chapters/06-logic.tex": "ec29ba1628406953829d7e36313ac71f6d052860ddcabf48fcf6b564a079727e",
+    "CSC5010_Artificial_Intelligence/exams/开卷参考资料/chapters/07-probability.tex": "b5f7f233334138e9feb1ee3550752cd43fafd243e654fc967faf4a238e0c45c1",
+    "CSC5010_Artificial_Intelligence/exams/开卷参考资料/chapters/08-bayes.tex": "2d43604d94e6e952097454a854819c9304fc25476b8c15b7eb3fd98dfda353e4",
+    "CSC5010_Artificial_Intelligence/exams/开卷参考资料/chapters/09-markov.tex": "e5f160e7fa92186171dfbcf90b8216889047a985b38881125d7acbd8ffc632bc",
+    "CSC5010_Artificial_Intelligence/exams/开卷参考资料/chapters/10-index.tex": "808f1902f5dd91c471ad784ca0e877d1cc109279666540da93fe4204c3b312f7"
+  }
+}

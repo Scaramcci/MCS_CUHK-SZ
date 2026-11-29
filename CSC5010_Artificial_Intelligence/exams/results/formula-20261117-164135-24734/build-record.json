@@ -1,0 +1,16 @@
+{
+  "executor": "root author",
+  "command": "bash build.sh; 3 XeLaTeX passes",
+  "exit_status": 0,
+  "sources": {
+    "main.tex": "5609bb6dc0c48f43d5391fe1678628140d1bfa0dc14e4ab2828d7796570cafe3",
+    "build.sh": "eef665e9171d7234bcda6db5c262575385856e690df7a7ab6235da5ad437f663",
+    "../../assignments/hw06/requirements/Prob-Reasoning HomeWork.pdf": "9b8caab160c04a572d9ede9ad3e0457463288173b70370b2a38da38a85930d5e",
+    "../../assignments/hw01/requirements/AI-2026-homeWork-Set-1.pdf": "ae277e8b99c0bf890378fa0bb26378a938d3fbbd816d9f6e4679082be273a2cc",
+    "../../assignments/hw04/requirements/CSP_Ding_2026-homework.pdf": "ea6d14acdf6bedfe330f671475b1a4f36ceb2c60ea1fd4f41ee9bad31bea4d90",
+    "../../assignments/hw03/requirements/Games-HomeWork Set 3.pdf": "d23acf5fbc604d323f72d68514990c9295eed44d37a0164a51f39e009eebdd33",
+    "../../assignments/hw02/requirements/BFS-DFS-Dijkstra-Astar-homework.pdf": "2abdc4ff81abedd8a940424ff827e602046dc5f781150cf357fcf90b057261b7",
+    "../../assignments/hw05/requirements/PropLogicHomeWork2026.pdf": "f9e73bbf008a46c623dea96c7bfcf930a1f20f58517ffc86eaed2291caf0fbda"
+  },
+  "output_sha256": "4f163152e1b311acec1cb14bdfd52003d1ef6e97872f7e1ed623b2d1a006f518"
+}

@@ -1,0 +1,68 @@
+[
+  {
+    "asset": "bfs.png",
+    "source": "assignments/hw02/requirements/BFS-DFS-Dijkstra-Astar-homework.pdf",
+    "page": 1,
+    "crop_pdf_points": [
+      225,
+      5,
+      715,
+      530
+    ]
+  },
+  {
+    "asset": "grid.png",
+    "source": "assignments/hw02/requirements/BFS-DFS-Dijkstra-Astar-homework.pdf",
+    "page": 4,
+    "crop_pdf_points": [
+      210,
+      20,
+      720,
+      455
+    ]
+  },
+  {
+    "asset": "obstacles.png",
+    "source": "assignments/hw02/requirements/BFS-DFS-Dijkstra-Astar-homework.pdf",
+    "page": 10,
+    "crop_pdf_points": [
+      60,
+      25,
+      660,
+      360
+    ]
+  },
+  {
+    "asset": "chess.png",
+    "source": "assignments/hw03/requirements/Games-HomeWork Set 3.pdf",
+    "page": 1,
+    "crop_pdf_points": [
+      460,
+      195,
+      715,
+      535
+    ]
+  },
+  {
+    "asset": "game-tree.png",
+    "source": "assignments/hw03/requirements/Games-HomeWork Set 3.pdf",
+    "page": 3,
+    "crop_pdf_points": [
+      10,
+      15,
+      715,
+      540
+    ]
+  },
+  {
+    "asset": "map.png",
+    "source": "assignments/hw04/requirements/CSP_Ding_2026-homework.pdf",
+    "page": 3,
+    "crop_pdf_points": [
+      360,
+      20,
+      715,
+      270
+    ]
+  }
+]

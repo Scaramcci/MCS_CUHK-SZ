@@ -1,0 +1,21 @@
+{
+  "compiler": "XeTeX 3.141592653-2.6-0.999997 (TeX Live 2025)",
+  "command": "bash build.sh (3 XeLaTeX passes, -interaction=nonstopmode -halt-on-error)",
+  "exit_status": 0,
+  "sources": {
+    "main.tex": "e4fdff291315d6883f5f8b45aae5d962e1db3ab2a34f7abf987920831d694c67",
+    "chapters/01-intro.tex": "8a92ba804c4a97326ab028125261e8f17074f026d774928f1037b21dd74e4985",
+    "chapters/02-search.tex": "ffef72e80d4aaa7050c1c92e29e0a5b126f43093dc1864c8c7be8fc96b12af5e",
+    "chapters/03-astar.tex": "db4912f37d742d6f6d1d64385a15104864b86ddffe5e616956b60a1d5eaa5cd1",
+    "chapters/04-games.tex": "d0ffc6f5632c0bec724cd2c935707727286e222f39994b5f392e3565303652b7",
+    "chapters/05-csp.tex": "bb95463bd207ad072a18b4d98a152ca91aec4c57007306e077af0cbb082596ff",
+    "chapters/06-logic.tex": "ec29ba1628406953829d7e36313ac71f6d052860ddcabf48fcf6b564a079727e",
+    "chapters/07-probability.tex": "b5f7f233334138e9feb1ee3550752cd43fafd243e654fc967faf4a238e0c45c1",
+    "chapters/08-bayes.tex": "2d43604d94e6e952097454a854819c9304fc25476b8c15b7eb3fd98dfda353e4",
+    "chapters/09-markov.tex": "7ab7c5330ae1cb7bfd169169d048579e5b645d69c8f71950eff8089df3aff9c5",
+    "chapters/10-index.tex": "137f8e31df5917193da9e8a450bfd8e7c65e28219ebb678b7f4d473adcd272b3",
+    "build.sh": "feef3399e40e236e1984396932eae4291eb81f1f7a7f48eef621472cc3e6c570"
+  },
+  "output": "CSC5010_期中开卷参考.pdf",
+  "pdf_sha256": "1f18fcef3b0cdbd1e64ce69857b114335712918e10947ad96efe98ccaceb9c61"
+}

@@ -1,13 +1,15 @@
-\documentclass[UTF8,10pt,a4paper,fontset=fandol]{ctexart}
+\documentclass[UTF8,11pt,a4paper,fontset=none]{ctexart}
+\IfFontExistsTF{Arial Unicode MS}{\setCJKmainfont[AutoFakeBold=2,ItalicFont={Arial Unicode MS}]{Arial Unicode MS}\setCJKsansfont[AutoFakeBold=2,ItalicFont={Arial Unicode MS}]{Arial Unicode MS}\setCJKmonofont{Arial Unicode MS}}{\setCJKmainfont[BoldFont=FandolSong-Bold]{FandolSong-Regular}\setCJKsansfont[BoldFont=FandolHei-Bold]{FandolHei-Regular}\setCJKmonofont{FandolFang-Regular}}
 \usepackage[margin=17mm,headheight=15pt]{geometry}
 \usepackage{amsmath,amssymb,booktabs,longtable,array,tabularx,enumitem,fancyhdr,xcolor,tikz}
 \usetikzlibrary{arrows.meta,positioning,trees}
 \usepackage[unicode,colorlinks=true,linkcolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
 \hypersetup{pdftitle={CSC5010 期中开卷参考资料},pdfauthor={个人复习资料}}
+\setlength{\emergencystretch}{2em}
 \setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
 \setlist{nosep,leftmargin=1.6em}
 \renewcommand{\arraystretch}{1.18}
-\pagestyle{fancy}\fancyhf{}\fancyhead[L]{CSC5010 · 期中开卷参考}\fancyhead[R]{\nouppercase{\leftmark}}\fancyfoot[C]{\thepage}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small CSC5010 · 期中开卷参考}\fancyhead[R]{\small\nouppercase{\leftmark}}\fancyfoot[C]{\thepage}
 \renewcommand{\sectionmark}[1]{\markboth{#1}{}}
 \newcommand{\src}[1]{\par{\footnotesize\color{black!65}来源：#1。所有页码为 PDF 文件页码。}\par}
 \newcommand{\ex}[1]{\subsection{#1}}
@@ -19,10 +21,10 @@
 \begin{document}
 \begin{center}
 {\LARGE\bfseries CSC5010 期中开卷参考资料}\\[5pt]
-{\large 定义 · 公式 · 手算流程 · 作业与课件例题}\\[4pt]
-2026 年 11 月 17 日期中考试复习版\quad 编写日期：2026-11-13
+{\large 白话解释 · 中文步骤 · 作业算例 · 考场速查}\\[4pt]
+2026 年 11 月 17 日期中考试复习版\quad 通俗重写：2026-11-15
 \end{center}
-\textbf{使用方式：}先按下表找题型，再翻目录所示页码。各章保留计算条件、中间表和分数结果。\textbf{“教学变式”是编写者为演示方法自拟的题，不是教师原题。}资料供个人复习与纸质开卷使用，遵守课件不得向班外传播的限制。
+\textbf{使用方式：}学习时每节先看“这方法在做什么”，再按步骤亲手演算例题；考试时按下表和目录定位。先解释操作和符号，再列公式。各章保留计算条件、中间表和分数结果。\textbf{“教学变式”是编写者为演示方法自拟的题，不是教师原题。}资料供个人复习与纸质开卷使用，遵守课件不得向班外传播的限制。
 
 \textbf{范围：}课程开始至 10 月 29 日的 Search、Logic Representation、Probabilistic Reasoning；HW1--HW5、HW6 P1--P5。\textbf{Bayesian Network、HW6 P6--P7 不收录。}考试通知为纸质开卷，禁止计算器，计算可保留分数。本册不把背景扩展当作教师押题。
 

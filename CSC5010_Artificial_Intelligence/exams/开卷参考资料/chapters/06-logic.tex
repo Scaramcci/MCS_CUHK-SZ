@@ -1,9 +1,16 @@
 \section{命题逻辑、范式、SAT 与归结}\label{sec:logic}
 \src{课件 07 p.8--87；HW5 A--D}
+\textbf{命题逻辑是在给“真/假判断”定规则。}p、q 表示一句能判断真假的话；T 表示真，F 表示假。$\neg p$ 是“不是 p”，$p\land q$ 是“两句都真”，$p\lor q$ 是“至少一句真”（允许两句都真），$p\oplus q$ 才是“恰好一句真”。
+
+\textbf{最容易误读的是 $p\to q$：}意思是“如果 p 真，那么 q 必须真”。只有 p 真、q 假时违反承诺，所以这一格为假；p 假时这个规则没被违反，逻辑里记真。比如“如果通过全部考试，就毕业”，没通过考试时，仅凭这句承诺并不能断定是否毕业。
+
+\textbf{真值表怎么填？}n 个变量列全 $2^n$ 种真假组合；先算括号内的小式，再算外层。不要凭某一行就说公式永远真。下面每行是 p、q 的一种组合。
 \begin{center}\begin{tabular}{cc|cccccc}\toprule
 p&q&$\neg p$&$p\land q$&$p\lor q$&$p\oplus q$&$p\to q$&$p\leftrightarrow q$\\\midrule
 F&F&T&F&F&F&T&T\\F&T&T&F&T&T&T&F\\T&F&F&F&T&T&F&F\\T&T&F&T&T&F&T&T\\\bottomrule
 \end{tabular}\end{center}
+读表时，行 $(T,F)$ 的 $p\to q$ 是唯一假的蕴含情形；等价 $p\leftrightarrow q$ 只在两者同真或同假时为真。
+
 优先级 $\neg>\land>\lor>\to>\leftrightarrow$；n 个不同变量真值表 $2^n$ 行。
 \par\noindent\begin{tabularx}{\textwidth}{lY}
 \toprule 词语/形式 & 对应意义\\\midrule
@@ -15,6 +22,10 @@ $p$ if $q$ & $q\to p$。$p$ unless $q$ 通常为 $\neg q\to p$。\\
 蕴含 $KB\models Q$ & KB 真时 Q 必真；等价于 $KB\land\neg Q$ 不可满足。\\\bottomrule
 \end{tabularx}\par
 
+\textbf{“有解”和“永远成立”分开：}可满足是至少找到一行真；永真是每一行都真；矛盾是没有任何一行真。例如 p 本身可满足（取 p 真），但不是永真（p 也可能假）。要否定一个“永真”的说法，只需找到一行反例。
+
+\textbf{蕴含与等价也分开：}“由前提一定能推出 Q”只要求每次前提真时 Q 也真；等价则要求两个式子在全部赋值中真假都相同。符号 $KB\models Q$ 读“知识库 KB 能保证 Q”。KB 只是所有已给前提的集合。
+
 \ex{等价律与推理规则}
 \[
 \begin{aligned}
@@ -25,10 +36,14 @@ p\lor(q\land r)&\equiv(p\lor q)\land(p\lor r),\\
 p\land(q\lor r)&\equiv(p\land q)\lor(p\land r).
 \end{aligned}
 \]
-幂等 $p\lor p=p$；吸收 $p\lor(p\land q)=p$；$p\lor\neg p=T,p\land\neg p=F$。Modus Ponens：$p,p\to q\vdash q$；Modus Tollens：$\neg q,p\to q\vdash\neg p$；$p\lor q,\neg p\vdash q$；$p\to q,q\to r\vdash p\to r$。\textbf{由 q 和 $p\to q$ 不能反推 p。}
+\textbf{怎样用这些等价律？}把复杂句子改写成容易检查的“且/或/非”。例如“不是 p 且 q 都成立”，等于“至少有一句不成立”，所以 $\neg(p\land q)=\neg p\lor\neg q$；外面的否定推进去时，且变或，每句也取反。
+
+幂等 $p\lor p=p$；吸收 $p\lor(p\land q)=p$；$p\lor\neg p=T,p\land\neg p=F$。Modus Ponens：$p,p\to q\vdash q$；Modus Tollens：$\neg q,p\to q\vdash\neg p$；$p\lor q,\neg p\vdash q$；$p\to q,q\to r\vdash p\to r$。\textbf{由 q 和 $p\to q$ 不能反推 p。}例如“下雨就地湿”，看到地湿也可能是洒水，不能直接说下雨；但若地没湿，可以排除下雨。这分别说明错误的肯定后件与正确的逆否推理。
 
 \ex{NNF、CNF、DNF 完整转换（课件 07 p.60--70）}
-文字 literal 为 p 或 $\neg p$；term 为文字 AND；clause 为文字 OR。
+\textbf{为什么要转范式？}把不同长相的公式整理成统一结构，方便判断、归结或交给 SAT 求解器。文字 literal 只是最小单位 p 或 $\neg p$；子句 clause 是若干文字用“或”连起来，如 $p\lor\neg q$；项 term 是若干文字用“且”连起来，如 $p\land\neg q$。
+
+\textbf{看外层结构记名字：}CNF 是“一包包 OR，包与包之间 AND”；DNF 是“一组组 AND，组与组之间 OR”。NNF 只要求把否定推进到单个变量前，不强求外层是哪种。
 \begin{itemize}
 \item NNF：只有 $\neg,\land,\lor$，否定只作用原子。
 \item CNF：外 AND，内 OR，即子句合取；DNF：外 OR，内 AND，即项析取。
@@ -39,7 +54,7 @@ p\land(q\lor r)&\equiv(p\land q)\lor(p\land r).
 F=\neg(\neg p\lor q)\lor r=(p\land\neg q)\lor r
 =(p\lor r)\land(\neg q\lor r).
 \]
-中间式为 NNF 和 DNF，最后为 CNF。
+\textbf{逐步解释：}第一步把蕴含改成“非 p 或 q”；第二步把外面的否定推进去，得到“p 且非 q”；最后把“整个且式或 r”分配为两包 OR。中间式为 NNF 和 DNF，最后为 CNF。一个公式同时属于两种形式也不矛盾。
 
 \textbf{课件 p.68：}
 \[
@@ -50,6 +65,10 @@ F=\neg(\neg p\lor q)\lor r=(p\land\neg q)\lor r
 &=\ans{(\neg p\land\neg q)\lor(p\land q)}.
 \end{aligned}
 \]
+\textbf{从真值表怎么写主范式？}主 DNF 是把每一条真行准确描述出来，再用“或”汇总；主 CNF 是针对每一条假行，写一个恰好在这行会假的子句，再用“且”把这些假行全部排除。
+
+例如真行 $(T,F,T)$ 的“准确描述”是 $p\land\neg q\land r$；而要排除这一行，写 $\neg p\lor q\lor\neg r$，因为它只有在这行三项全假。两种形式正负号相反，是因为一个在挑出该行，一个在排除该行。
+
 \textbf{真值表转主范式：}真行写 AND 最小项（真写正、假写负），再 OR；假行写 OR 最大项（真写负、假写正），再 AND。例如假行 $(T,F,T)$ 对应 $\neg p\lor q\lor\neg r$。
 
 \textbf{课件 p.69--70：}$F=(x\lor y)\to(\neg x\land z)$，真行 000,001,011，故
@@ -67,6 +86,10 @@ F=\neg(\neg p\lor q)\lor r=(p\land\neg q)\lor r
 \checkit{De Morgan 要同时换联结词并否定每个文字；不能只把 AND/OR 对调。CNF 分配成 DNF 可能指数膨胀。2-SAT 可线性求解，3-SAT 为 NP 完全；不是已经证明没有多项式算法。}
 
 \ex{真值树：展开、关闭与反例}
+\textbf{真值树是在系统地尝试真假可能性。}“且”要求两项一起成立，写在同一条分支；“或”允许任选一项成立，要分成两枝试。某枝上既有 p 又有非 p，就自相矛盾，划掉这枝，叫关闭。
+
+\textbf{中文流程：}要检查前提能否保证结论，先假设所有前提真、结论假；逐条按下表展开；出现矛盾就关闭该枝。所有枝都关闭，说明反例不存在，原推理有效；如果有完全展开仍不矛盾的枝，读出赋值，就是反例。还没展开完的开放枝不能急着当成反例。
+
 检查蕴含，放入全部前提和\textbf{结论的否定}。
 \begin{center}\begin{tabular}{l|l}\toprule
 同一分支加入&分成两个分支\\\midrule
@@ -85,6 +108,10 @@ $\neg\neg A$: A&$A\leftrightarrow B$: (A,B) / ($\neg A,\neg B$)\\\bottomrule
 \[
 \frac{l\lor A\qquad\neg l\lor B}{A\lor B}.
 \]
+\textbf{归结先用白话懂一遍：}已知“p 或 q”以及“非 p 或 r”。如果 p 假，第一句迫使 q 真；如果 p 真，第二句迫使 r 真。不管 p 真或假，q、r 至少一个真，所以能推出“q 或 r”。这就是消掉互相相反的 p 与非 p。
+
+\textbf{中文流程：}先把前提转 CNF，每个 OR 包是一条子句；找两条分别含 p 和非 p 的子句；各删去这一项，把其余项合成一个 OR；重复生成新子句。如果最后得到空子句，就说明原来那些前提无法同时成立。空子句表示“没有任何可成立的选项”，值是假。
+
 一次消一对互补文字，保留原子句并加入归结式。一般是\textbf{推出}，不是把原式等价替换掉。$p,\neg p\vdash\square$ 空子句为假；空子句集无约束为真。
 \begin{center}\begin{tabular}{c|l|l}\toprule
 编号&子句&来源/消去文字\\\midrule
@@ -102,12 +129,16 @@ $\neg\neg A$: A&$A\leftrightarrow B$: (A,B) / ($\neg A,\neg B$)\\\bottomrule
 12&$s$&11,8；p\\
 13&$\square$&12,9；s\\\bottomrule
 \end{tabular}\end{center}
+\textbf{为什么这个表能推出矛盾？}第 6 条直接说 r 真。第 3 条“非 q 或非 r”只好由非 q 成立，所以 q 假；第 5 条同理迫使 p 假。第 4 条“p 或非 s”于是迫使 s 假。但第 1 条中的 p、q、非 r 都假，只能要求 s 真。于是同一组前提同时要求 s 真与 s 假，矛盾。表格只是把这段人话写成标准归结步骤。
+
 不可满足；原子句 2 不必用到。若只是归结出 $r\lor\neg r$，那是永真，不能宣布矛盾。
 
 \textbf{课件 p.39 的短例：}$p\lor q,p\lor\neg q$ 推 p；$\neg p\lor r,\neg p\lor\neg r$ 推 $\neg p$；再得空子句。
 
 \ex{反例与最大满足数（HW5 A、C）}
 A 原件横线读为否定：$[(a\lor b)\land(\neg a\lor c)]\to\neg(b\lor c)$。反例 $\ans{a=T,b=F,c=T}$：前件真、后件假。标准归结正确结论是 $b\lor c$，不能为“证明”把原题横线无声删去。
+
+\textbf{最多满足几句怎么做？}先数总共几句，这是上限；如果能找一组赋值让全部真，就已经达到上限，不必再列全部真值表。如果找不到，再逐行统计最多真几句。下面 C 恰好能全真。
 
 C 五子句 $p\lor\neg q,\neg p\lor q,q\lor r,q\lor\neg r,\neg q\lor\neg r$，取 $\ans{p=q=T,r=F}$ 全部真，最大数 $\ans{5}$。上界是总子句数，给出达到上界的赋值即可。
 
@@ -119,7 +150,13 @@ A&B&C&$A\to B$&$B\to C$&$C\to\neg A$&$\Phi$\\\midrule
 T&T&T&T&T&F&F\\T&T&F&T&F&T&F\\T&F&T&F&T&F&F\\T&F&F&F&T&T&F\\
 F&T&T&T&T&T&T\\F&T&F&T&F&T&F\\F&F&T&T&T&T&T\\F&F&F&T&T&T&T\\\bottomrule
 \end{tabular}\end{center}
+\textbf{真值表中 TTT 为什么不行？}A、B、C 都真时，第三句 $C\to\neg A$ 的前件真、后件假，所以它为假，三句不能同时成立。再看 FTT：第一句前件假记真；第二句真到真记真；第三句 C 真、非 A 也真，所以三句都真。这样已经说明“有些成立，但并非所有组合都成立”。
+
 三组满足赋值 FTT,FFT,FFF；$\Phi\equiv\neg A\land(\neg B\lor C)$，可满足而非永真，选“某些情况同时成立”。
 
 \ex{Horn 与规则链（课件 07 p.76--87；教学变式）}
+\textbf{Horn 规则像“集齐条件就触发动作”。}例如“已注册且已缴费，就可选课”。前向链从手里已有事实出发，触发规则增加新事实；后向链从要验证的目标倒查它需要哪些条件。
+
+中文前向流程：把已知事实写清；找前件全部已知为真的规则，把后件加入；重复直到目标出现或没有新事实。中文后向流程：要证明 D，就找能推出 D 的规则；把其前件改成新目标，继续查，直到落到已有事实；若有环要防止无限重复。
+
 Horn 子句最多一个正文字。$\neg A\lor\neg B\lor C\equiv(A\land B)\to C$；事实 C 是单文字规则。事实 A,B；规则 $A\land B\to C,C\to D$：前向链逐步新增 C,D；后向查 D→需 C→需 A 和 B→事实支持。前件必须全满足才能触发；未证明某事实不自动等于它为假。专家系统：知识库、工作记忆、推理机、规则议程；匹配→选规则→执行→更新。

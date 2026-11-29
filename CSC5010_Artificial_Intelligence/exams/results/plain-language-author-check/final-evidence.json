@@ -1,0 +1,43 @@
+{
+  "executor": "root author self-check",
+  "independent_review": "see notes/review/通俗重写独立审查.md",
+  "outputs": {
+    "reference": {
+      "path": "CSC5010_Artificial_Intelligence/exams/开卷参考资料/CSC5010_期中开卷参考.pdf",
+      "sha256": "111352f7b86415ca74b6fa4716cfaa34d9de55101772555da4822ef9b170964b",
+      "build_record": "CSC5010_Artificial_Intelligence/exams/results/build-20261115-203431-67697/build-record.json",
+      "log_issues": [],
+      "pages": 40
+    },
+    "qa": {
+      "path": "CSC5010_Artificial_Intelligence/exams/作业中文题解/CSC5010_考试范围内作业中文题解.pdf",
+      "sha256": "79a595cce88a53cf106879afb9a70342e4adb4ce04c66791a40318641beb428f",
+      "build_record": "CSC5010_Artificial_Intelligence/exams/results/chinese-qa-20261115-204035-71020/build-record.json",
+      "log_issues": [],
+      "pages": 45
+    }
+  },
+  "questions": {
+    "hw01": 3,
+    "hw02": 10,
+    "hw03": 5,
+    "hw04": 3,
+    "hw05": 4,
+    "hw06": 5
+  },
+  "sources_match_build": {
+    "reference": true,
+    "qa": true
+  },
+  "font_embedding": {
+    "reference": {
+      "font_count": 23,
+      "all_embedded": true
+    },
+    "qa": {
+      "font_count": 21,
+      "all_embedded": true
+    }
+  },
+  "teacher_original_count": 6
+}

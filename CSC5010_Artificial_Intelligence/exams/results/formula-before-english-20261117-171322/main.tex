@@ -1,0 +1,352 @@
+\documentclass[UTF8,11pt,a4paper,fontset=none]{ctexart}
+\setCJKmainfont[AutoFakeBold=2,ItalicFont={Arial Unicode MS}]{Arial Unicode MS}
+\setCJKsansfont[AutoFakeBold=2]{Arial Unicode MS}
+\usepackage[margin=16mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,tabularx,array,enumitem,fancyhdr,xcolor,hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!40!black,pdftitle={CSC5010 解题公式速查}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small CSC5010 解题公式速查}\fancyhead[R]{\small 期中考试范围}\fancyfoot[C]{\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{3pt}\setlength{\emergencystretch}{2em}
+\setlist{nosep,leftmargin=1.6em}\renewcommand{\arraystretch}{1.1}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\topic}[2]{\section*{#1}\label{#2}}
+\newcommand{\sub}[1]{\par\smallskip\textbf{#1}\par}
+\newcommand{\source}[1]{\par{\footnotesize\color{black!60}来源：#1}\par}
+\newcommand{\warn}[1]{\par\textbf{检查：}#1\par}
+\newcommand{\eg}[1]{\par\textbf{短例：}#1\par}
+\begin{document}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{3pt}
+\begin{center}{\LARGE\bfseries CSC5010 解题公式速查}\\[4pt]按题型查公式、步骤与易错点\quad 2026-11-17\end{center}
+范围：Search、Logic Representation、Probabilistic Reasoning；HW1--HW5、HW6 P1--P5，以及课件对应计算。\textbf{不含 Bayesian Network、HW6 P6--P7。}本册是个人复习整理，不是教师标准答案或考题预测。无计算器时保留分数即可。
+
+\sub{先按题干定位}
+\par\noindent\begin{tabularx}{\textwidth}{p{.33\textwidth}Yr}\toprule 题干在问什么&本册入口&页\\\midrule
+状态数、层数、搜索了多少节点&BFS/DFS/IDDFS、幂与求和&\pageref{search}\\
+进入/退出时间、回溯、拓扑序&DFS事件计数与排序规则&\pageref{search}\\
+带权最短路、逐轮更新&Dijkstra、A*、启发值检验&\pageref{path}\\
+棋局向上回传、剪枝、开放线&Minimax、alpha--beta、计数&\pageref{game}\\
+填数/着色、删候选、皇后&CSP、MRV/LCV、FC/AC-3&\pageref{csp}\\
+真值、必要充分、变范式&逻辑等价律、CNF/DNF、Horn&\pageref{logic}\\
+归结、反例、最多几句成立&空子句、真值树、满足计数&\pageref{resolution}\\
+恰好几人/几次、哪种组成最多&二项/多项、排列系数、平滑&\pageref{count}\\
+已知结果反推原因、动物分类&Bayes、朴素贝叶斯&\pageref{bayes}\\
+联合表、条件比例、是否独立&求和、除条件总数、卡方&\pageref{joint}\\
+天气转移、几天后、连续晴天&Markov计数、矩阵、序列&\pageref{markov}\\
+长期比例、等多久、最可能序列&稳态、期望方程、动态规划&\pageref{waiting}\\\bottomrule\end{tabularx}
+
+\sub{四个通用步骤}
+\begin{enumerate}
+\item 先写口径：根算第0层吗？有无去重？概率问指定顺序还是组成？是否已知第一天？
+\item 写所用规则和符号含义，再代入数字，保留一行中间计算。
+\item 用表记录过程：搜索记距离/父节点；博弈记轮谁行动；CSP记候选；概率记计数与分母。
+\item 验算：边权加和等于路径代价；概率行和为1；赋值满足全部约束；真值表先内后外。
+\end{enumerate}
+\sub{三个最容易混的量}
+边权 $w(u,v)$ 是直接边长，不随搜索改变；$g(v)$ 是从固定起点到 v 的最好已知累计代价；$h(v)$ 是从 v 到目标的估计。Minimax的值则是局面分数，\textbf{不与路径长度相加，也不在回传时自动取负号}。
+\source{完整来源见各页页脚；教师原件位于课程 slides 和 assignments/hw01--hw06/requirements。页码均为教师原PDF文件页码，课件编号为编号复习版；教学短例会明确标注。}
+
+\newpage\topic{1 搜索：状态、节点计数、DFS与拓扑}{search}
+\source{课件02 p.4--28；03 p.3--43；HW2 BFS1、DFS1--5；HW2 AStar3。}
+\sub{状态与搜索树规模}
+$m$ 个独立取值变量、每个 $k$ 值：$|S|=k^m$。固定分支数 $b$、根深度0：
+\[\boxed{N_d=b^d},\qquad\boxed{N_{0:d}=1+b+\cdots+b^d=\frac{b^{d+1}-1}{b-1}}\ (b\ne1).\]
+$b=1$ 时为 $d+1$；只数非根就减1。去重/终局早停/分支不等时逐层数，不能机械用 $b^d$。
+\eg{八数码HW2各层为 $1,3,5,10,14,28$；第5层只查一半，则 $1+3+5+10+14+28/2=47$。这是检查数，不是路径5步。}
+八数码：角/边中/中心空格有2/3/4种移动；九格排列上界 $9!$，从固定可解起点可达 $9!/2$。密码锁每位循环0--9：
+\[d(x,y)=\sum_i\min(|x_i-y_i|,10-|x_i-y_i|).\]
+连续平面位置无穷多；点状移动者允许贴边时，障碍顶点 $V$ 个，可用 $V+2$ 个可见图节点（含S、G）求最短路；无障碍转弯可拉直。
+\sub{BFS / DFS / 迭代加深：操作规则}
+\par\noindent\begin{tabularx}{\textwidth}{lY}\toprule 方法&手算流程\\\midrule
+BFS&队头取点，未发现邻居排队尾，入队即标记；$d(v)=d(u)+1$，父节点记u。等步代价时首次发现是最少步数。\\
+DFS&发现点→沿未访问邻居深入→所有邻居处理完才退出。回到调用者继续检查，不要求图有反向边。\\
+IDDFS&深度限额依次0、1、2、…，每轮重做深度受限DFS；不能沿用上一轮全局visited而跳过应重搜节点。\\\bottomrule\end{tabularx}
+完整DFS：进入一次、退出一次都使时钟加1；$n$ 个点有 $2n$ 次事件。祖先u、后代v满足
+\[d(u)<d(v)<f(v)<f(u).\]
+此处 $d/f$ 是进入/退出编号，不是距离。\textbf{有向回边指向当前调用链祖先；交叉边可指向其他已完成分支。}
+\sub{拓扑排序：要求每条 $u\to v$ 都是u在前}
+方法一：完整DFS的\textbf{退出顺序倒写}；方法二：反复选入度0点、输出并删出边。\textbf{有向环则无拓扑序。}输出相邻两点不一定有边。
+\eg{教学图 $A\to B,A\to C,B\to D,C\to D$：退出D、B、C、A，倒写A、C、B、D。逐条边检查前后即可，答案不唯一。}
+\sub{IDDFS重复工作量}
+固定b叉、目标最浅深度d、各轮完整到限额时：
+\[N_{\rm IDDFS}=\sum_{i=0}^d(d-i+1)b^i.\]
+教学例 $b=2,d=3$：$1+3+7+15=26$ 次到达；若只数真正展开、限额层不展开，则 $0+1+3+7=11$。
+
+\newpage\topic{2 Dijkstra与A*：先选点，再更新邻居}{path}
+\source{课件03 p.44--52；04 p.2--3、11、17、20--33；HW2 Dijkstra1、AStar1--2。}
+\sub{通用更新公式：比较的是累计代价}
+初始化：$g(S)=0$，其他 $g=\infty$；若从u去邻居v：
+\[g_{\text{候选}}(v)=g(u)+w(u,v).\]
+若候选严格小于旧 $g(v)$，则\textbf{同时更新} $g(v)$、$parent(v)=u$，A*还更新 $f(v)=g(v)+h(v)$ 和待选优先级；不更短则不改。
+\par\noindent\begin{tabularx}{\textwidth}{lYY}\toprule 算法&从整个待办集合选谁&条件/停止\\\midrule
+Dijkstra/UCS&最小g&非负边；目标取出确定时停止。\\
+A*&最小 $f=g+h$&可采纳启发配合正确更新/必要重开；目标取出时停止。\\
+Greedy&最小h&只看估计剩余距离，一般不保证最优。\\\bottomrule\end{tabularx}
+OPEN=已发现待处理；CLOSED=已处理。\textbf{A*不能因为节点已经在OPEN就拒绝改善，也不能发现目标就立即停止。}
+\sub{Dijkstra原题的关键两次更新}
+\[g(h):8\to g(b)+w(b,h)=4+1=5,\qquad
+ g(d):22\to g(c)+w(c,d)=12+7=19.\]
+$w(a,h)=8$ 不变；到h更短的路线变成a--b--h。表的一行是本轮处理后快照，\textbf{所有列始终从起点a计距离}；b行h列5不是b到h的边长。
+确定序：a、b、h、g、f、c、i、e、d；到d代价19，到e代价18。沿目标的parent向起点追，再反向写路径。
+\sub{A*短例：同图，仅改 $h(B)$}
+$AX=17,XB=16,XC=11,CW=11,BW=12,BT=17,WT=9$。$h(C)=17,h(W)=9,h(T)=0$。
+\par\noindent\begin{tabularx}{\textwidth}{lY}\toprule 情况&关键计算\\\midrule
+$h(B)=16$&X后：B的 $(g,f)=(33,49)$，C为$(28,45)$；选C，再选W$(39,48)$，T$(48,48)$。\\
+$h(B)=6$&B为$(33,39)$先选；发现W$(45,54)$、T$(50,50)$。但C的f=45更小，先取C，使W改为$(39,48)$；再取W，使T改为$(48,48)$。\\\bottomrule\end{tabularx}
+两次均为 $A\to X\to C\to W\to T$，总代价48。\textbf{不更新OPEN会错误保留W的f=54，先取T并返回50。}
+\sub{启发值两条检验}
+\[\text{可采纳：}\quad0\le h(n)\le h^*(n),\quad h(G)=0;\qquad
+\text{一致：}\quad h(u)\le w(u,v)+h(v).\]
+$h^*$=真实最短剩余代价；无向边两方向均查，相当于 $|h(u)-h(v)|\le w$。$h(B)=6$ 时 $27>16+6$ 不一致；可采纳但不一致的图搜索，若CLOSED点得到更小g，需允许重开。本题只改善OPEN。
+八数码：错位块数不数空格；Manhattan $h=\sum_{k\ne\text{空格}}(|r_k-r_k^*|+|c_k-c_k^*|)$，目标位置按题给。
+
+\newpage\topic{3 博弈：Minimax、剪枝与棋局计数}{game}
+\source{课件05 p.16--18、32--67、73--74；HW3 Game1--5。}
+\sub{值怎么回传：每个父节点看“接下来谁行动”}
+分数统一按X看：X胜 $+1$，O胜 $-1$，和0；到截止深度但未终局用题给评分 $E(s)$。
+\[V(s)=\begin{cases}U(s),&\text{终局；}\\E(s),&\text{到限深且非终局；}\\
+\max_{c\in Children(s)}V(c),&\text{接下来轮X；}\\
+\min_{c\in Children(s)}V(c),&\text{接下来轮O。}\end{cases}\]
+\textbf{手算：}终局填值→直接孩子都算完→按该父节点轮谁取大/小→重复至根。每层重新判轮谁，\textbf{不逐层一律取min、不求平均、不自动变号}。
+\eg{教学树：根X，三个O孩子的叶分别(3,5,6)、(2,9,4)、(4,7,8)。O返回3、2、4，根X取 $\max(3,2,4)=4$。Game3部分图第一步角/中心均为0，并列；未画出的行动不能认定不存在。}
+\sub{alpha--beta：不可能影响选择就停看}
+初始 $\alpha=-\infty,\beta=+\infty$；沿路径传给孩子。\textbf{每个新节点的局部v重新初始化}，MAX为$-\infty$，MIN为$+\infty$。
+\par\noindent\begin{tabularx}{\textwidth}{lY}\toprule 当前层&每收到一个孩子值x\\\midrule
+MAX&$v\leftarrow\max(v,x)$，$\alpha\leftarrow\max(\alpha,v)$。\\
+MIN&$v\leftarrow\min(v,x)$，$\beta\leftarrow\min(\beta,v)$。\\
+剪枝&若 $\alpha\ge\beta$，停看\textbf{当前节点}剩余孩子，返回v作为界；不是把全图后面全部剪掉。\\\bottomrule\end{tabularx}
+上例左分支返回3后，根已有 $\alpha=3$；中分支只看2便有 $\beta=2\le3$，其余9、4可剪。根值仍4，9叶中只看7叶。未看叶不能虚填精确值。
+\sub{井字棋两手前瞻：先对O取min，再对X取max}
+\[E(s)=\#\{\text{没有O的赢线}\}-\#\{\text{没有X的赢线}\}.\]
+共8线=3横+3竖+2对角。全空线两边均算，混合线两边不算。初始X5、O2：$E=6-4=2$。再X1、O7：X开放中横/右竖/主对角共3，O开放下横/右竖共2，$E=1$。四角的最坏评分均1，边代表格4/8为0，故选角。
+\sub{树计数与随机模拟}
+固定b分支、d手：末层 $b^d$；全部非根 $\sum_{i=1}^db^i$。Game1：$b=44$，三手末层 $44^3=85184$，全部非根87164。
+井字棋按合法落子历史（不合并棋盘）且终局立即停：
+\[N_5=8\cdot3!\binom62\,2!=1440,\quad N_6=8\cdot3!\binom63\,3!-12(3!)^2=5328.\]
+$N_9=81792+46080=127872$（X胜+和，合法枚举结果）；不能用 $9!$。第5/7层新叶X胜，第6/8层O胜，第9层X胜或和。
+Monte Carlo单位圆：$\pi\approx4K/N$；MCTS：选择→扩展→模拟→沿路径累加次数与收益，均值=累计收益/访问次数。
+
+\newpage\topic{4 CSP：选变量、选值、删候选}{csp}
+\source{课件06 p.14--63；HW4 CSP1--3。}
+CSP=(变量、每变量候选集合D、约束)；目标是完整赋值满足全部约束。
+\par\noindent\begin{tabularx}{\textwidth}{lY}\toprule 方法&公式/手算规则\\\midrule
+MRV先填谁&$\arg\min_{X\text{未赋值}}|D_X|$；比候选\textbf{个数}，不是候选数字大小。\\
+Degree破平局&未赋值邻居最多者；仍平局用题定顺序。\\
+LCV选什么值&尝试各候选，数会删去其他未填变量多少候选；选删得最少的值。\\
+FC前向检查&赋值 $X=x$ 后，从未填邻居删不相容值；任何域空就回溯。\\
+弧一致性&查 $X\to Y$：保留x当且仅当 $\exists y\in D_Y:C(x,y)$；没有配得上的y就从 $D_X$ 删x。\\
+AC-3&双向弧入队；取弧修剪源域；若源X改变，把其他邻居 $Z\to X$ 重新入队；空域失败，否则到队列空。\\\bottomrule\end{tabularx}
+\warn{回溯撤销赋值时恢复该次删掉的候选。弧一致不等于全局有解，例如两色三角形。}
+\eg{教学例 $X\ne Y$，$D_X=\{\text{红},\text{蓝}\},D_Y=\{\text{蓝}\}$：查 $X\to Y$ 时，X的蓝找不到不同色的Y，删蓝，X剩红；不是删Y的蓝。}
+\sub{HW4 CSP1的套表方式}
+边ab、ac、ad、bc、be、cd、ce、de。先做一元限制 $D_a=\{1,2\},D_b=\{1,2,3\}$，其余1234。MRV→degree→字母序，值从小到大：
+\begin{center}\begin{tabular}{c|ccccc}\toprule 刚赋值&a候选&b候选&c候选&d候选&e候选\\\midrule
+未填&12&123&1234&1234&1234\\a=1&--&23&234&234&1234\\b=2&--&--&34&234&134\\c=3&--&--&--&24&14\\d=2&--&--&--&--&14\\e=1&--&--&--&--&--\\\bottomrule\end{tabular}\end{center}
+“24”表示 $\{2,4\}$；答案(1,2,3,2,1)。b与d不相邻，可同为2；a与e也可同为1。
+\sub{常见建模公式}
+\textbf{n皇后：}第i列行号 $Q_i\in\{1,\ldots,n\}$；任意 $i<j$：
+\[Q_i\ne Q_j,\qquad |Q_i-Q_j|\ne|i-j|.\]
+分别排除同行、同对角；候选盘 $n^n$，预设行也不同才为 $n!$。min-conflicts：选冲突皇后，固定其他皇后，逐行数攻击对数，移至最少者；总冲突按皇后对计一次。
+\textbf{字母竖式：}同字母同数字、异字母异数字、首位非0，逐列含进位写式。TWO+TWO=FOUR：
+\[2O=R+10c_1,\quad2W+c_1=U+10c_2,\quad2T+c_2=O+10c_3,\quad c_3=F=1.\]
+$c_i\in\{0,1\}$，进位不参加字母的AllDifferent。
+\textbf{着色/位置：}相邻点颜色不同；改澳洲图SA、Q、NSW、V两两相邻，至少4色，再给4色方案说明足够。Zebra同房 $pos(A)=pos(B)$；邻房 $|pos(A)-pos(B)|=1$；紧右 $pos(G)=pos(I)+1$，同类位置全不同。
+
+\newpage\topic{5 逻辑：真值、翻译与范式}{logic}
+\source{课件07 p.8--35、60--70；HW5 A、C、D。}
+\begin{center}\begin{tabular}{cc|cccccc}\toprule p&q&$\neg p$&$p\land q$&$p\lor q$&$p\oplus q$&$p\to q$&$p\leftrightarrow q$\\\midrule
+F&F&T&F&F&F&T&T\\F&T&T&F&T&T&T&F\\T&F&F&F&T&T&F&F\\T&T&F&T&T&F&T&T\\\bottomrule\end{tabular}\end{center}
+$\neg$非，$\land$且，$\lor$或（允许都真），$\oplus$恰一真。\textbf{箭头仅“前真后假”是假。}$n$个变量有 $2^n$ 行。优先级：非、且、或、蕴含、等价；题目有括号先算括号。
+\par\noindent\begin{tabularx}{\textwidth}{lY}\toprule 说法&写法\\\midrule
+p only if q；p是q充分条件&$p\to q$；q是p必要条件。\\
+p if q&$q\to p$；p unless q通常为 $\neg q\to p$。\\
+逆 / 否 / 逆否&$q\to p$ / $\neg p\to\neg q$ / $\neg q\to\neg p$；只有逆否必与原式等价。\\
+永真 / 矛盾 / 可满足&所有行真 / 所有行假 / 至少一行真。可满足不等于永真。\\\bottomrule\end{tabularx}
+\sub{常用改写公式}
+\[\begin{aligned}
+p\to q&\equiv\neg p\lor q,&\neg(p\to q)&\equiv p\land\neg q,\\
+p\leftrightarrow q&\equiv(\neg p\lor q)\land(\neg q\lor p),\\
+\neg(p\land q)&\equiv\neg p\lor\neg q,&\neg(p\lor q)&\equiv\neg p\land\neg q,\\
+p\lor(q\land r)&\equiv(p\lor q)\land(p\lor r),\\
+p\land(q\lor r)&\equiv(p\land q)\lor(p\land r).
+\end{aligned}\]
+双重否定 $\neg\neg p=p$；重复 $p\lor p=p$；吸收 $p\lor(p\land q)=p$（且/或互换也成立）；$p\lor\neg p=T$，$p\land\neg p=F$。
+\sub{NNF/CNF/DNF转换模板}
+先去箭头/双箭头→用De Morgan把否定推到变量前→去双否定→按目标分配。
+\begin{itemize}
+\item NNF：只剩且/或/非，非只作用单变量。
+\item CNF：外层且、内层或；DNF：外层或、内层且。
+\end{itemize}
+\eg{教学式 $\neg(p\to q)\lor r=(p\land\neg q)\lor r$ 是NNF/DNF；继续分配成 $(p\lor r)\land(\neg q\lor r)$ 为CNF。}
+\sub{从真值表写主范式：每项都含全部变量}
+主DNF：挑\textbf{真行}，真写正、假写负，以且连成项，再把各项用或连接。
+
+主CNF：挑\textbf{假行}，真写负、假写正，以或连成子句，再把各句用且连接。
+\eg{一行 $(p,q,r)=(T,F,T)$：若它是真行，DNF项为 $p\land\neg q\land r$；若它是假行，CNF排除句为 $\neg p\lor q\lor\neg r$。}
+
+\sub{Horn规则链（课件07 p.76--87）}
+$\neg A\lor\neg B\lor C\equiv(A\land B)\to C$。前向：从事实触发前件全真的规则；后向：从目标寻找能推出它的规则，再查前件。事实A、B，规则 $A\land B\to C,C\to D$，依次得C、D；未证明不代表假。
+
+\newpage\topic{6 逻辑：反例、归结与满足计数}{resolution}
+\source{课件07 p.36--58、71--87；HW5 A--D。}
+\sub{判断能否推出结论}
+\[\boxed{KB\models Q\iff KB\land\neg Q\text{不可满足}}.\]
+KB=全部前提。找反例只需一行：\textbf{前提全真、结论假}。不能拿前提假的行当反例。
+\eg{HW5 A按原件结论否定：$[(a\lor b)\land(\neg a\lor c)]\to\neg(b\lor c)$，取a真、b假、c真，前提真而结论假。若结论无否定，则可推出 $b\lor c$。}
+\sub{归结规则：一次消一对，余下用或合并}
+\[\frac{p\lor A\qquad\neg p\lor B}{A\lor B}.\]
+它是推出新条件，\textbf{通常不能把两条原条件直接丢掉只留新条件}。得到 $s$ 与 $\neg s$ 可归结为 $\square$（空子句，表示矛盾）；得到 $s\lor\neg s$ 是永真，不是矛盾。
+\sub{HW5 B短链：按题目要求写来源}
+\begin{center}\small\begin{tabular}{c|l@{\qquad}c|l}\toprule 原句&内容&原句&内容\\\midrule
+1&$p\lor q\lor\neg r\lor s$&2&$\neg p\lor r\lor s$\\
+3&$\neg q\lor\neg r$&4&$p\lor\neg s$\\
+5&$\neg p\lor\neg r$&6&$r$\\\bottomrule\end{tabular}\end{center}
+\begin{center}\small\begin{tabular}{c|l|l}\toprule 新句&结果&用哪两句，消什么\\\midrule
+7&$\neg q$&3、6，消r\\8&$\neg p$&5、6，消r\\9&$\neg s$&4、8，消p\\
+10&$p\lor q\lor s$&1、6，消r\\11&$p\lor s$&10、7，消q\\12&$s$&11、8，消p\\13&$\square$&12、9，消s\\\bottomrule\end{tabular}\end{center}
+无需用完全部前提；子集矛盾就足够。
+\sub{真值树：怎么展开}
+\par\noindent\begin{tabularx}{\textwidth}{YY}\toprule 同分支写下&分成两个分支\\\midrule
+$A\land B$：A与B&$A\lor B$：A / B\\
+$\neg(A\lor B)$：$\neg A,\neg B$&$\neg(A\land B)$：$\neg A$ / $\neg B$\\
+$\neg(A\to B)$：$A,\neg B$&$A\to B$：$\neg A$ / B\\\bottomrule\end{tabularx}
+一枝同时含p与非p就关闭；全部关闭才无满足赋值。完全展开且未关闭的分支可读出模型/反例。
+\sub{最多成立几句}
+最多真句数 $=\max_{\text{赋值}}\sum_i\mathbf1[C_i\text{真}]$。若五句找到一次全真，就达上界5。HW5 C：p=q真、r假。HW5 D三箭头同时真：FTT、FFT、FFF，共3种。
+
+
+\newpage\topic{7 概率计数：二项、多项、平滑}{count}
+\source{课件08 p.3--19、47；HW6 P1。}
+\sub{先分清“指定顺序”还是“只管组成”}
+\[\binom nk=\frac{n!}{k!(n-k)!},\quad0!=1;\qquad
+P(A)=|A|/|\Omega|\ \text{仅当基本结果等可能}.\]
+两类、n次独立同概率p，恰好k次成功：
+\[\boxed{P(K=k)=\binom nkp^k(1-p)^{n-k}},\quad E[K]=np,\quad Var(K)=np(1-p).\]
+K类、n次独立同分布，各类次数 $n_i$，$\sum n_i=n$：
+\[\boxed{P(n_1,\ldots,n_K)=\frac{n!}{\prod_i n_i!}\prod_i p_i^{n_i}}.\]
+\textbf{指定顺序只取乘积}，不乘排列系数；只给组成则乘不同顺序数 $n!/\prod n_i!$。不放回抽样不能自动假设独立。
+\eg{两大一两大二：指定1122概率 $p_1^2p_2^2$；任意顺序包括1122、1212、1221、2112、2121、2211，所以为 $6p_1^2p_2^2$。}
+10次公平硬币：恰5正为 $\binom{10}5/2^{10}=63/256$；恰4或6正为 $2\binom{10}4/2^{10}=105/256$。
+\sub{从数据估概率：先数，再除总数}
+\[\widehat p_i=\frac{n_i}{N},\qquad
+\boxed{\widetilde p_i=\frac{n_i+1}{N+K}}\quad\text{add-one：每种可能值各补1例}.\]
+K是\textbf{这一分布的可能取值数}，不是特征个数。合并多批要加计数再除总量，例如4/10、4/8、7/12合并为15/30，不能直接平均三个比例。
+\sub{HW6 P1可以直接套的结果}
+原比例 $(.24,.22,.20,.18,.16)$，若观测总量N，平滑 $q_i=(Np_i+1)/(N+5)$：
+\begin{center}\begin{tabular}{l|l}\toprule 问法&答案\\\midrule
+四名全大四&$q_4^4$\\两大一两大二&$6q_1^2q_2^2$\\
+最可能组成&前四类各一人，$24q_1q_2q_3q_4$\\最不可能组成&全研究生，$q_5^4$\\\bottomrule\end{tabular}\end{center}
+题目\textbf{未给N，平滑数值不唯一}；若另假设N=100才有 $q=(25,23,21,19,17)/105$。百分比不自动代表100人。
+\sub{找最可能组成：换一人的比值}
+从i类挪1人到j类（原 $n_i\ge1$）：
+\[\boxed{\frac{P(\ldots,n_i-1,\ldots,n_j+1,\ldots)}{P(\ldots,n_i,\ldots,n_j,\ldots)}=
+\frac{n_i}{n_j+1}\frac{p_j}{p_i}}.\]
+大于1就变大，小于1就变小。最高组成要对允许范围充分比较，不能只凭单次最大p。血型比例(.44,.42,.10,.04)、10人：允许零类时最大(5,4,1,0)；若每类至少一人，才是(4,4,1,1)。
+
+\newpage\topic{8 Bayes与朴素贝叶斯分类}{bayes}
+\source{课件08 p.20--47；HW6 P2--P3。}
+\sub{条件概率与反推原因}
+\[P(A\mid B)=\frac{P(A\cap B)}{P(B)},\quad
+P(B)=\sum_iP(B\mid H_i)P(H_i),\]
+\[\boxed{P(H_k\mid B)=\frac{P(B\mid H_k)P(H_k)}{\sum_iP(B\mid H_i)P(H_i)}}.\]
+$H_i$须互斥且覆盖全部可能原因，分母大于0。\textbf{步骤：}把条件方向写清→每条“原因且结果”相乘→全部路线相加作分母→目标路线除总量。
+\eg{HW6 P2：准备75\%、答对率.9；未准备25\%、猜对率.25。答对后未准备的概率 $\frac{.25\cdot.25}{.75\cdot.9+.25\cdot.25}=5/59$。想象80人：准备60中54答对，未准备20中5答对，所以5/59。}
+检测试例：患病率.04、真阳性.95、真阴性.99，则阳性后患病 $=.04\cdot.95/[.04\cdot.95+.96\cdot.01]=95/119$。\textbf{真阴性.99对应假阳性.01，不能把.99直接放入阳性分母。}
+\sub{朴素贝叶斯：按类别分别打分}
+查询特征 $x=(x_1,\ldots,x_m)$，在给定类别c后假设特征条件独立：
+\[\boxed{s_c=P(c)\prod_{j=1}^mP(x_j\mid c)},\quad
+\widehat c=\arg\max_c s_c,\quad
+\boxed{P(c\mid x)=\frac{s_c}{\sum_{c'}s_{c'}}}.\]
+先验 $P(c)=N_c/N$；属性概率 $P(X_j=v\mid c)=n_{j,v,c}/N_c$；属性add-one变为 $(n_{j,v,c}+1)/(N_c+K_j)$。类别先验若也平滑：$(N_c+1)/(N+C)$，C为类数。
+\textbf{手算：}先分组数类总数→每组数查询属性值→乘类比例与各属性概率→比大小判类→要求概率时再归一化。四个属性不是统一给分母加4。
+\sub{HW6动物：查询为可见的四个“是”}
+\begin{center}\begin{tabular}{c|rrrr|r}\toprule 类&胎生&能飞&水中是&有腿&类总数\\\midrule
+哺乳M&6&1&2&5&7\\非哺乳N&1&3&3&9&13\\\bottomrule\end{tabular}\end{center}
+\[s_M=\frac7{20}\frac67\frac17\frac27\frac57=\frac3{343},\quad
+s_N=\frac{13}{20}\frac1{13}\frac3{13}\frac3{13}\frac9{13}=\frac{81}{43940}.\]
+判M；$P(M\mid x)=43940/53201$。分母7/13来自各自类内，不全除20。“水中”三值是/否/有时；其余二值。若连先验一起add-one，后验为10/13。
+\sub{连续特征：用题给密度}
+\[p(x\mid c)=\frac1{\sqrt{2\pi}\sigma_c}\exp\left[-\frac{(x-\mu_c)^2}{2\sigma_c^2}\right].\]
+把类内均值 $\mu_c$、标准差 $\sigma_c$ 代入，再参与上面的乘积。\textbf{密度不等于单点概率，不能强求密度值小于1。}
+\sub{维数灾难的两类计算（课件08 p.28--29）}
+每维分k格，d维联合需 $k^d$ 格。单位d维立方体中，占体积s的小立方体边长为 $\ell=s^{1/d}$（边长比例相同）。d=10时，s=.1得到 $\ell\approx.794$，s=.01得到 $\ell\approx.631$；高维要覆盖一定体积，边长仍需很大。
+
+\newpage\topic{9 联合表、独立性与卡方检验}{joint}
+\source{课件09 p.4--14；课件08条件概率相关页。}
+\sub{计数表三种读法}
+\begin{center}\begin{tabular}{c|rr|r}\toprule 教学例&喜欢甲&喜欢乙&行合计\\\midrule
+组A&8&2&10\\组B&2&8&10\\\midrule 列合计&10&10&20\\\bottomrule\end{tabular}\end{center}
+联合 $P(A,\text{甲})=8/20$：取格除\textbf{全体}。边缘 $P(A)=10/20$：该行/全体。条件 $P(\text{甲}\mid A)=8/10$：该格/\textbf{条件组总数}。
+\[P(X=x)=\sum_yP(x,y),\qquad P(X=x\mid Y=y)=\frac{P(x,y)}{\sum_{x'}P(x',y)}.\]
+\warn{竖线右边是已知条件；先圈出条件那行/列，分母就用被圈范围总数。}
+\sub{独立与条件独立}
+\[X\perp Y:\ P(x,y)=P(x)P(y)\quad\text{对所有x、y};\]
+\[X\perp Y\mid Z:\ P(x,y\mid z)=P(x\mid z)P(y\mid z).\]
+等价条件写成 $P(x\mid y,z)=P(x\mid z)$（所需条件概率有定义）。\textbf{条件独立不自动推出无条件独立，反过来也不自动成立。}经验表有少量差异不代表总体一定相关，要结合统计检验。
+\sub{卡方：观察人数与“如果独立”的预计人数差多大}
+原假设 $H_0$：行变量与列变量独立。r行c列，$O_{ij}$为实际人数；$R_i$行总数，$C_j$列总数，N全体总数：
+\[\boxed{E_{ij}=\frac{R_iC_j}{N}},\qquad
+\boxed{\chi^2=\sum_{i,j}\frac{(O_{ij}-E_{ij})^2}{E_{ij}}},\qquad df=(r-1)(c-1).\]
+\begin{enumerate}
+\item 算行列总数；每格用 $R_iC_j/N$ 算预期\textbf{人数}。
+\item 各格算“差的平方/预期人数”，全表相加，不能只算一格。
+\item 按题给显著性水平查临界值；$\chi^2$超过临界值则拒绝独立；否则不拒绝。
+\end{enumerate}
+\eg{上面教学表：四格预期都是 $10\cdot10/20=5$；$\chi^2=4(8-5)^2/5=36/5=7.2$，$df=1$。若题给临界3.84，则拒绝独立。}
+\sub{PPT原表核对值}
+Game×Snack的115人表：Poker行25人，Pizza列44人，交叉格10人。因此
+\[P(Poker,Pizza)=10/115,\quad P(Pizza\mid Poker)=10/25,\]
+\[P(Poker\mid Pizza)=10/44,\quad E_{11}=25\cdot44/115=220/23.\]
+原表4×3，$df=6$，全表 $\chi^2\approx14.508>12.592$（5\%临界），拒绝独立。课件另假设10.281时则不拒绝，不是同一表重算变成了10.281。
+\warn{不拒绝独立不等于证明独立；5\%显著性不是“独立概率95\%”。卡方近似要求观测独立且预期频数适当；不要把已除N的概率当人数代入同一公式。}
+
+\newpage\topic{10 Markov：转移估计、矩阵与序列}{markov}
+\source{课件09 p.15--29、32--33、106、108；HW6 P4--P5。}
+一阶Markov：给定今天后，更早历史不再影响明天的条件分布；不是相邻两天独立。
+\[P(X_{t+1}\mid X_t,\ldots,X_1)=P(X_{t+1}\mid X_t).\]
+\sub{从数据估一步转移}
+固定顺序(S,C,R)，行=今天，列=明天：
+\[\boxed{a_{ij}=P(X_{t+1}=j\mid X_t=i)=\frac{N_{ij}}{\sum_jN_{ij}}}.\]
+\textbf{步骤：}T天天气配成T-1对→按出发/到达做计数表→每行除自身出发总数。
+HW6 17天序列：S S R C C R R S S S R C C R S S C。
+\[N=\begin{pmatrix}4&1&2\\0&2&2\\2&2&1\end{pmatrix},\quad\text{行总数 }(7,4,5),\qquad
+\widehat A=\begin{pmatrix}4/7&1/7&2/7\\0&1/2&1/2\\2/5&2/5&1/5\end{pmatrix}.\]
+最后一天C没有下一天，不能算出发；\textbf{C出现5次但出发只有4次}。某状态无任何出发记录，则那一行不能凭空估出。
+\sub{问“几天后是什么”：对中间状态求和}
+本册用行向量分布 $p_t$，每行A非负且和1：
+\[\boxed{p_{t+1}=p_tA},\quad p_{t+k}=p_tA^k,\quad p_1=\mu\Rightarrow p_t=\mu A^{t-1}.\]
+下一天某状态j：$p_{t+1}(j)=\sum_i p_t(i)a_{ij}$。矩阵平方 $(A^2)_{ij}=\sum_k a_{ik}a_{kj}$，\textbf{不是逐格平方}。
+\eg{PPT两状态 $A=\begin{pmatrix}.9&.1\\.3&.7\end{pmatrix}$，已知第一天晴。第三天晴 $=.9\cdot.9+.1\cdot.3=.84$，包括晴晴晴与晴雨晴，不能只写.81。}
+\sub{问“指定整条天气序列”：沿路线相乘}
+\[\boxed{P(x_1,\ldots,x_T)=\mu(x_1)\prod_{t=1}^{T-1}a_{x_t,x_{t+1}}}.\]
+第一天已知时其条件概率因子为1；未知时不能漏 $\mu(x_1)$。固定三天晴天只有\textbf{两次转移}：
+\[\boxed{P(SSS\text{从t开始})=p_t(S)a_{SS}^2}.\]
+HW6 P5的 $a_{SS}=.8$：若已知第一天晴，概率$.8^2=16/25$；若第一天晴概率s，答案 $s\cdot16/25$。
+\warn{“任意一天开始”没有自动给初始分布，也不自动等于稳态。固定窗口全晴，与一周内至少一次三连晴是不同问题，重叠窗口不能直接乘窗口数。}
+
+\newpage\topic{11 Markov：稳态、等待与最可能序列}{waiting}
+\source{课件09 p.30--36；HW6 P5。}
+\sub{稳态：明天的整体比例与今天相同}
+\[\boxed{\pi A=\pi},\qquad\sum_i\pi_i=1,\quad\pi_i\ge0.\]
+三状态用两条独立平衡式+归一化即可。\textbf{转移矩阵不随时间变，不等于当前分布已稳态。}有限不可约非周期链保证任意起点分布收敛到唯一稳态；有稳态不一定都会收敛（周期链可振荡）。
+HW6 P5与课件的三状态矩阵，顺序(S,C,R)：
+\[A=\begin{pmatrix}.8&.15&.05\\.38&.6&.02\\.75&.05&.2\end{pmatrix}.\]
+第一列平衡 $s=.8s+.38c+.75r$；第二列 $c=.15s+.6c+.05r$：
+\[20s=38c+75r,\quad40c=15s+5r,\quad s+c+r=1.\]
+$c=(3s+r)/8$，代回得 $23s=319r$；比值 $s:c:r=638:245:46$，故
+\[\boxed{\pi=(638,245,46)/929},\qquad
+\boxed{P(SSS\mid\text{稳态起点})=\frac{638}{929}\frac{16}{25}=\frac{10208}{23225}}.\]
+\sub{连续晴多久：含今天与额外天数差1}
+已知今天晴，$q=a_{SS}<1$；K是\textbf{之后额外连续晴天数}，可为0：
+\[P(K=k)=q^k(1-q),\quad\boxed{E[K]=\frac q{1-q}},\qquad
+\boxed{E[L]=\frac1{1-q}}\ (L=K+1\text{含今天}).\]
+$q=.8$：额外4天，含今天5天；不要将“more sunny days”不加区分直接套含今天公式。
+\sub{首次等到晴天：先多等一天，再看明天状态}
+目标S的 $h_S=0$；非目标i、期望有限时
+\[\boxed{h_i=1+\sum_ja_{ij}h_j}.\]
+本矩阵：$h_C=1+.6h_C+.02h_R$，$h_R=1+.05h_C+.2h_R$。化为 $20h_C-h_R=50$、$-h_C+16h_R=20$，得 $h_C=820/319,h_R=450/319$ 天。
+第三状态R出发，\textbf{后天晴}包含中间已晴：$.75\cdot.8+.05\cdot.38+.2\cdot.75=.769$；\textbf{首次后天晴}排除中间S，只为 $.05\cdot.38+.2\cdot.75=.169$。
+\sub{最可能整条序列：用max，不是sum}
+\[\delta_1(j)=\mu_j,\qquad\boxed{\delta_{t+1}(j)=\max_i\delta_t(i)a_{ij}}.\]
+每格记最大项来自哪个i；最后取最大终点，再沿记录反推整条路径。传播概率用求和，找最可能路径用最大值。
+
+本矩阵稳态开始，最大初始比例在S，最大边也是SS=.8，故四天最可能SSSS，概率 $(638/929)(4/5)^3=40832/116125$。\textbf{一般矩阵不能总靠每步选最大边求全局最优。}
+\end{document}

@@ -1,0 +1,103 @@
+\hw{HW5 命题逻辑}
+\q{A 带否定横线的蕴含式}{q:logicA}{HW5 p.1，A}
+原题要求“用文字证明”下式；按原件横线表示否定：
+\[[(a\lor b)\land(\neg a\lor c)]\to\neg(b\lor c).\]
+\answer
+\textbf{先翻译符号。}$\lor$ 是“或”（至少一项真），$\land$ 是“且”（两项都真），$\neg$ 是“不是”，$P\to Q$ 是“如果 P 成立，那么 Q 成立”。T 表示真，F 表示假。
+
+题目想让你说明：只要 $(a\lor b)$ 和 $(\neg a\lor c)$ 都成立，就一定能得到“b 和 c 都不成立”。但按原件结论上面的横线表示否定，\textbf{这个说法本身是错的}。
+
+\textbf{怎么说明一个“只要……就……”的说法不总对？}找到一次“条件满足了，结论却没满足”的情况即可。这叫反例。例如“只要下雨，地面就干”被一次“下雨而地面湿”否定。
+
+这里选 $a=T,b=F,c=T$。从里到外检查：
+\begin{center}\begin{tabular}{l|l|l}\toprule 检查对象&代入&结果\\\midrule
+第一个条件 $a\lor b$&真或假&真\\
+第二个条件 $\neg a\lor c$&假或真&真\\
+两个条件合起来&真且真&真\\
+结论里的 $b\lor c$&假或真&真\\
+真正结论 $\neg(b\lor c)$&“真”的否定&假\\\bottomrule\end{tabular}\end{center}
+于是出现“条件真、结论假”，原蕴含式为假。\textbf{答题可写：该式不是永真式，反例为 $a=T,b=F,c=T$，所以无法按题面证明它总成立。}
+
+\textbf{容易混淆的正确版本：}若结论没有否定，$(a\lor b)$ 和 $(\neg a\lor c)$ 确实能推出 $b\lor c$。理由是分两种情况：a 真时，第二条件要真就必须 c 真；a 假时，第一条件要真就必须 b 真。无论哪种情况，b、c 至少一个真。这就是“归结”的基本想法。
+
+本解保留原件的否定含义，不擅自把题目改成正确版本。考试遇到类似题，先看清否定横线到底覆盖哪部分。
+\q{B 归结到空子句}{q:logicB}{HW5 p.1，标明 You prove this 的第二组子句}
+用归结证明以下子句的合取不可满足。集合中的元素用“或”连接，各集合之间用“且”连接：
+\[\begin{aligned}
+C_1&=p\lor q\lor\neg r\lor s,&C_2&=\neg p\lor r\lor s,\\
+C_3&=\neg q\lor\neg r,&C_4&=p\lor\neg s,\\
+C_5&=\neg p\lor\neg r,&C_6&=r.
+\end{aligned}\]
+原件 p.2--3 的第一组四子句演算是示范，不是另一道待证明题。
+\answer
+\textbf{这题问：能否给 p、q、r、s 各选真或假，让上面六行全部成立？}要用“归结”说明不可能。“不可满足”就是找不到这种同时满足所有条件的赋值。
+
+一行叫一个“子句”，行内是“或”，所以只要有一项真，这行就真；六行之间是“且”，所以六行必须全真。$C_6=r$ 只有一个文字，因此它直接要求 r 真。
+
+\textbf{先用人话走一遍，理解矛盾从哪里来。}
+\begin{enumerate}
+\item $C_6$ 要求 r 真，所以 $\neg r$ 为假。
+\item $C_3=\neg q\lor\neg r$ 要真，而后半项已假，只能 $\neg q$ 真，即 q 假。
+\item $C_5=\neg p\lor\neg r$ 同理，要求 p 假。
+\item $C_4=p\lor\neg s$ 中 p 假，所以只能 $\neg s$ 真，即 s 假。
+\item 现在回看 $C_1=p\lor q\lor\neg r\lor s$：四项分别是假、假、假、假，整行是假！这与“六行全真”的要求冲突。
+\end{enumerate}
+因此条件不可能同时成立。接下来把这个思路写成题目要求的归结格式。
+
+\textbf{归结的操作：}从两行里选出一个变量及它的否定，例如 r 和 $\neg r$，删除这一对，剩下的内容用“或”连起来。每次只处理一对，不是把所有正反文字一起删。
+\begin{center}\begin{tabularx}{\textwidth}{c|X|X}\toprule 新行&由哪两行得到&得到什么、为什么\\\midrule
+$C_7$&$C_3=\neg q\lor\neg r$ 与 $C_6=r$&消 r/$\neg r$，剩 $\neg q$\\
+$C_8$&$C_5=\neg p\lor\neg r$ 与 $C_6=r$&消 r/$\neg r$，剩 $\neg p$\\
+$C_9$&$C_4=p\lor\neg s$ 与 $C_8=\neg p$&消 p/$\neg p$，剩 $\neg s$\\
+$C_{10}$&$C_1=p\lor q\lor\neg r\lor s$ 与 $C_6=r$&消 r/$\neg r$，剩 $p\lor q\lor s$\\
+$C_{11}$&$C_{10}=p\lor q\lor s$ 与 $C_7=\neg q$&消 q/$\neg q$，剩 $p\lor s$\\
+$C_{12}$&$C_{11}=p\lor s$ 与 $C_8=\neg p$&消 p/$\neg p$，剩 s\\
+$C_{13}$&$C_{12}=s$ 与 $C_9=\neg s$&消 s/$\neg s$，什么都不剩：$\square$\\\bottomrule\end{tabularx}\end{center}
+最后的 $\square$ 叫\textbf{空子句，表示矛盾}，不是空格可随便填值。一边要求 s 真，一边要求 s 假，无法同时做到，所以原条件集不可满足。
+
+\textbf{检查：}未用 $C_2$ 没关系，部分条件矛盾已足够。$r\lor\neg r$ 是“真或假”，始终真，不是矛盾；不要与 $r\land\neg r$ 混淆。
+\q{C 最多能同时成立的析取式}{q:logicC}{HW5 p.4，习题 58}
+对命题变量 p、q、r 赋值，下列五个析取式最多有几个能同时为真？
+\[p\lor\neg q,\quad\neg p\lor q,\quad q\lor r,\quad q\lor\neg r,\quad\neg q\lor\neg r.\]
+\answer
+\textbf{题意：只给 p、q、r 各选一次真或假，然后看五个式子中有几个为真。}不能在第一式把 p 当真、第二式又把 p 当假。同一个变量在所有式子中必须保持相同取值。
+
+“或”只有两项都假时才假；“否定”会把真变假、假变真。我们想找一种赋值，让真式子尽量多。因为总共只有五式，最多也不可能超过 5。
+
+\textbf{怎么想到赋值？}先让 $q=T$，第三式 $q\lor r$ 和第四式 $q\lor\neg r$ 就都自动为真。第五式变成 $F\lor\neg r$，所以选 $r=F$。第一式变成 $p\lor F$，所以选 $p=T$。这时第二式也成立。
+
+逐个代入检查，不能只给最后的数字：
+\begin{center}\begin{tabular}{c|c|c}\toprule 式子&代入 $p=T,q=T,r=F$&结果\\\midrule
+$p\lor\neg q$&$T\lor F$&真\\
+$\neg p\lor q$&$F\lor T$&真\\
+$q\lor r$&$T\lor F$&真\\
+$q\lor\neg r$&$T\lor T$&真\\
+$\neg q\lor\neg r$&$F\lor T$&真\\\bottomrule\end{tabular}\end{center}
+五个都真，已经达到能有的最大数量。因此\textbf{答案是最多 5 个，取 $p=T,q=T,r=F$ 即可}。如果找不到巧妙顺序，也可把三个变量的 $2^3=8$ 种赋值全部列出，再逐行数真式子的个数。
+\q{D 方程与三个蕴含同时成立}{q:logicD}{HW5 p.5}
+(1) 实数方程 $x=y,y=z,z=-x$ 能否同时成立？为什么？
+
+(2) 三式 $A\to B,B\to C,C\to\neg A$ 能否同时为真？从“不能在所有情况同时真”“有些情况同时真”“所有情况同时真”中判断，用真值表解释。
+\answer
+\textbf{两小问都在问“有没有一种取值，让三个条件一起成立”。}“存在一些情况成立”与“所有情况都成立”是两种不同要求。
+
+\textbf{(1) 实数方程。}前两式 $x=y,y=z$ 表示三者相等。第三式又要求 $z=-x$，代入得 $x=-x$。两边加 x 得 $2x=0$，所以 $x=0$，于是 y、z 也都是 0。
+\[\result{x=y=z=0}.\]
+检查 $0=0$、$0=0$、$0=-0$ 都成立。所以“能同时成立”，但只有全零这一种情况；不是所有实数取值都满足。
+
+\textbf{(2) 命题逻辑。}此时 A、B、C 只能取真或假，箭头不是等号。$A\to B$ 只有“A 真，B 假”才为假，其余三种都真：
+\begin{center}\begin{tabular}{cc|c}\toprule 前面&后面&蕴含式\\\midrule
+真&真&真\\真&假&假\\假&真&真\\假&假&真\\\bottomrule\end{tabular}\end{center}
+例如“如果我考满分，就请吃饭”，没考满分时，这个承诺没有被违反；前面假不代表整句假。
+
+\textbf{先不用表也能找规律。}若 A 真，$A\to B$ 逼 B 真，再由 $B\to C$ 逼 C 真。但 C 真时，$C\to\neg A$ 又逼 A 假，矛盾！所以想让三式同时真，A 必须假。
+
+A 假时，第一式自动真，第三式的后面 $\neg A$ 为真，也自动真；只需再保证第二式 $B\to C$ 不出现“B 真、C 假”。因此可行的情况是 $(F,T,T),(F,F,T),(F,F,F)$。
+
+完整真值表如下。每行是一个独立的取值方案；最后一列只有前三个箭头式都真才真。
+\begin{center}\begin{tabular}{ccc|ccc|c}\toprule A&B&C&$A\to B$&$B\to C$&$C\to\neg A$&三个同时真？\\\midrule
+T&T&T&T&T&F&F\\T&T&F&T&F&T&F\\T&F&T&F&T&F&F\\T&F&F&F&T&T&F\\
+F&T&T&T&T&T&T\\F&T&F&T&F&T&F\\F&F&T&T&T&T&T\\F&F&F&T&T&T&T\\\bottomrule\end{tabular}\end{center}
+\textbf{举例读一行：}$A=F,B=T,C=T$ 时，第一式是假推真，真；第二式是真推真，真；第三式是 C 真、$\neg A$ 也真，所以真。这行最后一格为真。
+
+八种情况中有三种同时满足，所以\textbf{有些情况可以同时为真，但不是所有情况，选择 (b)}。原选项 (a) 英文“not ... in all cases”若直译成“并非所有情况”，也与此相容；答题明确写“部分而非全部”可避免语言歧义。简写为 $\neg A\land(\neg B\lor C)$ 只是压缩总结，不需要先懂它才能读表。

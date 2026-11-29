@@ -1,0 +1,51 @@
+{
+  "logicB_solutions": 0,
+  "logicD_solutions": [
+    [
+      false,
+      false,
+      false
+    ],
+    [
+      false,
+      false,
+      true
+    ],
+    [
+      false,
+      true,
+      true
+    ]
+  ],
+  "bayes": "5/59",
+  "nb_scores": [
+    "3/343",
+    "81/43940"
+  ],
+  "nb_posterior": "43940/53201",
+  "nb_smooth_posterior": "10/13",
+  "markov_counts": [
+    [
+      4,
+      1,
+      2
+    ],
+    [
+      0,
+      2,
+      2
+    ],
+    [
+      2,
+      2,
+      1
+    ]
+  ],
+  "stationary": true,
+  "3sun": "10208/23225",
+  "source_hashes": {
+    "CSC5010_Artificial_Intelligence/exams/作业中文题解/chapters/hw06.tex": "18483d2c01cda79c05a9a162c75454777bf6447fba33a1139ffd7e2c2a938ad4",
+    "CSC5010_Artificial_Intelligence/exams/作业中文题解/chapters/hw04.tex": "6938f55631b92ad57beaa1d20c86d956ff3247932f70ca618622d7d77e699e9c",
+    "CSC5010_Artificial_Intelligence/exams/作业中文题解/chapters/hw05.tex": "0ba39cef84dec45875e74784030e5df1edd773832e1eea81a946b7d0a42f5b4c"
+  }
+}

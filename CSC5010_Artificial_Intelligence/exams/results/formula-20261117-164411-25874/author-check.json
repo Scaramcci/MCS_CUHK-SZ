@@ -1,0 +1,10 @@
+{
+  "executor": "root author self-check",
+  "pdf_sha256": "d10ede6fa99c6d553307df1c8303bd97c5aad4e94bb3c6c1951841693a14a650",
+  "pages": 12,
+  "input_hashes_match": true,
+  "log_issues": [],
+  "rendered_pages": 12,
+  "render_directory": "/tmp/csc-formula-vfinal",
+  "independent_review": "notes/review/公式速查独立审查.md"
+}

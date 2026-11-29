@@ -1,0 +1,23 @@
+name                                 type              encoding         emb sub uni object ID
+------------------------------------ ----------------- ---------------- --- --- --- ---------
+XMYGDB+LMRoman10-Regular-Identity-H  CID Type 0C       Identity-H       yes yes yes      4  0
+JWYKDU+ArialUnicodeMS                CID TrueType      Identity-H       yes yes yes      6  0
+ZJRLXP+LMRoman12-Bold-Identity-H     CID Type 0C       Identity-H       yes yes yes      8  0
+COSWYW+ArialUnicodeMS                CID TrueType      Identity-H       yes yes yes     10  0
+ZVEBLI+ArialUnicodeMS                CID TrueType      Identity-H       yes yes yes     12  0
+JHYAPW+LMRoman10-Bold-Identity-H     CID Type 0C       Identity-H       yes yes yes     14  0
+XRWDMF+CMMI10                        Type 1C           Builtin          yes yes yes     29  0
+ZCWEAO+CMR10                         Type 1C           Builtin          yes yes yes     30  0
+HNODCI+LMRoman9-Regular-Identity-H   CID Type 0C       Identity-H       yes yes yes     31  0
+FBLXRU+ArialUnicodeMS                CID TrueType      Identity-H       yes yes yes     36  0
+YZWTUR+CMSY10                        Type 1C           Builtin          yes yes yes     38  0
+QMBFMK+CMMI8                         Type 1C           Builtin          yes yes yes     39  0
+BHDAPH+CMR8                          Type 1C           Builtin          yes yes yes     40  0
+AJTBVG+CMEX10                        Type 1C           Builtin          yes yes no      41  0
+JXEWSP+LMRoman8-Regular-Identity-H   CID Type 0C       Identity-H       yes yes yes     42  0
+XMZZGH+CMSY8                         Type 1C           Builtin          yes yes yes     47  0
+CCKTVG+MSAM10                        Type 1C           Builtin          yes yes yes     60  0
+IYQHOZ+LMRomanDemi10-Regular-Identity-H CID Type 0C       Identity-H       yes yes yes     61  0
+VKAYQH+CMMI6                         Type 1C           Builtin          yes yes yes     66  0
+WJTGRB+CMSY6                         Type 1C           Builtin          yes yes yes     70  0
+CFBVJN+CMR6                          Type 1C           Builtin          yes yes yes     77  0

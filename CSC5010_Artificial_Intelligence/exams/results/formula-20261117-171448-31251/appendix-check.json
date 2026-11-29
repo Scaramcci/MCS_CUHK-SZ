@@ -1,0 +1,15 @@
+{
+  "executor": "root author self-check",
+  "pdf_sha256": "296aa23eef60a3e9d764a59a8d93fc4a0c9e87057e49791ea6f0be2b23ade8e0",
+  "pages": 16,
+  "appendix_pages": [
+    13,
+    14,
+    15,
+    16
+  ],
+  "entries": 130,
+  "original_12_page_content_streams_identical": true,
+  "input_hashes_match": true,
+  "render_directory": "/tmp/csc-english-final"
+}
