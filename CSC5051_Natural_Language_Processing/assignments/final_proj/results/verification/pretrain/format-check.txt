@@ -1,0 +1,89 @@
+{
+  "status": "verified post-hoc diagnostic only",
+  "results": [
+    {
+      "method": "L-U",
+      "seed": 42,
+      "correct": 833,
+      "invalid": 0
+    },
+    {
+      "method": "L-U",
+      "seed": 2026,
+      "correct": 827,
+      "invalid": 0
+    },
+    {
+      "method": "L-A",
+      "seed": 42,
+      "correct": 829,
+      "invalid": 0
+    },
+    {
+      "method": "L-A",
+      "seed": 2026,
+      "correct": 831,
+      "invalid": 0
+    },
+    {
+      "method": "L-M",
+      "seed": 42,
+      "correct": 829,
+      "invalid": 0
+    },
+    {
+      "method": "L-M",
+      "seed": 2026,
+      "correct": 827,
+      "invalid": 0
+    },
+    {
+      "method": "L-L",
+      "seed": 42,
+      "correct": 835,
+      "invalid": 0
+    },
+    {
+      "method": "L-L",
+      "seed": 2026,
+      "correct": 830,
+      "invalid": 0
+    },
+    {
+      "method": "Q-U",
+      "seed": 42,
+      "correct": 827,
+      "invalid": 0
+    },
+    {
+      "method": "Q-U",
+      "seed": 2026,
+      "correct": 825,
+      "invalid": 0
+    },
+    {
+      "method": "A-B",
+      "seed": 42,
+      "correct": 830,
+      "invalid": 0
+    },
+    {
+      "method": "A-B",
+      "seed": 2026,
+      "correct": 833,
+      "invalid": 0
+    },
+    {
+      "method": "BASE",
+      "seed": 42,
+      "correct": 812,
+      "invalid": 0
+    },
+    {
+      "method": "BASE-Q",
+      "seed": 42,
+      "correct": 772,
+      "invalid": 0
+    }
+  ]
+}

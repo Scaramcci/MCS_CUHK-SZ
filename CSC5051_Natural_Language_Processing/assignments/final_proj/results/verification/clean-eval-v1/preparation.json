@@ -1,0 +1,13 @@
+{
+  "purpose": "independent evaluation reproduction only; no training",
+  "project": "/226040255/nlp_b9_probe/project",
+  "cwd": "/226040255/nlp_b9_probe/project/results/verification/clean-eval-v1",
+  "python": "/226040255/nlp_b9_probe/.venv-repro/bin/python",
+  "methods": [
+    "L-U",
+    "Q-U",
+    "A-B"
+  ],
+  "seed": 42,
+  "status": "prepared; no GPU job launched"
+}

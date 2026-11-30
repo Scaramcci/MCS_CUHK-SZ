@@ -1,0 +1,118 @@
+{
+  "status": "post-hoc diagnostic; primary scoring unchanged",
+  "rule": "first whitespace-stripped word, negative/positive at word boundary; continuation ignored",
+  "results": [
+    {
+      "method": "L-U",
+      "seed": 42,
+      "n": 872,
+      "prefix_correct": 833,
+      "prefix_invalid": 0,
+      "prefix_accuracy": 95.52752293577981
+    },
+    {
+      "method": "L-U",
+      "seed": 2026,
+      "n": 872,
+      "prefix_correct": 827,
+      "prefix_invalid": 0,
+      "prefix_accuracy": 94.83944954128441
+    },
+    {
+      "method": "L-A",
+      "seed": 42,
+      "n": 872,
+      "prefix_correct": 829,
+      "prefix_invalid": 0,
+      "prefix_accuracy": 95.06880733944953
+    },
+    {
+      "method": "L-A",
+      "seed": 2026,
+      "n": 872,
+      "prefix_correct": 831,
+      "prefix_invalid": 0,
+      "prefix_accuracy": 95.29816513761467
+    },
+    {
+      "method": "L-M",
+      "seed": 42,
+      "n": 872,
+      "prefix_correct": 829,
+      "prefix_invalid": 0,
+      "prefix_accuracy": 95.06880733944953
+    },
+    {
+      "method": "L-M",
+      "seed": 2026,
+      "n": 872,
+      "prefix_correct": 827,
+      "prefix_invalid": 0,
+      "prefix_accuracy": 94.83944954128441
+    },
+    {
+      "method": "L-L",
+      "seed": 42,
+      "n": 872,
+      "prefix_correct": 835,
+      "prefix_invalid": 0,
+      "prefix_accuracy": 95.75688073394495
+    },
+    {
+      "method": "L-L",
+      "seed": 2026,
+      "n": 872,
+      "prefix_correct": 830,
+      "prefix_invalid": 0,
+      "prefix_accuracy": 95.18348623853211
+    },
+    {
+      "method": "Q-U",
+      "seed": 42,
+      "n": 872,
+      "prefix_correct": 827,
+      "prefix_invalid": 0,
+      "prefix_accuracy": 94.83944954128441
+    },
+    {
+      "method": "Q-U",
+      "seed": 2026,
+      "n": 872,
+      "prefix_correct": 825,
+      "prefix_invalid": 0,
+      "prefix_accuracy": 94.61009174311927
+    },
+    {
+      "method": "A-B",
+      "seed": 42,
+      "n": 872,
+      "prefix_correct": 830,
+      "prefix_invalid": 0,
+      "prefix_accuracy": 95.18348623853211
+    },
+    {
+      "method": "A-B",
+      "seed": 2026,
+      "n": 872,
+      "prefix_correct": 833,
+      "prefix_invalid": 0,
+      "prefix_accuracy": 95.52752293577981
+    },
+    {
+      "method": "BASE",
+      "seed": 42,
+      "n": 872,
+      "prefix_correct": 812,
+      "prefix_invalid": 0,
+      "prefix_accuracy": 93.11926605504587
+    },
+    {
+      "method": "BASE-Q",
+      "seed": 42,
+      "n": 872,
+      "prefix_correct": 772,
+      "prefix_invalid": 0,
+      "prefix_accuracy": 88.53211009174312
+    }
+  ]
+}

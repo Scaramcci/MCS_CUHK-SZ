@@ -1,0 +1,75 @@
+                                                   CSC5051 Natural Language Processing
+
+
+                     Where to Allocate Adaptation Capacity?
+                            A fixed-budget study on Qwen2.5-1.5B and SST-2
+                     Authors:                            Student IDs:
+
+
+                Research question                                                                     Main results
+
+Does where adaptation capacity is placed affect sen-        Late-layer LoRA: 95.47% mean accuracy
+timent accuracy when the parameter budget stays             A 0.29-point gain over uniform LoRA: two and three
+fixed?                                                      additional correct examples in the paired seeds.
+We compare four static LoRA allocations, then com-
+                                                             Method Mean ± SD (%) GiB Min
+pare uniform LoRA with QLoRA and a sequential bot-
+                                                             L-U                               95.18 ± 0.49 4.86 13.9
+tleneck adapter.
+                                                             L-A                               95.18 ± 0.16 4.86 13.8
+                                                             L-M                               94.95 ± 0.16 4.86 14.2
+        Exactly matched LoRA capacity                        L-L                               95.47 ± 0.41 4.86 13.4
+                                                             Q-U                               94.72 ± 0.16 4.01 17.6
+9,232,384 trainable parameters in each LoRA con-             A-B                               95.36 ± 0.24 4.86 8.5
+figuration.                                                 Adapter: 39.2% less observed training time than uni-
+Method Attention rank           MLP rank                    form LoRA, with 95.36% mean accuracy.
+L-U      8                   8                              QLoRA: 17.5% less peak allocated memory, with
+L-A      16–17               5–6                            94.72% mean accuracy.
+L-M      3–4                 9–10
+                                                            Memory and time are two-seed means. All adapted
+L-L      4 early; 15–16 late Same
+                                                            outputs are valid labels.
+L-U: uniform; L-A: attention-heavy; L-M: MLP-heavy;
+L-L: late-layer-heavy. The last ten of 28 layers re-
+                                                                                              Accuracy and seed variation
+ceive extra capacity in L-L. Projection dimensions are
+included in the budget; equal sums of ranks alone
+                                                                                       96.0
+would not be fair.
+
+
+
+                                                                   Test accuracy (%)
+Q-U uses uniform LoRA on an NF4 base. A-B inserts                                      95.5
+a width-107 ReLU bottleneck after each feed-forward
+block: 9,249,716 parameters (+0.188%).                                                 95.0
+
+          Shared experimental protocol
+                                                                                       94.5
+
+Data: 5,000 balanced training examples; 1,000 devel-                                          L-U   L-A    L-M     L-L   Q-U   A-B
+opment examples; 872 held-out examples from official
+                                                            Diamonds: means; bars: sample SD; hollow circles: the two
+SST-2 validation. Normalized exact overlaps are re-
+                                                            seeds. Bars are not confidence intervals.
+moved.
+Training: two epochs, 626 updates, effective batch
+                                                                                        Failure, scope and reproducibility
+16, AdamW at 10−4; seeds 42 and 2026. Same data
+order within each seed. Final checkpoints used              Failure (ID 13): all six methods at seed 42 predict neg-
+throughout.                                                 ative for a positive review that mixes liking the characters
+                                                            with feeling pity.
+Evaluation: greedy label generation; invalid output
+counts as wrong. Accuracy is shown for both seeds           Scope: one model, one task, two seeds; shared GPU tim-
+and as mean ± sample SD.                                    ing. Base-model strict scores are dominated by continued
+                                                            text. A post-hoc first-label check gives 93.12% for BF16
+Hardware: one RTX A6000 48 GB. Memory is peak               and 88.53% for raw NF4.
+allocated PyTorch memory; time sums synchronized
+                                                            Pinned versions, hashes and prediction replay support the
+training updates.                                           comparison. Three representative checkpoints reproduced
+                                                            all predictions in an independent clean environment.
+                                                            AI use: Codex assisted coding, analysis and writing.
+
+
+                                      B9   NLP Course of CUHK-Shenzhen
+

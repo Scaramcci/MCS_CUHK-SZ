@@ -1,0 +1,51 @@
+{
+  "checks": "passed",
+  "scope": "independent recomputation of returned smoke evidence; GPU execution performed by Implementer",
+  "runs": [
+    {
+      "method": "L-U",
+      "parameters": 9232384,
+      "dev_correct": 10,
+      "dev_n": 16,
+      "train_seconds": 3.0391733180731535,
+      "peak_allocated_gib": 4.858210563659668,
+      "reload_equal": true
+    },
+    {
+      "method": "L-A",
+      "parameters": 9232384,
+      "dev_correct": 10,
+      "dev_n": 16,
+      "train_seconds": 3.2333781169727445,
+      "peak_allocated_gib": 4.858210563659668,
+      "reload_equal": true
+    },
+    {
+      "method": "L-M",
+      "parameters": 9232384,
+      "dev_correct": 10,
+      "dev_n": 16,
+      "train_seconds": 3.0220249844715,
+      "peak_allocated_gib": 4.858210563659668,
+      "reload_equal": true
+    },
+    {
+      "method": "L-L",
+      "parameters": 9232384,
+      "dev_correct": 9,
+      "dev_n": 16,
+      "train_seconds": 3.062561621889472,
+      "peak_allocated_gib": 4.858210563659668,
+      "reload_equal": true
+    },
+    {
+      "method": "Q-U",
+      "parameters": 9232384,
+      "dev_correct": 3,
+      "dev_n": 16,
+      "train_seconds": 3.63451284263283,
+      "peak_allocated_gib": 4.008606910705566,
+      "reload_equal": true
+    }
+  ]
+}

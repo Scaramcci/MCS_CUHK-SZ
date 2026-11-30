@@ -1,0 +1,72 @@
+[
+  {
+    "method": "L-A",
+    "seed": 42,
+    "gained": 1,
+    "lost": 5,
+    "net_percentage_points": -0.45871559633027525
+  },
+  {
+    "method": "L-A",
+    "seed": 2026,
+    "gained": 4,
+    "lost": 0,
+    "net_percentage_points": 0.45871559633027525
+  },
+  {
+    "method": "L-M",
+    "seed": 42,
+    "gained": 0,
+    "lost": 4,
+    "net_percentage_points": -0.45871559633027525
+  },
+  {
+    "method": "L-M",
+    "seed": 2026,
+    "gained": 3,
+    "lost": 3,
+    "net_percentage_points": 0.0
+  },
+  {
+    "method": "L-L",
+    "seed": 42,
+    "gained": 5,
+    "lost": 3,
+    "net_percentage_points": 0.22935779816513763
+  },
+  {
+    "method": "L-L",
+    "seed": 2026,
+    "gained": 5,
+    "lost": 2,
+    "net_percentage_points": 0.3440366972477064
+  },
+  {
+    "method": "Q-U",
+    "seed": 42,
+    "gained": 6,
+    "lost": 12,
+    "net_percentage_points": -0.6880733944954128
+  },
+  {
+    "method": "Q-U",
+    "seed": 2026,
+    "gained": 6,
+    "lost": 8,
+    "net_percentage_points": -0.22935779816513763
+  },
+  {
+    "method": "A-B",
+    "seed": 42,
+    "gained": 13,
+    "lost": 16,
+    "net_percentage_points": -0.3440366972477064
+  },
+  {
+    "method": "A-B",
+    "seed": 2026,
+    "gained": 18,
+    "lost": 12,
+    "net_percentage_points": 0.6880733944954128
+  }
+]

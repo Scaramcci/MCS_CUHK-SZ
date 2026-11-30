@@ -25,3 +25,21 @@ nohup ../.venv/bin/python src/run_queue.py --prefix formal-v1 > results/formal-v
 ```
 
 Working directory: `/226040255/nlp_b9_probe/project`. The queue's own UTC timestamps and event log are the authoritative execution record. The adapter diagnostic confirmed `Stack[b9]` before training and after loading, 112 nonzero adapter gradient tensors, finite gradients, and a positive optimizer-induced parameter change. No training source/config was changed after pretraining verification.
+
+The first formal training (A-B, seed 42) completed with 626 updates, 10,000 presented examples, 303,166 nonpadding training tokens and 20,000 response tokens. These are training/development evidence, not final-test results. Final-test evaluation remains deferred until the entire queue finishes.
+
+## Analysis rules fixed before final evaluation
+
+`src/analyze_cases.py` uses descriptive keyword slices (negation/contrast) and paired gain/loss counts relative to uniform LoRA. Examples are selected by minimum held-out ID within four categories at seed 42: common success, common error, attention-allocation gain, and attention-allocation loss. Both directions are retained. These rules are fixed while formal training is still underway and before any final-test prediction is produced. If a category is empty, the script reports no example for it. It does not choose the best method from the test set to define categories.
+
+## Completed formal experiment
+
+All 12 training commands and 14 final evaluation commands exited 0. Queue UTC range: first training 2026-11-29T11:07:57.537358+00:00; final training finished 14:00:07.611960+00:00 (first evaluation start); last base evaluation finished 14:06:48.583848+00:00. Synchronized training updates sum to 2.7141 hours; training wall time is about 2h52m, complete formal train/evaluate queue about 2h59m. Monitoring reconnected once without restarting jobs. No formal training retry occurred. Mid-run optimizer-state resume is not implemented; the fail-fast queue did not need it in this run.
+
+All frozen inputs, raw predictions, run evidence and 124 checkpoint files were copied to the local project. Independent validation checked all hashes, all 14 evaluations, all statistics, and three clean-environment representative checkpoint re-evaluations. See the verifier's own report for scope and preserved failed diagnostic attempts. This does not assert independent full retraining.
+
+The raw base outputs revealed extensive continuation after the first label. A separately labelled post-hoc format diagnostic was implemented after the formal results; no training setting, primary parsing rule, or reported primary score was changed. Final report, poster and talk script are based on these real outputs and await final package review.
+
+## Final local delivery
+
+The independent Reviewer passed the actual `submission/b9-v3/` tree and `submission/b9-v3.zip`: 144 manifest-listed files plus the manifest, archive SHA256 `d379cc29a0442163084cabedffa138534bc49b115adf1038ed4268e9694e1f16`. Earlier candidates are preserved under `results/submission-history/`. Review evidence is in `results/review/final/` and the Reviewer-authored verdict in `notes/review.md`. Member identities/contributions remain blank at the user's request; public repository publication, registration confirmation and school submission remain team actions. No Git commit, push or external submission was performed.

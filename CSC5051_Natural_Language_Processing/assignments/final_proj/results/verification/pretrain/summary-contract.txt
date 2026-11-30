@@ -1,0 +1,6 @@
+PASS synthetic arithmetic: mean 75%, sample SD 35.3553390593 percentage points
+PASS rejected optimizer_steps
+PASS rejected data_sha256
+PASS rejected status
+PASS rejected method
+PASS rejected baseline prediction hash

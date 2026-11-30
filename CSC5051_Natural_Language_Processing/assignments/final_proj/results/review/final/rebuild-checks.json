@@ -1,0 +1,9 @@
+{
+  "report_rebuilt_text_equal": true,
+  "report_unresolved_reference": false,
+  "report_overfull": false,
+  "poster_rebuilt_text_equal": true,
+  "poster_unresolved_reference": false,
+  "poster_overfull": false,
+  "summary_recomputed": "pass (6 methods, 12 runs)"
+}

@@ -1,0 +1,105 @@
+\documentclass{article}
+\usepackage[final]{neurips_2024}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,booktabs,graphicx,microtype,url,xcolor}
+\usepackage[colorlinks=true,allcolors=blue!55!black]{hyperref}
+\title{Where to Allocate Adaptation Capacity?\\A Fixed-Budget Study on SST-2}
+\author{\rule{7cm}{0.3pt}\\Student IDs: \rule{5cm}{0.3pt}\\CSC5051 Natural Language Processing, CUHK-Shenzhen}
+\date{}
+\makeatletter
+\renewcommand{\@noticestring}{CSC5051 Natural Language Processing --- Final Project B9, 2026.}
+\makeatother
+\begin{document}
+\maketitle
+\begin{abstract}
+A fixed low-rank adaptation budget leaves a practical choice: which modules and layers should receive the capacity? We compare four static LoRA allocations on Qwen2.5-1.5B sentiment classification, each with exactly 9,232,384 trainable parameters. Uniform allocation is contrasted with attention-heavy, MLP-heavy and late-layer-heavy alternatives. Uniform 4-bit QLoRA and a sequential bottleneck adapter add a comparison of adaptation families under the same data and training schedule. Twelve runs use 5,000 training examples, 1,000 development examples and 872 held-out SST-2 examples. Late-layer LoRA reaches the highest two-seed mean accuracy, $95.47\pm0.41\%$, compared with $95.18\pm0.49\%$ for uniform LoRA. The advantage is two and three additional correct predictions in the paired seeds. The adapter reaches $95.36\pm0.24\%$ with 39.2\% less observed training time than uniform LoRA; QLoRA reduces peak allocated memory by 17.5\% and reaches $94.72\pm0.16\%$. These measurements identify distinct accuracy, memory and time choices within one model, one task and two seeds. A separate output-format diagnostic prevents low unadapted-base strict scores from being mistaken for pure sentiment failure.
+\end{abstract}
+\section{Introduction}
+Parameter-efficient fine-tuning makes task adaptation possible while keeping a pretrained model fixed. Yet the number of trainable parameters alone does not describe where learning can occur. The same number of parameters can support larger updates to attention projections, feed-forward projections, or deeper layers. This distinction matters when a practitioner can afford a fixed adaptation budget but cannot search over many architectures.
+
+We ask whether a predetermined allocation changes sentiment-classification accuracy at an exactly matched LoRA parameter count. A second comparison places uniform LoRA, quantized LoRA and sequential bottleneck adapters under one evaluation protocol. Rank redistribution changes the location of capacity, whereas quantization and bottleneck insertion also change the computational implementation.
+
+The study contributes an integer allocation construction and a reproducible comparison of allocation and adaptation family. Late-layer allocation improves over uniform LoRA in both paired seeds, while attention-heavy allocation ties its mean and MLP-heavy allocation changes the mean by $-0.23$ percentage points. The larger resource differences arise between adaptation families: the bottleneck adapter uses less observed training time, and QLoRA uses less memory. All conclusions concern this fixed model, task and training budget.
+\section{Related Work}
+LoRA learns low-rank updates while freezing pretrained weights \citep{hu2021lora}. This separates task-specific parameters from the base model and provides our parameter-counting rule. AdaLoRA allocates capacity adaptively using importance scores \citep{zhang2023adalora}. Our study concerns static module and depth preferences fixed before training, rather than an evaluation of AdaLoRA.
+
+QLoRA propagates gradients through a frozen 4-bit model into low-rank adapters; NF4 and double quantization are central components \citep{dettmers2023qlora}. We use those components but retain ordinary AdamW across methods, rather than introducing the paper's paged optimizer as another difference. Bottleneck adapters add small trainable networks to a frozen Transformer \citep{houlsby2019adapters}. Our implementation uses AdapterHub's sequential configuration after each feed-forward block \citep{adapterdocs}; it does not reproduce the two-insertion Houlsby architecture.
+\section{Task and Method}
+\paragraph{Task.}
+Given an English movie-review sentence or phrase $x$, predict sentiment $y\in\{0,1\}$. The base causal language model generates \texttt{negative} or \texttt{positive}. No classification head is added. Training minimizes mean next-token cross entropy over the label and end-of-sequence token; prompt and padding positions have no loss.
+\paragraph{Exact LoRA budget.}
+For $W\in\mathbb{R}^{d_{out}\times d_{in}}$, LoRA uses $\Delta W=(\alpha/r)BA$, with $r(d_{in}+d_{out})$ trainable parameters. We adapt all seven projections in each of 28 layers: $q,k,v,o$ in attention, and gate, up, down in the MLP. The per-layer cost of one shared rank is $c_A=9,728$ for attention and $c_M=31,488$ for the MLP. Thus
+\begin{equation}
+ P=\sum_{\ell=1}^{28}(9,728r^A_\ell+31,488r^M_\ell)
+ =28\times8\times(9,728+31,488)=9,232,384.
+\end{equation}
+Uniform rank 8 assigns unequal parameter shares to attention and MLP because their dimensions differ. Alternative assignments preserve $P$, not the unweighted sum of ranks.
+
+Let $R_A=\sum_\ell r^A_\ell$ and $R_M=\sum_\ell r^M_\ell$. Since $\gcd(c_A,c_M)=256$, adding 123 to $R_A$ and subtracting 38 from $R_M$ preserves the budget. Attention-heavy allocation uses $(R_A,R_M)=(470,148)$ and MLP-heavy allocation uses $(101,262)$, compared with $(224,224)$ for uniform allocation. A total $R$ is distributed over $L$ layers by
+\begin{equation}
+ r_\ell=\left\lfloor\ell R/L\right\rfloor-\left\lfloor(\ell-1)R/L\right\rfloor.
+\end{equation}
+This gives attention/MLP ranks of 16--17/5--6 for L-A and 3--4/9--10 for L-M. Late-layer allocation L-L uses rank 4 in the first 18 layers and distributes total rank 152 over the last ten, giving ranks 15--16 in both groups. Figure~\ref{fig:allocation} shows these fixed contrasts; they are not optimized allocations. All LoRA configurations use $\alpha/r=2$, zero dropout and a frozen base.
+\begin{figure}[t]
+\centering\includegraphics[width=\linewidth]{figures/allocation.pdf}
+\caption{Prespecified ranks at exactly matched parameter counts. Attention and MLP curves overlap for L-U and L-L.}\label{fig:allocation}
+\end{figure}
+\paragraph{Quantization and bottleneck controls.}
+Q-U keeps uniform rank 8 and uses NF4 double quantization with BF16 computation. PEFT's k-bit preparation routine is used, including its treatment of nonquantized parameters. L-U and Q-U match the low-rank structure but differ in numerical representation. A-B inserts one residual bottleneck after each feed-forward block, with width 107, ReLU and trainable projection biases. For hidden width $h=1,536$, its count is $28(2h\cdot107+107+h)=9,249,716$, 0.188\% above LoRA. This integer-width discrepancy is reported explicitly.
+\section{Experimental Setup}
+\paragraph{Model and data.}
+The backbone is base Qwen2.5-1.5B \citep{qwenmodel}. SST-2 derives from the Stanford Sentiment Treebank \citep{socher2013sst}. Both revisions are pinned. We normalize case and whitespace for duplicate checking, exclude training texts matching official validation, and retain the first occurrence of each remaining normalized training text. Split seed 5051 selects 5,000 training and 1,000 development examples, each balanced between labels. All 872 official validation examples form the final evaluation set; the unlabeled official test split is unused. Exact normalized texts do not overlap across partitions. Phrase-family membership is unavailable in this preprocessing, so related subphrases may occur across training and development.
+\paragraph{Input and scoring.}
+The common prompt is \texttt{Classify the sentiment as negative or positive.}, followed by \texttt{Review:}, the text, and \texttt{Sentiment:}. Training appends a space-prefixed label and EOS. Review text is right-truncated to fit 256 tokens while reserving space for either label, independently of gold. Evaluation uses left-padded batches of eight and greedy decoding with at most four new tokens. After stripping whitespace and lowercasing, only an exact label with at most one trailing period or exclamation mark is accepted. Other outputs count as incorrect and as format errors.
+\paragraph{Matched training.}
+Six configurations use seeds 42 and 2026, two epochs, effective batch 16 through microbatches of four, and 626 updates. Within a seed, example order is identical across methods in each epoch. The final short batch is retained. Losses accumulate proportionally to response-token counts, preserving the full-batch objective. AdamW uses learning rate $10^{-4}$, weight decay 0.01, clipping at norm 1, and a common warmup/linear-decay schedule with 38 warmup updates. All methods use gradient checkpointing and SDPA attention. Each run presents 10,000 examples, 303,166 nonpadding tokens and 20,000 response tokens; no training example is truncated. The final two-epoch checkpoint is always evaluated; development scores do not select checkpoints or trigger early stopping. Initialization uses the libraries' method-specific defaults. Seeds control initialization and data order; deterministic CUDA algorithms are not forced, so numerical nondeterminism can remain.
+\paragraph{Hardware and measures.}
+Runs use one RTX A6000 48 GB, PyTorch 2.7.1+cu126, Transformers 4.57.6, PEFT 0.18.0, Adapters 1.3.0 and bitsandbytes 0.50.2. A fixed shuffled queue runs one project process at a time; other users may share the GPU. Training time sums CUDA-synchronized update intervals, excluding loading, evaluation and saving. Memory is maximum PyTorch allocated memory over updates; reserved memory is retained in logs. Whole-GPU activity sampled every 15 seconds provides context but does not isolate another workload's effect. Time comparisons describe the observed shared-machine execution.
+
+Unadapted BF16 and raw NF4 base controls use the same prompt and scoring, with one deterministic evaluation each. The raw NF4 control does not apply the k-bit training preparation used by Q-U.
+
+Accuracy is reported for both seeds and as mean $\pm$ sample SD ($n=2$, denominator $n-1$). Two seeds do not support claims of statistical significance. Source/config/data hashes, per-update losses, commands, exit statuses and raw predictions support reconstruction. Six short GPU tests checked training and exact save/reload agreement on 16 development predictions. An adapter diagnostic checked activation, finite nonzero gradients and an optimizer-induced weight change.
+\section{Results and Analysis}
+\begin{table}[t]
+\centering\small\input{results-table.tex}
+\caption{Strict held-out accuracy (\%) for all twelve runs. SD is sample standard deviation over two seeds. Parameters are in millions; GiB is the two-seed mean of peak allocated memory, and Min is mean synchronized training time. L-U/L-A/L-M/L-L denote uniform/attention/MLP/late-layer LoRA; Q-U is uniform QLoRA; A-B is the sequential bottleneck adapter. All adapted outputs are valid labels.}
+\label{tab:main}
+\end{table}
+\paragraph{Allocation at exactly matched capacity.}
+Table~\ref{tab:main} shows a 0.52-percentage-point range across the four LoRA means. L-L is highest at $95.47\pm0.41\%$, a 0.29-point increase over L-U. In seed 42, it corrects five L-U errors and introduces three new errors; in seed 2026, it corrects five and introduces two. Thus the paired net gains are two and three examples out of 872, rather than a large accuracy shift. L-A ties L-U at 95.18\% on average: it loses four net correct predictions in seed 42 and gains four in seed 2026. L-M averages 94.95\%, with four fewer correct predictions than L-U in seed 42 and the same total in seed 2026. These results favor late-layer allocation locally, while the two-seed scope does not establish a general ranking.
+
+\paragraph{Adaptation family changes the resource choice.}
+A-B averages $95.36\pm0.24\%$, 0.11 points below L-L and 0.17 points above L-U. Its mean training time is 8.48 minutes versus 13.94 for L-U, a 39.2\% reduction in this execution. Q-U averages $94.72\pm0.16\%$ and uses 4.01 GiB versus 4.86 GiB for L-U, a 17.5\% memory reduction. Its mean training time is 17.64 minutes, 26.6\% more than L-U. Quantization therefore offers a memory option, while the adapter offers a time option at this budget. These are measured implementation trade-offs, not hardware-independent speed guarantees. All four LoRA allocations have the same measured peak allocated memory, 4.8582 GiB; their observed mean training times range from 13.35 to 14.21 minutes.
+\begin{figure}[t]
+\centering\includegraphics[width=\linewidth]{figures/accuracy-cost.pdf}
+\caption{Accuracy against memory and observed training time. Points are two-seed means; vertical bars show sample SD, not confidence intervals. L-U and L-A coincide in the memory panel. Shared-machine timing should not be interpreted as an isolated causal speed benchmark.}
+\label{fig:cost}
+\end{figure}
+Figure~\ref{fig:cost} summarizes the resource choices. The twelve runs total 2.71 hours of synchronized updates. Including loading, development evaluation and saving, the training queue takes 2 hours 52 minutes; all fourteen final evaluations finish about seven minutes later.
+
+\paragraph{Output format explains much of the base-control gap.}
+The unadapted BF16 base scores 28.10\% under the prespecified strict parser, with 616 format errors; raw NF4 scores 0.69\%, with 866 format errors. Many rejected outputs start with a label and then continue, for example \texttt{Positive} followed by \texttt{The sentiment}. The training target includes EOS immediately after the label, and all twelve adapted runs have zero format errors.
+
+To separate format compliance from sentiment, we performed a \emph{post-hoc diagnostic} on the already saved outputs: accept the first word if it is \texttt{negative} or \texttt{positive}, ignoring continuation. BF16 then scores 812/872 (93.12\%) and raw NF4 772/872 (88.53\%); all outputs begin with a valid label. The adapted scores are unchanged. This diagnostic does not replace the primary metric or change any training setting. It shows why strict base-control scores cannot be read as sentiment-only accuracy. The raw NF4 control also lacks Q-U's k-bit training preparation, so it is contextual evidence rather than an isolated training-effect ablation.
+
+\paragraph{Success, failure and paired disagreements.}
+Examples were selected by minimum held-out ID in prespecified categories at seed 42. All six methods correctly label example 0, which describes a ``charming and often affecting journey,'' as positive. All six misclassify positive example 13 as negative: it expresses support and liking for two characters, then qualifies the feeling as ``closer to pity.'' The competing evaluative cues make this a useful failure of the binary decision; the outputs alone do not identify an internal causal mechanism.
+
+The attention-gain example (ID 266) is a largely descriptive account of a documentary: L-A is positive, matching gold, while L-U is negative. The reverse example (ID 292) criticizes a friendship story as a soap opera: L-U is correctly negative while L-A is positive. Presenting both directions prevents the single successful disagreement from substituting for the aggregate comparison. Descriptive keyword slices likewise show no uniform advantage: on 164 negation-keyword cases, L-L and L-U both average 154 correct; on 114 contrast-keyword cases, their averages are 104 and 103.5. These are overlapping keyword subsets, not a linguistic robustness benchmark.
+
+\section{Scope and Conclusion}
+The comparison covers one model, one sentiment dataset, two seeds and a common optimization schedule. It does not compare independently tuned optima for every family. Adapter width differs from the target budget by 0.188\%; numerical preparation and insertion architecture also differ across families. Shared GPU use limits timing interpretation, related subphrases may overlap between training and development, and pretrained benchmark exposure is not audited.
+
+Within this scope, allocating more LoRA capacity to the last ten layers yields the highest mean accuracy and small positive paired gains over uniform rank. Changing adaptation family produces the clearer resource alternatives: the sequential adapter retains similar accuracy with less observed training time, while QLoRA reduces memory. Exact parameter accounting and explicit format-error analysis make these choices interpretable under the stated budget.
+
+\section*{Reproducibility and AI Use}
+The project provides code, pinned revisions, an environment lock and preparation/training/evaluation commands. Frozen data and weights are local; public repository publication is pending. The dataset card lists its license as unknown, so code retrieves it from the source rather than redistributing it. The model card specifies Apache-2.0. This sentiment study does not evaluate consequential decisions about people.
+
+OpenAI Codex assisted with planning, implementation, server execution, debugging, analysis scripts and drafting. Independent agent roles recomputed all final-test metrics and reproduced all 872 predictions for L-U, Q-U and A-B at seed 42 in a clean environment. Full independent retraining was not performed. Verification notes record the commands and scope. The project team is responsible for the design and claims. Member identities and actual contributions remain blank for completion by the team.
+\section*{Contribution}
+\begin{center}\begin{tabular}{lll}\toprule Member / Student ID & Actual contribution & Ratio\\\midrule
+\rule{4cm}{0.3pt} & \rule{5cm}{0.3pt} & \rule{1cm}{0.3pt}\\[5pt]
+\rule{4cm}{0.3pt} & \rule{5cm}{0.3pt} & \rule{1cm}{0.3pt}\\\bottomrule\end{tabular}\end{center}
+\clearpage\bibliographystyle{plainnat}\bibliography{refs}
+\end{document}

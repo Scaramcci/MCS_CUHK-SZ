@@ -1,0 +1,7 @@
+Recorded final-test prediction (not live inference)
+Method: L-U; seed: 42; example: 13
+Review: we root for ( clara and paul ) , even like them , though perhaps it 's an emotion closer to pity . 
+Gold: positive
+Model output: ' negative'
+Scored label: negative
+Correct: False

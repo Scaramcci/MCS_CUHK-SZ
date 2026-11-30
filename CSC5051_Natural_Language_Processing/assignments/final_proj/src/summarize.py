@@ -2,6 +2,7 @@
 import argparse
 import hashlib
 import json
+import math
 from pathlib import Path
 from statistics import mean, stdev
 from protocol import parse_label
@@ -18,6 +19,12 @@ def sha(path):
 def main():
     p=argparse.ArgumentParser();p.add_argument('--prefix',default='formal-v1');args=p.parse_args()
     cfg=read('configs/experiment.json');data=read('data/frozen.json')
+    config_hash=sha('configs/experiment.json');data_hash=sha('data/frozen.json')
+    def check_meta(meta, method, seed, mode):
+        assert meta['status']=='complete' and meta['mode']==mode
+        assert meta['method']==method and meta['seed']==seed
+        assert meta['config']==cfg and meta['config_sha256']==config_hash
+        assert meta['data_sha256']==data_hash
     methods=cfg['methods'];seeds=cfg['seeds'];rows=[];inputs={};predictions={}
     for method in methods:
         runs=[]
@@ -27,6 +34,8 @@ def main():
             evalpath=Path('results')/(run+'-eval')/'metrics.json'
             rawpath=Path('results/raw')/(run+'-eval')/'test.json'
             train,evaluation,raw=read(trainpath),read(evalpath),read(rawpath)
+            check_meta(train,method,seed,'train');check_meta(evaluation,method,seed,'evaluate')
+            assert train['optimizer_steps']==math.ceil(cfg['train_size']/cfg['effective_batch'])*cfg['epochs']
             assert train['status']==evaluation['status']=='complete'
             assert train['mode']=='train' and evaluation['mode']=='evaluate'
             assert train['examples_seen']==cfg['train_size']*cfg['epochs']
@@ -38,6 +47,7 @@ def main():
             correct=sum(parse_label(r['output'])==r['gold'] for r in raw)
             invalid=sum(parse_label(r['output']) is None for r in raw)
             assert correct==evaluation['test']['correct'] and invalid==evaluation['test']['invalid']
+            assert evaluation['test']['n']==len(raw) and evaluation['test']['accuracy']==correct/len(raw)
             assert sha(rawpath)==evaluation['test']['predictions_sha256']
             runs.append(dict(seed=seed,run=run,correct=correct,n=len(raw),accuracy=100*correct/len(raw),
                 invalid=invalid,train_seconds=train['train_seconds'],peak_allocated_gib=train['peak_allocated_gib'],
@@ -55,13 +65,20 @@ def main():
     base=[]
     for method in ('BASE','BASE-Q'):
         run=f'{args.prefix}-{method}-s42-eval';path=Path('results/raw')/run/'test.json'
-        raw=read(path);metrics=read(Path('results')/run/'metrics.json')
+        metricpath=Path('results')/run/'metrics.json'
+        raw=read(path);metrics=read(metricpath)
+        check_meta(metrics,method,42,'evaluate')
+        assert metrics['evaluated_checkpoint'] is None
         assert len(raw)==len(data['test'])
         for r,g in zip(raw,data['test']):assert r['id']==g['id'] and r['gold']==g['label'] and r['prediction']==parse_label(r['output'])
         correct=sum(r['prediction']==r['gold'] for r in raw)
         assert correct==metrics['test']['correct']
+        assert metrics['test']['n']==len(raw) and metrics['test']['accuracy']==correct/len(raw)
+        assert metrics['test']['invalid']==sum(r['prediction'] is None for r in raw)
+        assert metrics['test']['predictions_sha256']==sha(path)
         base.append(dict(method=method,correct=correct,n=len(raw),accuracy=100*correct/len(raw),invalid=sum(r['prediction'] is None for r in raw)))
         inputs[str(path)]=sha(path)
+        inputs[str(metricpath)]=sha(metricpath)
     out=Path('results/summary');out.mkdir(exist_ok=True)
     summary=dict(prefix=args.prefix,methods=rows,base=base,inputs_sha256=inputs,standard_deviation='sample, ddof=1; two seeds')
     (out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n')
@@ -80,8 +97,10 @@ def main():
     for r,c in zip(rows,colors):
         for ax,key,label in zip(axes,('memory_mean_gib','time_mean_minutes'),('Peak allocated memory (GiB)','Training time (minutes)')):
             ax.errorbar(r[key],r['accuracy_mean'],yerr=r['accuracy_sd'],fmt='o',color=c,capsize=3)
-            ax.annotate(r['method'],(r[key],r['accuracy_mean']),xytext=(4,5),textcoords='offset points',fontsize=8)
+            offsets={'L-U':(-35,-3),'L-A':(6,-2)} if key=='memory_mean_gib' else {'L-U':(6,12),'L-A':(-35,-15)}
+            ax.annotate(r['method'],(r[key],r['accuracy_mean']),xytext=offsets.get(r['method'],(6,5)),textcoords='offset points',fontsize=8)
             ax.set_xlabel(label);ax.set_ylabel('Test accuracy (%)');ax.grid(alpha=.15)
+    axes[0].set_xlim(3.9,5.03);axes[1].set_xlim(7.8,18.7)
     fig.savefig('report/figures/accuracy-cost.pdf');fig.savefig('report/figures/accuracy-cost.png',dpi=200);plt.close(fig)
     fig,axes=plt.subplots(2,3,figsize=(7,3.8),sharex=True,sharey=True,layout='constrained')
     for ax,row,c in zip(axes.flat,rows,colors):
@@ -91,6 +110,14 @@ def main():
             ax.plot([x[-1]['step'] for x in chunks],[mean(y['loss'] for y in x) for x in chunks],style,color=c,label=str(run['seed']))
         ax.set_title(row['method']);ax.set_xlabel('Update');ax.set_ylabel('Response loss');ax.legend(fontsize=7);ax.grid(alpha=.15)
     fig.savefig('report/figures/learning-curves.pdf');plt.close(fig)
+    with plt.rc_context({'font.size':16}):
+        fig,ax=plt.subplots(figsize=(7.2,3.8),layout='constrained')
+        for i,(row,c) in enumerate(zip(rows,colors)):
+            ax.errorbar(i,row['accuracy_mean'],yerr=row['accuracy_sd'],fmt='D',color=c,capsize=5,markersize=7)
+            ax.scatter([i-.12,i+.12],[r['accuracy'] for r in row['runs']],facecolors='none',edgecolors=c,s=45)
+        ax.set_xticks(range(len(rows)),[r['method'] for r in rows]);ax.set_ylabel('Test accuracy (%)')
+        ax.set_ylim(94.3,96.1);ax.grid(axis='y',alpha=.2)
+        fig.savefig('report/figures/accuracy-seeds.pdf');fig.savefig('report/figures/accuracy-seeds.png',dpi=180);plt.close(fig)
     print(json.dumps(summary,indent=2))
 
 

@@ -1,0 +1,53 @@
+\documentclass{article}
+\usepackage[paperwidth=1190bp,paperheight=1683bp,margin=0pt]{geometry}
+\usepackage{tikz,graphicx,booktabs,amsmath,helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\pagestyle{empty}
+\definecolor{purple}{HTML}{7030A0}
+\definecolor{gold}{HTML}{F2E7A8}
+\definecolor{orange}{HTML}{EC8100}
+\newcommand{\sectionbox}[4]{\fill[gold] (#1,#2) rectangle ++(560,48);\node[anchor=center,text=orange,font=\bfseries\fontsize{24}{28}\selectfont] at (#1+280,#2+24) {#3};\node[anchor=north west,inner sep=12pt,text width=532bp,font=\fontsize{22}{28}\selectfont] at (#1,#2+54) {#4};}
+\begin{document}\null
+\begin{tikzpicture}[remember picture,overlay,x=1bp,y=-1bp,shift={(current page.north west)}]
+\fill[white] (0,0) rectangle (1190,1683);
+\node[anchor=north west,inner sep=0] at (18,4) {\includegraphics[width=285bp]{figures/course-logo.png}};
+\fill[purple] (310,8) rectangle (1190,40);
+\node[white,font=\bfseries\fontsize{23}{26}\selectfont] at (750,24) {CSC5051 Natural Language Processing};
+\node[align=center,font=\bfseries\fontsize{37}{43}\selectfont] at (595,94) {Where to Allocate Adaptation Capacity?};
+\node[font=\fontsize{26}{31}\selectfont] at (595,140) {A fixed-budget study on Qwen2.5-1.5B and SST-2};
+\node[font=\fontsize{21}{25}\selectfont] at (595,183) {Authors: \rule{240bp}{.5pt}\quad Student IDs: \rule{240bp}{.5pt}};
+\draw[gray!35,line width=4pt] (0,213)--(1190,213);
+\sectionbox{20}{232}{Research question}{Does \textbf{where} adaptation capacity is placed affect sentiment accuracy when the parameter budget stays fixed?\\[14pt]
+We compare four static LoRA allocations, then compare uniform LoRA with QLoRA and a sequential bottleneck adapter.}
+\sectionbox{610}{232}{Main results}{\textbf{Late-layer LoRA: 95.47\% mean accuracy}\\[10pt]
+A 0.29-point gain over uniform LoRA: two and three additional correct examples in the paired seeds.\\[16pt]
+{\fontsize{20}{26}\selectfont\begin{tabular}{lrrr}\toprule
+Method & Mean $\pm$ SD (\%) & GiB & Min\\\midrule
+L-U & $95.18\pm0.49$ & 4.86 & 13.9\\
+L-A & $95.18\pm0.16$ & 4.86 & 13.8\\
+L-M & $94.95\pm0.16$ & 4.86 & 14.2\\
+L-L & $95.47\pm0.41$ & 4.86 & 13.4\\
+Q-U & $94.72\pm0.16$ & 4.01 & 17.6\\
+A-B & $95.36\pm0.24$ & 4.86 & 8.5\\\bottomrule\end{tabular}}\\[16pt]
+\textbf{Adapter:} 39.2\% less observed training time than uniform LoRA, with 95.36\% mean accuracy.\\[12pt]
+\textbf{QLoRA:} 17.5\% less peak allocated memory, with 94.72\% mean accuracy.\\[12pt]
+Memory and time are two-seed means. All adapted outputs are valid labels.}
+\sectionbox{20}{510}{Exactly matched LoRA capacity}{\textbf{9,232,384 trainable parameters} in each LoRA configuration.\\[12pt]
+\begin{tabular}{lll}\toprule Method & Attention rank & MLP rank\\\midrule
+L-U & 8 & 8\\L-A & 16--17 & 5--6\\L-M & 3--4 & 9--10\\L-L & 4 early; 15--16 late & Same\\\bottomrule\end{tabular}\\[14pt]
+L-U: uniform; L-A: attention-heavy; L-M: MLP-heavy; L-L: late-layer-heavy. The last ten of 28 layers receive extra capacity in L-L. Projection dimensions are included in the budget; equal sums of ranks alone would not be fair.\\[12pt]
+Q-U uses uniform LoRA on an NF4 base. A-B inserts a width-107 ReLU bottleneck after each feed-forward block: 9,249,716 parameters (+0.188\%).}
+\sectionbox{20}{1040}{Shared experimental protocol}{\textbf{Data:} 5,000 balanced training examples; 1,000 development examples; 872 held-out examples from official SST-2 validation. Normalized exact overlaps are removed.\\[13pt]
+\textbf{Training:} two epochs, 626 updates, effective batch 16, AdamW at $10^{-4}$; seeds 42 and 2026. Same data order within each seed. Final checkpoints used throughout.\\[13pt]
+\textbf{Evaluation:} greedy label generation; invalid output counts as wrong. Accuracy is shown for both seeds and as mean $\pm$ sample SD.\\[13pt]
+\textbf{Hardware:} one RTX A6000 48 GB. Memory is peak allocated PyTorch memory; time sums synchronized training updates.}
+\sectionbox{610}{830}{Accuracy and seed variation}{\makebox[532bp][c]{\includegraphics[height=235bp]{figures/accuracy-seeds.pdf}}\\[5pt]
+{\fontsize{19}{24}\selectfont Diamonds: means; bars: sample SD; hollow circles: the two seeds. Bars are not confidence intervals.}}
+\sectionbox{610}{1230}{Failure, scope and reproducibility}{{\fontsize{20}{25}\selectfont
+\textbf{Failure (ID 13):} all six methods at seed 42 predict negative for a positive review that mixes liking the characters with feeling pity.\\[12pt]
+\textbf{Scope:} one model, one task, two seeds; shared GPU timing. Base-model strict scores are dominated by continued text. A post-hoc first-label check gives 93.12\% for BF16 and 88.53\% for raw NF4.\\[12pt]
+Pinned versions, hashes and prediction replay support the comparison. Three representative checkpoints reproduced all predictions in an independent clean environment.\\[12pt]
+\textbf{AI use:} Codex assisted coding, analysis and writing.}}
+\fill[purple] (0,1645) rectangle (1190,1683);
+\node[white,font=\bfseries\fontsize{23}{27}\selectfont] at (595,1664) {B9 \quad NLP Course of CUHK-Shenzhen};
+\end{tikzpicture}\end{document}

@@ -1,0 +1,15 @@
+{
+  "checks": "passed",
+  "scope": "independent recomputation of returned smoke evidence; GPU execution performed by Implementer",
+  "runs": [
+    {
+      "method": "A-B",
+      "parameters": 9249716,
+      "dev_correct": 3,
+      "dev_n": 16,
+      "train_seconds": 2.0314654614776373,
+      "peak_allocated_gib": 4.861408233642578,
+      "reload_equal": true
+    }
+  ]
+}

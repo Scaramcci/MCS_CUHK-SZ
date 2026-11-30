@@ -1,0 +1,32 @@
+[
+  {
+    "source": "check-revised.log",
+    "copy": "check-revised.txt",
+    "sha256": "fbe173cdc24f980efda419989c8f044b18756d95a95a78ba865457868d2568ef"
+  },
+  {
+    "source": "check.log",
+    "copy": "check.txt",
+    "sha256": "cd75925aa9fc3ae06cadf034d146daa5acf9686ba8b0c042711e5c616bc67acd"
+  },
+  {
+    "source": "revision.log",
+    "copy": "revision.txt",
+    "sha256": "47d652d74ad43ff19eb14d332cda4fb77a4669e8f93ffd4066143cad5d51a586"
+  },
+  {
+    "source": "smoke-adapter.log",
+    "copy": "smoke-adapter.txt",
+    "sha256": "f03af5db121fb0d51f7df54bc60a11e0757bf3f2386e520cc6866488df3e06c4"
+  },
+  {
+    "source": "smokes-five.log",
+    "copy": "smokes-five.txt",
+    "sha256": "bc465d5484704d86cca5ac7651b30757a203eb164e80f84bc52065b4bf502ed3"
+  },
+  {
+    "source": "summary-contract.log",
+    "copy": "summary-contract.txt",
+    "sha256": "3bfbc8e0ff4ca944f7c38a4318d0f6518ae4937f6d7f6905d8b5a28257cae750"
+  }
+]

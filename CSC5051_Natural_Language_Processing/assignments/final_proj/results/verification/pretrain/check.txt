@@ -1,0 +1,13 @@
+{
+  "source_sha256": "4d2260ca333fc0937180460f9f638dc9914f7fdf3f77eeb04697aabbc869f882",
+  "scope": "AST-isolated pure Python; synthetic fixture only; no GPU tests"
+}
+test_accumulation_unequal_tokens_and_tail (__main__.Independent.test_accumulation_unequal_tokens_and_tail) ... ok
+test_frozen_split_dedup_balance_and_replay (__main__.Independent.test_frozen_split_dedup_balance_and_replay) ... ok
+test_mask_and_gold_independent_truncation (__main__.Independent.test_mask_and_gold_independent_truncation) ... ok
+test_parameter_budget_and_adapter_rounding (__main__.Independent.test_parameter_budget_and_adapter_rounding) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.002s
+
+OK

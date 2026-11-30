@@ -1,0 +1,65 @@
+{
+  "scope": "completed training and local checkpoint evidence, no final-test assessment",
+  "runs": [
+    {
+      "run": "formal-v1-A-B-s42",
+      "status": "training-evidence-passed",
+      "checkpoint_files_verified": 12,
+      "optimizer_steps": 626,
+      "examples_seen": 10000,
+      "training_tokens": 303166,
+      "response_tokens": 20000,
+      "parameters": 9249716
+    },
+    {
+      "run": "formal-v1-L-L-s42",
+      "status": "training-evidence-passed",
+      "checkpoint_files_verified": 10,
+      "optimizer_steps": 626,
+      "examples_seen": 10000,
+      "training_tokens": 303166,
+      "response_tokens": 20000,
+      "parameters": 9232384
+    },
+    {
+      "run": "formal-v1-L-L-s2026",
+      "status": "training-evidence-passed",
+      "checkpoint_files_verified": 10,
+      "optimizer_steps": 626,
+      "examples_seen": 10000,
+      "training_tokens": 303166,
+      "response_tokens": 20000,
+      "parameters": 9232384
+    },
+    {
+      "run": "formal-v1-L-U-s2026",
+      "status": "training-evidence-passed",
+      "checkpoint_files_verified": 10,
+      "optimizer_steps": 626,
+      "examples_seen": 10000,
+      "training_tokens": 303166,
+      "response_tokens": 20000,
+      "parameters": 9232384
+    },
+    {
+      "run": "formal-v1-Q-U-s42",
+      "status": "training-evidence-passed",
+      "checkpoint_files_verified": 10,
+      "optimizer_steps": 626,
+      "examples_seen": 10000,
+      "training_tokens": 303166,
+      "response_tokens": 20000,
+      "parameters": 9232384
+    },
+    {
+      "run": "formal-v1-L-A-s2026",
+      "status": "training-evidence-passed",
+      "checkpoint_files_verified": 10,
+      "optimizer_steps": 626,
+      "examples_seen": 10000,
+      "training_tokens": 303166,
+      "response_tokens": 20000,
+      "parameters": 9232384
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+\documentclass{article}
+\usepackage[paperwidth=1190bp,paperheight=1683bp,margin=0pt]{geometry}
+\usepackage{tikz,graphicx,booktabs,amsmath,helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\pagestyle{empty}
+\definecolor{purple}{HTML}{7030A0}
+\definecolor{gold}{HTML}{F2E7A8}
+\definecolor{orange}{HTML}{EC8100}
+\newcommand{\sectionbox}[4]{\fill[gold] (#1,#2) rectangle ++(560,48);\node[anchor=center,text=orange,font=\bfseries\fontsize{24}{28}\selectfont] at (#1+280,#2+24) {#3};\node[anchor=north west,inner sep=12pt,text width=532bp,font=\fontsize{22}{28}\selectfont] at (#1,#2+54) {#4};}
+\begin{document}\null
+\begin{tikzpicture}[remember picture,overlay,x=1bp,y=-1bp,shift={(current page.north west)}]
+\fill[white] (0,0) rectangle (1190,1683);
+\node[anchor=north west,inner sep=0] at (18,4) {\includegraphics[width=285bp]{figures/course-logo.png}};
+\fill[purple] (310,8) rectangle (1190,40);
+\node[white,font=\bfseries\fontsize{23}{26}\selectfont] at (750,24) {CSC5051 Natural Language Processing};
+\node[align=center,font=\bfseries\fontsize{37}{43}\selectfont] at (595,94) {Where to Allocate Adaptation Capacity?};
+\node[font=\fontsize{26}{31}\selectfont] at (595,140) {A fixed-budget study on Qwen2.5-1.5B and SST-2};
+\node[font=\fontsize{21}{25}\selectfont] at (595,183) {Authors: \rule{240bp}{.5pt}\quad Student IDs: \rule{240bp}{.5pt}};
+\draw[gray!35,line width=4pt] (0,213)--(1190,213);
+\sectionbox{20}{232}{Research question}{Does \textbf{where} adaptation capacity is placed affect sentiment accuracy when the parameter budget stays fixed?\\[14pt]
+We compare four static LoRA allocations, then compare uniform LoRA with QLoRA and a sequential bottleneck adapter.}
+\sectionbox{610}{232}{Main results}{\textbf{Formal experiments are running.}\\[16pt]Measured accuracy, memory and time will replace this draft block after all twelve runs finish. No estimated accuracy is presented as a result.}
+\sectionbox{20}{510}{Exactly matched LoRA capacity}{\textbf{9,232,384 trainable parameters} in each LoRA configuration.\\[12pt]
+\begin{tabular}{lll}\toprule Method & Attention rank & MLP rank\\\midrule
+L-U & 8 & 8\\L-A & 16--17 & 5--6\\L-M & 3--4 & 9--10\\L-L & 4 early; 15--16 late & Same\\\bottomrule\end{tabular}\\[14pt]
+The last ten of 28 layers receive extra capacity in L-L. Projection dimensions are included in the budget; equal sums of ranks alone would not be fair.\\[12pt]
+Q-U uses uniform LoRA on an NF4 base. A-B inserts a width-107 ReLU bottleneck after each feed-forward block: 9,249,716 parameters (+0.188\%).}
+\sectionbox{20}{1040}{Shared experimental protocol}{\textbf{Data:} 5,000 balanced training examples; 1,000 development examples; 872 held-out examples from official SST-2 validation. Normalized exact overlaps are removed.\\[13pt]
+\textbf{Training:} two epochs, 626 updates, effective batch 16, AdamW at $10^{-4}$; seeds 42 and 2026. Same data order within each seed. Final checkpoints used throughout.\\[13pt]
+\textbf{Evaluation:} greedy label generation; invalid output counts as wrong. Accuracy is shown for both seeds and as mean $\pm$ sample SD.\\[13pt]
+\textbf{Hardware:} one RTX A6000 48 GB. Memory is peak allocated PyTorch memory; time sums synchronized training updates.}
+\sectionbox{610}{830}{Allocation and efficiency}{\textbf{Results pending.}\\[14pt]This block will show the measured accuracy--memory relationship and paired differences between allocations.}
+\sectionbox{610}{1230}{Scope and reproducibility}{One model, one task and two seeds support a bounded comparison. Shared GPU use affects timing; results do not establish a universal best allocation.\\[14pt]
+Pinned revisions, data hashes, per-run commands, raw predictions and checkpoint hashes are retained. Data and weights stay local.\\[14pt]
+\textbf{AI use:} Codex assisted coding, execution, analysis and drafting; human contributions remain blank pending confirmation.}
+\fill[purple] (0,1645) rectangle (1190,1683);
+\node[white,font=\bfseries\fontsize{23}{27}\selectfont] at (595,1664) {B9 \quad NLP Course of CUHK-Shenzhen};
+\end{tikzpicture}\end{document}

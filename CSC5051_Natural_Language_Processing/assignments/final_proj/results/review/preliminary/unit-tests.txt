@@ -1,0 +1,7 @@
+test_budget_and_direction (test_protocol.ProtocolTest.test_budget_and_direction) ... ok
+test_scoring (test_protocol.ProtocolTest.test_scoring) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.000s
+
+OK
