@@ -1,8 +1,0 @@
-{
-  "method": "A-B",
-  "target_parameters": 9232384,
-  "bottleneck_width": 107,
-  "reduction_factor": 14.355140186915888,
-  "insertion": "one sequential bottleneck after each FFN",
-  "actual_parameters": 9249716
-}
