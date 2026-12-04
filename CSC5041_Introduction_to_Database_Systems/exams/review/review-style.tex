@@ -1,0 +1,28 @@
+% Compile with XeLaTeX from this directory.
+\usepackage[margin=22mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,tabularx,longtable,enumitem,graphicx,xcolor,fancyhdr,needspace,fvextra,tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,shapes.misc,calc}
+\usepackage[colorlinks=true,linkcolor=accent,urlcolor=accent]{hyperref}
+\definecolor{accent}{HTML}{244C6A}
+\definecolor{muted}{HTML}{51606C}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\setlist{leftmargin=*,nosep,topsep=4pt,itemsep=3pt}
+\renewcommand{\arraystretch}{1.18}
+\raggedbottom
+\ctexset{section={format=\Large\bfseries\color{accent}},subsection={format=\large\bfseries\color{accent}}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{muted}CSC5041\enspace 数据库系统导论}
+\fancyhead[R]{\small\sffamily\color{muted}\volumename}
+\fancyfoot[R]{\small\sffamily\thepage}
+\newcommand{\heading}[1]{\par\vspace*{4mm}{\LARGE\bfseries\color{accent}#1}\par\smallskip}
+\newcommand{\source}[1]{\par{\small\color{muted}来源：#1。}\par}
+\newcommand{\ex}[1]{\par\Needspace{5\baselineskip}\textbf{例题｜#1}\par}
+\newcommand{\sol}{\textbf{解。}}
+\newcommand{\pk}[1]{\underline{#1}}
+\newcommand{\fk}[1]{#1\textsuperscript{*}}
+\newcommand{\cl}[1]{\{#1\}^{+}}
+\newcommand{\ra}[1]{\mathit{#1}}
+\DefineVerbatimEnvironment{code}{Verbatim}{fontsize=\small,breaklines,frame=single,rulecolor=\color{accent!35},framesep=3mm}

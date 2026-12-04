@@ -1,0 +1,135 @@
+\clearpage
+\section{07 SQL 表定义、数据修改与视图：中文学习笔记}
+\readgoal{SQLpart2.pptx 第 25--52 张。表结构与主外键承接第 03、04 篇，第 06 篇的查询可作为写入或定义视图的输入。}{为课程与选课表声明主外键、逐条追踪 INSERT、UPDATE、DELETE 的作用，解释普通视图什么时候能更新。}
+
+\topic{表定义、更新与视图}
+\begin{itemize}
+\item \texttt{CREATE TABLE} 定义列、域和约束。\texttt{PRIMARY KEY} 结合唯一和非空。\texttt{FOREIGN KEY} 可以跨多列。\texttt{DEFAULT} 在省略该列时提供默认值。\texttt{ALTER TABLE} 改模式，\texttt{DROP TABLE} 移除表。
+\item \texttt{INSERT INTO ... VALUES} 或 \texttt{INSERT INTO ... SELECT} 插行。\texttt{UPDATE ... SET ... WHERE} 改符合条件的行，\texttt{DELETE ... WHERE} 删符合条件的行。省略 WHERE 作用在整表。
+\item 普通视图保存查询定义。简单单表视图可能可更新，含分组或聚合的视图一般无法直接确定如何落到底表。\texttt{CREATE INDEX} 增加访问路径。
+\end{itemize}
+\ex{用 DDL 表达“每个选课必须引用一名学生和现存开课班”。}
+设 \texttt{Student(sid)} 与 \texttt{Offering(cid,term)} 已存在，题设 ID、学期是文本。每位学生同学期同课程最多选一次，未出分允许空分数，已有分数须在 0--100。用一张表声明。
+\begin{code}
+CREATE TABLE Enrolled (
+  sid   text REFERENCES Student(sid),
+  cid   text,
+  term  text,
+  grade integer CHECK (grade BETWEEN 0 AND 100),
+  PRIMARY KEY (sid, cid, term),
+  FOREIGN KEY (cid, term) REFERENCES Offering(cid, term)
+);
+\end{code}
+\sol 三列都由主键变成非空，$(cid,term)$ 整对要出现在同一条 Offering 中。只分别检查 cid 和 term 是否出现会错误接纳未开课的组合。空 grade 比较得到 UNKNOWN，由 CHECK 放行。若还规定禁止未评定记录，另加 NOT NULL。
+
+\topic{约束动作、写入语句、视图与模式变更}
+\slidespan{25--52}
+\begin{datatab}{p{.28\linewidth}p{.57\linewidth}}
+\textbf{命令或约束}&\textbf{看题时对应的问题}\\\midrule
+CREATE / DROP TABLE & 创建结构或移除结构。DROP TABLE 与保留结构的 DELETE 不同。\\
+DEFAULT / CHECK & 省略列时给默认值；规则必须对某行成立，NULL 需单独处理。\\
+PRIMARY KEY / UNIQUE & 主键非空且唯一。可用 UNIQUE 加 NOT NULL 声明其他候选键。\\
+FOREIGN KEY & 参照目标是否存在，父行删除和键更新时是否级联、拒绝或置空。\\
+INSERT FROM SELECT & 由查询产生多行写入另一关系，列和类型要对应。\\
+ALTER TABLE / CREATE INDEX & 改列结构或增访问路径；修改类型前要确认旧值能转换。\\
+CREATE VIEW & 封装 SELECT，让使用者用查询结果像用一张表一样查询。\\
+\end{datatab}
+\Needspace{11\baselineskip}
+\begin{code}
+CREATE VIEW CsCourse AS
+SELECT cid, title, credits FROM Course WHERE dept = 'CS';
+
+INSERT INTO CsSnapshot (cid, title)
+SELECT cid, title FROM CsCourse WHERE credits >= 4;
+
+UPDATE Course SET credits = credits + 1 WHERE cid = 'C1';
+DELETE FROM Enrolled WHERE sid = 'S3' AND cid = 'C1';
+ALTER TABLE Course ADD COLUMN archived boolean DEFAULT false;
+CREATE INDEX enrolled_cid_idx ON Enrolled (cid);
+\end{code}
+\par
+简单视图的更新常能对应一条底表记录。假设 \qline{DeptAverage(dept,avg\_credits)} 是一个聚合视图，你把某系平均学分从 3 改为 4，数据库无法从命令本身判断应改哪几门课。因此通常要更新原始课程表，再让视图重新计算。
+
+\ex{删除课程时，系统应如何处理指向该课程的选课记录？}
+假定 \qline{Enrolled.cid} 引用 \qline{Course.cid}，课程 C1 已有选课记录。把下面的规则理解成三种不同的数据库设计。
+\begin{datatab}{lp{.48\linewidth}}
+\textbf{外键动作}&\textbf{删除结果和适用情形}\\\midrule
+ON DELETE RESTRICT & 仍有孩子引用时拒绝删除。历史成绩必须保留时可停开课程而保留其记录。\\
+ON DELETE CASCADE & 对应选课随父行一起删除。只有业务明确允许清除依附事实时才合适。\\
+ON DELETE SET NULL & 父行消失后清空子表外键。如果 cid 参加子表主键，就不能用置空维持合法性。\\
+\end{datatab}
+\sol 先判断选课记录能否在课程不存在时独立保留。要永久记成绩，常让 Course 保留稳定键，加 archived 表明停开。这里 \qline{DELETE} 改的是数据；\qline{DROP TABLE} 会移除表定义，还要考虑其他对象对这张表的依赖。
+\ex{保存的快照和普通视图有什么区别？}
+\sol 若 C1 原来为 3 学分，底表更新为 4 学分后，读 CsCourse 能看到 4。用 INSERT SELECT 写到另一张实体表的数据是当时查询的结果；更新底表不会自动重跑先前的 INSERT。复习时把“这个对象保存查询”与“这个对象保存查询结果”分别画出来，便于判断更新是否传播。
+\topic{补充例题：对 Beers 数据库核对价格}
+\slidespan{2--11}
+课件问“哪些酒吧卖 New 的价格与 Coogee Bay Hotel 卖 Victoria Bitter 的价格相同”。内层返回该酒吧、该酒的一个价格，外层在销售 New 的行中比较。若内层返回多行，标量比较会报错；无行相当于空的标量结果，和普通价格做等号比较得 UNKNOWN。先查清子查询预期的行数非常重要。
+\begin{code}
+SELECT s.bar FROM Sells AS s
+WHERE s.beer = 'New'
+  AND s.price = (
+    SELECT v.price FROM Sells AS v
+    WHERE v.bar = 'Coogee Bay Hotel'
+      AND v.beer = 'Victoria Bitter'
+  );
+\end{code}
+也可以把 Sells 写成两个别名，用 \qline{v.price = s.price} 连接，对 v 限定酒吧及酒名，对 s 限定 New。这两种写法在内层恰好一个匹配且字段值相同的情况下给相同输出。
+\begin{datatab}{lp{.29\linewidth}p{.3\linewidth}}
+\textbf{形式}&\textbf{内层形状}&\textbf{典型问题}\\\midrule
+\qline{x = (SELECT ...)} & 一列、至多一行。 & 是否等于那个参考值？\\
+\qline{x IN (SELECT ...)} & 一列，多行可重复。 & x 是否出现在结果里？\\
+\qline{EXISTS (SELECT ...)} & 任意列，关心有没有行。 & 有符合条件的行吗？\\
+\qline{x > ANY (...)} & 比较一组值，存在一个满足就为真。 & 是否比至少一位员工薪资高？\\
+\qline{x > ALL (...)} & 对所有值做比较。 & 是否比该系所有员工都高？\\
+\end{datatab}
+\ex{找所有卖 Justin 喜欢的每一种啤酒的酒吧。}
+\sol 对每家酒吧，先列 Justin 喜欢的所有啤酒，再减去该酒吧销售的啤酒。差集为空就符合。这里从 Bars 出发，因此 Justin 没有喜好记录时所有酒吧都满足空全称。课件从 Sells 中的酒吧出发，相应候选域只包括至少有一条销售记录的酒吧。
+\begin{code}
+SELECT a.name FROM Bars AS a
+WHERE NOT EXISTS (
+  SELECT b.beer FROM Likes AS b WHERE b.drinker = 'Justin'
+  EXCEPT
+  SELECT c.beer FROM Sells AS c WHERE c.bar = a.name
+);
+\end{code}
+
+
+\topic{贯穿例子：追踪两张表的写入结果}
+\source{自编，结合 SQLpart2 第 25--42 张}
+沿用第 06 篇的课程表。假设父表 Course 有 C1、C2，子表 Enrolled 有 S1 的 C1 成绩 80，外键采用 RESTRICT，成绩值可空而范围是 0 到 100。每个步骤从上一步成功后的状态出发，单条失败语句不改变状态。
+\begin{datatab}{p{.31\linewidth}p{.54\linewidth}}
+操作 & 怎样检查及结果\\\midrule
+插入 S2 的 C1 记录，score=NULL & C1 存在。空成绩代表待定，CHECK 的比较是 UNKNOWN，允许写入。\\
+把 S2 的 C1 成绩改成 103 & 103 超过范围，CHECK 拒绝，S2 此时仍是 NULL。\\
+删除父表中的 C1 & 有 S1、S2 两条引用，RESTRICT 拒绝。\\
+将 C2 标成 archived & C2 仍存在，只改一列，主外键的值未变。\\
+\end{datatab}
+先看操作改变哪一张表的哪几行，再检查该行自身的约束和相关的父、子表。题目若只说“停开课程”，将其标记为 archived 能保留历史成绩。
+
+\subsection{易混点速查}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.39\linewidth}>{\raggedright\arraybackslash}X@{}}
+\toprule 容易混用的概念 & 判断的方法\\\midrule
+CHECK 与 NOT NULL & CHECK 检查值是否违规。若值必须存在，还要声明 NOT NULL。\\
+多个外键与复合外键 & 开课班由三列共同标识，外键也必须在同一行中匹配这三列。\\
+视图与快照 & 普通视图每次根据底表求结果；INSERT SELECT 保存执行当时的结果。\\
+\bottomrule
+\end{tabularx}
+
+\Needspace{11\baselineskip}
+\subsection{复习清单与英文表达}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.39\linewidth}>{\raggedright\arraybackslash}X@{}}
+\toprule 英文题面 & 下笔前检查\\\midrule
+Declare the foreign-key constraints. & 先找被引用表的完整键，再从子表把对应列组接起来。\\
+What happens if this row is deleted? & 从父表反向找引用行，再看 RESTRICT、CASCADE 或 SET NULL。\\
+Give an updatable view. & 让视图中的一行能明确对应到底表中可修改的一行。\\
+\bottomrule
+\end{tabularx}
+
+\begin{itemize}[label=$\square$]
+\item 不看代码也能说出插入、更新、删父行各查哪些约束。
+\item 能预测底表更新之后普通视图和已存快照的结果。
+\end{itemize}
+
+\subsection{来源与整理记录}
+
+主课件为 SQLpart2 第 25--52 张。第 06 篇讲同份课件第 2--24 张的查询部分。

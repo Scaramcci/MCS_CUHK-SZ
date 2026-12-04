@@ -1,0 +1,12 @@
+\begin{studyfigure}{Sigmoid 把无界得分映射到 $0$ 与 $1$ 之间。得分等于 0 时，正类概率为 $1/2$。}
+\begin{scope}[x=1.05cm,y=3cm]
+\draw[axisline] (-4.3,0)--(4.55,0) node[right]{得分 $s$};
+\draw[axisline] (0,0)--(0,1.14) node[above]{$P(Y=1\mid x)$};
+\draw[dashed,gray] (-4,1)--(4,1);
+\draw[dotted] (-4,.5)--(0,.5);
+\node[left] at (-4,.5){$1/2$};
+\draw[thick,accent,domain=-4:4,samples=80] plot (\x,{1/(1+exp(-\x))});
+\fill[accent] (0,.5) circle(2pt);
+\foreach \x in {-4,-2,0,2,4}\node[below] at (\x,0){$\x$};
+\end{scope}
+\end{studyfigure}

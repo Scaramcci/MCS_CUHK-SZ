@@ -1,0 +1,179 @@
+\documentclass[UTF8,11pt,a4paper,fontset=fandol]{ctexart}
+\newcommand{\volumename}{中文题目册}
+\input{review-style}
+\begin{document}
+\special{pdf:minorversion 7}
+\heading{Tutorial 与作业｜中文题目册}
+保留教师原题的编号、数据和答题条件。最后三组为按教学计划主题编写的练习，可用答案册相同编号核对。Tutorial 1 在 \texttt{slides} 和 \texttt{resources/tutorials} 中各有一份同题副本。Tutorial 3 按现有题面的标题和编号编排。教学计划列出的 Tutorial 4--6 原题未见于本地材料。
+\tableofcontents
+\clearpage
+\section{Tutorial 1｜连锁兽医诊所}
+\source{\texttt{slides/Tutorial1.pdf} 第 1 页，Q1}
+一家公司经营多家兽医诊所。诊所用 \texttt{clinicID} 唯一标识，有一个由城市、街道和邮编组成的地址，以及电话号码。每家诊所雇用一名或多名兽医。每名兽医用 \texttt{empID} 标识，有姓名、专长和薪资，并且恰好在一家诊所工作。每家诊所恰好由一名兽医管理，这名兽医必须在该诊所工作。一名兽医最多管理一家诊所。
+
+每位宠物主人恰好在一家诊所注册。主人用 \texttt{ownerID} 标识，有姓名、电话和邮箱，且拥有一只或多只宠物。每位主人名下的宠物分别编号 $1,2,3,\ldots$，所以不同主人都可以有编号为 1 的宠物。每只宠物有名字、物种和出生日期。宠物可以接受多次诊疗，其诊疗按时间顺序编号 $1,2,3,\ldots$，记录日期、诊断和费用，每次恰好由一名兽医执行。一次诊疗可以使用零种、一种或多种药物。药物用 \texttt{medCode} 标识，有名称和单价，还需记录本次诊疗使用该药的数量。
+\begin{enumerate}[label=(\alph*)]
+\item 列出实体类型、属性及键。对每个弱实体，给出部分键、标识联系及其标识实体类型。
+\item 列出联系类型、基数比（$1:1$、$1:N$ 或 $M:N$）和参与约束（全参与或部分参与），画 ER 图，并写出所有假设。
+\item 给出用标准 ER 到关系模型映射得到的关系模式。给每个主键加下划线，外键加星号，并说明哪些联系单独成表以及原因。
+\item 给出两项仅靠键和外键无法实施的业务约束，说明需要什么机制。
+\end{enumerate}
+
+\section{Tutorial 2｜大学课程数据库}
+\source{\texttt{slides/Tutorial 2.pdf} 第 1 页，Q1}
+采用下列模式，主键带下划线。选课记录 \texttt{Enrolled} 在成绩评定前的 \texttt{grade} 为 \texttt{NULL}。\texttt{Teaches} 的一条元组表示一门课在某学期开设，并由一名教师授课。学期为诸如 \texttt{'2025F'} 的字符串。
+\begin{quote}\ttfamily
+Student(\pk{sid}, sname, major, level)\par
+Course(\pk{cid}, title, dept, credits)\par
+Enrolled(\pk{sid}, \pk{cid}, \pk{term}, grade)\par
+Instructor(\pk{iid}, iname, dept)\par
+Teaches(\pk{iid}, \pk{cid}, \pk{term})
+\end{quote}
+\textbf{(a) 写关系代数表达式。}
+\begin{enumerate}[label=(\roman*)]
+\item 查找 CS 系学分超过 3 的所有课程的标题。
+\item 查找至少修读过一门由 I1 教师授课的课程的学生姓名。
+\item 先查找修读过 CS 系或 Math 系课程的学生姓名，再查找两个系的课程都修过的学生姓名。分别使用集合并和集合交。
+\item 查找从未选过任何课的学生姓名。
+\item 查找修读过 CS 系每一门课的学生姓名。
+\item 按系得到课程数与平均学分。
+\end{enumerate}
+\textbf{(b) 写 SQL。}
+\begin{enumerate}[label=(\roman*)]
+\item 返回专业为 CS 或 Math 的学生姓名及年级。
+\item 对每条选课记录，返回学生姓名、课程标题、学期。
+\item 返回 I1 教授过的课程的不重复标题。
+\item 返回至少有一条未出分选课记录的学生 ID。用一句话解释为何 \verb|grade <> 'A'| 不会返回未出分的记录。
+\end{enumerate}
+
+\section{Tutorial 3｜范式、最小覆盖与分解}
+\source{\texttt{slides/Tutorial3.pdf} 第 1 页，Q1--Q2（题面标 Week 10）}
+\subsection*{Q1｜键、范式与最小覆盖}
+设 $R(A,B,C,D,E)$，$F=\{A\to B,\ B\to D,\ A\to D,\ AC\to E,\ E\to C\}$。
+\begin{enumerate}[label=(\alph*)]
+\item 求 $\{A\},\{C\},\{E\},\{A,C\},\{A,E\},\{B,C\}$ 的属性闭包。列出所有候选键，并说明最小性和完整性。
+\item 找出主属性，判断最高范式（1NF、2NF、3NF 或 BCNF）。指出阻止达到更高一级的依赖，用两三句话说明。
+\item 求最小覆盖 $F_c$。对于每次删除依赖和缩减左部，展示依据的闭包计算。最小覆盖是否唯一？
+\end{enumerate}
+\subsection*{Q2｜无损连接与依赖保持}
+沿用 Q1 的 $R$ 与 $F_c$。
+\begin{enumerate}[label=(\alph*)]
+\item 分解 $D_1=\{S_1(A,B,D),S_2(A,C,E)\}$。
+\begin{enumerate}[label=(\roman*)]
+\item 用二元无损连接判据判断 $D_1$ 是否无损，给出所用闭包。判据要求公共属性为至少一个子关系的超键。
+\item 将 $F_c$ 投影到 $S_1$ 和 $S_2$，判断 $(F_{S_1}\cup F_{S_2})^+=F^+$ 是否成立。
+\item 判断 $D_1$ 的每个子关系是否满足 3NF，并指出违规的依赖。
+\end{enumerate}
+\item 执行 3NF 综合算法，展示依赖分组及候选键检查。简述为何保持依赖，并用 chase 验证无损性，列出初始表及每一步变化。
+\item 构造无损 BCNF 分解，展示每一步和使用的依赖。该分解是否保持依赖？如有丢失，指出丢失的依赖及实际后果。
+\end{enumerate}
+
+\clearpage
+\section{HW01｜ER 建模、关系映射与关系代数}
+\source{\texttt{Assignment\_1\_Questions.pdf} 第 1--3 页，Q1--Q3}
+\subsection*{Q1｜医院门诊预约平台（5 分）}
+\begin{itemize}
+\item 医院以唯一医院代码标识，存名称和地点，地点含区、市。
+\item 每家医院至少有一个科室。科室编号只在所属医院内唯一。科室还存楼层和类型，例如门诊、住院。
+\item 医生以唯一医生 ID 标识，存姓名、职称和执照号码。每个科室至少雇用一名医生，每名医生恰好在一个科室工作。
+\item 就诊时段以时段编号和日期的组合标识，记录上午或下午场、开始时间、结束时间、时长。每个时段恰好在一个科室开设，一个科室开设多个时段。
+\item 每个就诊时段有一个或多个排队号位。号位编号在时段内唯一，记录状态（如可用、已分配、关闭）、预计等待分钟数，还可带一个或多个标签（如优先、复诊、现场就诊、儿科、隔离）。
+\item 患者以患者 ID 标识，记录全名（名和姓）、性别、出生日期、年龄、邮箱、电话及地址（区、市、邮编）。
+\item 预约以唯一预约 ID 标识，每个预约由一名患者发起，可含多个时段，例如连续复诊或跨科转诊。一个时段可出现在多个预约中。对预约中的每一个时段，给患者分配该时段中的一个号位。每个号位最多分配一次，可以闲置。预约还存预约时间戳、总费用、支付方式及包含的时段总数。患者可有零笔或多笔预约。
+\end{itemize}
+使用课上符号画 ER 图，清楚说明补充假设。
+
+\clearpage
+\subsection*{Q2｜读图转关系模式（4 分）}
+使用课堂记法，把下图转换为关系数据模型。
+\begin{center}
+\includegraphics[page=2,trim=78bp 420bp 78bp 154bp,clip,width=.93\linewidth]{../../assignments/hw01/requirements/Assignment_1_Questions.pdf}
+\end{center}
+\subsection*{Q3｜网约车与共享单车（6 分）}
+\begin{code}
+Rider(riderID, riderName, membershipTier, age)
+VehicleType(typeID, typeName, category, baseFare)
+Zone(zoneID, zoneName, city)
+Station(stationID, zoneID, capacity, stationType)
+Trip(tripID, riderID, typeID, startStationID, endStationID,
+     tripDate, distance, fare)
+Payment(paymentID, riderID, payDate, amount)
+\end{code}
+只用课件中出现过的关系代数算子。非主键属性可能重名或重值，例如乘客姓名、站点类型、车辆类型名称。
+\begin{enumerate}
+\item 查找在 2025 年 6 月乘汽车出行的乘客姓名。（1 分）
+\item 对每位仅有车费不超过 10 的行程的乘客，求其最高付款金额。（1 分）
+\item 找出使用过系统中每一类车辆（如汽车、单车、滑板车）出行的每位乘客的会员等级。每位乘客恰好具有一个会员等级（如成人、学生、老年）。（2 分）
+\item 对 2025-10-01 到 2025-11-02（含首尾）期间从“Xuhui”区域任意站点出发的行程，求乘客平均年龄。同一乘客多次出发时，其年龄按合格行程数重复计入。（2 分）
+\end{enumerate}
+
+\clearpage
+\section{HW02｜数据库设计、事务与缓冲池}
+\source{\texttt{Assignment\_2\_Questions.pdf} 第 1--3 页，Q1--Q3}
+\subsection*{Q1｜函数依赖与分解（5 分）}
+设 $R(P,Q,O,S,T,U,V,W,X)$，依赖集为
+\[
+F=\{PS\to Q,\ QS\to U,\ QT\to W,\ PT\to SW,\ PW\to T,\ PTW\to O\}.
+\]
+假设所有属性值都具有原子性，即 $R$ 满足 1NF。每小题 1 分。
+\begin{enumerate}
+\item 判断 $F$ 是否逻辑蕴含 $PQ\to U$，写出 $\{P,Q\}^{+}$，并求 $R$ 的所有候选键。
+\item 判断 $R$ 关于 $F$ 的最高范式，说明理由。
+\item 求 $F$ 的最小覆盖 $F_m$，给出无损且保持依赖的 3NF 分解。
+\item 判断给定分解 $R_1=PQSXO,\ R_2=QSUW,\ R_3=QTOV$ 是否无损、是否保持依赖，分别说明理由。
+\item 给出 $R$ 的一个 BCNF 分解，说明是否保持 $F$ 的依赖。
+\end{enumerate}
+\subsection*{Q2｜调度和严谨两阶段锁（5 分）}
+$R(\cdot)$ 表示读，$W(\cdot)$ 表示写。三个事务按如下时隙发起操作。
+\begin{center}\small\setlength{\tabcolsep}{3pt}
+\begin{tabular}{c*{12}{c}}
+\toprule
+&$t_1$&$t_2$&$t_3$&$t_4$&$t_5$&$t_6$&$t_7$&$t_8$&$t_9$&$t_{10}$&$t_{11}$&$t_{12}$\\\midrule
+$T_1$&$R(x)$&&&$R(y)$&&&&$W(x)$&&&$W(y)$&\\
+$T_2$&&&$R(y)$&&$R(z)$&&&&$W(y)$&&&$W(z)$\\
+$T_3$&&$R(z)$&&&&$R(x)$&$W(z)$&&&$W(x)$&&\\\bottomrule
+\end{tabular}
+\end{center}
+每个事务在首个操作所在时隙启动，在最后一个操作实际完成后立即提交。第 (2)、(3) 问中，时隙只规定发起次序。若请求被阻塞，事务等待，后续操作可推迟，且在提交之前保留已有的全部锁。
+\begin{enumerate}
+\item 判断原调度是否冲突可串行化。若否，画优先图并圈出一个环。若是，给出等价串行顺序。（1 分）
+\item 按严谨 2PL 为每个事务补锁和解锁。读之前请求共享锁 $S_i(A)$，写之前请求排他锁 $X_i(A)$ 或升级。提交时统一以 $U_i$ 释放锁。锁请求按上表操作顺序发起。写出每个事务的序列，指出增长阶段在哪里结束。（2 分）
+\item 按表中的顺序执行第 (2) 问的加锁方案，会发生什么？画当时的等待图并说明。（2 分）
+\end{enumerate}
+\Needspace{13\baselineskip}
+\subsection*{Q3｜缓冲页置换（5 分）}
+\enlargethispage{2\baselineskip}
+页访问序列为
+\[
+P_1,P_2,P_3,P_4,P_3,P_4,P_1,P_2,P_4,P_5,P_2,P_1,P_3,P_2,P_1,P_4.
+\]
+缓冲池有 3 个页框，初始为空。访问驻留页命中，无磁盘 I/O。否则缺页并加载。满池缺页时淘汰恰好一个驻留页。采用 MRU 时，每次访问都更新最近性，包括命中。
+\begin{enumerate}
+\item 按最近最少使用 LRU，给出每次请求后的池内容、被淘汰页及命中/未命中。（1 分）
+\item 对最近最多使用 MRU 做同样的事。（1 分）
+\item 对先进先出 FIFO 做同样的事。命中不改变入池顺序。（1 分）
+\item 给出三种策略的缺页总数。比较 LRU 和 FIFO 在此序列上的表现，并用具体请求解释差异。（2 分）
+\end{enumerate}
+
+\Needspace{8\baselineskip}
+\section{补充题｜教学计划列出的后续主题}
+\source{自编题。主题参照教学计划第 3 页与现有 PPT}
+\subsection*{S1｜范式与分解}
+给定 $R(A,B,C,D)$，$F=\{A\to B,B\to C,C\to D,A\to D\}$。假定属性值原子。
+\begin{enumerate}
+\item 求候选键、最高范式及一个最小覆盖。
+\item 综合成 3NF，逐步用 chase 验证无损，说明是否也达到 BCNF。
+\end{enumerate}
+\subsection*{S2｜页、索引与哈希}
+\begin{enumerate}
+\item 页框 3 个，初始为空，序列为 $1,2,3,1,4,2,5$。逐次计算 LRU 和 FIFO 的命中、淘汰页及缺页总数。
+\item 一棵 B+ 树叶容量为 4、内部节点最多 5 个孩子，初始根也是叶，含键 $10,20,30,40$。顺次插入 25 和 35。约定溢出叶分成左 2、右 3，向父节点复制右叶最小键。画最终树并说明范围 $[20,35]$ 的扫描。
+\item 可扩展哈希用低位，目录全局深度 1，两个桶各容量 2 且局部深度均为 1。偶数桶已有 0、2，奇数桶已有 1。插入 4，写出目录指向和各桶内容。哈希值等于键。
+\end{enumerate}
+\subsection*{S3｜事务和恢复}
+\begin{enumerate}
+\item 给调度 $w_1(x),r_2(x),c_1,c_2$ 画优先图，判断它是否冲突可串行化、可恢复、无级联和严格。
+\item $T_1$ 持有 $X(x)$ 并等待 $X(y)$，$T_2$ 持有 $X(y)$ 并等待 $X(x)$。画等待图，并给出一种解除死锁的操作。
+\item 日志为 $\langle T_1,\text{start}\rangle$, $\langle T_1,x,10,15\rangle$, $\langle T_1,\text{commit}\rangle$, $\langle T_2,\text{start}\rangle$, $\langle T_2,y,20,25\rangle$，随后崩溃。采用立即更新、steal/no-force，日志全部已持久化，无检查点。说明简化恢复模型下该重做或撤销谁，以及 $x,y$ 恢复后的值。
+\end{enumerate}
+\end{document}

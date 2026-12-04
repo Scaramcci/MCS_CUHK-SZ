@@ -1,0 +1,86 @@
+[
+  {
+    "path": "CSC5036_Network_Programming/slides/16-collective_algo.pdf",
+    "sha256": "ee1d04c489ed5246999d50e9316636988628463dd1254e704e2854126ea08a2d"
+  },
+  {
+    "path": "CSC5036_Network_Programming/slides/08-routing.pdf",
+    "sha256": "bbc93f5e9fa713451e2ee5b4c87e73212dabbd166ea07a56b3aa72a2553d8f6a"
+  },
+  {
+    "path": "CSC5036_Network_Programming/slides/03-transport.pdf",
+    "sha256": "a47230ca3169b1e2af3406d0ff7cb25b5952d4095eebc16fa00e6f9580304994"
+  },
+  {
+    "path": "CSC5036_Network_Programming/slides/02-network.pdf",
+    "sha256": "42d02f56116c037904790a7fd58e33211b0f710b2ed4cce023760a992a6f26d5"
+  },
+  {
+    "path": "CSC5036_Network_Programming/slides/06-socket.pdf",
+    "sha256": "8f2efe0bc8e38d71e4a31595d25dd1513ef1a95b4c1117a4aa1c35674ef1fa5a"
+  },
+  {
+    "path": "CSC5036_Network_Programming/slides/01-intro.pdf",
+    "sha256": "d48fa2e4c3eda81f2313fdd3220f1352d0b051fdaf694d90f25492fe19653a39"
+  },
+  {
+    "path": "CSC5036_Network_Programming/slides/07-IP.pdf",
+    "sha256": "9383496ad63c50aa7886f10980bcd5357fd481319d0c70534fd91d34ac563639"
+  },
+  {
+    "path": "CSC5036_Network_Programming/slides/17-mlsys.pdf",
+    "sha256": "fcb34ba8257958c1000f0e87caf1237e310e7c08e69b30fe22e5f3868b507119"
+  },
+  {
+    "path": "CSC5036_Network_Programming/slides/12-rpc.pdf",
+    "sha256": "3eb0107cf66098fde0558169af3e2f01c704dfb6852ac5729eae73a493ee3a0d"
+  },
+  {
+    "path": "CSC5036_Network_Programming/slides/13-gfs.pdf",
+    "sha256": "f9a52fa8cdb797a3d621d5dbd3ef6880b2565c4d0103bf8e410c2bd89bfb2016"
+  },
+  {
+    "path": "CSC5036_Network_Programming/slides/10-dynamo.pdf",
+    "sha256": "2c4c09501c5ad098f0167f45696bc0b9c6ac5d28ba09d175976bc4c988607be6"
+  },
+  {
+    "path": "CSC5036_Network_Programming/slides/15-collective.pdf",
+    "sha256": "e3563793c0dda8fd2633e4156946632e5d295d0eb59feea92ba64ebe37c221e5"
+  },
+  {
+    "path": "CSC5036_Network_Programming/slides/04-flow_control.pdf",
+    "sha256": "27fa11fbe78a54b5bf243d462a75ff72f4e397bcb32ddf55722529fbf0f1303f"
+  },
+  {
+    "path": "CSC5036_Network_Programming/slides/09-p2p.pdf",
+    "sha256": "5cd00f98072bed494c8eb67774f54b9b6f4c94e31e7227f07f473c82654053ed"
+  },
+  {
+    "path": "CSC5036_Network_Programming/slides/14-time.pdf",
+    "sha256": "c29cdd4bc88a39a64e2f03ce94557b1711f6c29559a4725bf541df2586e9d10a"
+  },
+  {
+    "path": "CSC5036_Network_Programming/slides/11-application.pdf",
+    "sha256": "cb7ad63d57c3ddb4179a15a926064265346a12d867d9d82213aa744387294de4"
+  },
+  {
+    "path": "CSC5036_Network_Programming/slides/05-congestion.pdf",
+    "sha256": "63d20b94a9ba264ece0d269527d5f2f7d88518fa44246d549f090cebc558ed54"
+  },
+  {
+    "path": "CSC5036_Network_Programming/exams/CSC5036_专业术语中英文对照表.tex",
+    "sha256": "5fa553f6fd51f6a1ff97f266e36ecbe59e42d0ded5fea7c3b96661d9e5ccc52f"
+  },
+  {
+    "path": "CSC5036_Network_Programming/exams/CSC5036_中文复习讲义.tex",
+    "sha256": "eff0a6391cee2501ca0b97e8415c4aab96120da163df1e318dc3afc4a4621e12"
+  },
+  {
+    "path": "CSC5036_Network_Programming/exams/CSC5036_专业术语中英文对照表.pdf",
+    "sha256": "4f3624d3f7c51138278196e91e81293470feb1c08738c378c1824b1da33803ae"
+  },
+  {
+    "path": "CSC5036_Network_Programming/exams/CSC5036_中文复习讲义.pdf",
+    "sha256": "bc61f1add02b30ed19440895f0931d65e1bafb5ec5758d5bd7709c972fad0444"
+  }
+]

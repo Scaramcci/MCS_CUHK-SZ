@@ -1,0 +1,205 @@
+\lesson{16}{集合通信怎样实现得快：从每轮消息推导树与环}
+\label{ch:algorithms}
+\source{16-collective\_algo.pdf，第 2--69 页；Assignment 6 的算法要求、成本模型与测量口径。符号n始终指本节明确规定的完整向量或最终拼接总字节数。}
+上一章已经知道allreduce结束时每台应有什么。本章问：同一个正确结果为什么能有不同耗时？决定因素不是操作名字，而是消息轮数、每轮传多少、哪些链路同时工作、哪里还要加法。
+
+\section{先定义一次消息的代价和并行条件}
+发送$n$ B消息需要固定启动时间$\alpha$ s和传输时间$n\beta$ s，$\beta$单位s/B，若有效带宽为$B$ B/s，则$\beta=1/B$。所以
+\[
+T_{\mathrm{msg}}(n)=\alpha+n\beta.
+\]
+对n B数组作一次逐元素归约的代价记$n\gamma$，$\gamma$单位s/B。它把数据类型与计算吞吐量概括到一个参数里；若题目给每元素成本，先用元素字节数转换，不能把B和元素数直接混用。
+
+本章基本模型允许一个节点同时收和发，全双工；同轮不同链路可并行；无额外共享瓶颈；节点同速；传完本轮所需数据后才执行依赖它的下一轮；通信与归约在公式中不重叠。树的简式取$p=2^L$个节点，$L=\log_2p$，块大小$n/p$相等。不是2的幂时，某些树可用$\lceil\log_2p\rceil$估轮数，但分片求和还须按实际不均匀结构重算。
+
+\problem{单位检查比按计算器更先一步}
+$\alpha=5\,\mu s$，有效带宽1 GB/s，消息1000 B。$\beta=1/(10^9)$ s/B=$1$ ns/B=$0.001\,\mu s$/B。传输耗时1 $\mu s$，总6 $\mu s$。若误把GB/s的倒数写1 $\mu s$/B，会错1000倍。
+
+若M条等大小流同时争同一链路、平均分带宽，简化可将传输项变$Mn\beta$，于是$\alpha+Mn\beta$。不能仅因画了M条箭头就乘M：若它们使用互不争用的链路，完成时间取同轮最长者，而不是全部相加。链路层开销、TCP增长、软件拷贝与调度可使真实测量偏离模型。
+
+\section{树广播：倍增覆盖人数，消息本身不缩小}
+四节点过程已见：0→2发送完整n，下一轮0→1与2→3同时发送完整n。每轮成本$\alpha+n\beta$，共2轮。推广到p节点，已知数据的人数从1、2、4逐步翻倍，$2^L=p$所以L轮：
+\begin{equation}
+T_{\mathrm{tree,bcast}}=L(\alpha+n\beta).
+\end{equation}
+与根逐个发给其他p-1台的\key{朴素广播（naive broadcast）}$T=(p-1)(\alpha+n\beta)$比较，树让已收到者帮忙发送。相同n和模型下时间比为$L/(p-1)$，p=4时2/3，p=8时3/7。若实际并行发送争同一出口，这个比值可能不成立。
+
+课件称此家族minimum spanning tree/MST，图示核心是递归二分通信树与低轮次。本章按图中具体调度推导，不把它与路由图中“求所有边权和最小的树”算法混同。
+\begin{diagram}{p=8的广播关键路径只有3轮，而非7条消息串行}
+\begin{tikzpicture}
+\node[box]at(0,0){开始：\{0\}};\node[box]at(4,0){轮1：\{0,4\}};\node[box]at(8,0){轮2：\{0,2,4,6\}};
+\draw[arrow](1.5,0)--(2.5,0);\draw[arrow](5.5,0)--(6.3,0);
+\node[box]at(4,-1.5){轮3：\{0,1,2,3,4,5,6,7\}};\draw[arrow](8,-.5)--(6,-1.5);
+\end{tikzpicture}
+\end{diagram}
+树全网发送次数是p-1，每次n B，全网发送量$(p-1)n$，却完成时间只L轮。因为许多发送同时进行，“全网工作量”与“关键路径时间”已经不同。
+
+\section{树归约：逆方向合并，但每一层仍处理完整向量}
+四节点先1→0和3→2，各接收者把自己的n B与收到的n B逐元素合并；下一轮2→0发送完整部分和n B，再合并。每轮消息加归约成本$\alpha+n\beta+n\gamma$，共L层：
+\begin{equation}
+T_{\mathrm{tree,reduce}}=L\alpha+Ln\beta+Ln\gamma.
+\end{equation}
+“部分和”少的是参与者数量，不是数组长度。P0的[6,8,10,12]仍有4个元素，与原输入等长。把每层n错误地除2，会把reduce误当scatter。全网共p-1条n B消息，也执行p-1次n B归约工作；关键路径只串行经过L次。
+
+\section{树Scatter与Gather：几何级数来自片变小}
+Scatter的根总输入n B，最终每台$n/p$ B。第一轮把另一半节点所需的n/2交出去；第二轮各半区再发n/4；直到最后n/p。每轮仍需一次启动，但关键路径上的字节数逐层减半：
+\begin{align}
+T_{\mathrm{tree,scatter}}
+ &=\sum_{k=1}^{L}\left(\alpha+\frac{n}{2^k}\beta\right)\\
+ &=L\alpha+n\beta\left(\frac12+\frac14+\cdots+\frac{1}{2^L}\right).
+\end{align}
+令括号为s，则$2s=1+1/2+\cdots+1/2^{L-1}$，两式相减得$s=1-1/2^L=1-1/p$。记$q=(p-1)/p$，于是
+\begin{equation}
+T_{\mathrm{tree,scatter}}=L\alpha+qn\beta.
+\end{equation}
+Gather沿相反方向，小片先合成两片、再四片。关键路径经历n/p、2n/p、……、n/2，总和与上面相同，因此树gather也是$L\alpha+qn\beta$。这里n是最终根上拼成的总量；若题目说“每台有n B”，最终总量pn B，应先换符号。
+\problem{p=8、n=8 MiB时，每轮到底发多少}
+树scatter每条关键路径消息依次4、2、1 MiB，3次启动，串行字节和7 MiB；不是每轮8 MiB，也不是只发1 MiB。全网第一轮一条4 MiB，第二轮两条2 MiB，第三轮四条1 MiB，全网累计12 MiB。这再次不同于关键路径7 MiB。Gather是相反顺序，同样总计。
+
+Assignment 6的scatter/gather要求采用根逐个发送/接收等大小块的简单方案，其成本为$(p-1)(\alpha+(n/p)\beta)$。它和课件树方案带宽项同为$qn\beta$，但启动项分别p-1与L。写作业分析时必须对应实际算法，不能拿树公式解释根串行循环。
+
+\section{用已推导的组件得到三个组合操作}
+先gather再broadcast实现allgather，n为最终完整拼接大小。两阶段依赖，必须相加：
+\begin{align}
+T_{\mathrm{gather+bcast}}
+ &=(L\alpha+qn\beta)+(L\alpha+Ln\beta)\\
+ &=2L\alpha+(L+q)n\beta.
+\end{align}
+先reduce再scatter，n为每台初始完整向量大小：
+\[
+T_{\mathrm{reduce+scatter}}=2L\alpha+(L+q)n\beta+Ln\gamma.
+\]
+先reduce再broadcast得到树allreduce：
+\begin{equation}
+T_{\mathrm{tree,allreduce}}=2L\alpha+2Ln\beta+Ln\gamma.
+\end{equation}
+后一个公式的两倍只乘通信轮次和传输项；广播不做逐元素归约，所以计算项只有一次L，而不是2L。三条是指定组合算法的代价，不是对应集合原语所有实现的不可突破下界。
+
+\section{为什么大消息要尝试环：让每轮只搬一块}
+树在轮数上省，完整n B却会在关键路径多层搬运。大消息时$n\beta$远大于$\alpha$，减少关键路径字节量更重要。\key{环算法（ring algorithm）}把节点按0→1→…→p-1→0连接，每台同时向后发、从前收，通常每条消息只含n/p B的一块。逻辑环嵌到真实网络时是否无冲突，要看拓扑，不能从圆圈图自动保证。
+
+Allgather开始每台已有一块，缺p-1块。每轮把上轮新收到的块向后传，一个块再走一跳；p-1轮后人人齐全。每轮成本$\alpha+(n/p)\beta$：
+\begin{equation}
+T_{\mathrm{ring,allgather}}=(p-1)\alpha+qn\beta.
+\end{equation}
+每台发送$(p-1)n/p=qn$ B，接收同量；全网按发送一次计$p\cdot qn=(p-1)n$ B。若问收发总和则每台2qn，但不要把发和收加倍后又当成网络中两份不同数据。
+
+\section{四设备环Reduce-scatter：完整执行三轮加法}
+沿用P0=[1,2,3,4]、P1=[5,6,7,8]、P2=[9,10,11,12]、P3=[13,14,15,16]，位置编号j=0--3。一个“块”暂为一个数，真实情况可为一段数组。每轮发送一个尚待汇总的块，接收者将收到的部分和与自己的该位置贡献合并，再在下一轮继续传。
+
+为让最后第r台恰好保留第r块，本例第s轮（s从0起）rank r发送位置$(r-s-1)\bmod4$，接收前一节点送来的位置$(r-s-2)\bmod4$。这不是必须背的魔法公式：第一轮先让每个目标块从其下一台起步，绕三跳经过另外三份贡献，最终落回负责该块的rank。下表列所有消息，可以只靠加法核对。
+\begin{studytable}{第一轮：每个块先合并两台贡献}{YYYY}
+\thd{发送 & 块位置 & 发送值 & 接收者本地加法}
+P0→P1 & j=3 & 4 & 8+4=12\\
+P1→P2 & j=0 & 5 & 9+5=14\\
+P2→P3 & j=1 & 10 & 14+10=24\\
+P3→P0 & j=2 & 15 & 3+15=18\\
+\end{studytable}
+第二轮转发刚形成的部分和。它已包含两台，下一接收者再加入第三台，不能再次把两台原数据分别叠加，否则会重复贡献。
+\begin{studytable}{第二轮：部分和包含三台贡献}{YYYY}
+\thd{发送 & 块位置 & 发送值 & 新的部分和}
+P0→P1 & j=2 & 18 & 7+18=25\\
+P1→P2 & j=3 & 12 & 12+12=24\\
+P2→P3 & j=0 & 14 & 13+14=27\\
+P3→P0 & j=1 & 24 & 2+24=26\\
+\end{studytable}
+表中第二行两个12来自不同贡献集合：发送的12是P0与P1在j=3的4+8，接收方P2本地12是第三份。因此数值相同不表示重复来源。
+\begin{studytable}{第三轮：每台得到自己负责的一块完整总和}{YYYY}
+\thd{发送 & 块位置 & 发送值 & 完整结果}
+P0→P1 & j=1 & 26 & 6+26=32，留在P1\\
+P1→P2 & j=2 & 25 & 11+25=36，留在P2\\
+P2→P3 & j=3 & 24 & 16+24=40，留在P3\\
+P3→P0 & j=0 & 27 & 1+27=28，留在P0\\
+\end{studytable}
+
+
+Homework 6骨架采用另一种循环偏移：第s轮发送$(r-s)\bmod p$，接收$(r-s-1)\bmod p$，所以归约结束时rank r持有第$(r+1)\bmod p$块；随后的allgather必须从这一块开始。本书为便于对齐rank与输出块，将发送下标整体减1，得到上表。两者同样正确，但不能把本书前半段下标与骨架后半段下标混搭。骨架用sendrecv避免所有节点阻塞在“先发送后接收”而互等，接收在前半段做加法、后半段做覆盖。
+
+最后各台数组中可能还残留其他位置的\emph{不完整}部分和，只有P0的j0、P1的j1、P2的j2、P3的j3是本阶段保证的最终输出。判断正确性要看每个目标块最终包含恰好四台贡献，而不是看到四台数组长度仍为4就说allreduce结束了。
+
+p个节点需p-1轮，每轮n/p B通信加同量归约，因此
+\begin{equation}
+T_{\mathrm{ring,rs}}=(p-1)\alpha+qn\beta+qn\gamma.
+\end{equation}
+加法不改变每块长度，且与传输按本模型串行计费。课件的环方向可反过来，块归属也可有循环偏移；只要后续allgather按一致布局处理，语义不变。
+
+\section{再三轮Allgather，完整环Allreduce才结束}
+从P0拥有块0=28、P1块1=32、P2块2=36、P3块3=40开始，各自把完整块向后传。此阶段只覆盖/放置已完成块，不再加法。
+\begin{studytable}{后半段按块标签收集，避免把旧部分和再相加}{YYYYY}
+\thd{轮后 & P0拥有 & P1拥有 & P2拥有 & P3拥有}
+0 & 0:28 & 1:32 & 2:36 & 3:40\\
+1 & 0:28，3:40 & 1:32，0:28 & 2:36，1:32 & 3:40，2:36\\
+2 & 0、3、2 & 1、0、3 & 2、1、0 & 3、2、1\\
+3 & 全部 & 全部 & 全部 & 全部\\
+\end{studytable}
+第三轮后按位置排列，四台都得到[28,32,36,40]。前后两个阶段依赖，代价相加：
+\begin{align}
+T_{\mathrm{ring,allreduce}}
+ &=[(p-1)\alpha+qn\beta+qn\gamma]
+   +[(p-1)\alpha+qn\beta]\\
+ &=2(p-1)\alpha+2qn\beta+qn\gamma.
+\end{align}
+这是两阶段各p-1轮，共2(p-1)，不是2p。第17章简图若按p估计是数量级简写，精确成本题采用本推导。
+
+\section{时间、单设备量和全网量分三行算}
+环allreduce每台每阶段发qn B，两阶段合计2qn；全网发送总量$2(p-1)n$。树reduce+broadcast全网同样有两棵各p-1条边、每条n B，总量也$2(p-1)n$，却在关键路径串行搬2Ln B，且各rank负担不均。
+
+以四节点树为例，reduce阶段1→0、3→2、2→0；broadcast阶段0→2、0→1、2→3。每条n B，所以P0发2n，P1发n，P2发2n，P3发n，平均1.5n；环则每台都是1.5n。不能由“全网量相同”推出“时间相同”，并行分布不同正是差别。
+\problem{16 MiB Allreduce，逐项算两种时间}
+$p=4$，$n=16$ MiB，$\alpha=50\,\mu s$，有效带宽$B=8$ GiB/s，忽略归约成本。先统一：$n/B=16\times2^{20}/(8\times2^{30})=0.001953125$ s=$1953.125\,\mu s$。$L=2,q=3/4$。
+\answer 环启动$6\times50=300\,\mu s$，传输$1.5\times1953.125=2929.6875\,\mu s$，总3229.6875 $\mu s$。树启动$4\times50=200\,\mu s$，传输$4\times1953.125=7812.5\,\mu s$，总8012.5 $\mu s$。环每台发送$1.5\times16=24$ MiB，全网96 MiB；树全网也96 MiB，但不同rank发32、16、32、16 MiB。结果是模型预测，不是实机测量。
+
+\section{小消息和大消息在哪里交叉}
+比较树与环，令$\gamma=0$简化。环快意味着
+\[
+2(p-1)\alpha+2qn\beta<2L\alpha+2Ln\beta.
+\]
+两边减去公共项，再把所有含n的项放右边：
+\[
+2(p-1-L)\alpha<2(L-q)n\beta.
+\]
+对$p>2$有$L-q>0$，除以正数保持不等号：
+\begin{equation}
+n>\frac{(p-1-L)\alpha}{(L-q)\beta}.
+\end{equation}
+这说明环多付启动轮次，但每轮传小块，n大时可补回成本。若$p=2$，二者启动项同为$2\alpha$，但本章树方案的传输项为$2n\beta$，分成两块的环方案为$n\beta$。阈值为0，因此在此双向并行模型中，$n>0$且$\beta>0$时环方案仍有传输项优势；不能仅凭轮数相同就说算法成本相同。
+\problem{p=8，求最小可等分整数消息}
+$\alpha=5\,\mu s$，$\beta=0.01\,\mu s$/B，$\gamma=0$。$L=3,q=7/8$，阈值为$(7-3)\times5/[(3-0.875)\times0.01]=20/0.02125=941.176\ldots$ B。严格大于且需整除8，最小为944 B。不能把941四舍五入为941就说已满足。
+
+\section{大消息Broadcast与Reduce也可组合优化}
+广播先树scatter，根把完整n分给各台；再环allgather，每台补齐全部。两阶段相加得
+\[
+T_{\mathrm{large,bcast}}=(L+p-1)\alpha+2qn\beta.
+\]
+归约先环reduce-scatter，再树gather收回根，得
+\[
+T_{\mathrm{large,reduce}}=(L+p-1)\alpha+2qn\beta+qn\gamma.
+\]
+为什么不把scatter、gather也一律改成环？它们开始或结束集中在根，树逐层拆/并已经能让关键路径传输量为qn，环多轮未必更优。选择应由具体数据布局和关键路径推导，不是“环用于大消息”一句话覆盖所有操作。
+
+\begin{studytable}{模型一致时才可使用的公式总表}{p{.34\linewidth}Y}
+\thd{具体算法 & 完成时间，$L=\log_2p$，$q=(p-1)/p$}
+树Broadcast & $L\alpha+Ln\beta$\\
+树Reduce & $L\alpha+Ln\beta+Ln\gamma$\\
+树Scatter / Gather & $L\alpha+qn\beta$\\
+Gather+Broadcast Allgather & $2L\alpha+(L+q)n\beta$\\
+Reduce+Scatter & $2L\alpha+(L+q)n\beta+Ln\gamma$\\
+Reduce+Broadcast Allreduce & $2L\alpha+2Ln\beta+Ln\gamma$\\
+环Allgather & $(p-1)\alpha+qn\beta$\\
+环Reduce-scatter & $(p-1)\alpha+qn\beta+qn\gamma$\\
+环Allreduce & $2(p-1)\alpha+2qn\beta+qn\gamma$\\
+大消息Broadcast & $(L+p-1)\alpha+2qn\beta$\\
+大消息Reduce & $(L+p-1)\alpha+2qn\beta+qn\gamma$\\
+\end{studytable}
+
+\section{Assignment 6：从预测走向可解释的测量}
+作业要求用真实EC2实例，每rank一台，测4与8rank下广播和allreduce。此学习讲义没有启动实例或生成实验数据；下面练习数为合成教学值，不可交作实测。作业中的屏障和计时汇总在被测调用之外；每轮取所有rank耗时的最大值作为整体完成时间，再按绘图要求取多轮中的最小值。先max后min的两个维度不同，不能直接取某个快rank的最小时间代表整组完成。
+
+用两节点ping-pong测大小n的往返，简单模型$RTT(n)=2\alpha+2n\beta$。截距是$2\alpha$，斜率是$2\beta$，不能直接把回归系数当单向$\alpha$、$\beta$。作业脚本用最小探测尺寸的最小RTT估计截距，再固定截距拟合斜率；应报告这一具体方法与其小消息传输项近似，不要说成自由截距回归。
+\problem{两点教学拟合与异常量化}
+合成数据：1000 B往返30 $\mu s$，5000 B往返110 $\mu s$。斜率$(110-30)/(5000-1000)=0.02\,\mu s$/B，因此$\beta=0.01\,\mu s$/B=10 ns/B；截距$30-1000\times0.02=10\,\mu s$，所以$\alpha=5$ $\mu s$。这是两点说明法，不是作业固定截距脚本实跑。
+
+若某集合操作模型预测100 $\mu s$，实测145 $\mu s$，相对偏差$(145-100)/100=45\%$，超过30\%。可以提出TCP慢启动、调度、共享带宽等假设，但仅凭一个偏差不能断言原因；要用重复测量、消息大小变化或环境证据区分。作业要求自己的原始CSV与图，不能用理论曲线或本书合成数替代。
+
+MPI是常见科学计算通信接口，NCCL面向GPU集合通信，UCX提供底层高性能通信支持；这些名字不代表硬件自动没有瓶颈。一台慢节点或慢链路会拖住同步轮次，一台故障可能让整个集合无法完成。下一章机器学习会频繁调用这些原语，因此计算快了之后，通信与同步常成为真正限制。
+\eng{Explain why ring allreduce can outperform tree allreduce for large messages.}{Ring uses more rounds but transfers only n/p bytes per round, reducing the critical-path bandwidth term. Distinguish this from total network traffic, which can be equal for the two stated algorithms.}

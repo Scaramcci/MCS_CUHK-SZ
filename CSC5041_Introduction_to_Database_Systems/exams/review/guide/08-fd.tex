@@ -1,0 +1,123 @@
+\clearpage
+\section{09 函数依赖、闭包与候选键：中文学习笔记}
+\readgoal{Functional\_Dependencies.pptx 第 2--70 张。用订单明细解释异常，再用字母模式演算，区别数据里的偶合和题设约束。}{用两条记录反驳一条依赖，用 Armstrong 公理推导，用固定点求属性闭包，并证明候选键找全。}
+
+\topic{三种异常来自把不同粒度的事实塞在一行}
+\slidespan{2--17}
+设订单明细每行是一件商品，设计成
+$Line(orderID,sku,qty,productName,unitType)$。假设全店每个 sku 对应同一个商品名称和计量单位，每张订单内 sku 不重复。
+\begin{datatab}{lllll}
+orderID&sku&qty&productName&unitType\\\midrule
+O1&P4&2&茶叶&盒\\
+O2&P4&1&茶叶&盒\\
+O2&P7&3&饼干&包\\
+\end{datatab}
+\begin{diagram}
+\node[box] (a) at (0,0) {订单和商品\\$(orderID,sku)$};
+\node[box] (b) at (4.2,0) {$qty$\\这单买多少};
+\node[box] (c) at (0,-1.45) {只给商品\\$sku$};
+\node[box] (d) at (4.2,-1.45) {$productName,unitType$\\商品自身信息};
+\draw[flow] (a)--(b);\draw[flow] (c)--(d);
+\end{diagram}
+\begin{itemize}
+\item 更新异常。P4 改名称时必须改所有出现它的行，改漏会产生一物两名。
+\item 插入异常。若还没有订单，无法只用这张明细表录入新商品。主键 orderID 不能留空。
+\item 删除异常。若 O2 是 P7 的最后一条记录，删 O2 同时丢掉 P7 的商品信息。
+\end{itemize}
+把商品资料移到 $Product(sku,productName,unitType)$，明细保留 $Line(orderID,sku,qty)$，一个商品事实在 Word、SQL 输出或表格显示中可以重复展示，但其来源集中为一条行。
+
+\topic{从业务约束出发推导}
+$X\to Y$ 表示任意两个合法元组只要在 $X$ 上相同，在 $Y$ 上也必须相同。用实例可以反驳 FD，例如同一个学生 ID 出现两个不同专业，但少量行满足 FD 无法证明是业务规则。冗余导致三类异常：修改遗漏导致不一致；插入新事实却依赖另一个未就绪的事实；删除最后一条业务记录把仍需保留的主数据一并丢掉。
+\par
+Armstrong 公理为自反性（$Y\subseteq X$ 则 $X\to Y$）、增广性（$X\to Y$ 则 $XZ\to YZ$）、传递性（$X\to Y$ 和 $Y\to Z$ 推出 $X\to Z$）。由此可得合并、分解和伪传递。$F^+$ 是整个依赖集合可推出的所有 FD，$X^+$ 是固定 $X$ 可推出的属性集合。判断 $F\models X\to Y$ 时计算 $X^+$，检查 $Y\subseteq X^+$。
+\ex{设 $R(A,B,C,D,E)$，$F=\{A\to B,B\to C,CD\to E\}$。求 $(AD)^+$ 和全部键。}
+\sol 初值 $AD$，用 $A\to B$ 得 $ABD$，用 $B\to C$ 得 $ABCD$，最后因 $CD$ 已齐可得 $ABCDE$。$A,D$ 未出现在任一右端，每个候选键必须包含它们。$AD$ 已是超键，因此它是唯一候选键。若闭包停住，应确认已经扫完所有规则并重复到固定点。
+\ex{设 $R(A,B,C,D)$，$F=\{A\to B,B\to A,C\to D\}$。如何证明键已列全？}
+\sol $C$ 必须出现。$A,B$ 至少有一个，否则无法触发互相推导。$AC$ 和 $BC$ 都求出全体，且删任一列均失败。任何其他超键都包含这两个中的至少一个，所以没有其他最小解。主属性是所有候选键属性的并集，即 $A,B,C$。
+\ex{只用 Armstrong 公理推导伪传递。}
+假定 $X\to Y$ 和 $WY\to Z$，证明 $WX\to Z$。
+\sol 对第一条用增广性，给两边都加 $W$ 得 $WX\to WY$。与 $WY\to Z$ 用传递性得结论。实际算闭包时对应“有 $W$，先靠 $X$ 拿到 $Y$，再靠 $WY$ 拿到 $Z$”。两侧是集合，因此 $WX$ 与 $XW$ 表示同一组属性。
+
+\topic{如何检验依赖，如何用箭头表达}
+\slidespan{18--33}
+形式地说，对任意合法关系实例中的两行 $t_1,t_2$，若 $t_1[X]=t_2[X]$，则 $t_1[Y]=t_2[Y]$。所以检验给定实例可以按左部值分组，再看每组右部有没有两种值。
+\begin{datatab}{llll}
+sid&cid&term&grade\\\midrule
+S1&C1&2025F&A\\
+S1&C2&2025F&B\\
+S1&C1&2026S&C\\
+S2&C1&2025F&A\\
+\end{datatab}
+$sid\to grade$ 在第一、二行被反驳。$sid,cid\to grade$ 在第一、三行被反驳。前三列共同决定 grade 与这个实例相容，还要依题意“同一学生同学期同一课程最多一条成绩”来确认在所有合法数据中都成立。当前四行里恰好 $grade=B$ 只出现一次，不能因此断言 grade 全局唯一。
+\ex{箭头可否反向？若 CourseID 决定 Dept，Dept 能决定 CourseID 吗？}
+\sol 若 CS 系有 C1、C2，两行相同的 Dept 对应两个 CourseID，反例就够了。FD 可建立在复合左部或右部上，CID 决定 Title 与 Dept 可以记作 $CID\to\{Title,Dept\}$，等价于两条单右部规则。
+
+\topic{公理、推导闭包与用闭包检验蕴含}
+\slidespan{34--60}
+\begin{datatab}{lp{.40\linewidth}p{.27\linewidth}}
+\textbf{规则}&\textbf{形式}&\textbf{快速读法}\\\midrule
+自反 & $Y\subseteq X\Rightarrow X\to Y$ & 已经知道的列当然能确定。\\
+增广 & $X\to Y\Rightarrow XZ\to YZ$ & 比原来多给同样的 $Z$。\\
+传递 & $X\to Y,Y\to Z\Rightarrow X\to Z$ & 顺着箭头走。\\
+合并 & $X\to Y,X\to Z\Rightarrow X\to YZ$ & 同一左部归一组。\\
+分解 & $X\to YZ\Rightarrow X\to Y,X\to Z$ & 把右部拆开。\\
+伪传递 & $X\to Y,WY\to Z\Rightarrow WX\to Z$ & 先解出缺的中间列。\\
+\end{datatab}
+$F^+$ 可以由公理反复扩展，公理是可靠且完备的。实际只想判一条 FD 时，没有必要把 $F^+$ 全列出来。对固定左部执行属性闭包法，扫描依赖，能触发就加入新属性，直到整轮没有变化。多列左部要全部满足才能触发。
+\ex{为什么算法不能只扫一轮？}
+\sol 以 $F=\{C\to D,B\to C,A\to B\}$ 从 $A$ 出发，按题中顺序第一轮只有最后一条产生 B，第二轮才得到 C，第三轮得到 D。改变扫描顺序可能少跑几轮，但固定点均为 $ABCD$。公式上可报告
+$A\Rightarrow AB\Rightarrow ABC\Rightarrow ABCD$。
+
+\topic{课件两类求键练习：找到一个，以及证明全部}
+\slidespan{61--70}
+第一类从任意超键出发缩小。以课件第 62 张 $F=\{A\to B,BC\to D,A\to C\}$ 为例，从 $ABC$ 尝试逐列移除。去 A 后 $BC^+=BCD$，失败。去 B 后 $AC^+=ABCD$，成功，更新候选集合为 $AC$。去 C 后 $A^+=ABCD$，成功。此时空集闭包为空，因此 $A$ 是候选键。
+\par
+第二类要证明找齐。课件第 66 张
+$R(ABCDE),F=\{A\to B,BC\to A,D\to E\}$。
+\begin{datatab}{lll}
+\textbf{起始}&\textbf{闭包}&\textbf{含义}\\\midrule
+$CD$&$CDE$&C、D 从未在右部，必须有，但仅它们不够。\\
+$ACD$&$ABCDE$&A 得 B，D 得 E，得到全体。\\
+$BCD$&$ABCDE$&BC 得 A，D 得 E，得到全体。\\
+\end{datatab}
+若初始既无 A 也无 B，两条互相引出它们的规则均不能启动，加入 E 也无帮助。因此至少选 A 或 B，且二者任一配上 CD 即已足够。所有最小集合恰为 ACD、BCD。反证漏解时，从必选列和触发条件给理由，比写“试过其他组合”更完整。
+
+
+\topic{贯穿例子：从订单事实写出完整的闭包}
+\source{自编，配合第 2--17 张的异常与第 54--69 张的闭包和键}
+把本篇的订单明细简记为 $R(O,S,Q,N,U)$，依次为订单号、商品号、数量、商品名、单位。规则是 $OS\to Q,\ S\to N,\ S\to U$。
+\begin{datatab}{lll}
+起点 & 闭包结果 & 为什么\\\midrule
+$O$ & $O$ & 只有订单号，无法识别哪一条明细。\\
+$S$ & $SNU$ & 可查商品资料，无法知道这单买多少。\\
+$OS$ & $OSQNU$ & 数量和商品资料都能补齐。\\
+\end{datatab}
+$O$ 与 $S$ 不出现在任何右部，因此每个候选键都含它们。两者一起能到全体，恰是唯一候选键。$S\to Q$ 不成立，实际业务反例是两笔订单分别买同一商品 2 件、1 件。下一篇会用同一个例子判断 2NF。
+
+\subsection{易混点速查}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.39\linewidth}>{\raggedright\arraybackslash}X@{}}
+\toprule 容易混用的概念 & 判断的方法\\\midrule
+属性闭包与依赖闭包 & 固定左部求能推到哪些属性用属性闭包；固定整组规则问所有可推出的 FD 用依赖闭包。\\
+当前样本与合法实例 & 一个反例能否定 FD；当前样本符合仍需业务含义说明为何对所有合法数据成立。\\
+找到一个键与列出全部 & 贪心删除能找到一个最小超键。找全部时还需穷举或证明其他分支无法启动。\\
+\bottomrule
+\end{tabularx}
+
+\Needspace{11\baselineskip}
+\subsection{复习清单与英文表达}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.39\linewidth}>{\raggedright\arraybackslash}X@{}}
+\toprule 英文题面 & 下笔前检查\\\midrule
+Compute the closure of X. & 写初始 X，标每次新增列的规则，直到没有变化。\\
+Does F logically imply this FD? & 检查右部是否被左部闭包包含。\\
+Find all candidate keys. & 证明哪些列必选、各个结果不可再删、其他组合为何不可能最小。\\
+\bottomrule
+\end{tabularx}
+
+\begin{itemize}[label=$\square$]
+\item 能用同一左部值和不同右部值写出反例。
+\item 能给出 $X^+$ 的完整增长过程，并证明键已列全。
+\end{itemize}
+
+\subsection{来源与整理记录}
+
+主课件为 Functional Dependencies 第 2--70 张。第 62--69 张有求键案例。Tutorial 3 Q1、HW02 Q1 继续考查属性闭包和键。

@@ -1,0 +1,299 @@
+\clearpage\appendix\renewcommand{\theHsection}{appendix.\Alph{section}}\renewcommand{\theHsubsection}{\theHsection.\arabic{subsection}}
+\section{术语与英文题面阅读}
+这份表用于正文读懂之后查词，不要求先背完再开始。首次遇到术语时应优先读相应章节的实际例子，再用此处核对英文。保留此前术语表中有用的题面表达，并随教材一起提供，避免阅读时来回打开多个文件。
+\newenvironment{termstable}{\begin{longtable}{@{}>{\raggedright\arraybackslash}p{.30\linewidth}>{\raggedright\arraybackslash}p{.23\linewidth}>{\raggedright\arraybackslash}p{.41\linewidth}@{}}\toprule English & 中文 & 题目中的用法 \\\midrule \endhead\bottomrule\endfoot}{\end{longtable}}
+\subsection{考试题面动词与限定词}
+\begin{termstable}
+derive / compute & 推导／计算 & 要求写中间步骤，闭包题要列触发的依赖。 \\
+justify your answer & 说明答案依据 & 给判据、代入题目数据和所得结论。 \\
+state / identify & 陈述／指出 & 明确写出所求对象，如具体 FD 或环。 \\
+list all candidate keys & 列出所有候选键 & 既给每组的最小性，也证明没有漏解。 \\
+highest normal form & 最高范式 & 说明符合哪一级和下一等级被哪个条件否定。 \\
+with respect to F & 相对于依赖集 F & 用给定规则及其逻辑推论。 \\
+logically implied by & 由……逻辑蕴含 & 所有满足所给 FD 的实例都满足该结论。 \\
+under the stated assumptions & 按题设假设 & 容量、时序和锁方式按题面取值。 \\
+at least one / at most one & 至少一个／至多一个 & 前者最小 1，后者允许 0。 \\
+exactly one & 恰好一个 & 最小与最大都等于 1。 \\
+one or more / zero or more & 一个或多个／零个或多个 & 对应 $(1,N)$ 与 $(0,N)$。 \\
+within each owner & 在同一个所有者范围内 & 编号仅局部唯一，完整键要加 owner 的键。 \\
+for each / per & 对每个／按……分组 & 先确定分组标识和是否包含零匹配组。 \\
+every / all & 每一个／全部 & 用除法或“没有缺失组合”表达。 \\
+only & 仅、只 & 常先排除有违规记录的人，留意零记录的语义。 \\
+distinct & 互不重复的 & 按结果中的整个列组合去重。 \\
+inclusive & 边界包含 & 日期范围两端都计，时间戳可用下一日作排他上界。 \\
+respectively & 分别、依次 & 按前面给出的顺序一一对应。 \\
+consecutive / successive & 连续的／相继的 & 在调度题中通常指前后时隙。 \\
+show the initial tableau & 给出初始检验表 & chase 起点，应展示 a 与各自不同的 b。 \\
+sketch the replacement process & 画或列出置换过程 & 每次访问后写状态、淘汰页及 H/M。 \\
+\end{termstable}
+\subsection{数据库基础和关系模型}
+\begin{termstable}
+database & 数据库 & 为业务组织的相关数据集合。 \\
+database management system (DBMS) & 数据库管理系统 & 管理定义、访问、约束、并发和恢复的软件。 \\
+database system & 数据库系统 & 数据库、DBMS 以及相关应用和用户。 \\
+data model & 数据模型 & 定义表示结构、操作和约束的概念体系。 \\
+schema / instance & 模式／实例 & 定义结构／某个时刻的实际数据。 \\
+external schema & 外部模式 & 面向某类用户或程序的接口。 \\
+conceptual schema & 概念模式 & 整个库的逻辑数据结构。 \\
+internal schema & 内部模式 & 文件、页、记录摆放与索引等实现。 \\
+physical data independence & 物理数据独立性 & 改内部存储可保持逻辑模式。 \\
+logical data independence & 逻辑数据独立性 & 改逻辑模式可保持外部接口。 \\
+relation / tuple / attribute & 关系／元组／属性 & 常分别对应表、行、列。 \\
+domain & 域 & 属性的合法取值集合，也可指 SQL 的自定义域。 \\
+degree / arity & 度／元数 & 关系的列数，也可指联系涉及的实体类型数量。 \\
+relation cardinality & 关系基数 & 此处是某实例的行数。ER 的 cardinality ratio 另指联系的最大比例。 \\
+superkey & 超键 & 任意能唯一定位一行的属性集合。 \\
+candidate key & 候选键 & 按包含关系最小的超键。 \\
+primary key (PK) & 主键 & 从候选键中选定的标识。 \\
+alternate key & 备用键 & 其他未选为主键的候选键。 \\
+composite key & 复合键 & 含多个属性的键。例如 $(sid,cid,term)$。 \\
+foreign key (FK) & 外键 & 引用另一模式或本表中某个唯一键的列组。 \\
+integrity constraint & 完整性约束 & 规定哪些数据库状态是合法的。 \\
+entity integrity & 实体完整性 & 主键的所有组成列均非空。 \\
+referential integrity & 参照完整性 & 有效的非空引用要有对应被引用行。 \\
+data definition language (DDL) & 数据定义语言 & 创建、修改或删除结构。 \\
+data manipulation language (DML) & 数据操纵语言 & 查询、插入、更新和删除数据的操作。 \\
+\end{termstable}
+\subsection{ER 建模与映射}
+\begin{termstable}
+entity / entity type & 实体／实体类型 & 如一名医生／Doctor 这类对象。 \\
+entity set & 实体集 & 某个时点属于同一实体类型的具体实例集合。 \\
+relationship type & 联系类型 & 规定哪些类型的实体以何种角色相连。 \\
+relationship attribute & 联系属性 & 依赖整条联系，如某次选课的成绩。 \\
+role name & 角色名 & 同一实体多次参与联系时区分各端。 \\
+recursive relationship & 递归联系 & 如 Employee 以经理和下属两个角色参与同一联系。 \\
+simple attribute & 简单属性 & 在当前模型里不再细分。 \\
+composite attribute & 复合属性 & 可拆为有意义的子属性，如地址。 \\
+multivalued attribute & 多值属性 & 一个实体实例可有多个值，陈氏图用双椭圆。 \\
+derived attribute & 派生属性 & 可利用其他事实计算，陈氏图用虚线椭圆。 \\
+weak entity type & 弱实体类型 & 依赖标识实体才能形成完整身份，双矩形。 \\
+partial key / discriminator & 部分键／区分符 & 在同一个标识实体下唯一。 \\
+owner entity / identifying entity & 拥有者／标识实体 & 给弱实体提供完整键的一部分。 \\
+identifying relationship & 标识联系 & 连接弱实体及其标识实体，双菱形。 \\
+cardinality ratio & 基数比 & 通常写一对一、一对多或多对多。 \\
+total participation & 全参与 & 每个实例至少出现一次，陈氏图用双线。 \\
+partial participation & 部分参与 & 某实例可以不参与，陈氏图通常用单线。 \\
+binary / ternary relationship & 二元／三元联系 & 联系涉及两端／三端。三元的 1 需固定其余两端阅读。 \\
+associative relation & 关联表 & 单独承载 M:N 等联系及其联系属性。 \\
+\end{termstable}
+\subsection{关系代数与 SQL}
+\begin{termstable}
+relational algebra (RA) & 关系代数 & 对输入关系用算子构造输出关系。 \\
+selection ($\sigma$) & 选择 & 按条件筛行。 \\
+projection ($\pi$) & 投影 & 取列，经典代数中会去重。 \\
+rename ($\rho$) & 重命名 & 给关系或属性改名以对齐、区分或消除歧义。 \\
+Cartesian product ($\times$) & 笛卡尔积 & 对左右关系的行做全组合。 \\
+theta join ($\bowtie_\theta$) & 条件连接 & 组合符合给定谓词的行对。 \\
+equijoin & 等值连接 & 连接谓词用等号。 \\
+natural join & 自然连接 & 按所有同名列做等值连接。 \\
+inner join & 内连接 & 只保留满足匹配条件的结果。 \\
+left / right outer join & 左／右外连接 & 保留指定侧的未匹配行，另一侧补 NULL。 \\
+full outer join & 全外连接 & 两侧未匹配行均保留。 \\
+union-compatible & 并相容 & 集合运算两侧列数及对应域相容。 \\
+union / intersection / difference & 并／交／差 & 至少在一边／在两边／在第一边但不在第二边。 \\
+division ($\div$) & 关系除法 & 找与除数每个元组都配对的候选值。 \\
+aggregate operator ($\gamma$) & 聚合算子 & 按组或全表计算计数、最大值、均值等。 \\
+set / bag (multiset) & 集合／多重集 & 前者去重复，后者有行的重数。 \\
+predicate & 谓词 & 可测试的逻辑条件，常出现于 WHERE 或 ON。 \\
+alias / qualified name & 别名／限定名 & 如用 e 表示 Enrolled，用 e.term 指明列来源。 \\
+literal & 字面量 & 查询中直接出现的常量，例如 DATE '2025-06-01'。 \\
+wildcard & 通配符 & LIKE 中的百分号匹配任意长度，下划线匹配一个字符。 \\
+NULL / UNKNOWN & 空值标记／未知真值 & 比较 NULL 常得 UNKNOWN，不能经 WHERE 留下。 \\
+three-valued logic & 三值逻辑 & TRUE、FALSE、UNKNOWN。 \\
+subquery & 子查询 & 查询内部再写一条查询。 \\
+correlated subquery & 相关子查询 & 引用外层当前行的列，如用外层 sid 查匹配选课。 \\
+EXISTS / NOT EXISTS & 存在／不存在 & 根据子查询有没有行判真值。 \\
+IN / NOT IN & 属于／不属于 & 关注子查询值中的 NULL 对 NOT IN 的影响。 \\
+ANY / SOME / ALL & 任一／某个／全部 & 量化比较；空集合上 ANY 为假，ALL 为真。 \\
+GROUP BY / HAVING & 分组／筛组 & WHERE 筛行，HAVING 筛聚合后的组。 \\
+COUNT(*) / COUNT(col) & 行计数／非空值计数 & 左外连接的补空行也占 COUNT(*) 的一行。 \\
+ORDER BY / ASC / DESC & 排序／升序／降序 & 没有 ORDER BY 时输出次序一般不保证。 \\
+view & 视图 & 常存一个查询定义，用时由底表得到行。 \\
+stored procedure & 存储过程 & 放在数据库里供调用的程序。 \\
+user-defined function (UDF) & 用户定义函数 & 用户创建的可调用计算，可返回值或结果集。 \\
+cursor & 游标 & 逐步取得查询结果行的句柄。 \\
+trigger / trigger function & 触发器／触发函数 & 指定事件发生时启动及其执行逻辑。 \\
+row-level / statement-level & 行级／语句级 & 每受影响行执行／每条语句执行。 \\
+OLD / NEW & 更新前的行／更新后的行 & 行级 UPDATE 常同时可用，INSERT 有 NEW，DELETE 有 OLD。 \\
+\end{termstable}
+\Needspace{8\baselineskip}
+\subsection{函数依赖、范式与关系设计}
+\begin{termstable}
+functional dependency (FD) & 函数依赖 & 给定左部值，即可唯一确定右部值。 \\
+determinant / dependent & 决定项／被决定项 & FD 的左部／右部。 \\
+trivial dependency & 平凡依赖 & 右部包含在左部中，例如 $AB\to A$。 \\
+Armstrong's axioms & 阿姆斯特朗公理 & 自反、增广及传递。 \\
+reflexivity & 自反性 & 若 $Y\subseteq X$，则 $X\to Y$。 \\
+augmentation & 增广性 & $X\to Y$ 推出 $XZ\to YZ$。 \\
+transitivity & 传递性 & $X\to Y$ 与 $Y\to Z$ 推出 $X\to Z$。 \\
+attribute closure ($X^+$) & 属性闭包 & 从 $X$ 开始按 FD 得到的全部属性。 \\
+dependency closure ($F^+$) & 依赖闭包 & 由 FD 集合 $F$ 能推得的全部依赖。 \\
+prime / non-prime attribute & 主属性／非主属性 & 是否出现在至少一个候选键中。 \\
+full functional dependency & 完全函数依赖 & 左部的任何真子集都推不出该右部。 \\
+partial dependency & 部分依赖 & 左部某真子集就够，2NF 关心非主属性对候选键的部分依赖。 \\
+transitive dependency & 传递依赖 & 例如 $A$ 通过 $B$ 间接决定 $C$。 \\
+redundancy & 冗余 & 同一事实重复存储。 \\
+insertion / update / deletion anomaly & 插入／更新／删除异常 & 冗余设计导致存不了、改漏了或删掉额外事实。 \\
+atomic value & 原子值 & 在当前模型中作为一整个域值。 \\
+first normal form (1NF) & 第一范式 & 属性值应符合原子性假设。 \\
+second normal form (2NF) & 第二范式 & 非主属性完全依赖所有候选键。 \\
+third normal form (3NF) & 第三范式 & 非平凡单右部 FD 的左部为超键或右部为主属性。 \\
+Boyce--Codd normal form (BCNF) & 博伊斯--科德范式 & 每条非平凡 FD 的左部是超键。 \\
+equivalent FD sets & 等价依赖集 & 两集合的逻辑闭包相等。 \\
+minimal cover & 最小覆盖 & 等价、单右部、左部无多余属性且无冗余规则。 \\
+extraneous attribute & 多余属性 & 去掉该属性仍可保留原有逻辑约束。 \\
+redundant dependency & 冗余依赖 & 其余 FD 已能推出它。 \\
+decomposition & 分解 & 把关系模式拆为多个子模式。 \\
+lossless join & 无损连接 & 任何合法原关系投影再连接都能恢复原关系。 \\
+lossy decomposition & 有损分解 & 存在合法原实例产生伪元组。 \\
+spurious tuple & 伪元组 & 自然连接拼出的额外行。 \\
+dependency projection & 依赖投影 & 取闭包中两边均属于子模式的 FD。 \\
+dependency preservation & 依赖保持 & 局部投影依赖联合后可推出全部原约束。 \\
+chase / tableau & 追赶法／检验表 & 按 FD 统一符号，判断是否出现全标识行。 \\
+distinguished symbol & 标识符号 & chase 某列代表原投影包含该列的 $a_j$。 \\
+3NF synthesis & 3NF 综合 & 按最小覆盖建表，有需要补原候选键。 \\
+\end{termstable}
+\subsection{存储、缓冲、树索引与哈希}
+\begin{termstable}
+storage hierarchy & 存储层次 & 按速度、容量、持久性等组织缓存、内存、磁盘等。 \\
+disk seek / rotational latency & 寻道／旋转延迟 & 机械磁盘将磁头和扇区定位的时间。 \\
+sequential / random I/O & 顺序／随机 I/O & 连续访问／分散位置访问。 \\
+block / page & 块／页 & 这里指存储传输基本单位。 \\
+buffer pool / frame & 缓冲池／页框 & 缓冲页的内存区域／容纳一个页的位置。 \\
+record identifier (RID) & 记录标识 & 可用页号与槽号组成。 \\
+fixed-length / variable-length record & 定长／变长记录 & 长度固定／需记录偏移或长度等定位信息。 \\
+slot directory & 槽目录 & 从槽号找当前记录在页中的位置。 \\
+heap file / sorted file & 堆文件／有序文件 & 记录无特定排序／按指定字段顺序布局。 \\
+pin count & 固定计数 & 有多少使用者仍占用页，正值通常不能淘汰。 \\
+dirty bit & 脏位 & 页在内存中更改且仍需写回的标记。 \\
+page hit / page fault & 页命中／缺页 & 请求页已驻留／需装入缓冲池。 \\
+evict / victim page & 逐出／牺牲页 & 移出驻留页／被移出的页。 \\
+replacement policy & 置换策略 & 满池缺页时如何选择可淘汰页。 \\
+least recently used (LRU) & 最近最少使用 & 淘汰距上次访问最久者，命中刷新顺序。 \\
+most recently used (MRU) & 最近最多使用 & 淘汰刚刚访问者，命中也刷新顺序。 \\
+first in, first out (FIFO) & 先进先出 & 淘汰入池最早者，命中不刷新入池顺序。 \\
+search key & 搜索键 & 索引用来定位的属性组，允许值重复。 \\
+index entry / data entry & 索引条目／数据条目 & 内部引路项／叶层或桶中的记录入口。 \\
+clustered / unclustered index & 聚簇／非聚簇索引 & 数据布局是否接近搜索键顺序。 \\
+dense / sparse index & 密集／稀疏索引 & 是否为每个键值提供入口／只给部分键入口。 \\
+primary / secondary index & 主／次级索引 & 课件按搜索字段是否包含主键区分；另有教材按主排序字段定义，见第13章。 \\
+ISAM & 索引顺序访问方法 & 静态树加溢出页，插入不能靠上层自动重平衡。 \\
+overflow page & 溢出页 & 容纳原目标页放不下的条目。 \\
+B+ tree & B+ 树 & 平衡多路树，数据条目位于叶，叶相连。 \\
+root / internal node / leaf & 根／内部节点／叶 & 从根找叶，内部用分隔键选子树。 \\
+fan-out / order & 扇出／阶 & 子节点数／题面定义的容量参数。 \\
+separator key & 分隔键 & 内部节点用于决定去左或去右的键。 \\
+leaf split / internal split & 叶分裂／内部节点分裂 & 常见约定为叶复制分隔键，内部上推分隔键。 \\
+redistribution / merge & 重分配／合并 & 下溢时向兄弟借／借不到时合并节点。 \\
+range search & 范围查找 & 定位区间起点后可沿叶链扫描。 \\
+bulk loading & 批量装载 & 可先把输入排序和填叶，再建立上层。 \\
+hash bucket / hash function & 哈希桶／哈希函数 & 容纳条目的存储单元／选择桶的映射。 \\
+extendible hashing & 可扩展哈希 & 通过目录和可分裂桶动态扩容。 \\
+global depth / local depth & 全局深度／局部深度 & 目录用几位／某桶实际区分几位。 \\
+directory doubling & 目录翻倍 & 满桶的局部深度等于全局深度时常需要。 \\
+linear hashing & 线性哈希 & 靠轮次及分裂指针渐进增长。 \\
+split pointer & 分裂指针 & 记录本轮接下来分裂哪个桶。 \\
+\end{termstable}
+\subsection{事务、并发控制和恢复}
+\begin{termstable}
+transaction & 事务 & 一起完成或撤销的一组数据库操作。 \\
+commit / abort & 提交／中止 & 确认成功／终止并撤销。 \\
+atomicity & 原子性 & 全做或全撤。 \\
+consistency & 一致性 & 正确执行后仍满足定义好的约束。 \\
+isolation & 隔离性 & 约束并发事务相互影响。 \\
+durability & 持久性 & 提交结果在故障后仍可恢复。 \\
+lost update & 丢失更新 & 后来写覆盖另一事务的更新。 \\
+dirty read / dirty write & 脏读／脏写 & 读／覆盖其他事务未提交的写。 \\
+incorrect summary & 错误汇总 & 统计时取到不同更新阶段的不一致数据。 \\
+schedule / serial schedule & 调度／串行调度 & 操作的交错时序／逐个事务执行的时序。 \\
+conflicting operations & 冲突操作 & 不同事务、同一对象、至少一方是写。 \\
+conflict equivalence & 冲突等价 & 相同操作，且每对冲突操作的相对顺序相同。 \\
+conflict serializability & 冲突可串行化 & 冲突等价于某个串行调度，优先图无环。 \\
+view serializability & 视图可串行化 & 可与某串行调度匹配初值读取、读自关系和最终写者。 \\
+precedence graph & 优先图／串行化图 & 按冲突操作的原始先后画边。 \\
+topological ordering & 拓扑序 & 有向无环图中所有边都由较早节点指向较晚节点的序列。 \\
+recoverable schedule & 可恢复调度 & 读者必须在它读到的写者成功提交之后提交。 \\
+cascadeless schedule (ACA) & 无级联调度 & 读其他事务写入的值前等待写者提交。 \\
+strict schedule & 严格调度 & 写者结束前其他事务都不能读写该对象。 \\
+shared lock (S) & 共享锁 & 读锁，S–S 通常兼容。 \\
+exclusive lock (X) & 排他锁 & 写锁，与其他事务的 S 或 X 不兼容。 \\
+lock upgrade & 锁升级 & 常指把已有的 S 升成 X。 \\
+two-phase locking (2PL) & 两阶段锁 & 先增长后收缩，首次释放后不能再取锁。 \\
+growing / shrinking phase & 增长／收缩阶段 & 可取锁及升级／释放锁且不再取锁。 \\
+lock point & 锁点 & 最后一次成功获取或升级锁的位置。 \\
+strict 2PL / rigorous 2PL & 严格／严谨两阶段锁 & 通常前者持 X 到结束，后者持所有 S、X 到结束。以题设为准。 \\
+wait-for graph & 等待图 & 等待者指向当前阻塞者。 \\
+deadlock / victim & 死锁／牺牲事务 & 互相等待成环／可撤销来释放锁的事务。 \\
+timestamp ordering & 时间戳排序 & 以事务时间戳约束读写相对次序。 \\
+write-ahead logging (WAL) & 预写日志 & 脏页落盘前对应日志须先持久化。 \\
+undo / redo & 撤销／重做 & 按旧值撤回更新／按新值重放更新。 \\
+checkpoint & 检查点 & 持久化部分恢复信息，帮助缩小扫描范围。 \\
+steal / no-force & 可逐出未提交脏页／不强制提交刷数据页 & 分别说明为什么可能需要 undo 与 redo。 \\
+graph database / property graph & 图数据库／属性图 & 以节点和边表示数据，节点与边可带属性。 \\
+\end{termstable}
+\normalsize
+\source{13 份 CSC5041 PPT、Tutorial 1--3、HW01--02 及教学计划。与课件对应的页段见中文复习讲义}
+\clearpage\section{Homework 2 缓冲替换完整轨迹}
+原题明确为3帧、初始为空；MRU命中也更新最近顺序，FIFO命中不改变到达顺序。下表每一行从上一行继续，列表按旧到新排列：LRU/MRU指最近访问顺序，FIFO指装入顺序。H是hit，M是miss；“--”表示没有淘汰。帧的物理编号不是置换算法必要状态，因此用有序驻留列表表示，不能把列表位置误当成固定帧号。
+\subsection{LRU：10次缺页}
+\begin{longtable}{rllll}
+\toprule 步骤&请求&状态（旧到新）&淘汰&H/M\\\midrule \endhead
+1&1&1&--&M\\
+2&2&1,2&--&M\\
+3&3&1,2,3&--&M\\
+4&4&2,3,4&1&M\\
+5&3&2,4,3&--&H\\
+6&4&2,3,4&--&H\\
+7&1&3,4,1&2&M\\
+8&2&4,1,2&3&M\\
+9&4&1,2,4&--&H\\
+10&5&2,4,5&1&M\\
+11&2&4,5,2&--&H\\
+12&1&5,2,1&4&M\\
+13&3&2,1,3&5&M\\
+14&2&1,3,2&--&H\\
+15&1&3,2,1&--&H\\
+16&4&2,1,4&3&M\\
+\bottomrule\end{longtable}
+\clearpage\subsection{MRU：10次缺页}
+\begin{longtable}{rllll}
+\toprule 步骤&请求&状态（旧到新）&淘汰&H/M\\\midrule \endhead
+1&1&1&--&M\\
+2&2&1,2&--&M\\
+3&3&1,2,3&--&M\\
+4&4&1,2,4&3&M\\
+5&3&1,2,3&4&M\\
+6&4&1,2,4&3&M\\
+7&1&2,4,1&--&H\\
+8&2&4,1,2&--&H\\
+9&4&1,2,4&--&H\\
+10&5&1,2,5&4&M\\
+11&2&1,5,2&--&H\\
+12&1&5,2,1&--&H\\
+13&3&5,2,3&1&M\\
+14&2&5,3,2&--&H\\
+15&1&5,3,1&2&M\\
+16&4&5,3,4&1&M\\
+\bottomrule\end{longtable}
+\clearpage\subsection{FIFO：10次缺页}
+\begin{longtable}{rllll}
+\toprule 步骤&请求&状态（旧到新）&淘汰&H/M\\\midrule \endhead
+1&1&1&--&M\\
+2&2&1,2&--&M\\
+3&3&1,2,3&--&M\\
+4&4&2,3,4&1&M\\
+5&3&2,3,4&--&H\\
+6&4&2,3,4&--&H\\
+7&1&3,4,1&2&M\\
+8&2&4,1,2&3&M\\
+9&4&4,1,2&--&H\\
+10&5&1,2,5&4&M\\
+11&2&1,2,5&--&H\\
+12&1&1,2,5&--&H\\
+13&3&2,5,3&1&M\\
+14&2&2,5,3&--&H\\
+15&1&5,3,1&2&M\\
+16&4&3,1,4&5&M\\
+\bottomrule\end{longtable}
+\subsection{相同缺页总数不等于过程相同}
+比较LRU与FIFO时先看各步状态，再看命中。第9次访问4时，LRU命中后把4移为最近，FIFO仍保留原入池次序；第10次访问5，LRU淘汰1，FIFO淘汰4。第12次访问1时，FIFO命中而LRU缺页；第15次访问1时，LRU命中而FIFO缺页。这两个差异抵消，使总缺页数相同，但过程不同。若序列在第12步就停止，比较结果便会不同。策略优劣取决于完整工作负载，不能从一个总数推出普遍结论。

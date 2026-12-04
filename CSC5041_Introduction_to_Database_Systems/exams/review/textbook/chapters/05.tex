@@ -1,0 +1,109 @@
+\chapter{用关系代数一步一步回答问题}{ch:ra}
+\source{Relational Algebra，1--61 页；Tutorial 2；Homework 1 第3题。}
+\subsection{把查询看成表的加工过程}
+“找出选了数据库课的学生姓名”需要先找到课程编号，再找到选课学生，最后查姓名。\term{关系代数}{relational algebra}把这些加工步骤写成精确运算。每步输入关系，输出仍是关系，因此可以把输出继续交给下一步。这叫封闭性，不是说数据封闭不可修改。
+
+本章固定使用下面数据，成绩只在后续 SQL 中加入。这里的 S、C、E 是为了让式子短一些而给三张表起的简称。
+\begin{data}{lll}
+S.sid & S.name & S.major\\\midrule  S1&林悦&CS\\S2&陈宇&Math\\S3&王宁&CS\\\end{data}
+\begin{data}{lll}
+C.cid & C.title & C.credits\\\midrule  C1&数据库&4\\C2&数学分析&3\\C3&程序设计&4\\\end{data}
+\begin{data}{ll}
+E.sid & E.cid\\\midrule  S1&C1\\S1&C2\\S2&C1\\\end{data}
+S3 暂未选课，C3 暂无人选，这些空缺会帮助我们理解差集和“所有”查询。
+\subsection{先筛行，再取列}
+\term{选择}{selection}保留满足条件的行，用 $\sigma$ 表示。$\sigma_{major='CS'}(S)$ 的输入有三行，逐行判断 major，得到 S1 林悦 CS、S3 王宁 CS 两行。列完全不变。条件可以用 $\land$（且）、$\lor$（或）、$\neg$（非）组合，例如 major='CS' 且 sid='S1' 只留 S1。
+
+\term{投影}{projection}只保留指定列，用 $\pi$ 表示。$\pi_{major}(S)$ 的结果是 CS、Math 两行，而不是 CS、Math、CS 三行，因为关系代数使用集合并去重。$\pi_{name}(\sigma_{major='CS'}(S))$ 则先筛行再取姓名，结果林悦、王宁。
+\begin{fig}
+\node[box](a)at(0,0){S：3 行、3 列};\node[box](b)at(5,0){选择 major=CS\\2 行、3 列};\node[box](c)at(10,0){投影 name\\2 行、1 列};\draw[arr](a)--(b);\draw[arr](b)--(c);
+\end{fig}
+从内向外读式子，正好对应从左向右看图。若先投影 name，再试图筛 major，就已经丢掉了判断条件需要的列。代数式不是任意交换符号的装饰。
+\subsection{集合运算要求两边装的是同一种东西}
+设 A(sid)=\{S1,S2\} 是选 C1 的学生编号，B(sid)=\{S1\} 是选 C2 的编号。$A\cup B$ 是至少选其中一门的 \{S1,S2\}；$A\cap B$ 是两门都选的 \{S1\}；$A-B$ 是选 C1 但没选 C2 的 \{S2\}。差集有方向，$B-A$ 是空集。
+
+两侧必须\term{并相容}{union compatible}：属性数量一致，对应域可比较，并按所采用记号统一属性名。学生编号与课程编号即使都是字符串，也不应为了“能算”而混成一个结果。查 CS 或 Math 学生，先让两侧都投影成 sid，再取并；不要把三列学生表与单列编号表做并。
+\example{为什么“且”不能总写在同一行条件里}
+找同时选 C1、C2 的学生，$\sigma_{cid='C1'\land cid='C2'}(E)$ 永远为空，因为一条选课记录的 cid 不可能同时是两个值。应分别找两组学生编号再取交：
+\[
+\pi_{sid}(\sigma_{cid='C1'}E)\cap\pi_{sid}(\sigma_{cid='C2'}E)=\{S1\}.
+\]
+题目在说同一学生的\emph{两条不同记录}，因此不能要求同一行同时满足两个互斥值。
+\subsection{先枚举配对，再留下真正相关的配对}
+要把学生姓名放到选课记录旁，可以先做\term{笛卡尔积}{Cartesian product} $S\times E$：S 的每一行与 E 的每一行配对。3 乘 3 得 9 行。例如 S1 林悦可以暂时与 S2,C1 配在一起，这只是候选组合，并不代表林悦真的拥有 S2 的记录。
+
+随后选择 S.sid=E.sid，9 行只剩 3 行。这个“笛卡尔积加匹配条件”的整体叫\term{连接}{join}：
+\[
+S\bowtie_{S.sid=E.sid}E=\sigma_{S.sid=E.sid}(S\times E).
+\]
+\begin{data}{lllll}
+S.sid & name & major & E.sid & cid\\\midrule 
+S1&林悦&CS&S1&C1\\S1&林悦&CS&S1&C2\\S2&陈宇&Math&S2&C1\\\end{data}
+条件可以是等号以外的比较，此时通常称 theta join；全用相等条件时称 equijoin。连接并不是“把两张表贴在一起”，而是按条件配出所有满足条件的行。一个学生有两条选课，就自然出现两行；没有选课的 S3 则没有任何匹配行。
+
+\term{自然连接}{natural join}自动对所有同名列要求相等，并把重复的连接列保留一份。S 与 E 只有 sid 同名，$S\bowtie E$ 很方便。但如果两表都有 name 而实际含义不同，自然连接会额外要求两种 name 相同，悄悄改变问题。因此正式题里必须先核对全部同名列。
+\example{完成本章开头的查询}
+先筛 $C_1=\sigma_{title=\text{'数据库'}}(C)$，只有 C1。再连接 $E\bowtie C_1$，得到 (S1,C1,数据库,4)、(S2,C1,数据库,4)。接着与 S 连接，得到林悦、陈宇的完整信息，最后投影姓名：
+\[
+\pi_{name}\bigl(S\bowtie E\bowtie\sigma_{title=\text{'数据库'}}(C)\bigr).
+\]
+输出 \{林悦,陈宇\}。本例各表共享列含义明确，才使用自然连接；若列名冲突，换成显式条件连接。
+\subsection{重命名让一张表扮演两个角色}
+\term{重命名}{rename}用 $\rho$ 表示，可以改关系名或属性名，不改变记录的事实。找同专业的不同学生对，需要拿 Student 与自己比较。令 $S_a=\rho_{S_a}(S)$，$S_b=\rho_{S_b}(S)$，再计算
+\[
+\pi_{S_a.name,S_b.name}\sigma_{S_a.major=S_b.major\land S_a.sid<S_b.sid}(S_a\times S_b).
+\]
+结果是 (林悦,王宁)。条件 sid 不等可以排除自己，但会同时产生 (林悦,王宁)、(王宁,林悦)；用编号小于在编号可排序的前提下只留一个方向。两个别名是两个逻辑角色，不是复制出两份新的持久学生表。
+\subsection{“没有”通常是先找有，再做差}
+找从未选课的学生编号：$\pi_{sid}(S)-\pi_{sid}(E)=\{S3\}$。若要姓名，先得到这个编号关系，再与 S 连接，投影 name。不能直接用三列 S 减两列 E，因为它们不相容。也不能仅在 E 里寻找“不存在的选课行”：未选课的学生根本没有 E 记录，必须从完整 Student 候选集合出发。
+\subsection{“选了所有指定课程”为什么需要除法}
+假设要求每位学生同时选 C1 和 C2。逐个检查：S1 两门都有，合格；S2 缺 C2，不合格；S3 都没有，不合格。这是在对每个候选学生检查一整组课程，而不是检查单行。
+
+令 $R(sid,cid)=E$，$D(cid)=\{C1,C2\}$。\term{除法}{division} $R\div D$ 返回每个与 D 中所有课程都有配对的 sid，本例 \{S1\}。把算法拆开就不神秘了：
+\begin{data}{lll}
+步骤 & 关系 & 本例结果\\\midrule 
+候选 & $P=\pi_{sid}(R)$ & S1、S2\\
+应该有的配对 & $P\times D$ & S1C1、S1C2、S2C1、S2C2\\
+缺少的配对 & $(P\times D)-R$ & S2C2\\
+不合格者 & $\pi_{sid}((P\times D)-R)$ & S2\\
+合格者 & 候选减不合格者 & S1\\
+\end{data}
+因此通式为
+\[
+R(X,Y)\div D(Y)=\pi_X(R)-\pi_X\bigl((\pi_X(R)\times D)-R\bigr).
+\]
+$X$ 是输出的属性组，$Y$ 是必须全部满足的要求属性组。每个减法两边结构相同。若 D 是空集，没有任何要求可违反，标准除法会返回 $\pi_X(R)$ 的全部候选；它不会自动加入从未在 R 出现的 S3。若题目要求“所有学生”作为候选，则必须从 Student 出发构造缺失配对，这个边界在 SQL 的双重 NOT EXISTS 中也会出现。
+\example{课件第53页：先看除掉哪些列}
+原关系 R(A,B,C) 有行
+\begin{code}
+(a1,b1,c1) (a1,b1,c2) (a1,b1,c3) (a1,b2,c2)
+(a2,b1,c1) (a2,b2,c2)
+(a3,b1,c1) (a3,b2,c1) (a3,b2,c2)
+\end{code}
+S(B,C)={(b1,c1),(b1,c2)}。R÷S 的输出只有 A，需要同一个 a 同时搭配这两个 BC 组合，只有 a1 合格。若改为 $R\div\pi_C(S)$，要求只剩 c1、c2，输出变成 (A,B)，合格的是 (a1,b1)、(a3,b2)。先确定输出属性和需要固定的组合，再逐项查齐，能避免把第二问误答成 a1、a3。
+\subsection{汇总是对一组行计算新值}
+扩展关系代数用分组聚合表达统计。记号 $\gamma_{major;\ COUNT(sid)\to n}(S)$ 表示按专业分组，再给每组计算学生数，输出 (CS,2)、(Math,1)。$\gamma$ 后分号左边是分组列，右边是计算及结果名；没有分组列时，把整个输入作为一组。
+
+如果计算的是出行次数，必须保留 tripID 等区分每次出行的属性后再统计。纯关系代数投影会去重：同一个人一天出了两次行，先投影成相同的 riderID,date 会合成一行，导致次数变少。要先问“每一条输入行代表一次什么”，再选聚合。
+\subsection{哪些运算可以重排，哪些会丢掉信息}
+选择条件可以分步执行：$\sigma_{p\land q}(R)=\sigma_p(\sigma_q(R))$。先筛CS再筛学号S1，与先筛学号S1再筛CS，最后都只保留两个条件都真的行。因此两个选择可交换，复杂筛选也可拆开。每一步属性结构不变，所以后续条件仍有列可读。
+
+投影则有前提。若属性集合X包含于Y，则 $\pi_X(\pi_Y(R))=\pi_X(R)$，因为中间保留Y没有丢掉最终需要的X。例如先保留sid,name，再保留sid，与直接保留sid相同；反过来先只留sid，后面不能再恢复name。这些规则来自数据保留情况，不是机械的符号交换。
+
+基本运算通常包括选择、投影、并、差、积、重命名。交可以写 $R\cap S=R-(R-S)$：先从R找出不属于S的，再从R去掉这部分，剩下同时属于两者的。连接可由积与选择组成，除法前面也用基本运算构造过；称它们为导出或扩展运算，是指可由基础操作组合表达。聚合等进一步扩展关系代数，提供原始集合操作不直接提供的统计值。
+\example{平均年龄按出行数加权，为什么保留tripID}
+自编两位骑行者：R1年龄20，R2年龄40；符合条件出行有(t1,R1)、(t2,R1)、(t3,R2)。连接后保留tripID,age得到(t1,20),(t2,20),(t3,40)，平均 $(20+20+40)/3=26.67$。若先投影riderID,age，仅剩(R1,20),(R2,40)，平均30。这不是数据库算错，而是你改变了“每条统计对象”的含义。Homework 1 第3题第4小问必须先说明是按骑行记录还是按不同骑行者。
+
+\subsection{把原题语言拆成运算}
+\example{Tutorial 2：所有 CS 课程与同学期授课}
+找修完所有 CS 课程的学生，先 $D=\pi_{cid}(\sigma_{dept='CS'}Course)$，再用 $\pi_{sid,cid}(Enrolled)\div D$。如果题意限定某一学期，要先在选课与开课数据中过滤学期，不能混用不同学期的记录。找 I1 教过的课程对应学生时，Enrolled 与 Teaches 应同时匹配 cid、term；只匹配 cid 会把别的学期也连进来。
+\example{Homework 1 第3题：共享出行查询的四种结构}
+第一问筛选 2025 年6月的汽车出行：日期用 $2025\text{-}06\text{-}01\le tripDate<2025\text{-}07\text{-}01$，连接 VehicleType 后筛 category，再连接 Rider 获取姓名。先按时间和类别筛小表，最后投影题目要求的属性。
+
+第二问“所有出行费用均不超过10”先找违规者：$Bad=\pi_{riderID}(\sigma_{fare>10}Trip)$。以全体 Rider 为候选时，无出行者也满足“没有违规出行”；若题目要求至少出行一次，则改用 $\pi_{riderID}(Trip)-Bad$。得到合格编号后，与 Payment 连接，按 riderID 求 MAX(amount)，不是把出行 fare 当付款金额。
+
+第三问要求使用过每一种 category，除数必须是 $\pi_{category}(VehicleType)$，被除关系是 Trip 与 VehicleType 连接后投影 riderID,category。按 typeID 做除法要求用过每一个车型，条件更强，回答了另一道题。
+
+第四问先将起点站连接 Station、Zone，筛 Xuhui 与 2025-10-01 至 2025-11-02 的出行，再连接 Rider。若题意按出行记录平均年龄，同一骑行者多次出行应重复计入，输入保留 tripID,age；若只按不同骑行者平均，则先投影 riderID,age。两种问题数学上不同，应说明所采用的原题口径。
+\selfcheck{自然连接后结果一定比输入小吗？}{不一定。一行可以匹配另一表多行，输出可能增加。应根据匹配个数判断，而不是把连接理解为筛选。}
+关系代数让我们看见查询的逻辑步骤。下一章使用 SQL 把这些步骤交给 DBMS 执行，并处理集合模型没有完整体现的重复行与 NULL。

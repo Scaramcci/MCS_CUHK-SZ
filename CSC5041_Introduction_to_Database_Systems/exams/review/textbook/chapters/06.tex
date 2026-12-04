@@ -1,0 +1,212 @@
+\chapter{用 SQL 查询：从一行判断到多层问题}{ch:sql}
+\source{SQLpart1 全部；SQLpart2，1--25 页；Tutorial 2；教学计划中的外连接要求。}
+\subsection{先认识值与最简单的查询}
+SQL 是描述“我要什么结果”的语言。写 SELECT name FROM Student，意思是从 Student 取得 name 列；不需要指定磁盘读哪一页。关键词大小写通常不影响含义，字符串则要用单引号，例如 'CS'；带空格或需要保留大小写的标识符用双引号。'name' 是内容为 name 的字符串，name 是列名，二者不同。
+
+数值类型包括整数 INTEGER、精确小数 NUMERIC(p,s) 和近似浮点数。NUMERIC(6,2) 总共最多6位数字，其中小数2位，例如1234.56。货币需要精确计算时通常用精确小数。CHAR(n) 是定长字符，VARCHAR(n) 是最多 n 字符的变长字符，TEXT 用于一般文本；日期 DATE、时间 TIME、时间戳 TIMESTAMP 表达时间信息，不能把不同显示格式的日期随意当普通字符串比较。
+\begin{code}
+SELECT 7 / 2;                 -- PostgreSQL 整数除法得到 3
+SELECT 7.0 / 2;               -- 得到 3.5
+SELECT CAST(7 AS numeric) / 2;
+SELECT 'O''Brien';            -- 字符串中的单引号写成两个
+SELECT 'Data' || 'base';      -- 字符串连接：Database
+\end{code}
+PostgreSQL 允许没有 FROM 的 SELECT 常量表达式。课件某页将 FROM 说成总是必须，不能据此否定上面的合法语句。类型转换不仅影响显示，还可能影响计算结果，例如整数除法截去小数。
+
+本章重新明确数据，避免读者在前文翻找：Student 为 (S1,林悦,CS)、(S2,陈宇,Math)、(S3,王宁,CS)；Course 为 (C1,数据库,CS,4)、(C2,数学分析,Math,3)、(C3,程序设计,CS,4)；Enrolled 为 (S1,C1,2026F,A)、(S1,C2,2026F,B)、(S2,C1,2026F,NULL)。Enrolled 的列是 sid,cid,term,grade，字母成绩沿用 Tutorial 2。
+\subsection{SELECT、WHERE 与重复行}
+\begin{code}
+SELECT name
+FROM Student
+WHERE major = 'CS';
+\end{code}
+逻辑上先拿到 Student 三行，再逐行保留 CS，最后输出姓名，得到林悦、王宁。WHERE 使用 AND、OR、NOT；混用时建议用括号写清，例如 (major='CS' OR major='Math') AND sid<>'S3'。不等可以写 <>。
+
+SELECT major FROM Student 返回 CS、Math、CS 三行；加入 DISTINCT 才得到 CS、Math 两种专业。这是 SQL 的袋语义。SELECT DISTINCT sid,name 是对两列组合去重，不是分别对每列去重后随意配对。ORDER BY name ASC 指定升序，DESC 指定降序；没有 ORDER BY 不保证顺序。LIMIT 2 只取两行，若要稳定的“前两名”，排序键应足以处理并列。
+
+LIKE 使用 \% 匹配任意长度字符串、下划线匹配单个字符。name LIKE '林\%' 查以林开头的姓名；要匹配字面通配符需按所用数据库的转义规则处理。LENGTH 取长度，SUBSTRING 取子串，字符串拼接用 ||。日期范围最好写成下界包含、下一周期上界不包含，这样时间戳中的时分秒也不会被漏掉：
+\begin{code}
+WHERE tripDate >= DATE '2025-06-01'
+  AND tripDate <  DATE '2025-07-01'
+\end{code}
+\subsection{NULL 让判断从两种结果变成三种}
+S2 的成绩尚未录入。grade='A' 无法判断真，grade<>'A' 也无法判断真，因为未知值将来可能是 A，也可能不是。这种结果叫 UNKNOWN。WHERE 只保留 TRUE，FALSE 与 UNKNOWN 都被过滤。因此 grade<> 'A' 只找到 S1 的 B，不会找到 S2 的未评分记录。
+\begin{data}{llll}
+p & q & p AND q & p OR q\\\midrule 
+TRUE & UNKNOWN & UNKNOWN & TRUE\\
+FALSE & UNKNOWN & FALSE & UNKNOWN\\
+UNKNOWN & UNKNOWN & UNKNOWN & UNKNOWN\\
+\end{data}
+NOT UNKNOWN 仍是 UNKNOWN。检测空值要用 IS NULL 或 IS NOT NULL，不能写 =NULL。课件早期把 NULL 比较简称为 false，会掩盖三值逻辑；后面判断 NOT、CHECK、NOT IN 时必须保留 UNKNOWN 的区别。
+\begin{code}
+SELECT sid,cid FROM Enrolled WHERE grade IS NULL;
+SELECT sid,cid FROM Enrolled
+WHERE grade <> 'A' OR grade IS NULL;
+\end{code}
+第一句返回 S2,C1；第二句同时包含 S1,C2 与 S2,C1。COALESCE(grade,'未评分') 可在显示时用替代值，但不应把替代文本当成已经获得的真实成绩。
+\subsection{一列可以是表达式，几列也可以组成行值}
+SELECT不仅能复制原列，还能计算。例如SELECT cid,credits*10 AS points,'course' AS kind FROM Course，C1输出(C1,40,course)，C2输出(C2,30,course)。AS为结果列命名，字符串常量每行都相同；它们没有修改原来的credits。
+
+行值比较可以把多列当成一个组合。例如WHERE (cid,term)=('C1','2026F')要求两列同时匹配，等价于在无NULL的本例中分别相等再AND。WHERE cid IN ('C1','C2')的括号则是一组候选值，不是一个两字段行。这与复合外键的整组匹配是同一种“组合不能拆散”的思路。
+
+日期与时间区间也有专用运算。PostgreSQL中的(start1,end1) OVERLAPS (start2,end2)判断两段时间是否重叠；普通非零长度区间按半开边界理解，10:00--11:00与11:00--12:00仅接触端点不算实际重叠，而10:30--11:30与前者重叠。题目若给零长度时点或反向端点，应按数据库对应规则处理，不用普通数字BETWEEN随意替代区间运算。
+
+\subsection{连接两张表之前，先说清匹配条件}
+\begin{code}
+SELECT s.name,e.cid,e.grade
+FROM Student AS s
+JOIN Enrolled AS e ON e.sid=s.sid;
+\end{code}
+结果三行：林悦 C1 A、林悦 C2 B、陈宇 C1 NULL。S3 没有选课，因此没有匹配行。AS 创建别名，s.name 指明列来自哪张表。旧式 FROM Student s,Enrolled e WHERE s.sid=e.sid 也可表达内连接，但 JOIN ON 更容易检查是否漏了连接条件。漏掉条件将得到笛卡尔积，本例会有9行。
+
+再 JOIN Course c ON c.cid=e.cid，可以把 cid 改成课程名称。连接 Teaches 时应匹配 cid 与 term；同一门课不同学期的教师不同，少一个条件就会产生错误匹配。NATURAL JOIN 自动匹配全部同名列，Course 和 Instructor 都有 dept 时，可能无意要求教师所属系等于开课系；显式 ON 更能准确表达题意。
+\subsection{外连接怎样留下没有匹配的对象}
+想列出所有学生，即使尚未选课也要出现，就用 LEFT JOIN。
+\begin{code}
+SELECT s.sid,s.name,e.cid
+FROM Student s LEFT JOIN Enrolled e ON e.sid=s.sid;
+\end{code}
+\begin{data}{lll}
+sid & name & cid\\\midrule  S1&林悦&C1\\S1&林悦&C2\\S2&陈宇&C1\\S3&王宁&NULL\\\end{data}
+左表每行都保留，无匹配时右表各列补 NULL。RIGHT JOIN 对称保留右表，FULL JOIN 保留两侧未匹配行。补 NULL 的行并不表示选课表里真的插入了一条空记录，只是查询结果的构造方式。
+
+条件放在哪里会改变结果。若 LEFT JOIN 后写 WHERE e.term='2026F'，S3 补出的 NULL 无法使条件为 TRUE，于是又被删掉。若意图是“所有学生及他们在该学期的选课”，应把 e.term='2026F' 放进 ON：它限制匹配的右表记录，同时仍允许左侧无匹配学生留下。
+\subsection{先分组，再对每组计算}
+COUNT(*) 数输入行；COUNT(grade) 数 grade 非 NULL 的行；SUM、AVG、MIN、MAX 通常忽略 NULL。没有非空输入时，COUNT 返回0，SUM/AVG 等返回 NULL。Enrolled 的 COUNT(*) 是3，COUNT(grade) 是2；字母成绩不能直接做 AVG，若另有数值 score 列才有数值平均的含义。
+\begin{code}
+SELECT cid,COUNT(*) AS enrolled_count,COUNT(grade) AS graded_count
+FROM Enrolled
+GROUP BY cid;
+\end{code}
+先把三行按 cid 分成 C1 两行、C2 一行，再计算，结果 C1 的两个计数为2、1，C2为1、1。没有分组的 SELECT COUNT(*) FROM Enrolled 把全表视为一个组。分组后不能随便输出未分组、也未聚合且不由分组键确定的 name：一个组可能有多个人，数据库不知道你要哪一个。
+\example{把没有选课的学生也计为零}
+\begin{code}
+SELECT s.sid,s.name,COUNT(e.cid) AS n
+FROM Student s LEFT JOIN Enrolled e ON e.sid=s.sid
+GROUP BY s.sid,s.name
+ORDER BY s.sid;
+\end{code}
+结果 S1 2、S2 1、S3 0。若改 COUNT(*)，S3 的补空行也被算一行，会错误得到1。选择右表确定非空的键列计数，才是在数真实匹配记录。
+\subsection{WHERE 和 HAVING 分别在哪个阶段工作}
+找2026F学期至少两人选的课程：
+\begin{code}
+SELECT cid,COUNT(*) AS n
+FROM Enrolled
+WHERE term='2026F'
+GROUP BY cid
+HAVING COUNT(*) >= 2
+ORDER BY n DESC,cid;
+\end{code}
+\begin{data}{lp{10cm}}
+逻辑阶段 & 本例发生的事\\\midrule 
+FROM/JOIN & 取得选课记录\\
+WHERE & 去掉其他学期的单行记录\\
+GROUP BY & 剩余记录按课程分组\\
+HAVING & 计算各组人数，去掉人数不足2的组\\
+SELECT & 输出 cid 和计数\\
+DISTINCT & 若指定，则消除最终重复行\\
+ORDER BY、LIMIT & 排列并截取最终结果\\
+\end{data}
+只有 C1 合格，结果 C1,2。WHERE COUNT(*)>=2 不合法，因为 WHERE 工作时组尚未形成。这是\emph{逻辑理解顺序}，不是强迫优化器照此物理执行；数据库可以在保证语义的前提下换一种更快的执行方式。
+\subsection{子查询：先把一个小问题作为另一个问题的输入}
+找学分超过平均学分的课程，先算平均 $(4+3+4)/3=11/3$，再逐门比较。SQL 可以直接把这个单值查询嵌入条件：
+\begin{code}
+SELECT cid,title FROM Course
+WHERE credits > (SELECT AVG(credits) FROM Course);
+\end{code}
+结果 C1、C3。\term{标量子查询}{scalar subquery}必须输出一列且最多一行；零行按 NULL 处理，多行会报错。不要看到括号就以为多行也能当成一个值。AVG 无 GROUP BY 会输出一个聚合结果，所以这里安全。
+
+IN 用来测试值是否属于一组结果。例如 sid IN (SELECT sid FROM Enrolled WHERE cid='C1') 找到选 C1 的学生。EXISTS 只问子查询是否存在至少一行，输出列内容不重要，常写 SELECT 1。
+\begin{code}
+SELECT s.sid,s.name FROM Student s
+WHERE EXISTS (
+  SELECT 1 FROM Enrolled e
+  WHERE e.sid=s.sid AND e.cid='C1'
+);
+\end{code}
+子查询中的 s.sid 来自外层，叫\term{相关子查询}{correlated subquery}。理解时对 S1 代入一次，找到匹配所以保留；对 S2 也找到；对 S3 找不到。数据库实际可能优化成连接，不一定真的逐行重复运行，但这种代入法能检查逻辑。
+\subsection{NOT IN 的空值陷阱与 ANY、ALL}
+判断 5 NOT IN (1,NULL) 等价于 5<>1 AND 5<>NULL，结果 TRUE AND UNKNOWN，即 UNKNOWN，不被 WHERE 保留。因而“没有匹配”通常可用 NOT EXISTS 清楚表达，或先明确排除子查询 NULL。NOT EXISTS 在零行时为 TRUE，不依赖输出值是不是 NULL。
+
+$x>ANY(Q)$ 表示至少有一个 Q 中的值小于 x；$x>ALL(Q)$ 表示每一个都小于 x。若 Q={3,7}，5>ANY 为真，5>ALL 为假。若 Q 为空，ANY 为假，ALL 为真，因为没有反例。若含 NULL，要按三值逻辑逐项合并：例如 5>ANY(3,NULL) 已有 TRUE，所以为真；5>ALL(3,NULL) 是 UNKNOWN。用 MAX 替换 ALL 或 MIN 替换 ANY 时，必须考虑空集与 NULL，不能只在普通非空例上成立就宣称总等价。
+\subsection{“所有”查询从寻找反例开始}
+\example{找选了每门 CS 课程的学生}
+对某个学生，先找一门 CS 课程，看他有没有选；若存在任何没选的 CS 课程，就淘汰他。把“没有任何缺课”写成两层 NOT EXISTS：
+\begin{code}
+SELECT s.sid,s.name FROM Student s
+WHERE NOT EXISTS (
+  SELECT 1 FROM Course c
+  WHERE c.dept='CS'
+    AND NOT EXISTS (
+      SELECT 1 FROM Enrolled e
+      WHERE e.sid=s.sid AND e.cid=c.cid
+    )
+);
+\end{code}
+本例 CS 课程为 C1、C3，没有学生选 C3，因此结果为空。若新增 S1,C3，则 S1 合格。若学校没有 CS 课程，外层找不到任何反例，所有 Student 都合格；这与上一章除法候选仅来自 Enrolled 的边界不同。若还要求至少有一条选课，再加独立 EXISTS 条件。
+
+也可用 EXCEPT 表示“要求课程减去已选课程”，再检查差集是否为空。UNION、INTERSECT、EXCEPT 默认去重；带 ALL 的版本保留或按重数计算。比如 {C1,C1,C2} EXCEPT ALL {C1} 剩 C1、C2，而不带 ALL 只剩 C2。
+\example{把两层 NOT EXISTS 展开成一张反例检查表}
+沿用CS课程C1、C3。对每位学生枚举要求课程，检查最内层是否有选课：
+\begin{data}{llll}
+学生&要求课程&是否存在选课&是否构成缺课反例\\\midrule
+S1&C1&是&否\\S1&C3&否&是\\S2&C1&是&否\\S2&C3&否&是\\S3&C1&否&是\\S3&C3&否&是\\\end{data}
+内层NOT EXISTS把“否”变成反例；外层NOT EXISTS再要求反例数为0。当前每人至少一条反例，所以无人合格。增加S1,C3后，只有S1所有反例消失。这个过程与关系代数“候选×要求−已有配对”一致，只是用SQL存在性逐层表达。
+\example{课件啤酒例：同价查询和全部偏好}
+课件Sells中New的价格分别为Coogee Bay Hotel 2.25、Marble Bar 2.80、Regent Hotel 2.20、Royal Hotel 2.30；Victoria Bitter在Coogee Bay Hotel售价2.30。题意若是找New卖价等于这个指定售价的酒吧，先子查询取2.30，再比较New各行，结果Royal Hotel。
+\begin{code}
+SELECT bar FROM Sells
+WHERE beer='New' AND price=(
+  SELECT price FROM Sells
+  WHERE bar='Coogee Bay Hotel' AND beer='Victoria Bitter'
+);
+\end{code}
+这里假定Sells的(bar,beer)组合唯一，使子查询最多一行。若无匹配，标量子查询NULL导致没有TRUE比较；若没有唯一约束并出现多行，标量用法会失败。
+
+Justin喜欢Sparkling Ale与Victoria Bitter。问卖他喜欢的每种啤酒的酒吧，可以把学生换成酒吧，把CS课程换成Justin的Likes记录：
+\begin{code}
+SELECT b.name FROM Bars b
+WHERE NOT EXISTS (
+  SELECT 1 FROM Likes l
+  WHERE l.drinker='Justin'
+  AND NOT EXISTS (
+    SELECT 1 FROM Sells s WHERE s.bar=b.name AND s.beer=l.beer
+  )
+);
+\end{code}
+某酒吧只卖其中一种就有另一种作为反例；两种都卖才合格；额外卖别的啤酒不妨碍合格，因为“包含全部喜欢的种类”不等于“只卖这些种类”。若要求“只卖Justin喜欢的”，应反过来排除任何不在Likes中的在售啤酒，这是不同的量词方向。
+
+\subsection{综合统计先确定分母，再处理并列与条件}
+课程项目也反复要求区别“报名人数”“有成绩人数”“不同学生人数”。用独立数值教学表Score(sid,cid,score)，记录(S1,C1,80)、(S2,C1,NULL)、(S3,C1,40)。这不是前面的字母grade，特意换列名避免混用。
+
+COUNT(*)=3，COUNT(score)=2，AVG(score)=(80+40)/2=60；若题目明确“缺分按0”，才使用AVG(COALESCE(score,0))=(80+0+40)/3=40。若未说明，不能自动补零。挂科率若分母是有成绩的人，则1/2=0.5；若分母是全部报名，则1/3，回答的是另一项指标。
+\begin{code}
+SELECT cid,
+       COUNT(*) AS enrolled,
+       COUNT(score) AS graded,
+       COUNT(DISTINCT sid) AS distinct_students,
+       AVG(score) AS avg_graded,
+       AVG(COALESCE(score,0)) AS avg_missing_as_zero,
+       SUM(CASE WHEN score<50 THEN 1 ELSE 0 END)*1.0
+         / NULLIF(COUNT(score),0) AS fail_rate
+FROM Score GROUP BY cid;
+\end{code}
+CASE是表达式中的条件选择：score<50为TRUE返回1，否则0，然后SUM统计满足条件的行。NULLIF(x,0)在x为0时返回NULL，避免零分母；这里输出未知比例，比伪造0\%更符合“无人有成绩”的含义。乘1.0避免整数除法截断。COUNT(DISTINCT sid)先忽略空值并去重，适合连接产生重复记录后的不同学生计数，但不能用它掩盖错误连接。
+
+如果问选课人数最多的课程，不应ORDER BY n DESC LIMIT 1就结束，因为可能并列。先得到每课计数Counts(cid,n)，再SELECT cid FROM Counts WHERE n=(SELECT MAX(n) FROM Counts)，会保留所有并列最高者。把计数封装成第7章的视图或子查询都可以；关键是“最大值”不保证唯一行。
+
+\clearpage\subsection{从原题到完整查询的检查方法}
+\example{Tutorial 2：I1 的课与未评分记录}
+\begin{code}
+SELECT DISTINCT c.title
+FROM Course c JOIN Teaches t ON t.cid=c.cid
+WHERE t.iid='I1';
+
+SELECT DISTINCT s.sid,s.sname
+FROM Student s JOIN Enrolled e ON e.sid=s.sid
+JOIN Teaches t ON t.cid=e.cid AND t.term=e.term
+WHERE t.iid='I1';
+\end{code}
+这里按原题列名使用 sname，区别于本章教学表 name。第一问只问课程标题，教师跨学期教同一课程时 DISTINCT 防止重复；第二问需同一学期匹配。题目若问“不是 A 的已评分记录”，用 grade<>'A'；若明确包括未评分，必须 OR grade IS NULL。
+
+解题先标明输出列，再找候选集合、连接条件、单行过滤、是否分组、是否需要不存在/所有。最后用最小反例检查：无匹配、两次匹配、NULL、空除数、同课程不同学期。英文解释可写 “WHERE filters individual rows, whereas HAVING filters groups.” 下一章把这些查询用在建表和修改数据上。

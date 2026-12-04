@@ -1,0 +1,2317 @@
+{
+  "verifier": "/root/numeric_verifier",
+  "python": "3.15.2 (main, Oct 25 2026, 16:57:51) [Clang 21.0.0 (clang-2100.3.34.2)]",
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "checks": [
+    {
+      "name": "01 2MB upload seconds",
+      "passed": true,
+      "actual": 2.0,
+      "expected": 2.0
+    },
+    {
+      "name": "01 2MiB upload seconds",
+      "passed": true,
+      "actual": 2.097152,
+      "expected": 2.097152
+    },
+    {
+      "name": "01 wait for both",
+      "passed": true,
+      "actual": 85,
+      "expected": 85
+    },
+    {
+      "name": "01 wait for either",
+      "passed": true,
+      "actual": 55,
+      "expected": 55
+    },
+    {
+      "name": "02 full mesh n=4",
+      "passed": true,
+      "actual": 6,
+      "expected": 6
+    },
+    {
+      "name": "02 queue fill seconds",
+      "passed": true,
+      "actual": 1.0,
+      "expected": 1.0
+    },
+    {
+      "name": "02 single packet transmission ms",
+      "passed": true,
+      "actual": 1.0,
+      "expected": 1.0
+    },
+    {
+      "name": "02 equal links arrival 0",
+      "passed": true,
+      "actual": 5.6,
+      "expected": 5.6
+    },
+    {
+      "name": "02 equal links arrival 1",
+      "passed": true,
+      "actual": 6.4,
+      "expected": 6.4
+    },
+    {
+      "name": "02 equal links arrival 2",
+      "passed": true,
+      "actual": 7.2,
+      "expected": 7.2
+    },
+    {
+      "name": "02 unequal links arrival 0",
+      "passed": true,
+      "actual": 5,
+      "expected": 5
+    },
+    {
+      "name": "02 unequal links arrival 1",
+      "passed": true,
+      "actual": 7,
+      "expected": 7
+    },
+    {
+      "name": "02 unequal links arrival 2",
+      "passed": true,
+      "actual": 9,
+      "expected": 9
+    },
+    {
+      "name": "02 unequal links arrival 3",
+      "passed": true,
+      "actual": 11,
+      "expected": 11
+    },
+    {
+      "name": "02 last packet queue wait",
+      "passed": true,
+      "actual": 3,
+      "expected": 3.0
+    },
+    {
+      "name": "02 pipeline formula (0.5, 0.5, 0.5)",
+      "passed": true,
+      "actual": 4.699999999999999,
+      "expected": 4.7
+    },
+    {
+      "name": "02 pipeline formula (0.5, 0.5, 1)",
+      "passed": true,
+      "actual": 7.199999999999999,
+      "expected": 7.2
+    },
+    {
+      "name": "02 pipeline formula (0.5, 0.5, 2)",
+      "passed": true,
+      "actual": 12.2,
+      "expected": 12.2
+    },
+    {
+      "name": "02 pipeline formula (0.5, 1, 0.5)",
+      "passed": true,
+      "actual": 7.2,
+      "expected": 7.2
+    },
+    {
+      "name": "02 pipeline formula (0.5, 1, 1)",
+      "passed": true,
+      "actual": 7.7,
+      "expected": 7.7
+    },
+    {
+      "name": "02 pipeline formula (0.5, 1, 2)",
+      "passed": true,
+      "actual": 12.7,
+      "expected": 12.7
+    },
+    {
+      "name": "02 pipeline formula (0.5, 2, 0.5)",
+      "passed": true,
+      "actual": 12.2,
+      "expected": 12.2
+    },
+    {
+      "name": "02 pipeline formula (0.5, 2, 1)",
+      "passed": true,
+      "actual": 12.7,
+      "expected": 12.7
+    },
+    {
+      "name": "02 pipeline formula (0.5, 2, 2)",
+      "passed": true,
+      "actual": 13.700000000000001,
+      "expected": 13.7
+    },
+    {
+      "name": "02 pipeline formula (1, 0.5, 0.5)",
+      "passed": true,
+      "actual": 7.2,
+      "expected": 7.2
+    },
+    {
+      "name": "02 pipeline formula (1, 0.5, 1)",
+      "passed": true,
+      "actual": 7.7,
+      "expected": 7.7
+    },
+    {
+      "name": "02 pipeline formula (1, 0.5, 2)",
+      "passed": true,
+      "actual": 12.7,
+      "expected": 12.7
+    },
+    {
+      "name": "02 pipeline formula (1, 1, 0.5)",
+      "passed": true,
+      "actual": 7.7,
+      "expected": 7.7
+    },
+    {
+      "name": "02 pipeline formula (1, 1, 1)",
+      "passed": true,
+      "actual": 8.200000000000001,
+      "expected": 8.2
+    },
+    {
+      "name": "02 pipeline formula (1, 1, 2)",
+      "passed": true,
+      "actual": 13.2,
+      "expected": 13.2
+    },
+    {
+      "name": "02 pipeline formula (1, 2, 0.5)",
+      "passed": true,
+      "actual": 12.7,
+      "expected": 12.7
+    },
+    {
+      "name": "02 pipeline formula (1, 2, 1)",
+      "passed": true,
+      "actual": 13.2,
+      "expected": 13.2
+    },
+    {
+      "name": "02 pipeline formula (1, 2, 2)",
+      "passed": true,
+      "actual": 14.200000000000001,
+      "expected": 14.2
+    },
+    {
+      "name": "02 pipeline formula (2, 0.5, 0.5)",
+      "passed": true,
+      "actual": 12.2,
+      "expected": 12.2
+    },
+    {
+      "name": "02 pipeline formula (2, 0.5, 1)",
+      "passed": true,
+      "actual": 12.7,
+      "expected": 12.7
+    },
+    {
+      "name": "02 pipeline formula (2, 0.5, 2)",
+      "passed": true,
+      "actual": 13.700000000000001,
+      "expected": 13.7
+    },
+    {
+      "name": "02 pipeline formula (2, 1, 0.5)",
+      "passed": true,
+      "actual": 12.7,
+      "expected": 12.7
+    },
+    {
+      "name": "02 pipeline formula (2, 1, 1)",
+      "passed": true,
+      "actual": 13.2,
+      "expected": 13.2
+    },
+    {
+      "name": "02 pipeline formula (2, 1, 2)",
+      "passed": true,
+      "actual": 14.200000000000001,
+      "expected": 14.2
+    },
+    {
+      "name": "02 pipeline formula (2, 2, 0.5)",
+      "passed": true,
+      "actual": 13.7,
+      "expected": 13.7
+    },
+    {
+      "name": "02 pipeline formula (2, 2, 1)",
+      "passed": true,
+      "actual": 14.2,
+      "expected": 14.2
+    },
+    {
+      "name": "02 pipeline formula (2, 2, 2)",
+      "passed": true,
+      "actual": 15.200000000000001,
+      "expected": 15.2
+    },
+    {
+      "name": "02 BDP bytes",
+      "passed": true,
+      "actual": 625000.0,
+      "expected": 625000.0
+    },
+    {
+      "name": "02 window throughput Mbps",
+      "passed": true,
+      "actual": 1.25,
+      "expected": 1.25
+    },
+    {
+      "name": "02 encapsulation",
+      "passed": true,
+      "actual": 140,
+      "expected": 140
+    },
+    {
+      "name": "03 checksum",
+      "passed": true,
+      "actual": 65534,
+      "expected": 65534
+    },
+    {
+      "name": "03 receive window free",
+      "passed": true,
+      "actual": 1800,
+      "expected": 1800
+    },
+    {
+      "name": "03 SRTT",
+      "passed": true,
+      "actual": 105.0,
+      "expected": 105.0
+    },
+    {
+      "name": "03 deviation",
+      "passed": true,
+      "actual": 23.75,
+      "expected": 23.75
+    },
+    {
+      "name": "03 RTO",
+      "passed": true,
+      "actual": 200.0,
+      "expected": 200.0
+    },
+    {
+      "name": "03 SEQ+length 1000",
+      "passed": true,
+      "actual": 1400,
+      "expected": 1400
+    },
+    {
+      "name": "03 SEQ+length 1400",
+      "passed": true,
+      "actual": 1600,
+      "expected": 1600
+    },
+    {
+      "name": "03 SEQ+length 1600",
+      "passed": true,
+      "actual": 1900,
+      "expected": 1900
+    },
+    {
+      "name": "03 SEQ+length 100",
+      "passed": true,
+      "actual": 101,
+      "expected": 101
+    },
+    {
+      "name": "03 SEQ+length 101",
+      "passed": true,
+      "actual": 401,
+      "expected": 401
+    },
+    {
+      "name": "03 SEQ+length 401",
+      "passed": true,
+      "actual": 402,
+      "expected": 402
+    },
+    {
+      "name": "03 SEQ+length 901",
+      "passed": true,
+      "actual": 902,
+      "expected": 902
+    },
+    {
+      "name": "04 stopwait bit/s",
+      "passed": true,
+      "actual": 90909.09090909091,
+      "expected": 90909.0909090909
+    },
+    {
+      "name": "04 utilization percent",
+      "passed": true,
+      "actual": 9.090909090909092,
+      "expected": 9.090909090909092
+    },
+    {
+      "name": "04 full-pipe window",
+      "passed": true,
+      "actual": 11,
+      "expected": 11
+    },
+    {
+      "name": "04 GBN retransmission count",
+      "passed": true,
+      "actual": 7,
+      "expected": 7
+    },
+    {
+      "name": "04 SR retransmission count",
+      "passed": true,
+      "actual": 5,
+      "expected": 5
+    },
+    {
+      "name": "04 GBN 3bit max",
+      "passed": true,
+      "actual": 7,
+      "expected": 7
+    },
+    {
+      "name": "04 SR 3bit max",
+      "passed": true,
+      "actual": 4,
+      "expected": 4
+    },
+    {
+      "name": "04 GBN utilization",
+      "passed": true,
+      "actual": 63.63636363636363,
+      "expected": 63.63636363636363
+    },
+    {
+      "name": "04 SR utilization",
+      "passed": true,
+      "actual": 36.36363636363637,
+      "expected": 36.36363636363637
+    },
+    {
+      "name": "04 minimum GBN bits",
+      "passed": true,
+      "actual": 4,
+      "expected": 4
+    },
+    {
+      "name": "04 minimum SR bits",
+      "passed": true,
+      "actual": 5,
+      "expected": 5
+    },
+    {
+      "name": "04 SR unsafe overlap K4 W3",
+      "passed": true,
+      "actual": [
+        0,
+        1
+      ],
+      "expected": [
+        0,
+        1
+      ]
+    },
+    {
+      "name": "04 SR safe overlap K8 W4",
+      "passed": true,
+      "actual": [],
+      "expected": []
+    },
+    {
+      "name": "05 progressive filling 1,1",
+      "passed": true,
+      "actual": [
+        "2/3",
+        "1/3",
+        "1/3",
+        "1/3"
+      ],
+      "expected": [
+        "2/3",
+        "1/3",
+        "1/3",
+        "1/3"
+      ]
+    },
+    {
+      "name": "05 X full 1,1",
+      "passed": true,
+      "actual": "1",
+      "expected": 1
+    },
+    {
+      "name": "05 Y full 1,1",
+      "passed": true,
+      "actual": "1",
+      "expected": 1
+    },
+    {
+      "name": "05 progressive filling 12,9",
+      "passed": true,
+      "actual": [
+        "9",
+        "3",
+        "3",
+        "3"
+      ],
+      "expected": [
+        9,
+        3,
+        3,
+        3
+      ]
+    },
+    {
+      "name": "05 X full 12,9",
+      "passed": true,
+      "actual": "12",
+      "expected": 12
+    },
+    {
+      "name": "05 Y full 12,9",
+      "passed": true,
+      "actual": "9",
+      "expected": 9
+    },
+    {
+      "name": "05 AI MD",
+      "passed": true,
+      "actual": [
+        2.5,
+        4.5
+      ],
+      "expected": [
+        2.5,
+        4.5
+      ]
+    },
+    {
+      "name": "05 Reno threshold",
+      "passed": true,
+      "actual": 6.0,
+      "expected": 6.0
+    },
+    {
+      "name": "05 Reno temporary windows",
+      "passed": true,
+      "actual": [
+        9.0,
+        10.0,
+        11.0
+      ],
+      "expected": [
+        9.0,
+        10.0,
+        11.0
+      ]
+    },
+    {
+      "name": "05 new send bytes",
+      "passed": true,
+      "actual": 3000,
+      "expected": 3000
+    },
+    {
+      "name": "05 throughput Mbps",
+      "passed": true,
+      "actual": 1.6,
+      "expected": 1.6
+    },
+    {
+      "name": "06 port hex",
+      "passed": true,
+      "actual": "0x1f90",
+      "expected": "0x1f90"
+    },
+    {
+      "name": "06 partial-frame bytes",
+      "passed": true,
+      "actual": 16,
+      "expected": 16
+    },
+    {
+      "name": "06 file batches",
+      "passed": true,
+      "actual": 12800,
+      "expected": 12800
+    },
+    {
+      "name": "07 172.16.37.91/20 network",
+      "passed": true,
+      "actual": "172.16.32.0",
+      "expected": "172.16.32.0"
+    },
+    {
+      "name": "07 172.16.37.91/20 broadcast",
+      "passed": true,
+      "actual": "172.16.47.255",
+      "expected": "172.16.47.255"
+    },
+    {
+      "name": "07 172.16.37.91/20 mask",
+      "passed": true,
+      "actual": "255.255.240.0",
+      "expected": "255.255.240.0"
+    },
+    {
+      "name": "07 172.16.37.91/20 count",
+      "passed": true,
+      "actual": 4096,
+      "expected": 4096
+    },
+    {
+      "name": "07 192.168.10.77/27 network",
+      "passed": true,
+      "actual": "192.168.10.64",
+      "expected": "192.168.10.64"
+    },
+    {
+      "name": "07 192.168.10.77/27 broadcast",
+      "passed": true,
+      "actual": "192.168.10.95",
+      "expected": "192.168.10.95"
+    },
+    {
+      "name": "07 192.168.10.77/27 mask",
+      "passed": true,
+      "actual": "255.255.255.224",
+      "expected": "255.255.255.224"
+    },
+    {
+      "name": "07 192.168.10.77/27 count",
+      "passed": true,
+      "actual": 32,
+      "expected": 32
+    },
+    {
+      "name": "07 address bits",
+      "passed": true,
+      "actual": [
+        "10101100",
+        "00010000",
+        "00100101",
+        "01011011"
+      ],
+      "expected": [
+        "10101100",
+        "00010000",
+        "00100101",
+        "01011011"
+      ]
+    },
+    {
+      "name": "07 fragmentation total offset MF",
+      "passed": true,
+      "actual": [
+        [
+          1500,
+          0,
+          1
+        ],
+        [
+          1500,
+          185,
+          1
+        ],
+        [
+          1040,
+          370,
+          0
+        ]
+      ],
+      "expected": [
+        [
+          1500,
+          0,
+          1
+        ],
+        [
+          1500,
+          185,
+          1
+        ],
+        [
+          1040,
+          370,
+          0
+        ]
+      ]
+    },
+    {
+      "name": "07 LPM 192.24.6.0",
+      "passed": true,
+      "actual": "D",
+      "expected": "D"
+    },
+    {
+      "name": "07 LPM 192.24.14.32",
+      "passed": true,
+      "actual": "B",
+      "expected": "B"
+    },
+    {
+      "name": "07 LPM 192.24.54.0",
+      "passed": true,
+      "actual": "A",
+      "expected": "A"
+    },
+    {
+      "name": "07 aggregation",
+      "passed": true,
+      "actual": [
+        "192.168.8.0/23"
+      ],
+      "expected": [
+        "192.168.8.0/23"
+      ]
+    },
+    {
+      "name": "08 A complete DV round 0",
+      "passed": true,
+      "actual": [
+        0,
+        Infinity,
+        Infinity,
+        Infinity,
+        Infinity,
+        Infinity,
+        Infinity,
+        Infinity
+      ],
+      "expected": [
+        0,
+        Infinity,
+        Infinity,
+        Infinity,
+        Infinity,
+        Infinity,
+        Infinity,
+        Infinity
+      ]
+    },
+    {
+      "name": "08 A complete DV round 1",
+      "passed": true,
+      "actual": [
+        0,
+        4,
+        Infinity,
+        Infinity,
+        10,
+        Infinity,
+        Infinity,
+        Infinity
+      ],
+      "expected": [
+        0,
+        4,
+        Infinity,
+        Infinity,
+        10,
+        Infinity,
+        Infinity,
+        Infinity
+      ]
+    },
+    {
+      "name": "08 A complete DV round 2",
+      "passed": true,
+      "actual": [
+        0,
+        4,
+        6,
+        12,
+        8,
+        7,
+        7,
+        Infinity
+      ],
+      "expected": [
+        0,
+        4,
+        6,
+        12,
+        8,
+        7,
+        7,
+        Infinity
+      ]
+    },
+    {
+      "name": "08 A complete DV round 3",
+      "passed": true,
+      "actual": [
+        0,
+        4,
+        6,
+        8,
+        7,
+        7,
+        7,
+        9
+      ],
+      "expected": [
+        0,
+        4,
+        6,
+        8,
+        7,
+        7,
+        7,
+        9
+      ]
+    },
+    {
+      "name": "08 A complete DV round 4",
+      "passed": true,
+      "actual": [
+        0,
+        4,
+        6,
+        8,
+        7,
+        7,
+        7,
+        9
+      ],
+      "expected": [
+        0,
+        4,
+        6,
+        8,
+        7,
+        7,
+        7,
+        9
+      ]
+    },
+    {
+      "name": "08 A round2 next hops",
+      "passed": true,
+      "actual": [
+        "--",
+        "B",
+        "B",
+        "E",
+        "B",
+        "B",
+        "B",
+        "--"
+      ],
+      "expected": [
+        "--",
+        "B",
+        "B",
+        "E",
+        "B",
+        "B",
+        "B",
+        "--"
+      ]
+    },
+    {
+      "name": "08 A final next hops",
+      "passed": true,
+      "actual": [
+        "--",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B"
+      ],
+      "expected": [
+        "--",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B"
+      ]
+    },
+    {
+      "name": "08 B round2 input vector",
+      "passed": true,
+      "actual": [
+        4,
+        0,
+        2,
+        4,
+        3,
+        3,
+        3,
+        5
+      ],
+      "expected": [
+        4,
+        0,
+        2,
+        4,
+        3,
+        3,
+        3,
+        5
+      ]
+    },
+    {
+      "name": "08 E round2 input vector",
+      "passed": true,
+      "actual": [
+        8,
+        3,
+        1,
+        2,
+        0,
+        2,
+        6,
+        4
+      ],
+      "expected": [
+        8,
+        3,
+        1,
+        2,
+        0,
+        2,
+        6,
+        4
+      ]
+    },
+    {
+      "name": "08 Dijkstra extract A",
+      "passed": true,
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "name": "08 Dijkstra extract B",
+      "passed": true,
+      "actual": 4,
+      "expected": 4
+    },
+    {
+      "name": "08 Dijkstra extract C",
+      "passed": true,
+      "actual": 6,
+      "expected": 6
+    },
+    {
+      "name": "08 Dijkstra extract G",
+      "passed": true,
+      "actual": 7,
+      "expected": 7
+    },
+    {
+      "name": "08 Dijkstra extract F",
+      "passed": true,
+      "actual": 7,
+      "expected": 7
+    },
+    {
+      "name": "08 Dijkstra extract E",
+      "passed": true,
+      "actual": 7,
+      "expected": 7
+    },
+    {
+      "name": "08 Dijkstra extract D",
+      "passed": true,
+      "actual": 8,
+      "expected": 8
+    },
+    {
+      "name": "08 Dijkstra extract H",
+      "passed": true,
+      "actual": 9,
+      "expected": 9
+    },
+    {
+      "name": "08 Dijkstra snapshot 0",
+      "passed": true,
+      "actual": [
+        0,
+        4,
+        Infinity,
+        Infinity,
+        10,
+        Infinity,
+        Infinity,
+        Infinity
+      ],
+      "expected": [
+        0,
+        4,
+        Infinity,
+        Infinity,
+        10,
+        Infinity,
+        Infinity,
+        Infinity
+      ]
+    },
+    {
+      "name": "08 Dijkstra snapshot 1",
+      "passed": true,
+      "actual": [
+        0,
+        4,
+        6,
+        Infinity,
+        8,
+        7,
+        7,
+        Infinity
+      ],
+      "expected": [
+        0,
+        4,
+        6,
+        Infinity,
+        8,
+        7,
+        7,
+        Infinity
+      ]
+    },
+    {
+      "name": "08 Dijkstra snapshot 2",
+      "passed": true,
+      "actual": [
+        0,
+        4,
+        6,
+        8,
+        7,
+        7,
+        7,
+        9
+      ],
+      "expected": [
+        0,
+        4,
+        6,
+        8,
+        7,
+        7,
+        7,
+        9
+      ]
+    },
+    {
+      "name": "08 Dijkstra snapshot 3",
+      "passed": true,
+      "actual": [
+        0,
+        4,
+        6,
+        8,
+        7,
+        7,
+        7,
+        9
+      ],
+      "expected": [
+        0,
+        4,
+        6,
+        8,
+        7,
+        7,
+        7,
+        9
+      ]
+    },
+    {
+      "name": "08 Dijkstra snapshot 4",
+      "passed": true,
+      "actual": [
+        0,
+        4,
+        6,
+        8,
+        7,
+        7,
+        7,
+        9
+      ],
+      "expected": [
+        0,
+        4,
+        6,
+        8,
+        7,
+        7,
+        7,
+        9
+      ]
+    },
+    {
+      "name": "08 Dijkstra snapshot 5",
+      "passed": true,
+      "actual": [
+        0,
+        4,
+        6,
+        8,
+        7,
+        7,
+        7,
+        9
+      ],
+      "expected": [
+        0,
+        4,
+        6,
+        8,
+        7,
+        7,
+        7,
+        9
+      ]
+    },
+    {
+      "name": "08 Dijkstra snapshot 6",
+      "passed": true,
+      "actual": [
+        0,
+        4,
+        6,
+        8,
+        7,
+        7,
+        7,
+        9
+      ],
+      "expected": [
+        0,
+        4,
+        6,
+        8,
+        7,
+        7,
+        7,
+        9
+      ]
+    },
+    {
+      "name": "08 Dijkstra snapshot 7",
+      "passed": true,
+      "actual": [
+        0,
+        4,
+        6,
+        8,
+        7,
+        7,
+        7,
+        9
+      ],
+      "expected": [
+        0,
+        4,
+        6,
+        8,
+        7,
+        7,
+        7,
+        9
+      ]
+    },
+    {
+      "name": "08 shortest predecessors",
+      "passed": true,
+      "actual": {
+        "B": "A",
+        "E": "C",
+        "G": "B",
+        "F": "B",
+        "C": "B",
+        "D": "C",
+        "H": "C"
+      },
+      "expected": {
+        "B": "A",
+        "E": "C",
+        "G": "B",
+        "F": "B",
+        "C": "B",
+        "D": "C",
+        "H": "C"
+      }
+    },
+    {
+      "name": "09 fingers node0",
+      "passed": true,
+      "actual": [
+        1,
+        2,
+        6
+      ],
+      "expected": [
+        1,
+        2,
+        6
+      ]
+    },
+    {
+      "name": "09 fingers node1",
+      "passed": true,
+      "actual": [
+        2,
+        6,
+        6
+      ],
+      "expected": [
+        2,
+        6,
+        6
+      ]
+    },
+    {
+      "name": "09 fingers node2",
+      "passed": true,
+      "actual": [
+        6,
+        6,
+        6
+      ],
+      "expected": [
+        6,
+        6,
+        6
+      ]
+    },
+    {
+      "name": "09 fingers node6",
+      "passed": true,
+      "actual": [
+        0,
+        0,
+        2
+      ],
+      "expected": [
+        0,
+        0,
+        2
+      ]
+    },
+    {
+      "name": "09 key7 successor",
+      "passed": true,
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "name": "09 node4 larger fingers",
+      "passed": true,
+      "actual": [
+        8,
+        8,
+        8,
+        13
+      ],
+      "expected": [
+        8,
+        8,
+        8,
+        13
+      ]
+    },
+    {
+      "name": "09 migrated keys after4",
+      "passed": true,
+      "actual": [
+        3,
+        4
+      ],
+      "expected": [
+        3,
+        4
+      ]
+    },
+    {
+      "name": "10 modulo4",
+      "passed": true,
+      "actual": [
+        2,
+        0,
+        3,
+        0,
+        0,
+        2,
+        1,
+        3,
+        1
+      ],
+      "expected": [
+        2,
+        0,
+        3,
+        0,
+        0,
+        2,
+        1,
+        3,
+        1
+      ]
+    },
+    {
+      "name": "10 modulo5",
+      "passed": true,
+      "actual": [
+        1,
+        3,
+        1,
+        2,
+        3,
+        0,
+        2,
+        4,
+        1
+      ],
+      "expected": [
+        1,
+        3,
+        1,
+        2,
+        3,
+        0,
+        2,
+        4,
+        1
+      ]
+    },
+    {
+      "name": "10 moved count",
+      "passed": true,
+      "actual": 8,
+      "expected": 8
+    },
+    {
+      "name": "10 intersection N3 R2 W2",
+      "passed": true,
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "name": "10 intersection N5 R3 W3",
+      "passed": true,
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "name": "10 intersection N5 R2 W3",
+      "passed": true,
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "name": "10 vector merge",
+      "passed": true,
+      "actual": [
+        2,
+        1
+      ],
+      "expected": [
+        2,
+        1
+      ]
+    },
+    {
+      "name": "11 HTTP nonpersistent",
+      "passed": true,
+      "actual": 320,
+      "expected": 320
+    },
+    {
+      "name": "11 HTTP persistent",
+      "passed": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "name": "11 HTTP pipeline",
+      "passed": true,
+      "actual": 120,
+      "expected": 120
+    },
+    {
+      "name": "11 HTTP parallel",
+      "passed": true,
+      "actual": 160,
+      "expected": 160
+    },
+    {
+      "name": "11 fresh ttl",
+      "passed": true,
+      "actual": 30,
+      "expected": 30
+    },
+    {
+      "name": "11 expired",
+      "passed": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "11 CDN hops",
+      "passed": true,
+      "actual": [
+        12,
+        6
+      ],
+      "expected": [
+        12,
+        6
+      ]
+    },
+    {
+      "name": "11 Zipf share",
+      "passed": true,
+      "actual": 0.48,
+      "expected": 0.48
+    },
+    {
+      "name": "12 duplicate debit",
+      "passed": true,
+      "actual": [
+        90,
+        80
+      ],
+      "expected": [
+        90,
+        80
+      ]
+    },
+    {
+      "name": "12 add stub",
+      "passed": true,
+      "actual": 8,
+      "expected": 8
+    },
+    {
+      "name": "13 single disk seconds",
+      "passed": true,
+      "actual": 33333.333333333336,
+      "expected": 33333.333333333336
+    },
+    {
+      "name": "13 parallel scan seconds",
+      "passed": true,
+      "actual": 33.333333333333336,
+      "expected": 33.333333333333336
+    },
+    {
+      "name": "13 daily expected failures",
+      "passed": true,
+      "actual": 10.0,
+      "expected": 10.0
+    },
+    {
+      "name": "13 block location",
+      "passed": true,
+      "actual": [
+        0,
+        66060288
+      ],
+      "expected": [
+        0,
+        66060288
+      ]
+    },
+    {
+      "name": "13 split lengths MiB",
+      "passed": true,
+      "actual": [
+        1,
+        3
+      ],
+      "expected": [
+        1,
+        3
+      ]
+    },
+    {
+      "name": "13 disk write MiB",
+      "passed": true,
+      "actual": 12,
+      "expected": 12
+    },
+    {
+      "name": "13 normal disk read MiB",
+      "passed": true,
+      "actual": 2,
+      "expected": 2
+    },
+    {
+      "name": "13 recovery MB/s",
+      "passed": true,
+      "actual": 431.0344827586207,
+      "expected": 431.0344827586207
+    },
+    {
+      "name": "14 ppm daily drift",
+      "passed": true,
+      "actual": 0.08639999999999999,
+      "expected": 0.0864
+    },
+    {
+      "name": "14 ppm days per second",
+      "passed": true,
+      "actual": 11.574074074074076,
+      "expected": 11.574074074074074
+    },
+    {
+      "name": "14 network RTT",
+      "passed": true,
+      "actual": 30,
+      "expected": 30
+    },
+    {
+      "name": "14 offset",
+      "passed": true,
+      "actual": 45.0,
+      "expected": 45
+    },
+    {
+      "name": "14 received server time",
+      "passed": true,
+      "actual": 185.0,
+      "expected": 185
+    },
+    {
+      "name": "14 asymmetric true offset",
+      "passed": true,
+      "actual": 52,
+      "expected": 52
+    },
+    {
+      "name": "14 asymmetric error",
+      "passed": true,
+      "actual": -7.0,
+      "expected": -7
+    },
+    {
+      "name": "14 account order",
+      "passed": true,
+      "actual": [
+        1111.0,
+        1110.0
+      ],
+      "expected": [
+        1111.0,
+        1110.0
+      ]
+    },
+    {
+      "name": "14 vector clock all events",
+      "passed": true,
+      "actual": {
+        "a": [
+          1,
+          0,
+          0
+        ],
+        "b": [
+          2,
+          0,
+          0
+        ],
+        "c": [
+          2,
+          1,
+          0
+        ],
+        "d": [
+          2,
+          2,
+          0
+        ],
+        "e": [
+          0,
+          0,
+          1
+        ],
+        "f": [
+          2,
+          2,
+          2
+        ]
+      },
+      "expected": {
+        "a": [
+          1,
+          0,
+          0
+        ],
+        "b": [
+          2,
+          0,
+          0
+        ],
+        "c": [
+          2,
+          1,
+          0
+        ],
+        "d": [
+          2,
+          2,
+          0
+        ],
+        "e": [
+          0,
+          0,
+          1
+        ],
+        "f": [
+          2,
+          2,
+          2
+        ]
+      }
+    },
+    {
+      "name": "14 Lamport all events",
+      "passed": true,
+      "actual": {
+        "a": 1,
+        "b": 2,
+        "c": 3,
+        "d": 4,
+        "e": 1,
+        "f": 5
+      },
+      "expected": {
+        "a": 1,
+        "b": 2,
+        "c": 3,
+        "d": 4,
+        "e": 1,
+        "f": 5
+      }
+    },
+    {
+      "name": "15 total serial work",
+      "passed": true,
+      "actual": 65,
+      "expected": 65
+    },
+    {
+      "name": "15 critical path",
+      "passed": true,
+      "actual": 35,
+      "expected": 35
+    },
+    {
+      "name": "15 speedup",
+      "passed": true,
+      "actual": 1.8571428571428572,
+      "expected": 1.8571428571428572
+    },
+    {
+      "name": "15 efficiency",
+      "passed": true,
+      "actual": 61.904761904761905,
+      "expected": 61.904761904761905
+    },
+    {
+      "name": "15 Amdahl",
+      "passed": true,
+      "actual": 2.5,
+      "expected": 2.5
+    },
+    {
+      "name": "15 reduce first root",
+      "passed": true,
+      "actual": [
+        6,
+        8,
+        10,
+        12
+      ],
+      "expected": [
+        6,
+        8,
+        10,
+        12
+      ]
+    },
+    {
+      "name": "15 reduce other subtree",
+      "passed": true,
+      "actual": [
+        22,
+        24,
+        26,
+        28
+      ],
+      "expected": [
+        22,
+        24,
+        26,
+        28
+      ]
+    },
+    {
+      "name": "15 reduced output",
+      "passed": true,
+      "actual": [
+        28,
+        32,
+        36,
+        40
+      ],
+      "expected": [
+        28,
+        32,
+        36,
+        40
+      ]
+    },
+    {
+      "name": "15 scattered vector sum",
+      "passed": true,
+      "actual": [
+        11,
+        22,
+        33,
+        44
+      ],
+      "expected": [
+        11,
+        22,
+        33,
+        44
+      ]
+    },
+    {
+      "name": "16 scatter p2",
+      "passed": true,
+      "actual": 15.24,
+      "expected": 15.24
+    },
+    {
+      "name": "16 gather+bcast p2",
+      "passed": true,
+      "actual": 40.72,
+      "expected": 40.72
+    },
+    {
+      "name": "16 reduce+scatter p2",
+      "passed": true,
+      "actual": 44.816,
+      "expected": 44.816
+    },
+    {
+      "name": "16 tree allreduce p2",
+      "passed": true,
+      "actual": 55.056,
+      "expected": 55.056
+    },
+    {
+      "name": "16 ring allgather p2",
+      "passed": true,
+      "actual": 15.24,
+      "expected": 15.24
+    },
+    {
+      "name": "16 ring reduce-scatter p2",
+      "passed": true,
+      "actual": 17.288,
+      "expected": 17.288
+    },
+    {
+      "name": "16 ring allreduce p2",
+      "passed": true,
+      "actual": 32.528,
+      "expected": 32.528
+    },
+    {
+      "name": "16 large bcast p2",
+      "passed": true,
+      "actual": 30.48,
+      "expected": 30.48
+    },
+    {
+      "name": "16 large reduce p2",
+      "passed": true,
+      "actual": 32.528,
+      "expected": 32.528
+    },
+    {
+      "name": "16 scatter p4",
+      "passed": true,
+      "actual": 40.72,
+      "expected": 40.72
+    },
+    {
+      "name": "16 gather+bcast p4",
+      "passed": true,
+      "actual": 132.64,
+      "expected": 132.64
+    },
+    {
+      "name": "16 reduce+scatter p4",
+      "passed": true,
+      "actual": 149.024,
+      "expected": 149.024
+    },
+    {
+      "name": "16 tree allreduce p4",
+      "passed": true,
+      "actual": 200.224,
+      "expected": 200.224
+    },
+    {
+      "name": "16 ring allgather p4",
+      "passed": true,
+      "actual": 45.72,
+      "expected": 45.72
+    },
+    {
+      "name": "16 ring reduce-scatter p4",
+      "passed": true,
+      "actual": 51.864000000000004,
+      "expected": 51.864000000000004
+    },
+    {
+      "name": "16 ring allreduce p4",
+      "passed": true,
+      "actual": 97.584,
+      "expected": 97.584
+    },
+    {
+      "name": "16 large bcast p4",
+      "passed": true,
+      "actual": 86.44,
+      "expected": 86.44
+    },
+    {
+      "name": "16 large reduce p4",
+      "passed": true,
+      "actual": 92.584,
+      "expected": 92.584
+    },
+    {
+      "name": "16 scatter p8",
+      "passed": true,
+      "actual": 86.68,
+      "expected": 86.68
+    },
+    {
+      "name": "16 gather+bcast p8",
+      "passed": true,
+      "actual": 347.44,
+      "expected": 347.44
+    },
+    {
+      "name": "16 reduce+scatter p8",
+      "passed": true,
+      "actual": 396.59200000000004,
+      "expected": 396.592
+    },
+    {
+      "name": "16 tree allreduce p8",
+      "passed": true,
+      "actual": 570.672,
+      "expected": 570.672
+    },
+    {
+      "name": "16 ring allgather p8",
+      "passed": true,
+      "actual": 106.68,
+      "expected": 106.68
+    },
+    {
+      "name": "16 ring reduce-scatter p8",
+      "passed": true,
+      "actual": 121.016,
+      "expected": 121.016
+    },
+    {
+      "name": "16 ring allreduce p8",
+      "passed": true,
+      "actual": 227.69600000000003,
+      "expected": 227.69600000000003
+    },
+    {
+      "name": "16 large bcast p8",
+      "passed": true,
+      "actual": 193.36,
+      "expected": 193.36
+    },
+    {
+      "name": "16 large reduce p8",
+      "passed": true,
+      "actual": 207.69600000000003,
+      "expected": 207.69600000000003
+    },
+    {
+      "name": "16 scatter p16",
+      "passed": true,
+      "actual": 173.6,
+      "expected": 173.6
+    },
+    {
+      "name": "16 gather+bcast p16",
+      "passed": true,
+      "actual": 848.96,
+      "expected": 848.96
+    },
+    {
+      "name": "16 reduce+scatter p16",
+      "passed": true,
+      "actual": 980.032,
+      "expected": 980.032
+    },
+    {
+      "name": "16 tree allreduce p16",
+      "passed": true,
+      "actual": 1481.792,
+      "expected": 1481.792
+    },
+    {
+      "name": "16 ring allgather p16",
+      "passed": true,
+      "actual": 228.6,
+      "expected": 228.6
+    },
+    {
+      "name": "16 ring reduce-scatter p16",
+      "passed": true,
+      "actual": 259.32,
+      "expected": 259.32
+    },
+    {
+      "name": "16 ring allreduce p16",
+      "passed": true,
+      "actual": 487.91999999999996,
+      "expected": 487.91999999999996
+    },
+    {
+      "name": "16 large bcast p16",
+      "passed": true,
+      "actual": 402.2,
+      "expected": 402.2
+    },
+    {
+      "name": "16 large reduce p16",
+      "passed": true,
+      "actual": 432.91999999999996,
+      "expected": 432.91999999999996
+    },
+    {
+      "name": "16 ring round1 sent values",
+      "passed": true,
+      "actual": [
+        4,
+        5,
+        10,
+        15
+      ],
+      "expected": [
+        4,
+        5,
+        10,
+        15
+      ]
+    },
+    {
+      "name": "16 ring round2 sent values",
+      "passed": true,
+      "actual": [
+        18,
+        12,
+        14,
+        24
+      ],
+      "expected": [
+        18,
+        12,
+        14,
+        24
+      ]
+    },
+    {
+      "name": "16 ring round3 sent values",
+      "passed": true,
+      "actual": [
+        26,
+        25,
+        24,
+        27
+      ],
+      "expected": [
+        26,
+        25,
+        24,
+        27
+      ]
+    },
+    {
+      "name": "16 ring complete owned blocks",
+      "passed": true,
+      "actual": [
+        28,
+        32,
+        36,
+        40
+      ],
+      "expected": [
+        28,
+        32,
+        36,
+        40
+      ]
+    },
+    {
+      "name": "16 ring allgather rank0",
+      "passed": true,
+      "actual": [
+        28,
+        32,
+        36,
+        40
+      ],
+      "expected": [
+        28,
+        32,
+        36,
+        40
+      ]
+    },
+    {
+      "name": "16 ring allgather rank1",
+      "passed": true,
+      "actual": [
+        28,
+        32,
+        36,
+        40
+      ],
+      "expected": [
+        28,
+        32,
+        36,
+        40
+      ]
+    },
+    {
+      "name": "16 ring allgather rank2",
+      "passed": true,
+      "actual": [
+        28,
+        32,
+        36,
+        40
+      ],
+      "expected": [
+        28,
+        32,
+        36,
+        40
+      ]
+    },
+    {
+      "name": "16 ring allgather rank3",
+      "passed": true,
+      "actual": [
+        28,
+        32,
+        36,
+        40
+      ],
+      "expected": [
+        28,
+        32,
+        36,
+        40
+      ]
+    },
+    {
+      "name": "16 n/B us",
+      "passed": true,
+      "actual": 1953.125,
+      "expected": 1953.125
+    },
+    {
+      "name": "16 ring us",
+      "passed": true,
+      "actual": 3229.6875,
+      "expected": 3229.6875
+    },
+    {
+      "name": "16 tree us",
+      "passed": true,
+      "actual": 8012.5,
+      "expected": 8012.5
+    },
+    {
+      "name": "16 ring per rank MiB",
+      "passed": true,
+      "actual": 24.0,
+      "expected": 24.0
+    },
+    {
+      "name": "16 total MiB",
+      "passed": true,
+      "actual": 96,
+      "expected": 96
+    },
+    {
+      "name": "16 crossing threshold bytes",
+      "passed": true,
+      "actual": 941.1764705882352,
+      "expected": 941.1764705882352
+    },
+    {
+      "name": "16 crossing multiple8",
+      "passed": true,
+      "actual": 944,
+      "expected": 944
+    },
+    {
+      "name": "16 fitted beta ns/B",
+      "passed": true,
+      "actual": 10.0,
+      "expected": 10.0
+    },
+    {
+      "name": "16 fitted alpha us",
+      "passed": true,
+      "actual": 5.0,
+      "expected": 5.0
+    },
+    {
+      "name": "16 anomaly percent",
+      "passed": true,
+      "actual": 45.0,
+      "expected": 45.0
+    },
+    {
+      "name": "17 analytic gradient",
+      "passed": true,
+      "actual": -8.0,
+      "expected": -8.0
+    },
+    {
+      "name": "17 finite difference derivative",
+      "passed": true,
+      "actual": -8.0,
+      "expected": -8.0
+    },
+    {
+      "name": "17 updated weight",
+      "passed": true,
+      "actual": 1.8,
+      "expected": 1.8
+    },
+    {
+      "name": "17 new loss",
+      "passed": true,
+      "actual": 2.88,
+      "expected": 2.88
+    },
+    {
+      "name": "17 large step loss",
+      "passed": true,
+      "actual": 72.0,
+      "expected": 72.0
+    },
+    {
+      "name": "17 weighted gradient",
+      "passed": true,
+      "actual": [
+        5.0,
+        1.0
+      ],
+      "expected": [
+        5.0,
+        1.0
+      ]
+    },
+    {
+      "name": "17 updated vector",
+      "passed": true,
+      "actual": [
+        0.5,
+        0.9
+      ],
+      "expected": [
+        0.5,
+        0.9
+      ]
+    },
+    {
+      "name": "17 gradient MB",
+      "passed": true,
+      "actual": 400.0,
+      "expected": 400.0
+    },
+    {
+      "name": "17 ring perrank MB",
+      "passed": true,
+      "actual": 700.0,
+      "expected": 700.0
+    },
+    {
+      "name": "17 ring total MB",
+      "passed": true,
+      "actual": 5600,
+      "expected": 5600
+    },
+    {
+      "name": "17 PS traffic MB",
+      "passed": true,
+      "actual": 6400,
+      "expected": 6400
+    },
+    {
+      "name": "17 matmul",
+      "passed": true,
+      "actual": [
+        17,
+        14
+      ],
+      "expected": [
+        17,
+        14
+      ]
+    },
+    {
+      "name": "17 row partials",
+      "passed": true,
+      "actual": [
+        [
+          2,
+          8
+        ],
+        [
+          15,
+          6
+        ]
+      ],
+      "expected": [
+        [
+          2,
+          8
+        ],
+        [
+          15,
+          6
+        ]
+      ]
+    },
+    {
+      "name": "17 pipeline work ms",
+      "passed": true,
+      "actual": 40,
+      "expected": 40
+    },
+    {
+      "name": "17 pipeline idle ms",
+      "passed": true,
+      "actual": 15,
+      "expected": 15
+    },
+    {
+      "name": "17 pipeline total ms",
+      "passed": true,
+      "actual": 55,
+      "expected": 55
+    },
+    {
+      "name": "17 pipeline idle/work percent",
+      "passed": true,
+      "actual": 37.5,
+      "expected": 37.5
+    },
+    {
+      "name": "17 pipeline idle/total percent",
+      "passed": true,
+      "actual": 27.27272727272727,
+      "expected": 27.27272727272727
+    },
+    {
+      "name": "17 batching throughput",
+      "passed": true,
+      "actual": 266.6666666666667,
+      "expected": 266.6666666666667
+    },
+    {
+      "name": "17 last token ms",
+      "passed": true,
+      "actual": 780,
+      "expected": 780
+    },
+    {
+      "name": "17 KV bytes/token",
+      "passed": true,
+      "actual": 131072,
+      "expected": 131072
+    },
+    {
+      "name": "17 KV bytes/request",
+      "passed": true,
+      "actual": 1073741824,
+      "expected": 1073741824
+    },
+    {
+      "name": "17 KV transfer ms",
+      "passed": true,
+      "actual": 62.5,
+      "expected": 62.5
+    },
+    {
+      "name": "17 EP dispatch bytes",
+      "passed": true,
+      "actual": 4096000,
+      "expected": 4096000
+    },
+    {
+      "name": "17 PD bottleneck",
+      "passed": true,
+      "actual": 6,
+      "expected": 6
+    }
+  ],
+  "passed": 254,
+  "failed": 0,
+  "chapter_sha256": {
+    "chapters/01.tex": "191e72841d879d3b7fc32d2b0c5c0c10783d65c625c7e2b9824dad424aa5f5d1",
+    "chapters/02.tex": "51538ad5f929019aab9462b70f92bab781993f036329ea6cac93ed826ae05f6e",
+    "chapters/03.tex": "0c2d992ade06abb772655879161bf0e059e56f8c2a4834218f72798d47914045",
+    "chapters/04.tex": "e31ae823bb7b4386058f83c75f8760bf68cba54360a6549c8d6aaab097b3dadf",
+    "chapters/05.tex": "8ac73751e830859edf96b5ccf1ec5808f658d67252f67e7ee773c2cffd9be900",
+    "chapters/06.tex": "1c3d1154bcd29637a6125d81559ec2106a972b31d89595ed40676fe8c1cfd4f0",
+    "chapters/07.tex": "d6a16ca5cae04c3ad547e23fb752dcbc60c1a6d13dbd23fb8e341417f3a84738",
+    "chapters/08.tex": "0eb557d204df2134a858053296bc5236efdecd7dafc0c4633b0de894bcaeb5f0",
+    "chapters/09.tex": "b4c22bd5a7ff3a98ce2ee2bfed0dfd23aef5307504cf9f27721ab09e121ad7f4",
+    "chapters/10.tex": "faf48d9a1a0148abe47afcc6b6f046d70e9d1070ece470d50cbbb98e87ee182c",
+    "chapters/11.tex": "ae46b794ef8dcf4f344c1dbf40cbae0d7c6d4a50b58ccafbc0fe6bd5c1fc912c",
+    "chapters/12.tex": "6d5df1d11e7084468a1be717017e34feac1f81d396244ac99436ce7c426046a7",
+    "chapters/13.tex": "e7a3005b2c1073ca31a547712e8c964f27000dc70753eefaa4c669ba0e247972",
+    "chapters/14.tex": "7da6285925680c44ce72b8bfd9ea7e7bb1cdfd9a89cdb74c953c2a59a7c10d87",
+    "chapters/15.tex": "929c787ed55ca56bafdea019dffe70bbb2ea56defd997f327d17f9faa9f3a825",
+    "chapters/16.tex": "bfc09fd976d86ac5f6ab11d8cfa079c9f372248e594c7e0f8aa811feec83aff0",
+    "chapters/17.tex": "476887d640ae1f0a458749c5556487e57debffb413e4d67d3009882150f7773c"
+  },
+  "limitation": "Recomputed textbook examples and formula models, not an empirical network/ML benchmark or proof of every prose claim."
+}

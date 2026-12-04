@@ -1,0 +1,141 @@
+\chapter{逐层消除冗余：从第一范式到 BCNF}{ch:nf}
+\source{Normal Forms，1--38 页；Functional Dependencies 中键的定义；Tutorial 3。}
+\subsection{范式是在问哪一种冗余还被允许}
+第9章已看见学生、课程、系资料被一次选课重复携带。\term{规范化}{normalization}利用明确的依赖规则调整关系结构。\term{范式}{normal form}是结构满足的条件；级别提高意味着排除更多依赖造成的问题，但不等于所有实际数据库都必须无条件追求最高级别。先理解每个条件阻止什么，再记名称。
+
+继续使用同一学期宽表 R(S,N,D,O,C,T,G)：S 学号，N 姓名，D 系，O 办公室，C 课程号，T 课名，G 成绩。已知 $S\to ND,D\to O,C\to T,SC\to G$，唯一候选键 SC。原来的三行如下，后面每次拆分都从这些行投影，不能把不方便的记录悄悄删掉。
+\begin{data}{lllllll}
+S&N&D&O&C&T&G\\\midrule 
+S1&林悦&CS&501&C1&数据库&A\\
+S1&林悦&CS&501&C2&数学分析&B\\
+S2&陈宇&Math&602&C1&数据库&A\\
+\end{data}
+\subsection{1NF 先让每个格子保存一个域中的值}
+若把 S1 两门课写在一个格子“C1,C2”，成绩写“A,B”，就需要自己解析列表，还可能出现两列列表长度不一致。\term{第一范式}{first normal form, 1NF}要求按关系模型保存原子值，去掉重复组。把两门课展开成两行，得到上表，便可对单个 cid 使用选择和连接。
+
+1NF 并没有阻止学生姓名在两行重复，所以达到1NF不等于设计已经好。后续范式讨论建立在1NF和已知函数依赖之上；不能只看单元格外观就判断2NF或3NF。
+\subsection{完整依赖与部分依赖，先用键的两半理解}
+G 需要同时知道 S 和 C 才能确定：只知道学生不知道哪门课，只知道课程不知道哪位学生。因此 G 对 SC 是\term{完全函数依赖}{full functional dependency}，左侧任何真子集都不够。
+
+N 虽然也由 SC 决定，但其实 S 一项就够，不需要 C。这叫对复合键的\term{部分依赖}{partial dependency}。T 只由 C 决定，也一样。正因为一次选课的标识带了“多余的一半”，学生每多选一门课，就把姓名再重复一次。
+\begin{fig}
+\node[box](k)at(0,0){候选键 SC};\node[box](s)at(4,1){其中 S};\node[box](c)at(4,-1){其中 C};\node[box](n)at(8,1){姓名 N、系 D、办公室 O};\node[box](t)at(8,-1){课名 T};\node[box](g)at(0,-2){成绩 G 需要完整 SC};\draw[arr](k)--(s);\draw[arr](k)--(c);\draw[arr](s)--(n);\draw[arr](c)--(t);\draw[arr](k)--(g);
+\end{fig}
+办公室 O 虽然没有直接写 S→O，但通过 S→D→O 可以推出，所以同样部分依赖 SC。判定要考虑 $F^+$ 中的依赖，不能只扫题目写出的箭头。
+\subsection{2NF：让非主属性依赖完整候选键}
+\term{第二范式}{second normal form, 2NF}要求已在1NF，且每个非主属性都不部分依赖任何候选键。注意“任何候选键”，不是只看你挑选的主键。当前 N,D,O,T 都是非主属性且有部分依赖，所以 R 不是2NF。
+
+把由 S 单独决定的事实放进 StudentInfo(S,N,D,O)，由 C 单独决定的事实放进 CourseInfo(C,T)，剩下 Enrolled(S,C,G)。每个表保存一种粒度的事实。
+\begin{data}{llll}
+S&N&D&O\\\midrule  S1&林悦&CS&501\\S2&陈宇&Math&602\\\end{data}
+\begin{data}{ll}
+C&T\\\midrule  C1&数据库\\C2&数学分析\\\end{data}
+\begin{data}{lll}
+S&C&G\\\midrule  S1&C1&A\\S1&C2&B\\S2&C1&A\\\end{data}
+现在修改林悦姓名只改一行，新增 C3 程序设计不需要虚构选课，删除 S2 的选课不再删除 StudentInfo 中的系资料。拆表带来了直接可见的改善。
+
+StudentInfo 和 CourseInfo 的候选键均为单属性，通常不存在对其非空真子集的部分依赖，所以在本例满足2NF；Enrolled 的 G 完全依赖 SC，也满足2NF。然而两个同系学生仍会重复办公室，说明2NF没有解决全部问题。
+\subsection{3NF：从“学生决定系，系决定办公室”继续追踪}
+在 StudentInfo 中，S 是键，S→D，D→O。D 不是超键，因为同一个系可以有多个学生；O 是非主属性。办公室其实是系的事实，却仍附着在每位学生上。这种由键经中间非键属性继续决定其他非主属性的情况，是常见的\term{传递依赖}{transitive dependency}问题。
+
+正式的\term{第三范式}{third normal form, 3NF}定义更精确：对 $F^+$ 中每个非平凡依赖 $X\to A$（右侧取单属性），必须至少满足以下一项：X 是超键，或者 A 是主属性。平凡依赖本来就允许。这里不能把“X 是超键”误写成“X 是候选键”；候选键的超集同样足以决定全表。
+
+StudentInfo 的 D→O 两项都不满足，所以继续拆成 StudentCore(S,N,D) 与 Department(D,O)。
+\begin{data}{lll}
+S&N&D\\\midrule  S1&林悦&CS\\S2&陈宇&Math\\\end{data}
+\begin{data}{ll}
+D&O\\\midrule  CS&501\\Math&602\\\end{data}
+再来一个 CS 学生 S3，只在 StudentCore 中加 (S3,王宁,CS)，不必重复501；CS 搬办公室也只改 Department 一行。此前 CourseInfo、Enrolled 保持不变。这才是从实际问题逐步得到分表方案，而不是凭空背四张表。
+\subsection{为什么3NF允许“右侧是主属性”}
+考虑另一个明确命名的新例子 Teach(S,C,I)：学生 S 选课程 C，由教师 I 指导。规则为 $SC\to I$（一个学生一门课一个教师）和 $I\to C$（一位教师只教一门课）。
+\begin{data}{lll}
+S&C&I\\\midrule 
+S1&C1&I1\\S2&C1&I1\\S3&C1&I2\\
+\end{data}
+$(SC)^+=SCI$，$(SI)^+=SCI$，所以 SC、SI 都是候选键；S、C、I 都是主属性。I→C 左侧不是超键，因为 I1 对应多个学生，但右侧 C 是主属性，因此符合3NF。这里仍重复 I1 教 C1 的事实，所以3NF并不排除所有由 FD 造成的冗余。这项例外与保持依赖的设计能力有关，下一章会看到其代价与好处。
+\subsection{BCNF 去掉这一项例外}
+\term{Boyce--Codd 范式}{Boyce--Codd normal form, BCNF}要求：每个非平凡 FD $X\to Y$ 的左侧 X 都是超键。它比3NF严格，不再允许仅因右侧是主属性就放行。Teach 中 I→C 因此违反 BCNF。
+
+拆成 InstructorCourse(I,C) 和 StudentInstructor(S,I)：
+\begin{data}{ll}
+I&C\\\midrule  I1&C1\\I2&C1\\\end{data}
+\begin{data}{ll}
+S&I\\\midrule  S1&I1\\S2&I1\\S3&I2\\\end{data}
+每个教师教什么只记录一次，解决重复。但是现在如果另加 (S1,I2)，两张表自身都不重复键，连接却产生 S1 同一 C1 对应 I1、I2，违反原来的 SC→I。结构更规范，不代表每条原始规则都能只在单表检查。第11章会把这件事正式称为“不保持依赖”。
+\subsection{判定最高范式的固定推理顺序}
+先写明全部 FD 与候选键，标出所有主属性，再检查非平凡依赖的决定项是否超键。全满足则 BCNF，也自然满足3NF、2NF。若某条不满足 BCNF，再看其右侧是否主属性；所有违规项都获此例外，则3NF。若违反3NF，再检查非主属性是否部分依赖任一候选键；有则连2NF也不满足，否则可能仅2NF。
+\begin{data}{lp{10cm}}
+级别 & 在前述关系模型前提下排除什么\\\midrule 
+1NF & 单元格中的重复组和非原子集合式保存\\
+2NF & 非主属性对任一候选键的部分依赖\\
+3NF & 非超键决定非主属性的非平凡依赖\\
+BCNF & 一切非超键作为决定项的非平凡依赖\\
+\end{data}
+这张表用于读完解释后的复核，不能代替先求键。所谓“传递依赖”口诀在多候选键例子中容易误导，正式判定以定义为准。
+\example{Tutorial 3 的最高范式}
+上一章已求出 $R(A,B,C,D,E)$ 的键 AC、AE，主属性 A,C,E，非主属性 B,D。A→B 的 A 是候选键 AC 的真子集，B 是非主属性，因此存在部分依赖，不满足2NF；在属性原子的前提下最高为1NF。不要因为 E→C 的右侧是主属性就直接判整表3NF：只要另一个依赖违规，整体就不满足。
+\example{一个仅2NF而非3NF的例子}
+R(A,B,C)，F={A→B,B→C}。唯一键 A，没有复合键的部分依赖，所以2NF。B→C 左侧 B 不是超键，C 非主属性，违反3NF。拆 AB、BC 后分别由各自主键决定其他属性，才消除这层重复。
+\subsection{回到课件：教授课程偏好怎样从1NF走到2NF}
+课件的CRS\_PREF(Prof,Course,Fac\_Dept,Crs\_Dept)记录教授想教的课程，而非已经排定的授课。Prof→Fac\_Dept表示教授所属系，Course→Crs\_Dept表示课程开设系，两种系并非必须相同。以下取原表中的四行作为教学子集，不声称是完整原表：
+\begin{data}{llll}
+Prof&Course&Fac\_Dept&Crs\_Dept\\\midrule 
+Smith&353&Comp Sci&Comp Sci\\
+Smith&221&Comp Sci&Decision Sci\\
+Turner&353&Chemistry&Comp Sci\\
+Turner&456&Chemistry&Mathematics\\
+\end{data}
+唯一候选键为(Prof,Course)。Prof单独不能决定想教哪门课，Course单独不能决定哪位教授偏好它；二者联合才能确定一条偏好。两个系属性分别只依赖键的一半，所以非主属性部分依赖候选键，不满足2NF。
+
+拆成Professor(Prof,Fac\_Dept)、CourseDept(Course,Crs\_Dept)、Preference(Prof,Course)。子集对应数据为：
+\begin{data}{ll}
+Prof&Fac\_Dept\\\midrule  Smith&Comp Sci\\Turner&Chemistry\\\end{data}
+\begin{data}{ll}
+Course&Crs\_Dept\\\midrule 353&Comp Sci\\221&Decision Sci\\456&Mathematics\\\end{data}
+\begin{data}{ll}
+Prof&Course\\\midrule  Smith&353\\Smith&221\\Turner&353\\Turner&456\\\end{data}
+现在可以登记尚未表达课程偏好的教授，不再必须伪造Course；改变353所属系只改一行。第三张Preference不可省略，否则只剩“有哪些教授”和“有哪些课程”，无法知道谁偏好哪门课。分解时既要拆出独立事实，也要保留原来的组合事实。
+\subsection{课件 TEACHES：单列键为什么仍可能冗余}
+原表如下，Course为候选键，且Room→Room\_Cap,Enrol\_Lmt。
+\begin{data}{lllll}
+Course&Prof&Room&Room\_Cap&Enrol\_Lmt\\\midrule 
+353&Smith&A532&45&40\\351&Smith&C320&100&60\\355&Clark&H940&400&300\\456&Turner&B278&50&45\\459&Jamieson&D110&50&45\\500&Bob&A532&45&40\\\end{data}
+单列键没有本例中的部分依赖，所以是2NF。但353与500重复教室A532的容量45和限制40。若A532改容，需改两行；删除355会丢失H940的资料。Room不是超键，容量和限制非主属性，违反3NF。
+
+分解为CourseDetails(Course,Prof,Room)和RoomDetails(Room,Room\_Cap,Enrol\_Lmt)：
+\begin{data}{lll}
+Course&Prof&Room\\\midrule 353&Smith&A532\\351&Smith&C320\\355&Clark&H940\\456&Turner&B278\\459&Jamieson&D110\\500&Bob&A532\\\end{data}
+\begin{data}{lll}
+Room&Room\_Cap&Enrol\_Lmt\\\midrule  A532&45&40\\C320&100&60\\H940&400&300\\B278&50&45\\D110&50&45\\\end{data}
+课件第23页分解示图没有显示Course500；这里保留，因为原表确实有这一行。B278与D110容量相同不意味着可以合并教室：键是Room，不是容量，不能把恰好相同的非键值当作实体身份。
+\subsection{LOTS：两个候选键要求检查两条路线}
+原例属性为Property\_Id、City、Lot\_No、Area、Price、Tax\_Rate。简记P,C,L,A,V,T。规则包括P→CLAVT、CL→PAVT、C→T、A→V：房产编号全球唯一，城市内地块号唯一，城市决定税率，面积决定题设价格。后两条是模型假设，真实价格还可能取决于地段等，不扩大为现实规律。
+
+先求键：P闭包为全部；CL由题设也得全部，且C、L单独都不够。因此P与CL均为候选键，主属性P,C,L。C→T使非主属性T依赖复合候选键CL的一部分，所以不是2NF。即使你选P作主键、它只有一列，也不能无视另一个候选键CL。
+
+以下为符合这些规则的自编数据，便于跟着拆分：
+\begin{data}{llllll}
+P&C&L&A&V&T\\\midrule 
+P1&甲城&1&100&200&0.01\\P2&甲城&2&150&300&0.01\\P3&乙城&1&200&400&0.02\\\end{data}
+先移出CityTax(C,T)，留下Lots1(P,C,L,A,V)。Tax只在甲城、乙城各保存一次，达到2NF。Lots1里A→V仍由非超键决定非主属性，所以再移出AreaPrice(A,V)，得到Lots1A(P,C,L,A)。
+\begin{data}{ll}
+CityTax.C&Tax\\\midrule 甲城&0.01\\乙城&0.02\\\end{data}
+\begin{data}{ll}
+AreaPrice.A&Price\\\midrule 100&200\\150&300\\200&400\\\end{data}
+\begin{data}{llll}
+Lots1A.P&C&L&A\\\midrule P1&甲城&1&100\\P2&甲城&2&150\\P3&乙城&1&200\\\end{data}
+课件第28页说“LOTS2不是3NF”，但所指Area→Price位于带Area、Price的LOTS1，名称指向应纠正。
+
+如果再增加课件第30页提出的A→C，则在Lots1A中A不是超键，但右侧C是主属性，仍允许3NF，却违反BCNF。此时新候选键还包括AL：A给C，CL给P，因而AL覆盖全部。增加FD后必须重新求键，不能沿用旧键列表假装规则没变。可以进一步拆AreaCity(A,C)和PropertyAreaLot(P,A,L)，消除城市按相同面积重复的事实；能否局部保持原CL→P要留到下一章按投影严格检查。
+\subsection{电影放映原例：把3NF例外换一种说法}
+课件R(title,theater,city)满足theater→city与title,city→theater。固定片名和城市，题设至多一个影院放映；影院只在一个城市。因此候选键是(title,city)和(title,theater)，所有属性均为主属性。theater不是超键，但city是主属性，所以3NF而非BCNF。假如影院l1先后放j1、j2、j3，其城市会重复3次。
+
+拆theater,city与title,theater后，城市只记录一次，但局部可能允许同一电影在同城两个影院放映，丢失原title,city→theater。这与前文学生—课程—教师例完全同构：用不同名字不改变依赖结构。能认出这种结构，考试换场景时就不必从头背一套答案。
+
+\subsection{更高范式在本课程中的位置}
+课件第2页还列出4NF与5NF作为背景。4NF涉及多值依赖，5NF涉及连接依赖，处理的约束比本书重点FD更广；当前课件没有展开其算法，因此这里不把名字扩写成无来源的考试训练。知道“BCNF是在函数依赖框架下的重要目标，而非所有类型冗余的终点”即可；本课程实际计算主线仍为1NF至BCNF、无损和依赖保持。
+
+\subsection{课件案例中的条件不能变成常识}
+LOTS 例里若写 Area→City，这是该例额外假设“相同面积只出现在一个城市”，并非现实世界普遍规律；实际不同城市当然可以有相同面积。Professor/Course/Faculty/Department 例同样应先区分教授所属系与课程开设系，不能因名称相似就合并。TEACHES 逐步拆表时，原表中课程500等记录应当随投影保留；课件演示页若漏行，不应照着漏掉。
+
+规范化能解释我们为什么拆表，但还有更根本的问题：拆完再连接，是否恰好得到原来数据？规则是否还能检查？下一章专门回答这两点，不能把“达到范式”直接当作“分解正确”的全部证据。

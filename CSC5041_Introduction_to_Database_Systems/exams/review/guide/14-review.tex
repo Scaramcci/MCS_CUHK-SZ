@@ -1,0 +1,39 @@
+\clearpage
+\section{附录 从英文题面到答题步骤}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule 题面出现 & 作答时留下的关键步骤 \\\midrule
+draw an ER diagram & 列键、弱实体标识者，标各端最大比例与全参与，旁注同院等跨联系限制。\\
+every / only / never & 先写候选集合和违反条件的集合，再取差；投影姓名放最后。\\
+each / allowing repeats & 用实体 ID 分组，考虑无匹配者；按样本计数时保留样本主键。\\
+all candidate keys & 从右部缺失列出发，用闭包给充分性，再用无法启动的属性组证明完备性。\\
+lossless / preserving & 分两段作答，前者查交集或 chase，后者查投影 FD 的联合闭包。\\
+record each request & 一次一行，先命中判断，再淘汰和更新顺序，最后合计。\\
+conflict / wait-for & 区分原始读写顺序和加锁后等待状态；每条边都标操作对或阻塞锁。\\
+\bottomrule
+\end{tabularx}
+
+
+\subsection{贯穿全书的例子：把选课从需求做到实际查询}
+学校要存课程、开课班、学生和选课记录。课程编号唯一。一个课程在一个学期可有多个班，同一班号可在其他课程或学期重用。开课班记录容量，学生在一门课的同一学期最多选一个班，并可在学期结束后看到成绩。
+\begin{enumerate}
+\item \textbf{建模。} 开课班通过课程、学期与班号标识。选课的成绩是学生与班之间的事实。再加业务约束，给定学生、课程和学期，最多选择一个班。
+\item \textbf{转表。} 选课关系的主键为 $(sid,cid,term)$，并以 $(cid,term,sectionNo)$ 作为一个整体外键指向开课班。只写三个分开的外键无法说明这三列来自同一班。容量是开课班属性，不应复制到每个学生的选课记录。
+\item \textbf{查询。} 题目若问“每个班目前报名的人数”，就从班出发左连接选课，使用班的完整三列作为连接键，按班分组数非空学号。只从选课出发会漏掉零报名的班。
+\item \textbf{索引。} 若经常按 $(cid,term,sectionNo)$ 查班级名单，可考虑按这三列组织的访问路径。题目若要求统计一段学期或课程号范围，先看索引键顺序与范围条件能否形成连续区间。
+\item \textbf{事务。} 检查剩余座位和写入选课要配合并发控制。若两个事务读到同一个剩余名额再分别插入，单靠选课主键不能阻止两个不同学生都被录入。可在同一事务中锁住该班的配额记录，再检查与更新；提交日志使成功结果能从宕机中恢复。
+\end{enumerate}
+\begin{diagram}
+\node[box] (s) at (0,1.05) {Student\\键 $sid$};
+\node[box] (c) at (8.5,1.05) {Course\\键 $cid$};
+\node[box] (e) at (0,-1) {Enrolled\\键 $(sid,cid,term)$};
+\node[box] (o) at (8.5,-1) {Offering\\键 $(cid,term,sectionNo)$};
+\draw[flow] (e)--node[edgenote,left]{$sid$}(s);
+\draw[flow] (o)--node[edgenote,right]{$cid$}(c);
+\draw[flow] (e)--node[edgenote,above]{$(cid,term,sectionNo)$}(o);
+\end{diagram}
+\begin{code}
+SELECT o.cid, o.term, o.sectionNo, COUNT(e.sid) AS n
+FROM Offering o LEFT JOIN Enrolled e
+  ON o.cid = e.cid AND o.term = e.term AND o.sectionNo = e.sectionNo
+GROUP BY o.cid, o.term, o.sectionNo;
+\end{code}

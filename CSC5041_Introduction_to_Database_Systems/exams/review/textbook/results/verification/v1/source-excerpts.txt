@@ -1,0 +1,1676 @@
+
+## Functional_Dependencies.pptx slide 45
+(Solution)
+Let’s prove rule 4: 
+Additivity
+{X→ Y , X → Z} |= X → Y Z
+Step 1. X→ Y (Given)
+Step 2 . XX → XY (
+Augmentation of 1
+); that is, X → XY
+Step 3. X → Z (Given)
+Step 4. X Y → Y Z  (
+Augmentation of 2
+)
+Step 5. X → Y Z  (
+Transitivity, from 2 and 4
+) 	
+45
+Cheat Sheet
+F1 (Reflexivity) If  
+X 
+⊇ 
+Y 
+then 
+X →Y
+ .
+F2 (Augmentation) {
+X → Y 
+} |= 
+XZ → Y Z
+.
+F3 (Transitivity) {
+X → Y , Y → Z
+} |= 
+X → Z
+.
+
+## Functional_Dependencies.pptx slide 56
+Algorithm to Compute X+
+An 
+algorithm 
+for you to follow step by step
+X := X;
+change := true;
+while change do
+	begin
+	change := false;
+	for each FD W → Z in F do
+		begin
+		if (W ⊆ X+) and (Z    X+) then do
+			begin
+			X+ := X+ ∪ Z;
+			change := true;
+			end
+		end
+	end
+56
+
+## Functional_Dependencies.pptx slide 57
+Exercise
+F = { A → B, BC → D, A → C }
+Practice: 
+Compute A+
+57
+Cheat Sheet: 
+X+ := X;
+change := true;
+while change do
+	begin
+	change := false;
+	for each FD W → Z in F do
+	    begin
+	    if (W ⊆ X+) and (Z    X+)
+	    then do
+		begin
+		X+ := X+ ∪ Z;
+		change := true;
+		end
+	    end
+	end
+
+## Functional_Dependencies.pptx slide 65
+65
+ 
+Compute All the Candidate Keys
+
+## Normal Forms.pptx slide 17
+Transitive Functional Dependency
+Definition (
+Transitive dependency
+): 
+A FD X→Y is a transitive dependency if there is a Z that is not a subset of any key, such that X → Z and Z → Y. The attributes of Y are transitively dependent on X.
+E.g., Room_Cap is transitively dependent on {Course}, since {Course} → {Room} and {Room} → {Room_Cap} hold, and {Room} is not a subset of any key.
+17
+Course
+Prof
+Room
+Room_Cap
+Enrol_I_mt
+TEACHES
+
+## Normal Forms.pptx slide 23
+Third Normal Form (3NF)
+You can decompose TEACHES from 2NF into 3NF:
+23
+COURSE_DETAILS
+Course
+Prof
+Room
+353
+Smith
+A532
+351
+Smith
+C320
+456
+Turner
+B278
+459
+Jamieson
+D110
+355
+Clark
+H940
+ROOM_DETAILS
+Room
+Room_Cap
+Enrol_I_mt
+A532
+45
+40
+C320
+100
+60
+B278
+50
+45
+D110
+50
+45
+H940
+400
+300
+TEACHES
+Course
+Prof
+Room
+Room_Cap
+Enrol_I_mt
+353
+Smith
+A532
+45
+40
+351
+Smith
+C320
+100
+60
+355
+Clark
+H940
+400
+300
+456
+Turner
+B278
+50
+45
+459
+Jamieson
+D110
+50
+45
+500
+Bob
+A532
+45
+40
+2NF 
+(but not 3NF)
+3NF
+
+## Normal Forms.pptx slide 25
+Review
+What normal form is this? 
+(Assume given that this is 1NF)
+Is it in 2NF? 
+25
+Property_Id
+City
+Lot_No
+Area
+Price
+Tax_Rate
+
+## Normal Forms.pptx slide 28
+Review
+Now we have 2NF 
+LOTS1
+     
+LOTS2
+LOTS2 is 
+not in 3NF
+:
+Since Area → Price, {Area} is not a superkey and Price is not prime.
+28
+Property_Id
+City
+Lot_No
+Area
+Price
+City
+Tax_Rate
+
+## Normal Forms.pptx slide 30
+Third Normal Form (3NF) 
+(cont)
+LOTS1A
+LOTS1B                                                     LOTS2
+It is possible that the dependency 
+Area → City 
+exists
+The relations schemes are still in 3NF since City is a prime attribute. However, there can be anomalies, just as before. 
+To illustrate the anomalies, we will use a simpler example in next slide.
+30
+Property_Id
+City
+Lot_No
+Area
+Area
+Price
+City
+Tax_Rate
+possible
+
+## Relational Database Design.pptx slide 24
+Test Lossless Join property
+This previous test works on 
+binary
+ decompositions, below is the g
+eneral solution to testing lossless join property
+Algorithm TEST_LJ
+Create a 
+matrix
+ 
+S, 
+each element 
+s
+i,j 
+∈S corresponds the relation R
+i
+ and the attribute 
+A
+j
+, such that: 
+s
+j,i
+ = a if 
+A
+i 
+∈ 
+R
+j 
+, otherwise 
+s
+j,i
+ = b.
+Repeat the following process until (1) S has no change OR (2) one row is made up entirely of “a” symbols.
+For each X→ Y , choose the rows where the elements corresponding to X take the value a. 
+In those chosen rows (must be at least two rows), the elements corresponding to Y also take the value a if one of the chosen rows take the value a on Y .
+Verdict: Decomposition is 
+lossless
+ if one row is entirely made up by “a” values.
+24
+
+## Relational Database Design.pptx slide 27
+Testing lossless join property(cont)
+Example 2
+: R = (A,B,C,D,E),
+F = {
+AB →CD ,A → E, C → D
+}. 
+Let R
+1
+ = (
+A,B,C
+), 
+R
+2
+ = (
+B,C,D
+) and 
+R
+3
+ = (
+C,D,E
+).
+27
+       A       B      C      D 	E   
+R
+1
+    a       a        a      
+b
+	b    
+R
+2
+    b       a       a      a	b     
+R
+3
+    b       b       a      a	a   
+a
+Not lossless join
+CHEAT SHEET: Algorithm TEST_LJ
+Create a matrix 
+S, 
+each element 
+s
+i,j
+∈S corresponds the relation R
+i
+ and the attribute 
+A
+j
+, such that: 
+s
+j,i
+ = a if 
+A
+i
+∈ 
+R
+j
+, otherwise 
+s
+j,i
+ = b.
+Repeat the following process till S has no change or one row is made up entirely of “a” symbols.
+For each X→ Y , choose the rows where the elements corresponding to X take the value a. 
+In those chosen rows (must be at least two rows), the elements corresponding to Y also take the value a if one of the chosen rows take the value a on Y .
+
+## Relational Database Design.pptx slide 28
+Testing lossless join property(cont)
+Example 3
+: R = (A,B,C,D,E,G),
+F = {
+C → DE, A → B, AB → G
+}. 
+Let R
+1
+ = (
+A,B
+), R
+2
+ = (
+C,D,E
+) and R
+3
+ = (
+A,C,G
+).
+28
+       A       B      C      D 	E     G
+R
+1
+   a        a       b      b	b       b
+R
+2
+   b       b        a      a	a       b
+R
+3
+   a       
+b
+        a      a	a       a	
+a
+       A       B      C      D 	E     G
+R
+1
+   a       a        b      b	b       b
+R
+2
+   b       b        a      a	a       b
+R
+3
+   a       b        a      
+b
+	
+b
+       a	
+a
+a
+CHEAT SHEET: Algorithm TEST_LJ
+Create a matrix 
+S, 
+each element 
+s
+i,j
+∈S corresponds the relation R
+i
+ and the attribute 
+A
+j
+, such that: 
+s
+j,i
+ = a if 
+A
+i
+∈ 
+R
+j
+, otherwise 
+s
+j,i
+ = b.
+Repeat the following process till S has no change or one row is made up entirely of “a” symbols.
+For each X→ Y , choose the rows where the elements corresponding to X take the value a. 
+In those chosen rows (must be at least two rows), the elements corresponding to Y also take the value a if one of the chosen rows take the value a on Y .
+
+## Relational Database Design.pptx slide 35
+Lossless Decomposition into BCNF (V1)
+From 
+Ship→ Capacity
+, we decompose 
+SHIPPING
+ into
+ R
+1A 
+and R 
+2A
+   R
+1A
+(
+Ship , Date , Cargo , Value
+) 
+with Key: {
+Ship,Date
+}
+    A nontrivial FD in F
++
+ violates BCNF: 
+{
+Ship , Cargo
+} → Value
+ and
+   R
+2A
+(
+Ship , Capacity
+) 
+with
+ 
+Key: {
+Ship
+}
+    Only one nontrivial FD in F
++
+: 
+Ship → Capacity
+35
+SHIPPING 
+(
+Ship , Capacity , Date , Cargo , Value
+)
+F consists of: Ship → Capacity, {
+Ship , Date
+}→ 
+Cargo, 
+{
+Cargo , Capacity
+}→ 
+Value
+
+## Relational Database Design.pptx slide 36
+Lossless Decomposition into BCNF (V1)
+R
+1
+ is not in BCNF so we must decompose it further into 
+R
+11A  
+and R
+12A 
+   
+R
+11A 
+(
+Ship , Date , Cargo
+)  
+with Key: {
+Ship,Date
+}
+    Only one nontrivial FD in F
++
+ with single attribute on the right side: {
+Ship , Date
+} →Cargo
+ and
+  
+ R
+12A 
+(
+Ship , Cargo , Value
+) 
+with
+ 
+Key: {
+Ship,Cargo
+}
+    Only one nontrivial FD in F
++
+ with single attribute on the right side: {
+Ship,Cargo
+} → 
+Value
+This is in BCNF, and the decomposition is lossless but not dependency preserving (the FD {
+Capacity, Cargo
+} → 
+Value
+)  has been lost.
+36
+SHIPPING 
+(
+Ship , Capacity , Date , Cargo , Value
+)
+F consists of: Ship → Capacity, {
+Ship , Date
+}→ 
+Cargo, 
+{
+Cargo , Capacity
+}→ 
+Value
+
+## Relational Database Design.pptx slide 37
+Lossless Decomposition into BCNF (V2)
+Or we could have chosen {
+Cargo , Capacity
+} →
+Value
+, which would give us:
+   R
+1B
+ (
+Ship , Capacity , Date , Cargo
+) 
+with Key: {
+Ship,Date
+}
+    A nontrivial FD in F
++
+ 
+violates
+ BCNF: 
+Ship → Capacity
+ and
+   R
+2B
+ (
+Cargo , Capacity , Value
+) 
+with Key: {
+Cargo,Capacity
+}
+    Only one nontrivial FD in F
++
+ with single attribute on the right side: {
+Cargo , Capacity
+} → 
+Value
+Once again, R
+1B
+ is not in BCNF so we must decompose it further…
+37
+SHIPPING 
+(
+Ship , Capacity , Date , Cargo , Value
+)
+F consists of: Ship → Capacity, {
+Ship , Date
+}→ 
+Cargo, 
+{
+Cargo , Capacity
+}→ 
+Value
+
+## Relational Database Design.pptx slide 38
+Lossless Decomposition into BCNF (V2)
+R
+1
+ is not in BCNF so we must decompose it further into 
+R
+11B  
+and R
+12B 
+   R
+11B 
+(
+Ship , Date , Cargo
+) 
+with Key: {
+Ship,Date
+}
+    Only one nontrivial FD in F
++
+ with single attribute on the right side: {
+Ship , Date
+} → 
+Cargo
+ and
+   R
+12B 
+(
+Ship , Capacity
+) 
+with Key: {
+Ship
+}
+    Only one nontrivial FD in 
+F
++
+: 
+Ship → Capacity
+This is in BCNF, and the decomposition is both lossless and dependency preserving.
+38
+SHIPPING 
+(
+Ship , Capacity , Date , Cargo , Value
+)
+F consists of: Ship → Capacity  {
+Ship , Date
+}→ 
+Cargo, 
+{
+Cargo , Capacity
+}→ 
+Value
+
+## Relational Database Design.pptx slide 39
+Lossless Decomposition into BCNF
+With this algorithm from the previous slide…
+We get 
+a decomposition 
+D 
+of 
+R 
+that does the following:
+ 
+May 
+not
+ preserves dependencies
+Has the lossless join property
+Is such that each resulting relation schema in the decomposition is in BCNF
+ 
+39
+
+## Relational Database Design.pptx slide 40
+40
+Since a 
+X →Y  violating BCNF 
+is not always in F
+,  
+the main difficulty is to verify if 
+R
+i
+ is in BCNF; see the approach below:
+    1. For each subset 
+X
+ of 
+R
+i
+, computer 
+X
++
+.
+    2. 
+X
+ →(
+X
++
+|
+Ri
+ − 
+X
+) violates BCNF, if 
+X
++
+|
+Ri 
+− 
+X
+ ≠ ∅  and 
+R
+i
+ − X
++
+ 
+≠ ∅ .
+Here, 
+X
++
+|
+Ri 
+− 
+X
+ = ∅  means that each F.D with X as the left hand side is trivial;
+R
+i
+ − X
++
+ 
+= ∅ means X is a superkey of R
+i
+Lossless decomposition into BCNF
+Algorithm TO_BCNF
+D := {
+R
+1
+,R
+2
+, ...R
+n
+}
+While
+ ∃ a 
+R
+i 
+∈ D and
+ R
+i
+ 
+is not in BCNF 
+Do
+        { find a X →Y in R
+i
+ that violates BCNF;  replace 
+R
+i
+ 
+in 
+D
+ by (
+R
+i
+ − Y ) and (X ∪ Y ); }
+
+## Relational Database Design.pptx slide 50
+Algorithm for 
+Minimal
+ Cover
+Algorithm Min_Cover
+Input: a set F of functional dependencies.
+	Step 1: 
+Reduce right side
+. 
+	Apply Algorithm Reduce Right to F.
+	Step 2: 
+Reduce left side
+. 
+	Apply Algorithm Reduce Left to the output of Step 1.
+          
+	Step 3: 
+Remove redundant 
+FDs. 
+	Apply Algorithm Remove_redundency to the output of Step 2. 
+50
+
+## Relational Database Design.pptx slide 51
+Computing a 
+Minimal
+ Cover (Step 1)
+Step 1: Reduce Right
+: For each FD 
+X→ Y ∈ F 
+where Y = {
+A
+1
+,A
+2
+, ...,A
+k
+}, we use all X →{
+A
+i
+} (for 
+1≤ i ≤ k
+) to replace 
+X→ Y 
+.
+Practice:
+R = (A, B, C, D, E, G)
+F = {A ->BCD,  B -> CDE, AC -> E}
+At the end of step 1 we have : F’ = {A -> B, A -> C, A -> D, B -> C, B -> D, B -> E, AC -> E}
+51
+
+## Relational Database Design.pptx slide 52
+Computing a 
+Minimal
+ Cover (Step 2)
+Step 2: Reduce Left
+: For each 
+X →
+ {
+A
+} 
+∈ F 
+where X = {
+A
+i
+ : 1 ≤ i ≤ k
+}, do the following. For i = 1 to k, replace X with 
+X
+ − {
+A
+i
+} if A
+∈
+(
+X
+ − {
+A
+i
+})
++
+.
+From Step 1, we had: 
+F’ = {A -> B, A -> C, A -> D, B -> C, B -> D, B -> E, AC -> E}
+AC -> E
+C
++
+ = {C}; thus C -> E is not inferred by F’. 
+Hence, AC -> E cannot be replaced by C -> E.
+A
++ 
+= {A, B, C, D, E}; thus, A -> E is inferred by F’.
+Hence, AC -> E can be replaced by A -> E.
+We now have F’’ = {A -> B, A -> C, A -> D, A -> E, B -> C, B -> D, B -> E}
+52
+
+## Index1_bck.pptx slide 13
+Primary and Secondary Indexes 
+Primary: 
+Indexing fields include 
+primary
+ 
+key
+.
+There 
+can be at most one primary index 
+for 
+a
+ 
+table
+Secondary: otherwise.
+Composi
+t
+e search keys: search key con
+t
+ains several 
+fields.
+13
+
+## Index1_bck.pptx slide 27
+B+ Tree Structure
+The structure of the 
+internal nodes 
+of a B+- tree of order p:
+Each internal node is of the form <P
+1
+, K
+1
+, P
+2
+, K
+2
+, ..., 
+P
+q
+ – 1
+, 
+K
+q
+ –1
+, 
+P
+q
+> where q ≤ p and each P
+i
+ is a tree pointer.
+Within each internal node, K
+1
+ < K
+2
+ < ... < K
+q−1
+.
+For all search field values X in the subtree pointed at by P
+i
+, we have K
+i−1 
+< X ≤ K
+i
+ for 1 < 
+i
+ < q; X ≤ K
+i
+ for 
+i
+ = 1; and K
+i−1 
+< X for 
+i
+ = q.
+Each internal node has at most p tree pointers.
+Each internal node, except the root, has at least ⎡(p/2)⎤ tree pointers. The root node has at least two tree pointers if it is an internal node.
+An internal node with q pointers, q ≤ p, has q − 1 search field values.
+27
+
+## Index1_bck.pptx slide 30
+Example B+ Tree
+Search begins at root, and key comparisons direct it to a leaf.
+Search for 5*, 15*, all data entries >= 24* ...
+ 
+Based on the search for 15*, we 
+know
+ it is not in the tree!
+Root
+17
+24
+30
+2*
+3*
+5*
+7*
+14*
+16*
+19*
+20*
+22*
+24*
+27*
+29*
+33*
+34*
+38*
+39*
+13
+30
+
+## Index1_bck.pptx slide 33
+Inserting 8*
+Root
+17
+24
+30
+2*
+3*
+5*
+7*
+14*
+16*
+19*
+20*
+22*
+24*
+27*
+29*
+33*
+34*
+38*
+39*
+13
+Node 5 is 
+copied up. 
+2*
+3*
+5*
+7*
+8*
+5
+17 is pushed up  
+5
+24
+30
+17
+13
+33
+
+## Index1_bck.pptx slide 34
+After Inserting 8*
+ In this example, we can avoid split by re-distributing entries; however, this is usually not done in practice.
+Redistributing I/O costs at not smaller than those of splitting. 
+It has a chance that redistributing does not work; thus costs for exploring redistribution are wasted.
+2*
+3*
+Root
+17
+24
+30
+14*
+16*
+19*
+20*
+22*
+24*
+27*
+29*
+33*
+34*
+38*
+39*
+13
+5
+7*
+5*
+8*
+34
+
+## Index1_bck.pptx slide 38
+After Deleting 20* ...
+Deleting 20* is done with re-distribution. Notice how middle key is 
+copied up
+.
+2*
+3*
+Root
+17
+30
+14*
+16*
+33*
+34*
+38*
+39*
+13
+5
+7*
+5*
+8*
+22*
+24*
+27
+27*
+29*
+38
+
+## Index1_bck.pptx slide 40
+        After Deleting 24*
+2*
+3*
+7*
+14*
+16*
+22*
+27*
+29*
+33*
+34*
+38*
+39*
+5*
+8*
+Root
+30
+13
+5
+17
+40
+
+## Index1_bck.pptx slide 41
+Example of Non-leaf Re-distribution
+Root
+13
+5
+17
+20
+22
+30
+14*
+16*
+17*
+18*
+20*
+33*
+34*
+38*
+39*
+22*
+27*
+29*
+21*
+7*
+5*
+8*
+3*
+2*
+14*
+16*
+33*
+34*
+38*
+39*
+22*
+27*
+29*
+17*
+18*
+20*
+21*
+7*
+5*
+8*
+3*
+Root
+13
+5
+17
+30
+20
+22
+41
+
+## Index1_bck.pptx slide 42
+Prefix Key Compression
+Important to increase fan-out.  (Why?)
+Key values in index entries only ‘direct traffic
+’
+; can often compress them.
+E.g., If we have adjacent index entries with search key values 
+Dannon Yogurt
+, 
+David Smith 
+and 
+Devarakonda
+ Murthy
+, we can abbreviate 
+David
+ 
+Smith
+ to 
+Dav
+.  (The other keys can be compressed too ...)
+Is this correct?  Not quite!  What if there is a data entry 
+Davey Jones
+?  (Can only compress 
+David Smith 
+to 
+Davi
+)
+In general, while compressing, must leave each index entry greater than every key value (in any subtree) to its left.
+Insert/delete must be suitably modified.
+Dannon Yogurt
+David Smith
+Davey Jones
+……
+42
+
+## Index1_bck.pptx slide 54
+Insert 
+h
+(r)=20 (Causes Doubling)
+20*
+00
+01
+10
+11
+2
+2
+2
+2
+LOCAL DEPTH
+2
+2
+DIRECTORY
+GLOBAL DEPTH
+Bucket A
+Bucket B
+Bucket C
+Bucket D
+Bucket A2
+(`split image'
+of Bucket A)
+1*
+5*
+21*
+13*
+32*
+16*
+10*
+15*
+7*
+19*
+4*
+12*
+19*
+2
+2
+2
+000
+001
+010
+011
+100
+101
+110
+111
+3
+3
+3
+DIRECTORY
+Bucket A
+Bucket B
+Bucket C
+Bucket D
+Bucket A2
+(`split image'
+of Bucket A)
+32*
+1*
+5*
+21*
+13*
+16*
+10*
+15*
+7*
+4*
+20*
+12*
+LOCAL DEPTH
+GLOBAL DEPTH
+54
+
+## Index1_bck.pptx slide 62
+Example of Linear Hashing
+On 
+split, h
+Level+1 
+is used to 
+re-distribute
+ entries.
+0
+h
+h
+1
+(
+This info
+is for illustration
+only!)
+Level=0, N=4
+00
+01
+10
+11
+000
+001
+010
+011
+(The actual contents
+of the linear hashed
+file)
+Next=0
+PRIMARY
+PAGES
+Data entry r
+with h(r)=5
+Primary 
+bucket page
+44*
+36*
+32*
+25*
+9*
+5*
+14*
+18*
+10*
+30*
+31*
+35*
+11*
+7*
+0
+h
+h
+1
+Level=0
+00
+01
+10
+11
+000
+001
+010
+011
+Next=1
+PRIMARY
+PAGES
+44*
+36*
+32*
+25*
+9*
+5*
+14*
+18*
+10*
+30*
+31*
+35*
+11*
+7*
+OVERFLOW
+PAGES
+43*
+00
+100
+62
+
+## Index1_bck.pptx slide 63
+Example:  End of a Round
+0
+h
+h
+1
+22*
+00
+01
+10
+11
+000
+001
+010
+011
+00
+100
+Next=3
+01
+10
+101
+110
+Level=0
+PRIMARY
+PAGES
+OVERFLOW
+PAGES
+32*
+9*
+5*
+14*
+25*
+66*
+10*
+18*
+34*
+35*
+31*
+7*
+11*
+43*
+44*
+36*
+37*
+29*
+30*
+0
+h
+h
+1
+37*
+00
+01
+10
+11
+000
+001
+010
+011
+00
+100
+10
+101
+110
+Next=0
+Level=1
+111
+11
+PRIMARY
+PAGES
+OVERFLOW
+PAGES
+11
+32*
+9*
+25*
+66*
+18*
+10*
+34*
+35*
+11*
+44*
+36*
+5*
+29*
+43*
+14*
+30*
+22*
+31*
+7*
+50*
+63
+
+## DiskFile.pptx slide 22
+Example1:
+Data pages: 
+P1, P2, P3, P4
+Queries:
+Q1: read P1; Q2: read P2;
+Q3: read P3; Q4: read P1;
+Q5: read P2; 
+ 
+Buffer:
+Q6: read P4:
+LRU
+: Replace P3
+MRU: Replace P2
+FIFO: Replace P1
+Random: randomly choose 
+   one buffer to replace
+P1  
+Q4
+P2
+  
+Q5
+P3
+  
+Q3
+22
+
+## DiskFile.pptx slide 23
+23
+Example 2: 
+Data pages
+: P1, P2, …, P11
+Queries:
+Q1: read P1, P2,…, P11;
+Q2, read P1, P2,…, P11;
+Q3: Read P1, P2,…,P11
+Buffer: 
+10 pages LRU/FIFO: 
+Q1
+Q2
+Behaviour : We need to get in/out every page 
+=> 
+Sequential Flooding
+MRU: performs the best in this case (
+repeated scan
+).
+P1  
+P2
+  …
+P10
+P1  
+P2
+ P3…
+P10
+P11
+P1
+P10
+P9
+P2
+
+## DiskFile.pptx slide 24
+24
+Cache Performance
+Cache hits
+pages can be served by the cache
+Cache misses
+pages have to be retrieved from the disk
+Hit rate
+ = #cache hits / (#cache hits + #cache misses)
+
+## DiskFile.pptx slide 25
+Block (Page) Formats
+A block is a collection of 
+slots
+.
+Each slot contains a record.
+A record is identified by rid = 
+<page id, slot number>
+.
+25
+
+## DiskFile.pptx slide 26
+Record Formats
+Records are stored within fixed-length blocks.
+	• 
+Fixed-length
+: each field has a fixed length as well as the number of fields.
+   4 bytes                40 bytes              20 bytes         4 bytes
+Easy for intra-block space management.
+Possible waste of space.
+	
+• 
+Variable-length
+: some field is of variable length.
+   4 bytes                10 bytes               8 bytes          4 bytes
+complicates intra-block space management
+does not waste (as much) space.
+33357462
+Neil Young
+Musician
+0277
+33357462
+Neil Young
+Musician
+0277
+26
+
+## DiskFile.pptx slide 27
+Fixed-Length
+Encoding scheme for fixed-length records:
+length + offsets stored in header
+Offsets
+Record1
+Record2
+0
+4
+24
+34
+38
+33357462
+Neil Young
+Musician
+0277
+Record length
+33357463
+Tim Bradley
+Student
+288
+27
+
+## DiskFile.pptx slide 28
+Fixed-Length Records
+For fixed-length records, use record slots:
+Insertion: occupy first free slot; packed more efficient.
+Deletion: (a) need to compact, (b) mark with 0; unpacked more efficient.
+               Packed
+Slot 1
+Slot 2
+Slot 3
+.   .   .
+Slot N
+Free
+N
+               Unpacked, Bitmap
+Slot 1
+Slot 2
+Free
+Slot 3
+Slot 4
+Free
+Slot 5
+Free
+Slot M
+1
+1
+0
+1
+0
+1
+M
+M
+5
+4
+3
+2
+1
+28
+
+## DiskFile.pptx slide 29
+Fixed-Length Records
+ 
+29
+
+## DiskFile.pptx slide 30
+Variable-Length
+Encoding schemes where attributes are stored 
+in order
+.
+Option1: Prefix each field by length
+      	        
+xxxx
+                 Neil Young               Musician                
+xxxx
+Option 2: Terminate fields by delimiter
+		33357462/Neil Young/Musician/0277/
+Option 3: Array of offsets
+4
+10
+8
+4
+33357462
+Neil Young
+Musician
+0277
+30
+
+## Trans1.pptx slide 22
+Recovery
+Let us see how the log might be used to recover from a system crash.
+The diagram below shows transactions between the last system backup and a crash.
+12/1/2025
+22
+
+## Trans1.pptx slide 30
+12/1/2025
+30
+cannot swap read (X) and write (X)
+
+## Trans1.pptx slide 31
+12/1/2025
+31
+Incorrect
+correct
+
+## Trans1.pptx slide 35
+12/1/2025
+35
+Non-serializable
+Serializable
+
+## Trans1.pptx slide 40
+Properties of 
+Serizability
+View 
+Serializability
+ does not have monotonic property; that is, a schedule is view serializable but its sub-schedule may not necessarily view serializable. 
+Example: 
+12/1/2025
+40
+T1: R (A)	  W(A)
+T2: 	   W (A)
+T3: 		             W(A) 
+T1: R (A)	  W(A)
+T2: 	   W (A) 
+Yes!
+No!
+If no blind writes, conflict 
+serializability
+ is equivalent 
+     to view 
+serializability
+ .
+
+## Trans1.pptx slide 44
+12/1/2025
+44
+
+## Trans1.pptx slide 45
+12/1/2025
+45
+
+## Trans1.pptx slide 46
+12/1/2025
+46
+
+## Trans1.pptx slide 48
+SS is serializable? 
+ irrelevant!
+Example: 
+T1.R(X), T2.R (X), T1.W(X), COMMIT.T1, T2.W(X), COMMIT.T2
+12/1/2025
+48

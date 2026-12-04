@@ -1,0 +1,100 @@
+\chapter{建立、修改与展示数据库}{ch:ddl}
+\source{SQLpart2，26--52 页；Lecture2A 完整性约束；beers.sql。}
+\subsection{从关系模式到 CREATE TABLE}
+前文写 Student(sid,name,major) 只是在纸上规定结构。CREATE TABLE 才让 DBMS 建立表及检查规则。下面使用教学数据，字符长度是示例选择，不是课程规定。
+\begin{code}
+CREATE TABLE Student (
+  sid varchar(12) PRIMARY KEY,
+  name text NOT NULL,
+  major text
+);
+CREATE TABLE Course (
+  cid varchar(12) PRIMARY KEY,
+  title text NOT NULL,
+  credits integer NOT NULL CHECK (credits > 0)
+);
+CREATE TABLE Offering (
+  cid varchar(12) REFERENCES Course(cid),
+  term varchar(10),
+  PRIMARY KEY (cid,term)
+);
+CREATE TABLE Enrolled (
+  sid varchar(12) REFERENCES Student(sid),
+  cid varchar(12),
+  term varchar(10),
+  grade varchar(2),
+  PRIMARY KEY (sid,cid,term),
+  FOREIGN KEY (cid,term) REFERENCES Offering(cid,term)
+);
+\end{code}
+Offering 一行代表某课程在某学期开设，本章始终使用 cid、term 两列；若增加 instructorID，需要另外声明，并说明一门课是否可能有多个教师。Enrolled 主键三列自动非空，grade 可空表示尚未评分。复合外键保证选的正是存在的开课组合。
+
+CHECK(credits>0) 在 FALSE 时拒绝，但 UNKNOWN 不拒绝。因此单独 CHECK 仍可能让 NULL 通过，必须另加 NOT NULL 才表达“必填且为正”。UNIQUE 与 PRIMARY KEY 都限制重复，但普通 UNIQUE 的 NULL 行为与主键不同；不能省略业务需要的非空要求。
+\subsection{插入顺序与失败原因}
+\begin{code}
+INSERT INTO Student(sid,name,major) VALUES ('S1','林悦','CS');
+INSERT INTO Course(cid,title,credits) VALUES ('C1','数据库',4);
+INSERT INTO Offering(cid,term) VALUES ('C1','2026F');
+INSERT INTO Enrolled(sid,cid,term) VALUES ('S1','C1','2026F');
+\end{code}
+先建学生与课程，再建开课与选课，引用都能找到。最后一行没有写 grade，它没有默认值，因此为 NULL。重复执行第一句会撞主键；把学分改为 -1 会撞 CHECK；把选课学期改为 2027S 会撞复合外键。这些失败保护了数据库，而不是 SQL“太严格”。
+
+DEFAULT 为省略的列提供默认值，例如 status text DEFAULT 'pending'。显式写 NULL 与省略列不一样：前者通常就是 NULL，不会自动换成默认值。INSERT INTO ... SELECT ... 把查询当时的结果复制进目标表，此后源表变化不会自动更新这批复制记录。
+\subsection{更新前先明确要影响哪些行}
+\begin{code}
+UPDATE Enrolled SET grade='A'
+WHERE sid='S1' AND cid='C1' AND term='2026F';
+\end{code}
+此处 WHERE 使用完整标识，只改一条选课。遗漏 term 会把其他学期同课也改掉；遗漏 WHERE 会改整表。可以先用相同 WHERE 执行 SELECT 检查目标集合，再做修改。SET 可以使用原行的值，如 salary=salary*1.05 表示按原工资上调5\%，不是把工资设为0.05。
+
+DELETE FROM Enrolled WHERE ... 删除符合条件的行，保留表结构；DROP TABLE Enrolled 删除表对象；TRUNCATE 快速清空整表且具有特定约束与事务行为，不能简单当成带 WHERE 的 DELETE。此处学习语义，不对原始课程数据库执行这些操作。
+\subsection{引用策略写进约束}
+\begin{code}
+CREATE TABLE StudentPhone (
+  sid varchar(12) REFERENCES Student(sid) ON DELETE CASCADE,
+  phone text,
+  PRIMARY KEY(sid,phone)
+);
+\end{code}
+删除学生时同时删除电话号码，适合电话号码只是该学生附属记录的情景。成绩记录则未必适合级联，应按档案要求选择拒绝或其他方案。ON UPDATE CASCADE 处理被引用键变化。SET NULL 只有在引用列允许空值时才可行；本例 sid 属于主键，不能把级联随意改成置空。
+
+有些循环引用需要到一组操作结束时再检查，这叫延迟约束。它不是取消规则，而是允许中间暂时不满足、结束时必须满足。第14章将把这一组全成或全败的操作称为事务；当前无需背诵所有延迟语法，但必须理解其适用问题。
+\subsection{修改结构与索引}
+ALTER TABLE Student ADD COLUMN email text 增加列；ADD CONSTRAINT ... UNIQUE(email) 增加规则。给已有数据添加约束时，旧数据也必须满足，不能因为“以后会正确”就自动通过。PostgreSQL 删除主键约束使用 DROP CONSTRAINT 及实际约束名，课件的 DROP PRIMARY KEY 不能作为 PostgreSQL 通用语法照抄。
+
+CREATE INDEX enrolled\_cid\_idx ON Enrolled(cid) 创建帮助按课程查找的辅助结构。索引通常不改变查询逻辑结果，却增加占用空间和更新成本；第13章会解释树与哈希如何工作。主键/唯一约束与普通索引作用不同：前者声明数据规则，后者主要帮助访问。不要以为给 cid 建普通索引就禁止重复课程选课。
+\subsection{视图是保存的查询，不是自动复制的新表}
+\begin{code}
+CREATE VIEW CSStudents AS
+SELECT sid,name,major FROM Student WHERE major='CS';
+\end{code}
+查询 SELECT * FROM CSStudents 时按定义看到当前 CS 学生。若 S1 改成 Math，下次查询就不再出现。与 CREATE TABLE ... AS SELECT 产生的当时快照相比，普通\term{视图}{view}保存的是查询定义。物化视图保存查询结果，需要刷新；不能与普通视图混用概念。
+
+视图可以隐藏不需要的列、简化常用连接，并在适当权限设置下限制数据暴露。仅创建视图不自动撤销用户对底层表的访问权，权限管理仍要正确配置。
+\example{为什么有些视图难以更新}
+若视图只有 Student 的 sid,name，更新某个 sid 的姓名很容易对应到一条底层记录。但若视图是每专业学生人数，想把 CS 的人数从2改成3，究竟新增哪个学生？数据库无法从汇总值反推出唯一操作。连接视图也可能出现“一行结果来自多表”的歧义。因此并非所有视图都可直接更新。
+
+例如重新创建包含major列的可更新视图：
+\begin{code}
+CREATE VIEW CheckedCS AS
+SELECT sid,name,major FROM Student WHERE major='CS'
+WITH CHECK OPTION;
+UPDATE CheckedCS SET major='Math' WHERE sid='S1';
+\end{code}
+只要S1原属CS，最后语句就因新行不满足视图条件而被拒绝。没有检查选项时，该更新可使记录从视图中消失，但底层Student记录仍存在。
+
+WITH CHECK OPTION 可要求经可更新视图写入的记录仍满足视图条件。例如通过 CSStudents 把学生 major 改为 Math，本来会使该记录从视图消失；检查选项可以拒绝这种越出视图范围的修改。具体可更新条件依 DBMS 实现，应与“视图总能更新”的误解区分。
+\example{视图与复制表在同一次修改后有什么差别}
+初始Student有S1林悦CS、S2陈宇Math。执行CREATE TABLE CSBackup AS SELECT sid,name,major FROM Student WHERE major='CS'，同时已有定义相同查询的普通视图CSStudents。此时两者都显示S1。
+
+把底层Student中S1的major改为Math后，Student仍有S1；CSStudents重新计算筛选，变为空；CSBackup仍保存原先复制的S1,林悦,CS。这里“变为空”是视图查询没有匹配行，不是表结构被删除。若再把S1改回CS，视图又显示他，而快照从头到尾没有自动变化。
+\begin{data}{llll}
+时点 & Student中S1专业 & CSStudents & CSBackup\\\midrule
+创建时 & CS & 显示S1 & 保存S1,CS\\
+改专业后 & Math & 不显示S1 & 仍保存S1,CS\\
+改回后 & CS & 显示S1 & 仍保存S1,CS\\\end{data}
+
+\subsection{读真实 SQL 文件时如何建立对应关系}
+beers.sql 中酒吧、啤酒及售价分别记录对象和联系。售价属于“某酒吧售卖某啤酒”，与本书成绩属于选课是同一个建模道理。样例中指定啤酒四个售价为2.25、2.80、2.20、2.30，平均为 $9.55/4=2.3875$；查询高于平均售价先计算这个值，再逐行比较，不能把最高价误当平均价。
+
+检查一段 SQL 时先辨认它是定义结构、读取数据还是修改数据，再追踪表、列和约束名。下一章在 SQL 的基础上增加变量与控制流程，使数据库能执行“先检查余额，再决定扣款”这类多步骤逻辑。

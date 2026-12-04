@@ -1,0 +1,94 @@
+\chapter{从 ER 图到可以保存数据的关系模式}{ch:mapping}
+\source{Lecture2A，33--55 页；Tutorial 1；Homework 1 第1、2题。}
+\subsection{先把一个实体保存下来}
+转换的目标不只是写几行表名，而是让每条现实事实有位置保存，并且不会出现无法解释的记录。强实体 Student 有 sid、姓名、复合地址和多个电话。先建立 Student(sid,name,city,street,postcode)，主键 sid。复合属性展开为组成部分；派生年龄不重复保存，需要时由出生日期计算。多值电话暂时不塞在这一行，稍后单独处理。
+\begin{data}{lllll}
+sid & name & city & street & postcode\\\midrule 
+S1 & 林悦 & 深圳 & 学园大道 & 518172\\
+S2 & 陈宇 & 广州 & 大学路 & 510000\\
+\end{data}
+这一行只表达一个学生的事实。接下来每转换一个联系，都检查实际数据能否保存所有允许的情况。
+\subsection{一对多：为什么外键放在“多”的一边}
+系 D1 有学生 S1、S2，系 D2 有学生 S3。如果在系表增加一个 sid 列，D1 一行只能放一个学生；如果增加 sid1、sid2、sid3，人数增长时就得不断增加列。把 deptID 放在 Student 中就很自然：每个学生只需保存一个所属系，任意多个学生都可以填 D1。
+\begin{data}{lll}
+sid & name & deptID\\\midrule 
+S1 & 林悦 & D1\\
+S2 & 陈宇 & D1\\
+S3 & 王宁 & D2\\
+\end{data}
+因此 1:N 联系通常在 N 端放外键，引用 1 端的主键。N 端全参与时加 NOT NULL。联系属性如“加入该系的日期”也可以放在 N 端，因为一个学生只有一个当前所属系。若要记录学生多次转系历史，原先的“每人一个当前系”模型已不够，必须额外建带时间的历史联系；不能偷偷让同一主键出现多行。
+\subsection{一对一：唯一与非空各解决一半问题}
+部门 D1 的经理是员工 E8，部门 D2 的经理是 E9，每位员工至多管理一个部门。可以在 Department 中存 managerID，引用 Employee.empID。仅有外键仍允许 D1、D2 都填 E8，所以还需 UNIQUE(managerID)。每部门必须有经理，则再加 NOT NULL。
+\begin{fig}
+\node[box](a)at(0,0){Department\\deptID, managerID};\node[box](b)at(6,0){Employee\\empID, name};\draw[arr](a)--node[above]{managerID 外键}(b);
+\node[box]at(3,-1.7){FOREIGN KEY：经理存在\\UNIQUE：同一员工最多管理一个部门\\NOT NULL：每个部门必须有经理};
+\end{fig}
+为什么优先放在全参与的一边？部门必须有经理，因此每一行都有值；如果反过来在所有员工行上放 managedDeptID，绝大多数普通员工会留下 NULL，而且还要额外保证每个部门确实被某人管理。若两端均全参与并且生命周期一致，可以考虑合并表；但不是看到 1:1 就一律合并，权限、可选属性和业务独立性都可能要求保留两个实体。
+\subsection{多对多：必须保存每一个组合}
+学生 S1 选 C1、C2，学生 S2 选 C1。任何一边只有一个外键都装不下这些事实，因此建立中间关系 Enrolled。
+\begin{data}{lll}
+sid & cid & grade\\\midrule 
+S1 & C1 & A\\
+S1 & C2 & B\\
+S2 & C1 & NULL\\
+\end{data}
+主键 $(sid,cid)$ 表示同一学生对同一课程最多有一条记录；两列分别引用两端。成绩放在这里，因为它依赖整个组合。如果允许重修，则同一学生可能不同学期选同一课程，必须把 term 纳入标识，或引入独立 enrollmentID 并明确业务唯一约束。键要跟现实规则走，而不是照搬“中间表主键总是两个编号”。
+\subsection{多值属性与弱实体的落地}
+多值电话变成 StudentPhone(sid,phone)，主键 $(sid,phone)$，sid 引用 Student。S1 有两个电话就保存两行，没有电话就没有对应行。这与把整个“138...,139...”字符串存进一个格子不同，查询某个号码时可以直接比较一个值。
+
+弱实体 Pet 的主键需要拥有者键加部分键：Pet(ownerID,petNo,name,species,dob)，主键 $(ownerID,petNo)$，ownerID 引用 Owner。治疗 Treatment 再使用 $(ownerID,petNo,treatNo)$，其中 $(ownerID,petNo)$ 作为一个复合外键引用 Pet。不要额外建立只有 ownerID 与 petNo 的“拥有”表来重复同一识别事实；外键已经表达了它。
+\begin{data}{llll}
+ownerID & petNo & treatNo & diagnosis\\\midrule 
+O1 & 1 & 1 & 皮肤检查\\
+O1 & 1 & 2 & 复诊\\
+O1 & 2 & 1 & 常规检查\\
+O2 & 1 & 1 & 牙齿检查\\
+\end{data}
+最后两行清楚说明为什么不能只用 petNo,treatNo：它们都可能是 (1,1)，只有补齐 ownerID 才唯一。
+\subsection{三元联系的键要从规则推出}
+建立 Supply(supplierID,projectID,partID,quantity) 保存三个参与者的组合，各参与者编号分别是外键。如果没有额外唯一规则，三列联合标识一条供货事实。如果规定“一个项目的某一种零件只能由一个供应商提供”，则 $(projectID,partID)$ 已决定 supplierID，主键可以用这两列。三元联系供应商端标“1”表达的就是固定另外两端后的唯一性；不是 supplierID 单独成为主键。
+\example{Homework 1 第2题：先读标识，再读联系}
+原图中 E2 是弱实体，部分键 A3，拥有者 E5 的键 A9，所以 E2 的主键是 $(A9,A3)$。E6 的复合属性 A13 要展开为 A14、A15；E3 的多值 A6 另建表；A10、A11 是派生属性，不必持久重复保存。
+
+R1 连接 E1、E2、E4，E4 一侧为 1。固定 E1 与 E2 后最多一个 E4，所以可写 R1(A1,A9,A3,A7)，主键 $(A1,A9,A3)$，其中 $(A9,A3)$ 整组引用 E2。把 A7 也强行纳入主键，会允许同一个 E1、E2 对应两个不同 E4，违反题目规则。
+
+R3 是 E3 与 E6 的 M:N 联系且有属性 A16，转成 R3(A5,A12,A16)，主键 $(A5,A12)$。R4 是 E5 全参与、E6 部分参与的 1:1 联系，因此在 E5 中放 A12，设置外键、唯一、非空。得到下列完整骨架，属性后的文字说明属于约束，不能当成额外列。
+\begin{code}
+E1(A1 PRIMARY KEY, A2)
+E5(A9 PRIMARY KEY, A12 UNIQUE NOT NULL REFERENCES E6)
+E2(A9, A3, A4), PRIMARY KEY(A9,A3), FK A9 -> E5
+E3(A5 PRIMARY KEY)
+E3_A6(A5,A6), PRIMARY KEY(A5,A6), FK A5 -> E3
+E4(A7 PRIMARY KEY, A8)
+E6(A12 PRIMARY KEY, A14, A15)
+R1(A1,A9,A3,A7), PRIMARY KEY(A1,A9,A3)
+R3(A5,A12,A16), PRIMARY KEY(A5,A12)
+\end{code}
+R1、R3 各参与者均需相应外键。E1、E4 在 R1 中的全参与不是“给 R1 外键加非空”就能保证：非空只保证已经存在的联系行不缺参与者，不能保证每个 E1、E4 至少出现一次。这类规则需额外检查。
+\subsection{把诊所例完整转换一遍}
+\example{Tutorial 1：七张表怎样相互对应}
+\begin{code}
+Clinic(clinicID, city, street, postcode, phone, managerEmpID)
+Vet(empID, name, specialisation, salary, clinicID)
+Owner(ownerID, name, phone, email, clinicID)
+Pet(ownerID, petNo, name, species, dob)
+Treatment(ownerID, petNo, treatNo, date, diagnosis, fee, empID)
+Medication(medCode, name, unitPrice)
+Uses(ownerID, petNo, treatNo, medCode, quantity)
+\end{code}
+前3张及 Medication 使用各自独立编号作主键；Pet、Treatment 使用前文复合键；Uses 的主键是治疗完整键加 medCode。Uses 指向 Treatment 的外键必须有三列，不能只引用 treatNo。quantity 描述某次治疗某药的用量，unitPrice 描述药品当前单价，两者位置不同。
+
+经理必须受雇于同一诊所，可以在 Vet 上声明 UNIQUE(clinicID,empID)，再让 Clinic 的 (clinicID, managerEmpID) 复合引用它，并令 managerEmpID 唯一、非空。这里两表相互引用，实际插入流程需要处理先后顺序，例如使用可延迟到事务结束检查的约束。事务和延迟检查后文才讲，此处只需要理解：模型正确不等于随意按某个顺序插入就一定成功。每诊所至少一个兽医、每主人至少一只宠物等规则也要单独检查。
+\subsubsection*{逐表约束补全：为什么不只交七个表名}
+Clinic的主键clinicID；managerEmpID非空且唯一，并与本行clinicID联合引用Vet的(clinicID,empID)唯一组合。Vet的主键empID，clinicID非空引用Clinic；Owner的主键ownerID，clinicID非空引用Clinic。Pet的主键(ownerID,petNo)，ownerID引用Owner；Treatment的主键(ownerID,petNo,treatNo)，前两列联合引用Pet，empID非空引用Vet。Medication以medCode为主键；Uses以(ownerID,petNo,treatNo,medCode)为主键，前三列引用Treatment，medCode引用Medication。
+
+金额、数量等列是否非负/正值，应按题设或明确补充假设声明，不能把自编检查条件说成原题要求。出生日期允许未知与否、邮箱是否唯一也不能只靠现实直觉擅加。原题的“每Owner至少一Pet”和“每Clinic至少一Vet”需要跨行存在检查；经理同诊所约束已由联合引用表达。按这份清单逐个试插数据，才能区别哪些规则已经实施、哪些仍需附加机制。
+
+\subsection{复杂题先寻找“重复范围”}
+\example{Homework 1 第1题的关键识别链}
+医院科室编号在医院内部唯一，所以科室标识为 (hospitalCode,deptNo)。问诊时段由 (slotNo,slotDate) 标识；时段内队列位置 positionNo 则形成更长的 (slotNo,slotDate,positionNo)。队列的多个 tags 另表保存，患者复合姓名和地址展开，年龄由生日推导。
+
+预约可以包含多个时段，但每个“预约—时段”只能选一个队列位置，且一个队列位置不能被重复预约。把 Appointment 与 Queue 连起来后，除了 Queue 的唯一占用约束，还需要 UNIQUE(appointmentID,slotNo,slotDate)，防止同一预约在同一时段选两个位置。总时段数是可计算的派生值。这里的要点是区分三个唯一范围：时段自身、时段内位置、预约内时段；漏掉任一层都会允许题目禁止的数据。
+\selfcheck{一个外键可以同时属于本表主键吗？}{可以。Pet.ownerID 既是主键的一部分，又引用 Owner；作用不同，不互相排斥。}
+\subsection{转换完成后的自检}
+尝试插入“最小合法数据”和“故意违规数据”。同一学生选两门课应成功；同一学生同一学期重复选同课应失败；新宠物引用不存在的主人应失败；一个尚未用药的治疗应能保存。这样的试填会暴露只看模式名称看不出的错误。英文答题可用 “Place the foreign key on the many side” 和 “The composite primary key consists of the owner's key and the partial key”。现在我们已经知道表如何形成，下一章开始对这些表提问。

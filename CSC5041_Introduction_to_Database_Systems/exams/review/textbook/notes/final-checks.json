@@ -1,0 +1,14 @@
+{
+  "old_files_unchanged": 17,
+  "chapters": 14,
+  "subsections": 148,
+  "worked_example_headings": 61,
+  "tikz_figures": 29,
+  "data_tables": 69,
+  "sql_runtime": "11 portable SQLite SELECT checks; PostgreSQL not installed/executed",
+  "build": "XeLaTeX/latexmk success; no missing glyphs, overfull boxes or unresolved refs",
+  "pdf_pages": 93,
+  "final_review": "Ready; see rewrite-review.md",
+  "code_blocks_single_page": 40,
+  "pdf_sha256": "b23951f125898e382efd3f27e1dc231ff054b28d1b0df08ac36ebfcb381775c1"
+}

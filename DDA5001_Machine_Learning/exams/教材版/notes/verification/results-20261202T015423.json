@@ -1,0 +1,1626 @@
+{
+  "verifier": "/root/math_verifier",
+  "time_utc": "2026-12-02T01:54:23.083712+00:00",
+  "python": "3.13.9 | packaged by Anaconda, Inc. | (main, Oct 21 2025, 19:11:29) [Clang 20.1.8 ]",
+  "numpy": "2.3.5",
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "source_hashes": {
+    "chapters/01-data.tex": "d94b0c7e4f0b416222e8a370e0ab601fa2146550b5e5d99a35d847adba50c054",
+    "chapters/02-linear-algebra.tex": "cdaec839d8f733c31521bbac5dc300e57fcd6f30d2d7e483a3d07ace60e66d3c",
+    "chapters/03-calculus.tex": "bdfe152aa596be0f4f46b896c2ff6e1ff809e7d94be355d00cf4e2351d4ccf39",
+    "chapters/04-regression.tex": "60aaee37d0f0bc0b703a03b3ccce3391f80a80ffa39a82a1ca186f6e2a14efbf",
+    "chapters/05-perceptron.tex": "04f9434d49602493d87ac081ecbc8dc7fb160da044b2e24de9a426bd914d9c24",
+    "chapters/06-probability.tex": "c3d536331335c38a4fd58d74c69808ec3dbcced168813e04305dee8a1aa533ae",
+    "chapters/07-mle.tex": "b7806c7cf251bbc9bec799fd889dddea4a8af626c1e1815d9e07474e2c705835",
+    "chapters/08-logistic.tex": "1df29ce55e8106c8c97ba286baa5e7c231fc2e40e03c6c175a6bf2160314987e",
+    "chapters/09-generalization.tex": "14d3dce821fa566c340fb88c33a9b4563625320c8404073257a209008baf232a",
+    "chapters/10-vc.tex": "14a905f40fe0a8cb59f5e462a64e5ba755f039cf757a89d16227b62387464ed2",
+    "chapters/11-optimization.tex": "c831ff411966ed09c1faa4b1d2e59ce351fb3dc3c145d0c1615927dccbc4f7fd",
+    "chapters/12-validation.tex": "e9d624e3a84e95e451547c2a7b551f10e5657cbf8320de89dfd5ac4419595128",
+    "chapters/13-regularization.tex": "926f701feb6aa240d3ea88afa05cee5be56d87117a0261546d3473135bd6c889",
+    "chapters/14-pca.tex": "a25bbd31b6979a6fb9545432f9e760f9bbda2c4d04c49185a8988b748fa7b087",
+    "chapters/15-clustering.tex": "3ac644ae37fc3c61d79b13cf11dac8b8e4be11e4a915ab944b323c06490f4f1d",
+    "chapters/16-networks.tex": "b64011bc82c2361b0ceb4a15a132b513472594186a948d3f73d8d36d548e7c64",
+    "chapters/17-backprop.tex": "18d94ab4ac40d680e92255d740de92c0b1715569b69a59956e2221276ddaf37c",
+    "chapters/18-optimizers.tex": "66a3adb825a698c433a8a1156deb92063e093765e756893b700739ebd2211b8e",
+    "chapters/19-deep.tex": "a4b7469a6eef888577bf88c1d99c66042306a1dc339eba0ed5e2e9290748bca1",
+    "chapters/20-attention.tex": "753291d7196a164189a1bbcecff874b0d7ec026d5f5c202b01984d212ddaf923",
+    "chapters/21-transformer.tex": "0400f3fd1bc0e419cc81d6035fa7d886b7ad1678aa8532fde6cc7eca72b1c7ee",
+    "chapters/22-supplement.tex": "91805c912cce9e0e5f7f8bdbf908cf0b24f10079516779fd22644c3a1feaebca",
+    "chapters/23-sources.tex": "d8168826e552d6ac2027d894b98544b11130582c23692c17d44f92dd64e0d220"
+  },
+  "checks": [
+    {
+      "name": "01 candidate A SSE",
+      "actual": 1.0,
+      "expected": 1.0,
+      "tolerance": 1e-09,
+      "passed": true
+    },
+    {
+      "name": "01 candidate B SSE",
+      "actual": 0.25,
+      "expected": 0.25,
+      "tolerance": 1e-09,
+      "passed": true
+    },
+    {
+      "name": "01 classification score used as regression SSE",
+      "actual": 4.75,
+      "expected": 4.75,
+      "tolerance": 1e-09,
+      "passed": true
+    },
+    {
+      "name": "02 Xw",
+      "actual": [
+        5.0,
+        -2.0,
+        3.0
+      ],
+      "expected": [
+        5.0,
+        -2.0,
+        3.0
+      ],
+      "tolerance": 1e-09,
+      "passed": true
+    },
+    {
+      "name": "02 XW",
+      "actual": [
+        [
+          5.0,
+          4.0
+        ],
+        [
+          -2.0,
+          4.0
+        ],
+        [
+          3.0,
+          1.0
+        ]
+      ],
+      "expected": [
+        [
+          5.0,
+          4.0
+        ],
+        [
+          -2.0,
+          4.0
+        ],
+        [
+          3.0,
+          1.0
+        ]
+      ],
+      "tolerance": 1e-09,
+      "passed": true
+    },
+    {
+      "name": "02 AB",
+      "actual": [
+        [
+          4.0,
+          -2.0
+        ],
+        [
+          10.0,
+          -4.0
+        ]
+      ],
+      "expected": [
+        [
+          4.0,
+          -2.0
+        ],
+        [
+          10.0,
+          -4.0
+        ]
+      ],
+      "tolerance": 1e-09,
+      "passed": true
+    },
+    {
+      "name": "02 outer product decomposition",
+      "actual": [
+        [
+          4.0,
+          -2.0
+        ],
+        [
+          10.0,
+          -4.0
+        ]
+      ],
+      "expected": [
+        [
+          4.0,
+          -2.0
+        ],
+        [
+          10.0,
+          -4.0
+        ]
+      ],
+      "tolerance": 1e-09,
+      "passed": true
+    },
+    {
+      "name": "02 Frobenius square",
+      "actual": 30.0,
+      "expected": 30.0,
+      "tolerance": 1e-09,
+      "passed": true
+    },
+    {
+      "name": "02 norms",
+      "actual": [
+        7.0,
+        5.0,
+        4.0
+      ],
+      "expected": [
+        7.0,
+        5.0,
+        4.0
+      ],
+      "tolerance": 1e-09,
+      "passed": true
+    },
+    {
+      "name": "02 dot vs elementwise",
+      "actual": 23.0,
+      "expected": 23.0,
+      "tolerance": 1e-09,
+      "passed": true
+    },
+    {
+      "name": "03 finite difference introductory slope",
+      "actual": -3.9000000000000012,
+      "expected": -3.9,
+      "tolerance": 1e-09,
+      "passed": true
+    },
+    {
+      "name": "03 sample chain gradient",
+      "actual": -6.000000000394579,
+      "expected": -6.0,
+      "tolerance": 1e-08,
+      "passed": true
+    },
+    {
+      "name": "03 Taylor exact remainder",
+      "actual": 0.04999999999999982,
+      "expected": 0.05,
+      "tolerance": 1e-09,
+      "passed": true
+    },
+    {
+      "name": "03 nonsymmetric quadratic",
+      "actual": [
+        6.000000000838668,
+        13.999999998404178
+      ],
+      "expected": [
+        6.0,
+        14.0
+      ],
+      "tolerance": 1e-07,
+      "passed": true
+    },
+    {
+      "name": "04 fitted coefficients",
+      "actual": [
+        1.1666666666666659,
+        0.5000000000000001
+      ],
+      "expected": [
+        1.1666666666666667,
+        0.5
+      ],
+      "tolerance": 1e-09,
+      "passed": true
+    },
+    {
+      "name": "04 predictions",
+      "actual": [
+        1.1666666666666659,
+        1.666666666666666,
+        2.166666666666666
+      ],
+      "expected": [
+        1.1666666666666667,
+        1.6666666666666667,
+        2.1666666666666665
+      ],
+      "tolerance": 1e-09,
+      "passed": true
+    },
+    {
+      "name": "04 residual",
+      "actual": [
+        0.16666666666666585,
+        -0.3333333333333339,
+        0.16666666666666607
+      ],
+      "expected": [
+        0.16666666666666666,
+        -0.3333333333333333,
+        0.16666666666666666
+      ],
+      "tolerance": 1e-09,
+      "passed": true
+    },
+    {
+      "name": "04 SSE",
+      "actual": 0.16666666666666657,
+      "expected": 0.16666666666666666,
+      "tolerance": 1e-09,
+      "passed": true
+    },
+    {
+      "name": "04 MSE",
+      "actual": 0.055555555555555525,
+      "expected": 0.05555555555555555,
+      "tolerance": 1e-09,
+      "passed": true
+    },
+    {
+      "name": "04 new input prediction",
+      "actual": 1.916666666666666,
+      "expected": 1.9166666666666667,
+      "tolerance": 1e-09,
+      "passed": true
+    },
+    {
+      "name": "04 normal system",
+      "actual": [
+        [
+          3.0,
+          3.0
+        ],
+        [
+          3.0,
+          5.0
+        ]
+      ],
+      "expected": [
+        [
+          3.0,
+          3.0
+        ],
+        [
+          3.0,
+          5.0
+        ]
+      ],
+      "tolerance": 1e-09,
+      "passed": true
+    },
+    {
+      "name": "04 RHS",
+      "actual": [
+        5.0,
+        6.0
+      ],
+      "expected": [
+        5.0,
+        6.0
+      ],
+      "tolerance": 1e-09,
+      "passed": true
+    },
+    {
+      "name": "04 duplicated columns null vector",
+      "actual": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "expected": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "tolerance": 1e-09,
+      "passed": true
+    },
+    {
+      "name": "04 minimum norm underdetermined",
+      "actual": [
+        0.9999999999999998,
+        1.9999999999999996
+      ],
+      "expected": [
+        1.0,
+        2.0
+      ],
+      "tolerance": 1e-09,
+      "passed": true
+    },
+    {
+      "name": "05 perceptron weights",
+      "actual": [
+        -1.0,
+        2.0
+      ],
+      "expected": [
+        -1.0,
+        2.0
+      ],
+      "tolerance": 1e-09,
+      "passed": true
+    },
+    {
+      "name": "05 updates",
+      "actual": 1.0,
+      "expected": 1.0,
+      "tolerance": 1e-09,
+      "passed": true
+    },
+    {
+      "name": "05 next scan predictions",
+      "actual": [
+        -1.0,
+        -1.0,
+        1.0,
+        1.0
+      ],
+      "expected": [
+        -1.0,
+        -1.0,
+        1.0,
+        1.0
+      ],
+      "tolerance": 1e-09,
+      "passed": true
+    },
+    {
+      "name": "05 convergence bound",
+      "actual": 5.0,
+      "expected": 5.0,
+      "tolerance": 1e-09,
+      "passed": true
+    },
+    {
+      "name": "05 pocket trace errors",
+      "actual": [
+        2.0,
+        2.0,
+        2.0,
+        1.0
+      ],
+      "expected": [
+        2.0,
+        2.0,
+        2.0,
+        1.0
+      ],
+      "tolerance": 1e-09,
+      "passed": true
+    },
+    {
+      "name": "05 pocket candidate",
+      "actual": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "expected": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "tolerance": 1e-09,
+      "passed": true
+    },
+    {
+      "name": "06 unconditional/conditional frequencies",
+      "actual": [
+        0.4,
+        0.75,
+        0.75
+      ],
+      "expected": [
+        0.4,
+        0.75,
+        0.75
+      ],
+      "tolerance": 1e-09,
+      "passed": true
+    },
+    {
+      "name": "06 covariance /n",
+      "actual": [
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ]
+      ],
+      "expected": [
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ]
+      ],
+      "tolerance": 1e-09,
+      "passed": true
+    },
+    {
+      "name": "06 affine variance",
+      "actual": 5.0,
+      "expected": 5.0,
+      "tolerance": 1e-09,
+      "passed": true
+    },
+    {
+      "name": "07 likelihood comparison",
+      "actual": [
+        0.125,
+        0.14814814814814814
+      ],
+      "expected": [
+        0.125,
+        0.14814814814814814
+      ],
+      "tolerance": 1e-09,
+      "passed": true
+    },
+    {
+      "name": "07 MLE and unbiased variance",
+      "actual": [
+        0.055555555555555525,
+        0.16666666666666657
+      ],
+      "expected": [
+        0.05555555555555555,
+        0.16666666666666666
+      ],
+      "tolerance": 1e-09,
+      "passed": true
+    },
+    {
+      "name": "07 mean and median",
+      "actual": [
+        34.333333333333336,
+        2.0
+      ],
+      "expected": [
+        34.333333333333336,
+        2.0
+      ],
+      "tolerance": 1e-09,
+      "passed": true
+    },
+    {
+      "name": "07 smoothed L1 gradient",
+      "actual": [
+        -0.7571428572994421,
+        -3.2271428569430327
+      ],
+      "expected": [
+        -0.7571428571428571,
+        -3.2271428571428573
+      ],
+      "tolerance": 1e-07,
+      "passed": true
+    },
+    {
+      "name": "08 BCE examples",
+      "actual": [
+        0.916290731874155,
+        4.605170185988091
+      ],
+      "expected": [
+        0.9163,
+        4.6052
+      ],
+      "tolerance": 5e-05,
+      "passed": true
+    },
+    {
+      "name": "08 logistic updated probability/loss",
+      "actual": [
+        0.6224593312018546,
+        0.47407698418010663
+      ],
+      "expected": [
+        0.62246,
+        0.47408
+      ],
+      "tolerance": 5e-06,
+      "passed": true
+    },
+    {
+      "name": "08 softmax simple",
+      "actual": [
+        0.5,
+        0.25,
+        0.25
+      ],
+      "expected": [
+        0.5,
+        0.25,
+        0.25
+      ],
+      "tolerance": 1e-09,
+      "passed": true
+    },
+    {
+      "name": "08 matrix gradient",
+      "actual": [
+        [
+          -0.1666666666666667,
+          0.3333333333333333,
+          -0.1666666666666667
+        ],
+        [
+          0.3333333333333333,
+          0.3333333333333333,
+          -0.6666666666666667
+        ]
+      ],
+      "expected": [
+        [
+          -0.16666666666666666,
+          0.3333333333333333,
+          -0.16666666666666666
+        ],
+        [
+          0.3333333333333333,
+          0.3333333333333333,
+          -0.6666666666666666
+        ]
+      ],
+      "tolerance": 1e-09,
+      "passed": true
+    },
+    {
+      "name": "08 finite difference all 6 weights",
+      "actual": [
+        [
+          -0.166666666689963,
+          0.3333333332689037,
+          -0.166666666689963
+        ],
+        [
+          0.3333333332689037,
+          0.3333333332689037,
+          -0.6666666666488297
+        ]
+      ],
+      "expected": [
+        [
+          -0.1666666666666667,
+          0.3333333333333333,
+          -0.1666666666666667
+        ],
+        [
+          0.3333333333333333,
+          0.3333333333333333,
+          -0.6666666666666667
+        ]
+      ],
+      "tolerance": 1e-07,
+      "passed": true
+    },
+    {
+      "name": "08 updated weights",
+      "actual": [
+        [
+          0.05000000000000001,
+          -0.09999999999999999,
+          0.05000000000000001
+        ],
+        [
+          -0.09999999999999999,
+          -0.09999999999999999,
+          0.2
+        ]
+      ],
+      "expected": [
+        [
+          0.05,
+          -0.1,
+          0.05
+        ],
+        [
+          -0.1,
+          -0.1,
+          0.2
+        ]
+      ],
+      "tolerance": 1e-09,
+      "passed": true
+    },
+    {
+      "name": "08 second sample logits",
+      "actual": [
+        -0.14999999999999997,
+        -0.3,
+        0.45
+      ],
+      "expected": [
+        -0.15,
+        -0.3,
+        0.45
+      ],
+      "tolerance": 1e-09,
+      "passed": true
+    },
+    {
+      "name": "08 softmax Jacobian",
+      "actual": [
+        [
+          0.19285770735955055,
+          -0.04130337419305796,
+          -0.15155433322200373
+        ],
+        [
+          -0.04130337416530239,
+          0.13322572385565667,
+          -0.09192234971810986
+        ],
+        [
+          -0.15155433319424816,
+          -0.0919223497874988,
+          0.2434766829262358
+        ]
+      ],
+      "expected": [
+        [
+          0.1928577073905372,
+          -0.041303374173667674,
+          -0.15155433321686956
+        ],
+        [
+          -0.041303374173667674,
+          0.13322572388200382,
+          -0.09192234970833617
+        ],
+        [
+          -0.15155433321686956,
+          -0.09192234970833617,
+          0.2434766829252057
+        ]
+      ],
+      "tolerance": 1e-07,
+      "passed": true
+    },
+    {
+      "name": "09 Hoeffding",
+      "actual": 9.079985952496955e-05,
+      "expected": 9.08e-05,
+      "tolerance": 5e-08,
+      "passed": true
+    },
+    {
+      "name": "09 sample sizes",
+      "actual": [
+        738.0,
+        1659.0
+      ],
+      "expected": [
+        738.0,
+        1659.0
+      ],
+      "tolerance": 1e-09,
+      "passed": true
+    },
+    {
+      "name": "10 VC RHS",
+      "actual": [
+        28611.771354252112,
+        29299.479504647406
+      ],
+      "expected": [
+        28611.771,
+        29299.48
+      ],
+      "tolerance": 0.0005,
+      "passed": true
+    },
+    {
+      "name": "11 GD heavy-ball NAG",
+      "actual": [
+        0.9,
+        0.7200000000000001,
+        0.7380000000000001
+      ],
+      "expected": [
+        0.9,
+        0.72,
+        0.738
+      ],
+      "tolerance": 1e-09,
+      "passed": true
+    },
+    {
+      "name": "11 Hessian PSD eigenvalues",
+      "actual": [
+        0.0,
+        4.0
+      ],
+      "expected": [
+        0.0,
+        4.0
+      ],
+      "tolerance": 1e-09,
+      "passed": true
+    },
+    {
+      "name": "11 line search accepted loss",
+      "actual": 0.0,
+      "expected": 0.0,
+      "tolerance": 1e-09,
+      "passed": true
+    },
+    {
+      "name": "12 CV fit count",
+      "actual": 80.0,
+      "expected": 80.0,
+      "tolerance": 1e-09,
+      "passed": true
+    },
+    {
+      "name": "12 Legendre exact error",
+      "actual": 0.5333333333333333,
+      "expected": 0.5333333333333333,
+      "tolerance": 1e-09,
+      "passed": true
+    },
+    {
+      "name": "12 Legendre quadrature",
+      "actual": 0.533333333333332,
+      "expected": 0.5333333333333333,
+      "tolerance": 1e-09,
+      "passed": true
+    },
+    {
+      "name": "12 CV means",
+      "actual": [
+        1.0,
+        0.9
+      ],
+      "expected": [
+        1.0,
+        0.9
+      ],
+      "tolerance": 1e-09,
+      "passed": true
+    },
+    {
+      "name": "13 ridge coefficient",
+      "actual": [
+        0.7142857142857143
+      ],
+      "expected": [
+        0.7142857142857143
+      ],
+      "tolerance": 1e-09,
+      "passed": true
+    },
+    {
+      "name": "13 soft threshold",
+      "actual": [
+        2.5,
+        -0.0,
+        0.0
+      ],
+      "expected": [
+        2.5,
+        0.0,
+        0.0
+      ],
+      "tolerance": 1e-09,
+      "passed": true
+    },
+    {
+      "name": "13 ridge finite difference",
+      "actual": [
+        -2.653333333491048,
+        -2.973333333322614
+      ],
+      "expected": [
+        -2.653333333333333,
+        -2.973333333333333
+      ],
+      "tolerance": 1e-07,
+      "passed": true
+    },
+    {
+      "name": "14 scatter",
+      "actual": [
+        [
+          2.0,
+          2.0
+        ],
+        [
+          2.0,
+          2.0
+        ]
+      ],
+      "expected": [
+        [
+          2.0,
+          2.0
+        ],
+        [
+          2.0,
+          2.0
+        ]
+      ],
+      "tolerance": 1e-09,
+      "passed": true
+    },
+    {
+      "name": "14 coding",
+      "actual": [
+        -1.414213562373095,
+        0.0,
+        1.414213562373095
+      ],
+      "expected": [
+        -1.4142135623730951,
+        0.0,
+        1.4142135623730951
+      ],
+      "tolerance": 1e-09,
+      "passed": true
+    },
+    {
+      "name": "14 reconstruction",
+      "actual": [
+        [
+          1.0000000000000002,
+          2.0,
+          3.0
+        ],
+        [
+          1.0000000000000002,
+          2.0,
+          3.0
+        ]
+      ],
+      "expected": [
+        [
+          1.0,
+          2.0,
+          3.0
+        ],
+        [
+          1.0,
+          2.0,
+          3.0
+        ]
+      ],
+      "tolerance": 1e-09,
+      "passed": true
+    },
+    {
+      "name": "14 explained variance",
+      "actual": [
+        71.42857142857143,
+        97.14285714285714
+      ],
+      "expected": [
+        71.43,
+        97.14
+      ],
+      "tolerance": 0.005,
+      "passed": true
+    },
+    {
+      "name": "14 nonzero reconstruction SSE",
+      "actual": 2.0,
+      "expected": 2.0,
+      "tolerance": 1e-09,
+      "passed": true
+    },
+    {
+      "name": "14 point MSE/coordinate MSE",
+      "actual": [
+        0.5,
+        0.25
+      ],
+      "expected": [
+        0.5,
+        0.25
+      ],
+      "tolerance": 1e-09,
+      "passed": true
+    },
+    {
+      "name": "14 PCA diagram orthogonality",
+      "actual": 6.572520305780927e-16,
+      "expected": 0.0,
+      "tolerance": 1e-09,
+      "passed": true
+    },
+    {
+      "name": "15 centers",
+      "actual": [
+        [
+          0.0,
+          4.666666666666667
+        ],
+        [
+          1.0,
+          6.0
+        ],
+        [
+          1.6666666666666667,
+          9.0
+        ],
+        [
+          1.6666666666666667,
+          9.0
+        ]
+      ],
+      "expected": [
+        [
+          0.0,
+          4.666666666666667
+        ],
+        [
+          1.0,
+          6.0
+        ],
+        [
+          1.6666666666666667,
+          9.0
+        ],
+        [
+          1.6666666666666667,
+          9.0
+        ]
+      ],
+      "tolerance": 1e-09,
+      "passed": true
+    },
+    {
+      "name": "15 post-update objectives",
+      "actual": [
+        28.666666666666664,
+        20.0,
+        4.666666666666667,
+        4.666666666666667
+      ],
+      "expected": [
+        28.666666666666668,
+        20.0,
+        4.666666666666667,
+        4.666666666666667
+      ],
+      "tolerance": 1e-09,
+      "passed": true
+    },
+    {
+      "name": "15 initial objective",
+      "actual": 37.0,
+      "expected": 37.0,
+      "tolerance": 1e-09,
+      "passed": true
+    },
+    {
+      "name": "15 alternative fixed-point SSE",
+      "actual": [
+        16.0,
+        14.0
+      ],
+      "expected": [
+        16.0,
+        14.0
+      ],
+      "tolerance": 1e-09,
+      "passed": true
+    },
+    {
+      "name": "15 kmeans++ probabilities",
+      "actual": [
+        0.0,
+        0.0425531914893617,
+        0.09574468085106383,
+        0.8617021276595744
+      ],
+      "expected": [
+        0.0,
+        0.0425531914893617,
+        0.09574468085106383,
+        0.8617021276595744
+      ],
+      "tolerance": 1e-09,
+      "passed": true
+    },
+    {
+      "name": "16 architecture parameter counts",
+      "actual": [
+        7850.0,
+        50890.0
+      ],
+      "expected": [
+        7850.0,
+        50890.0
+      ],
+      "tolerance": 1e-09,
+      "passed": true
+    },
+    {
+      "name": "16 XOR",
+      "actual": [
+        0.0,
+        1.0,
+        1.0,
+        0.0
+      ],
+      "expected": [
+        0.0,
+        1.0,
+        1.0,
+        0.0
+      ],
+      "tolerance": 1e-09,
+      "passed": true
+    },
+    {
+      "name": "17 full 12-parameter finite difference",
+      "actual": [
+        0.2689414213830066,
+        0.537882842710502,
+        -0.2689414213830066,
+        -0.537882842710502,
+        0.2689414213830066,
+        -0.2689414213830066,
+        0.2689414213830066,
+        0.537882842710502,
+        -0.2689414213830066,
+        -0.5378828427382576,
+        0.2689414213830066,
+        -0.2689414213830066
+      ],
+      "expected": [
+        0.2689414213699951,
+        0.5378828427399902,
+        -0.2689414213699951,
+        -0.5378828427399902,
+        0.2689414213699951,
+        -0.2689414213699951,
+        0.2689414213699951,
+        0.5378828427399902,
+        -0.2689414213699951,
+        -0.5378828427399902,
+        0.2689414213699951,
+        -0.2689414213699951
+      ],
+      "tolerance": 1e-07,
+      "passed": true
+    },
+    {
+      "name": "17 initial loss",
+      "actual": 0.31326168751822286,
+      "expected": 0.3132616875,
+      "tolerance": 5e-11,
+      "passed": true
+    },
+    {
+      "name": "17 updated V",
+      "actual": [
+        [
+          0.9731058578630005,
+          -0.053788284273999024
+        ],
+        [
+          0.026894142136999512,
+          1.053788284273999
+        ]
+      ],
+      "expected": [
+        [
+          0.973105858,
+          -0.053788284
+        ],
+        [
+          0.026894142,
+          1.053788284
+        ]
+      ],
+      "tolerance": 5e-10,
+      "passed": true
+    },
+    {
+      "name": "17 updated W",
+      "actual": [
+        [
+          0.9731058578630005,
+          -1.053788284273999
+        ],
+        [
+          0.026894142136999512,
+          0.053788284273999024
+        ]
+      ],
+      "expected": [
+        [
+          0.973105858,
+          -1.053788284
+        ],
+        [
+          0.026894142,
+          0.053788284
+        ]
+      ],
+      "tolerance": 5e-10,
+      "passed": true
+    },
+    {
+      "name": "17 updated b/c",
+      "actual": [
+        -0.026894142136999512,
+        0.026894142136999512,
+        -0.026894142136999512,
+        0.026894142136999512
+      ],
+      "expected": [
+        -0.026894142,
+        0.026894142,
+        -0.026894142,
+        0.026894142
+      ],
+      "tolerance": 5e-10,
+      "passed": true
+    },
+    {
+      "name": "17 updated hidden",
+      "actual": [
+        0.838635147178003,
+        2.161364852821997
+      ],
+      "expected": [
+        0.838635147,
+        2.161364853
+      ],
+      "tolerance": 5e-10,
+      "passed": true
+    },
+    {
+      "name": "17 recomputed loss",
+      "actual": 0.1750087721133183,
+      "expected": 0.1750087721133183,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "name": "17 printed new loss",
+      "actual": 0.175008772,
+      "expected": 0.1750087721133183,
+      "tolerance": 0.0005,
+      "passed": true
+    },
+    {
+      "name": "18 SGD gradient mean",
+      "actual": 1.0,
+      "expected": 1.0,
+      "tolerance": 1e-09,
+      "passed": true
+    },
+    {
+      "name": "18 batches ceil/floor",
+      "actual": [
+        16.0,
+        15.0
+      ],
+      "expected": [
+        16.0,
+        15.0
+      ],
+      "tolerance": 1e-09,
+      "passed": true
+    },
+    {
+      "name": "18 AdaGrad scale",
+      "actual": [
+        1.0,
+        1.0
+      ],
+      "expected": [
+        1.0,
+        1.0
+      ],
+      "tolerance": 1e-09,
+      "passed": true
+    },
+    {
+      "name": "18 Adam raw states",
+      "actual": [
+        [
+          0.2,
+          0.04
+        ],
+        [
+          0.5800000000000001,
+          0.1996
+        ]
+      ],
+      "expected": [
+        [
+          0.2,
+          0.04
+        ],
+        [
+          0.58,
+          0.1996
+        ]
+      ],
+      "tolerance": 1e-09,
+      "passed": true
+    },
+    {
+      "name": "18 Adam corrected second",
+      "actual": [
+        3.0526315789473695,
+        10.03015075376883
+      ],
+      "expected": [
+        3.05263,
+        10.03015
+      ],
+      "tolerance": 5e-06,
+      "passed": true
+    },
+    {
+      "name": "18 Adam step sizes",
+      "actual": [
+        0.10000000000000007,
+        0.09638748806101452
+      ],
+      "expected": [
+        0.1,
+        0.09639
+      ],
+      "tolerance": 5e-06,
+      "passed": true
+    },
+    {
+      "name": "18 polar direction",
+      "actual": [
+        [
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "expected": [
+        [
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "tolerance": 1e-09,
+      "passed": true
+    },
+    {
+      "name": "18 NS polynomial at one",
+      "actual": 0.7009999999999996,
+      "expected": 0.701,
+      "tolerance": 1e-09,
+      "passed": true
+    },
+    {
+      "name": "18 five-step NS spectral equivalence",
+      "actual": [
+        [
+          0.524397929225022,
+          0.9634497894619298,
+          0.07552939598722894
+        ],
+        [
+          -0.5181747783613062,
+          0.12192384235640655,
+          0.9545595739423347
+        ]
+      ],
+      "expected": [
+        [
+          0.5243979292250227,
+          0.9634497894619302,
+          0.07552939598722996
+        ],
+        [
+          -0.518174778361306,
+          0.12192384235640756,
+          0.9545595739423354
+        ]
+      ],
+      "tolerance": 1e-09,
+      "passed": true
+    },
+    {
+      "name": "19 convolution",
+      "actual": [
+        [
+          -4.0,
+          -4.0
+        ],
+        [
+          -4.0,
+          -4.0
+        ]
+      ],
+      "expected": [
+        [
+          -4.0,
+          -4.0
+        ],
+        [
+          -4.0,
+          -4.0
+        ]
+      ],
+      "tolerance": 1e-09,
+      "passed": true
+    },
+    {
+      "name": "19 convolution output shape",
+      "actual": 32.0,
+      "expected": 32.0,
+      "tolerance": 1e-09,
+      "passed": true
+    },
+    {
+      "name": "19 convolution parameters",
+      "actual": 448.0,
+      "expected": 448.0,
+      "tolerance": 1e-09,
+      "passed": true
+    },
+    {
+      "name": "19 pooling",
+      "actual": [
+        3.0,
+        1.5
+      ],
+      "expected": [
+        3.0,
+        1.5
+      ],
+      "tolerance": 1e-09,
+      "passed": true
+    },
+    {
+      "name": "20 softmax attention coefficient",
+      "actual": 0.6697615493266569,
+      "expected": 0.66976155,
+      "tolerance": 5e-09,
+      "passed": true
+    },
+    {
+      "name": "20 output",
+      "actual": [
+        [
+          1.3395230986533138,
+          1.3209538026933725
+        ],
+        [
+          0.6604769013466862,
+          2.6790461973066275
+        ]
+      ],
+      "expected": [
+        [
+          1.339523,
+          1.320954
+        ],
+        [
+          0.660477,
+          2.679046
+        ]
+      ],
+      "tolerance": 5e-07,
+      "passed": true
+    },
+    {
+      "name": "20 causal output",
+      "actual": [
+        [
+          2.0,
+          0.0
+        ],
+        [
+          0.6604769013466862,
+          2.6790461973066275
+        ]
+      ],
+      "expected": [
+        [
+          2.0,
+          0.0
+        ],
+        [
+          0.6604769013466862,
+          2.6790461973066275
+        ]
+      ],
+      "tolerance": 1e-09,
+      "passed": true
+    },
+    {
+      "name": "20 head parameters",
+      "actual": 576.0,
+      "expected": 576.0,
+      "tolerance": 1e-09,
+      "passed": true
+    },
+    {
+      "name": "21 gated FFN",
+      "actual": 10.569564935734588,
+      "expected": 10.569565,
+      "tolerance": 5e-07,
+      "passed": true
+    },
+    {
+      "name": "21 LayerNorm",
+      "actual": [
+        -1.0,
+        1.0
+      ],
+      "expected": [
+        -1.0,
+        1.0
+      ],
+      "tolerance": 1e-09,
+      "passed": true
+    },
+    {
+      "name": "21 RMSNorm",
+      "actual": [
+        0.4472135954999579,
+        1.3416407864998738
+      ],
+      "expected": [
+        0.4472135954999579,
+        1.3416407864998738
+      ],
+      "tolerance": 1e-09,
+      "passed": true
+    },
+    {
+      "name": "21 token NLL total/mean",
+      "actual": [
+        3.2188758248682006,
+        0.8047189562170501
+      ],
+      "expected": [
+        3.218876,
+        0.804719
+      ],
+      "tolerance": 5e-07,
+      "passed": true
+    },
+    {
+      "name": "21 perplexity",
+      "actual": 2.23606797749979,
+      "expected": 2.236068,
+      "tolerance": 5e-07,
+      "passed": true
+    },
+    {
+      "name": "21 attention cells",
+      "actual": [
+        262144.0,
+        1048576.0
+      ],
+      "expected": [
+        262144.0,
+        1048576.0
+      ],
+      "tolerance": 1e-09,
+      "passed": true
+    },
+    {
+      "name": "22 LoRA count",
+      "actual": [
+        1048576.0,
+        32768.0
+      ],
+      "expected": [
+        1048576.0,
+        32768.0
+      ],
+      "tolerance": 1e-09,
+      "passed": true
+    },
+    {
+      "name": "22 LoRA reduction",
+      "actual": 32.0,
+      "expected": 32.0,
+      "tolerance": 1e-09,
+      "passed": true
+    },
+    {
+      "name": "22 truncated KL",
+      "actual": 0.1446215275432876,
+      "expected": 0.144622,
+      "tolerance": 5e-07,
+      "passed": true
+    },
+    {
+      "name": "22 full KL",
+      "actual": 0.49822358195745564,
+      "expected": 0.49822358195745564,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "name": "22 printed full KL",
+      "actual": 0.498224,
+      "expected": 0.49822358195745564,
+      "tolerance": 5e-07,
+      "passed": true
+    },
+    {
+      "name": "22 truncated KL logits gradient",
+      "actual": [
+        -0.26666666658181626,
+        0.26666666658181626
+      ],
+      "expected": [
+        -0.2666666666666667,
+        0.2666666666666666
+      ],
+      "tolerance": 1e-07,
+      "passed": true
+    },
+    {
+      "name": "22 pass at k",
+      "actual": [
+        0.25,
+        0.5,
+        1.0
+      ],
+      "expected": [
+        0.25,
+        0.5,
+        1.0
+      ],
+      "tolerance": 1e-09,
+      "passed": true
+    },
+    {
+      "name": "22 paired outcome count",
+      "actual": [
+        5.0,
+        5.0,
+        10.0
+      ],
+      "expected": [
+        5.0,
+        5.0,
+        10.0
+      ],
+      "tolerance": 1e-09,
+      "passed": true
+    }
+  ],
+  "count": 111,
+  "passed": 111,
+  "failed": []
+}

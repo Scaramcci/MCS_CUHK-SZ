@@ -1,0 +1,413 @@
+% !TeX program = xelatex
+\documentclass[UTF8,11pt,a4paper,fontset=fandol]{ctexart}
+\usepackage[margin=20mm,headheight=15pt]{geometry}
+\usepackage{array,booktabs,longtable,ragged2e,xcolor,fancyhdr,needspace}
+\usepackage[unicode,colorlinks,linkcolor=blue!55!black,bookmarksopen]{hyperref}
+\definecolor{ink}{HTML}{183650}
+\definecolor{muted}{HTML}{43576A}
+\ctexset{section={format=\Large\bfseries\color{ink}}}
+\setlength{\parskip}{.42em}
+\linespread{1.12}
+\setlength{\LTpre}{4pt}
+\setlength{\LTpost}{10pt}
+\renewcommand{\arraystretch}{1.34}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small CSC5036 网络编程}
+\fancyhead[R]{\small 专业术语中英文对照表}
+\fancyfoot[C]{\thepage}
+\newcommand{\term}[3]{\textbf{#1}& #2 & #3\\}
+\newenvironment{terms}{%
+\begin{longtable}{@{}>{\RaggedRight\arraybackslash}p{.32\textwidth}
+>{\RaggedRight\arraybackslash}p{.23\textwidth}
+>{\RaggedRight\arraybackslash}p{\dimexpr.45\textwidth-4\tabcolsep\relax}@{}}
+\toprule
+英文表达 & 中文 & 题目里怎么理解 \\
+\midrule
+\endfirsthead
+\toprule
+英文表达 & 中文 & 题目里怎么理解 \\
+\midrule
+\endhead
+\midrule
+\multicolumn{3}{r@{}}{\small\color{muted}续下页}\\
+\endfoot
+\bottomrule
+\endlastfoot
+}{\end{longtable}}
+\begin{document}
+\begin{center}
+{\color{muted}\large CSC5036 \quad Network Programming}\par
+\vspace{5mm}
+{\color{ink}\huge\bfseries 专业术语中英文对照表}\par
+\vspace{2mm}
+{\small 教材版配套 · 按课程主题查阅，补充零基础预备术语与常见题干表达}
+\end{center}
+\section*{查阅方法}
+每行把课件中的表达（或释义所用的常见表达）与中文概念放在一起。英文题看不懂时可在 PDF 搜索英文词或缩写，先查这行，再去《中文复习讲义·教材版》的相应章节看完整例题。组内相关词放在相邻行，同一缩写或单词在其他主题可能有不同含义。
+\tableofcontents
+\clearpage
+
+\section{英文题干常见表达}
+\begin{terms}
+\term{derive / show that}{推导／证明}{写出依据和中间过程；show that 常已给目标式或结论。}
+\term{trace / walk through}{追踪／逐步演示}{按轮或按时间写出状态变化，如追踪序号、窗口或下一跳。}
+\term{compute / estimate}{计算／估算}{给数值和单位；估算还要写假设。}
+\term{compare / justify}{比较／给出理由}{对齐同一指标，如启动时延、带宽项、容错数，再解释。}
+\term{assume / ignore / negligible}{假设／忽略／可忽略}{可直接写进建模条件，如忽略 ACK 发送时间。}
+\term{at least / at most / exactly}{至少／至多／恰好}{分别是大于等于、小于等于、等于。}
+\term{upper bound / lower bound}{上界／下界}{说明真实量不超过或不低于所给界。}
+\term{per hop / per RTT / per rank}{每跳／每个 RTT／每个编号}{先确定分母；别把逐节点量当全网总量。}
+\term{in aggregate / on the critical path}{合计／在关键路径上}{全局求和和看完成时间用不同算法。}
+\term{respectively / unless otherwise specified}{分别／除非另有说明}{依原次序配对；题设能覆盖默认口径。}
+\term{how many remain / tolerate up to}{还剩多少／最多容忍}{在副本题中区分总副本数、剩余响应数和失败上限。}
+\term{arrive out of order / be dropped}{乱序到达／被丢弃}{乱序能否缓存取决于协议、窗口与实现。}
+\end{terms}
+
+\section{常见的同词异义}
+\begin{terms}
+\term{window}{窗口}{GBN/SR 常数包；TCP 常数字节，并把接收和拥塞窗口分别建模。}
+\term{acknowledgment}{确认}{TCP 确认字节，RPC 回复调用，Dynamo 写 ACK 确认一个副本。}
+\term{TTL}{生存时间}{IP 消耗跳数，DNS 缓存使用时间。}
+\term{token}{令牌／词元}{Dynamo token 是环位置；LLM token 是模型处理单位。}
+\term{segment / chunk / shard}{报文段／块／分片}{TCP 段是传输单位；GFS chunk 是文件块；shard 常是分区或并行数据片。}
+\term{pipeline}{流水线}{HTTP 指提前发多个请求；通信可分片流水；PP 分阶段执行计算。}
+\term{replica}{副本}{存储副本用于容错；数据并行的模型副本共同处理不同训练数据。}
+\term{throughput vs. latency}{吞吐量与时延}{吞吐量问单位时间完成多少；时延问单次请求等多久。}
+\end{terms}
+
+\section{网络基础与性能}
+\noindent{\small\color{muted}课件 01--02}\par
+\begin{terms}
+\term{host / end system}{主机／端系统}{运行应用的通信端点，如电脑或服务器。}
+\term{node / hop}{节点／一跳}{node 是图上的设备；hop 通常数相邻转发步数。}
+\term{link / path}{链路／路径}{链路连相邻点，路径由多条链路组成。}
+\term{datacenter / rack}{数据中心／机架}{同机架与跨机架通信有不同链路和故障域。}
+\term{distributed system}{分布式系统}{由多台机器共同提供一个应用或服务。}
+\term{circuit switching}{电路交换}{先建路径并预留资源。}
+\term{packet switching}{分组交换}{数据切成分组，共享出链路并逐包转发。}
+\term{statistical multiplexing}{统计复用}{按需共享，突发重叠时可能排队。}
+\term{store-and-forward}{存储转发}{收完一个包再转发；多包可跨链路流水。}
+\term{cut-through forwarding}{直通转发}{读到足够的信息后即可开始转发。}
+\term{propagation delay}{传播时延}{信号走过距离的时间，距离÷传播速度。}
+\term{transmission delay / serialization delay}{传输时延／串行化时延}{把包送上链路的时间，包长÷链路速率。}
+\term{processing delay}{处理时延}{查首部、转发表等操作所花时间。}
+\term{queuing delay}{排队时延}{等出链路空闲，与负载和队列有关。}
+\term{bandwidth / link capacity}{带宽／链路容量}{链路速率上限，常用 bit/s。}
+\term{throughput / goodput}{吞吐量／有效吞吐量}{throughput 看实际传送速率；goodput 只计有效内容。}
+\term{bottleneck link}{瓶颈链路}{最限制端到端速率的链路。}
+\term{round-trip time (RTT)}{往返时延}{发出到对应响应返回的间隔；按题设判断含哪些开销。}
+\term{bandwidth-delay product (BDP)}{带宽时延积}{带宽乘时延，结果是数据量。}
+\term{offered load / burst}{输入负载／突发}{前者是投入的流量，后者是短时间的集中发送。}
+\term{protocol stack / layer}{协议栈／层}{五层模型从应用层到物理层。}
+\term{encapsulation / decapsulation}{封装／解封装}{逐层添加、解析协议首部。}
+\term{multiplexing / demultiplexing}{多路复用／解复用}{多流共享下层，接收时按字段交给正确对象。}
+\term{payload / header / overhead}{负载／首部／开销}{题干常用 including/excluding the header 区分是否含首部。}
+\term{frame / packet / segment}{帧／包／报文段}{常分别用于链路层、网络层、TCP；packet 也常泛指包。}
+\term{bit / byte / MiB}{位／字节／二进制兆字节}{1 B = 8 bit，1 MiB = 2 的 20 次方 B。}
+\end{terms}
+\section{传输层、可靠性与拥塞}
+\noindent{\small\color{muted}课件 03--05}\par
+\begin{terms}
+\term{User Datagram Protocol (UDP)}{用户数据报协议}{无连接数据报，保留消息边界，缺乏内建可靠重传。}
+\term{Transmission Control Protocol (TCP)}{传输控制协议}{端到端、有序可靠的双向字节流。}
+\term{port / ephemeral port}{端口／临时端口}{客户端通常由系统选临时端口。}
+\term{four-tuple}{四元组}{源 IP、源端口、目的 IP、目的端口。}
+\term{connectionless / connection-oriented}{无连接／面向连接}{UDP 可直接发；TCP 先建立双方连接状态。}
+\term{byte stream / message framing}{字节流／消息分帧}{TCP 读写分块可变；应用自行定义消息边界。}
+\term{send buffer / receive buffer}{发送缓冲区／接收缓冲区}{把应用节奏与网络收发节奏隔开。}
+\term{checksum}{校验和}{检查损坏；IPv4 首部校验和只覆盖该首部。}
+\term{sequence number (SEQ)}{序号}{TCP 标记首个数据字节；滑动窗口题也常按包计。}
+\term{initial sequence number (ISN)}{初始序号}{TCP 两端建立时各声明一个 ISN。}
+\term{acknowledgment (ACK)}{确认}{TCP ACK 号是下一个期望的字节。}
+\term{cumulative ACK}{累计确认}{一条 ACK 一并确认某个连续前缀。}
+\term{duplicate ACK (dupACK)}{重复确认}{重复报相同 ACK；第一次报这个值不算重复。}
+\term{SYN / FIN / RST}{同步／结束／复位标志}{SYN 和 FIN 各占一个序号；RST 用于复位连接。}
+\term{three-way handshake}{三次握手}{SYN、SYN+ACK、ACK；两端确认本次 ISN。}
+\term{active open / passive open}{主动打开／被动打开}{常见是客户端主动连接，服务器监听。}
+\term{state machine}{状态机}{用状态及事件驱动的转移描述连接过程。}
+\term{connection teardown / half-close}{释放连接／半关闭}{两个方向独立关闭；本端结束发送时还可接收。}
+\term{TIME\_WAIT / MSL}{等待状态／最大报文段生存期}{末次 ACK 后保留状态，可重答 FIN 并等待旧段消失。}
+\term{CLOSE\_WAIT / LAST\_ACK}{关闭等待／最后确认状态}{被动端已收 FIN 等应用关闭；已发本方 FIN 等最后确认。}
+\term{automatic repeat request (ARQ)}{自动重传请求}{以确认与超时支持可靠恢复。}
+\term{stop-and-wait}{停等}{发一个、等一个，长 RTT 下利用率低。}
+\term{sliding window / window size}{滑动窗口／窗口大小}{允许多个未确认包或字节在途。}
+\term{outstanding / in flight}{尚未确认／在途}{窗口约束的是已发未确认数据量。}
+\term{Go-Back-N (GBN)}{回退 N 帧}{接收方丢弃乱序，超时重发未确认的连续序列。}
+\term{Selective Repeat (SR)}{选择重传}{暂存乱序、逐包确认、只重发未确认者。}
+\term{sequence number wraparound}{序号回绕}{超过最大序号回到 0；窗口不能让新旧序号含义混淆。}
+\term{LFS / LAR / LAS}{最后已发送／最后收到的确认／最后发出的确认}{04 课件滑窗图的状态变量；要先看 ACK 的口径。}
+\term{retransmission / timeout}{重传／超时}{计时器到期触发重传，过早超时会增加重复传输。}
+\term{retransmission timeout (RTO)}{重传超时值}{SRTT 加若干倍平滑偏差。}
+\term{smoothed RTT (SRTT)}{平滑往返时延}{对新 RTT 样本与旧值加权。}
+\term{advertised window (rwnd / WIN)}{通告接收窗口}{接收方给发送方的可用接收范围。}
+\term{flow control}{流量控制}{保护接收方缓冲区，跟应用是否及时读有关。}
+\term{ACK clocking}{ACK 时钟}{确认的到达节奏驱动新数据入网。}
+\term{congestion control}{拥塞控制}{限制对网络共享资源的压力。}
+\term{congestion collapse}{拥塞崩溃}{增加输入负载时有效吞吐量反而严重下降。}
+\term{maximum segment size (MSS)}{最大报文段大小}{常用 TCP 段负载上限；题干用 MSS 给窗口单位。}
+\term{congestion window (cwnd)}{拥塞窗口}{发送者基于路径反馈维护的窗口限制。}
+\term{slow-start threshold (ssthresh)}{慢启动阈值}{决定慢启动到拥塞避免的切换。}
+\term{additive increase, multiplicative decrease (AIMD)}{加性增加、乘性减少}{相同常量增加，同一比例缩减。}
+\term{max-min fairness}{最大最小公平}{提高某流需伤害速率不大于它的某流。}
+\term{slow start / congestion avoidance}{慢启动／拥塞避免}{理想模型每 RTT 约倍增／约加 1 MSS。}
+\term{fast retransmit}{快速重传}{三重重复 ACK 时提前重发缺失段。}
+\term{fast recovery}{快速恢复}{经典 Reno 用后续 ACK 维持发送，恢复后进拥塞避免。}
+\term{TCP Tahoe / TCP Reno}{TCP Tahoe／Reno}{题目通常比较三重重复 ACK 后窗口回 1 还是进入快速恢复。}
+\end{terms}
+\section{Socket 编程与并发}
+\noindent{\small\color{muted}课件 06}\par
+\begin{terms}
+\term{socket / endpoint}{套接字／端点}{socket 是应用进行网络收发的接口及对应对象。}
+\term{file descriptor (fd)}{文件描述符}{进程引用内核对象的整数句柄。}
+\term{bind / listen}{绑定／监听}{绑定本地地址；listen 令 TCP socket 等待连接。}
+\term{connect / accept}{连接／接受}{客户端发起；服务端 accept 返回已连接 fd。}
+\term{listening socket / connected socket}{监听套接字／已连接套接字}{一个监听端点可产生多个连接端点。}
+\term{backlog}{监听积压队列参数}{与尚待应用接收的连接有关。}
+\term{network byte order / big endian}{网络字节序／大端}{先排高位字节；端口常用 htons 转换。}
+\term{partial read / partial write}{短读／短写}{调用按返回值推进偏移，可能没处理到请求长度。}
+\term{end of file (EOF)}{流结束}{TCP 读返回 0 通常表示对端有序关闭且读完。}
+\term{blocking / non-blocking I/O}{阻塞／非阻塞 I/O}{前者可等，后者未就绪时可立即返回。}
+\term{concurrent server}{并发服务器}{可同时推进多个连接。}
+\term{I/O multiplexing}{I/O 多路复用}{用一个等待操作观察多个描述符。}
+\term{poll / readiness}{轮询接口／I/O 就绪}{events 表示要观察什么，revents 表示发生什么。}
+\term{POLLIN / POLLOUT}{可读／可写事件}{监听可读常意味着 accept 可推进；普通连接可推进 I/O。}
+\term{length prefix / delimiter}{长度前缀／分隔符}{定义字节流中的应用消息边界。}
+\end{terms}
+\section{IP、地址与路由}
+\noindent{\small\color{muted}课件 07--08}\par
+\begin{terms}
+\term{best-effort delivery}{尽力交付}{网络尽可能送达，应用可能观察到丢包、乱序。}
+\term{datagram / virtual circuit}{数据报／虚电路}{数据报独立查表；虚电路先建立路径状态。}
+\term{Internet Protocol (IP)}{互联网协议}{跨链路寻址和转发。}
+\term{IPv4 / IPv6}{互联网协议第 4／6 版}{IPv4 地址 32 位，IPv6 128 位。}
+\term{IHL / Total Length}{IP 首部长度／IP 总长度}{IPv4 IHL 按 4 B 计，Total Length 含首部。}
+\term{prefix / prefix length}{前缀／前缀长度}{高位固定，/k 是固定比特数。}
+\term{subnet mask / CIDR}{子网掩码／无类别域间路由}{掩码或 /k 表示地址块范围。}
+\term{longest prefix match (LPM)}{最长前缀匹配}{在涵盖目的地址的条目中选最精确者。}
+\term{default route / next hop}{默认路由／下一跳}{/0 命中全部；next hop 是紧邻转发点。}
+\term{subnetting / aggregation}{子网划分／路由聚合}{向内切小段；向外合并可对齐的连续网段。}
+\term{maximum transmission unit (MTU)}{最大传输单元}{分片题通常给链路能携带的最大 IP 包。}
+\term{fragmentation / reassembly}{分片／重组}{IPv4 分片各有首部；终点复原。}
+\term{fragment offset / MF / DF}{分片偏移／更多分片／禁止分片}{偏移为原负载的 8 B 单位数。}
+\term{Dynamic Host Configuration Protocol (DHCP)}{动态主机配置协议}{Discover、Offer、Request、ACK；获取租约和配置。}
+\term{lease}{租约}{DHCP 管地址有效期；GFS 也用该词描述有期限的主控权。}
+\term{Address Resolution Protocol (ARP)}{地址解析协议}{当前链路把下一跳 IPv4 地址映射成 MAC。}
+\term{MAC address / gateway}{MAC 地址／网关}{出本子网时帧的目的通常是网关的 MAC。}
+\term{Internet Control Message Protocol (ICMP)}{互联网控制报文协议}{网络诊断和错误报告，如 Time Exceeded。}
+\term{time to live (TTL)}{生存时间}{IP 用作逐跳扣减的限制；DNS 用于缓存期限。}
+\term{traceroute / ping}{路径探测／回显探测}{前者递增 TTL 识别途经路由器；后者常测往返。}
+\term{Network Address Translation (NAT)}{网络地址转换}{常改写源地址和端口并保留回程映射。}
+\term{tunneling / dual stack}{隧道／双协议栈}{把包套进另一协议；设备同时实现两种协议。}
+\term{routing / forwarding}{路由选择／转发}{先学或算路径，收包后查表执行下一跳。}
+\term{control plane / data plane}{控制平面／数据平面}{前者维护状态或规则，后者承载实际流量。}
+\term{distance vector (DV)}{距离向量}{按邻居报价和到邻居的成本更新。}
+\term{link state (LS) / LSP}{链路状态／链路状态分组}{泛洪相邻链路的信息，整理全网图。}
+\term{flooding}{洪泛}{向邻居扩散，多见于链路状态更新或 P2P 查询。}
+\term{convergence / count to infinity}{收敛／计数到无穷}{距离向量坏消息慢，可能因环路反复抬高距离。}
+\term{split horizon / poison reverse}{水平分割／毒性反转}{分割是不向学习方向通告；反转是向该方向报不可达。}
+\term{Routing Information Protocol (RIP)}{路由信息协议}{距离向量实例，跳数 16 理解为不可达。}
+\term{Dijkstra / relaxation}{迪杰斯特拉算法／松弛}{定最小暂定距离，再尝试用它缩短邻居。}
+\term{sink tree / predecessor}{汇聚树／前驱}{固定目的地看最短下一跳；前驱是源树路径前一顶点。}
+\end{terms}
+\section{对等网络与分布式键值存储}
+\noindent{\small\color{muted}课件 09--10}\par
+\begin{terms}
+\term{peer-to-peer (P2P) / peer}{对等网络／对等节点}{节点既请求内容又可提供资源。}
+\term{overlay network}{覆盖网络}{对等节点之间构建的逻辑连接，底层仍靠 IP。}
+\term{lookup / publish}{查找／发布}{用键定位内容；发布让系统能找到持有者。}
+\term{centralized index}{集中索引}{Napster 集中查询，但可以对等传文件。}
+\term{tracker / swarm}{跟踪服务器／对等节点群}{Tracker 用于发现 peer；swarm 是共享该内容的节点群。}
+\term{piece / rarest first}{分块／最稀有优先}{先取稀有块，让这些块更均匀地扩散。}
+\term{tit-for-tat / optimistic unchoke}{互惠策略／乐观放行}{优待高质量互惠邻居，偶尔试用新邻居。}
+\term{Distributed Hash Table (DHT)}{分布式哈希表}{按精确键查询，跨多个节点分担存储和查找。}
+\term{consistent hashing}{一致性哈希}{环上定位；成员变化时主归属通常只变化相邻区间。}
+\term{Chord / identifier space}{Chord／标识符空间}{Chord 是 DHT 协议，ID 在模 2 的幂的环上。}
+\term{successor / predecessor}{后继／前驱}{从键的位置顺时针遇到的第一个实际节点（含该位置；必要时回绕到最小 ID）。}
+\term{finger table}{指针表}{保存对不同距离起点的 successor，以便跳跃查找。}
+\term{partitioning / replication}{分区／复制}{决定数据主要归谁；再决定保存多少个副本。}
+\term{token / token map}{令牌／令牌映射}{分区环的区间边界及其机器归属。}
+\term{virtual node (vnode)}{虚拟节点}{一台物理机对应多个环位置。}
+\term{gossip / membership}{流言式同步／成员关系}{用节点间反复交换渐进传播状态。}
+\term{coordinator}{协调者}{接收请求并代表客户端联系副本。}
+\term{replication factor (RF)}{复制因子}{每个键对应的副本数。}
+\term{read quorum (R) / write quorum (W)}{读门槛／写门槛}{完成操作需要多少个响应；在固定 RF 下判断交集。}
+\term{availability / durability}{可用性／持久性}{有无响应与既有数据能否在故障后保存。}
+\term{eventual consistency}{最终一致性}{停止更新且修复继续时副本最终收敛。}
+\term{conflicting versions}{冲突版本}{副本持有互不支配的更新，需合并或做选择。}
+\term{last write wins (LWW)}{最后写入胜出}{用时间戳等排序选一个版本，可能遗失并发变化。}
+\term{version context}{版本上下文}{客户端回传用来表明这次写继承或合并的版本。}
+\end{terms}
+\section{Web 与远程调用}
+\noindent{\small\color{muted}课件 11--12}\par
+\begin{terms}
+\term{HyperText Transfer Protocol (HTTP)}{超文本传输协议}{应用层请求与响应，包括方法、状态、首部等。}
+\term{page load time (PLT)}{页面加载时间}{依赖 RTT、对象大小和请求先后。}
+\term{persistent connection / pipelining}{持久连接／流水线}{前者重复使用连接；后者可在上一响应返回前发下一请求。}
+\term{cache hit / cache miss}{缓存命中／未命中}{有能用的本地副本／需要上游请求。}
+\term{freshness / expiry}{新鲜度／到期}{仍新鲜可本地使用；到期可能重验证。}
+\term{conditional GET / revalidation}{条件 GET／重新验证}{向服务器确认缓存版本是否变化。}
+\term{ETag / Last-Modified}{实体标签／上次修改时间}{用于条件请求的版本标识。}
+\term{304 Not Modified}{304 未修改}{继续用缓存的正文，但仍有一次网络响应。}
+\term{proxy / origin server}{代理／源站}{代理中转或缓存；源站提供权威内容。}
+\term{Domain Name System (DNS)}{域名系统}{分层管理名称到记录的映射。}
+\term{top-level domain (TLD)}{顶级域}{如 com；可给下属权威服务器委派线索。}
+\term{zone / delegation}{区／委派}{区是管理单位，委派把子区管理交给别的权威服务。}
+\term{recursive resolver}{递归解析器}{替客户端查询上游并向客户端提供完整答复。}
+\term{root / authoritative name server}{根／权威名称服务器}{根给出委派线索；权威服务器回答负责区中的记录。}
+\term{A / AAAA / CNAME / NS}{IPv4／IPv6／别名／名称服务器记录}{名到地址、名到名、委派服务器是不同用途。}
+\term{DNS Security Extensions (DNSSEC)}{DNS 安全扩展}{用签名和信任链验证数据来源及完整性。}
+\term{content delivery network (CDN)}{内容分发网络}{边缘节点面向近端用户提供内容。}
+\term{edge server}{边缘服务器}{接近用户的服务端，缓存缺失时可能回源。}
+\term{Remote Procedure Call (RPC)}{远程过程调用}{将函数调用包装成跨进程网络请求。}
+\term{client stub / server stub}{客户端桩／服务端桩}{代办编码、传输、分派和解码。}
+\term{interface definition language (IDL)}{接口定义语言}{描述远程方法、参数与返回类型。}
+\term{marshal / unmarshal}{编组／解组}{将调用数据转为可传输表示及逆过程。}
+\term{serialization / deserialization}{序列化／反序列化}{数据结构变成字节表示与还原。}
+\term{transaction ID (XID)}{事务标识符}{每个逻辑请求独立；重传沿用。}
+\term{at-least-once}{至少一次}{取得成功返回时执行过，重试可能产生重复执行。}
+\term{at-most-once}{至多一次}{按 XID 去重，执行可能是零次或一次。}
+\term{exactly-once}{恰好一次}{常讨论持久重试、去重与副作用原子性。}
+\term{idempotent / side effect}{幂等／副作用}{相同请求重复施加是否保持效果；副作用例为更新余额。}
+\term{deduplication / pending request}{去重／执行中请求}{同 XID 正在处理时需避免并发再执行。}
+\term{atomicity / persistent log}{原子性／持久日志}{更新和去重状态若可原子落盘，能规避二者脱节。}
+\end{terms}
+\Needspace{8\baselineskip}
+\section{分布式文件系统、时钟与因果}
+\noindent{\small\color{muted}课件 13--14}\par
+\begin{terms}
+\term{Google File System (GFS)}{谷歌文件系统}{面向大文件和高吞吐的分布式文件系统。}
+\term{Hadoop Distributed File System (HDFS)}{Hadoop 分布式文件系统}{同章用作块放置策略与副本 I/O 的例子。}
+\term{scale up / scale out}{纵向扩展／横向扩展}{升级单机或增加机器。}
+\term{metadata / data path}{元数据／数据路径}{master 可负责元数据，文件数据在客户端与 chunkserver 间走。}
+\term{master / chunkserver}{主控／块服务器}{master 管元数据、租约与恢复；chunkserver 存数据。}
+\term{chunk / chunk handle}{数据块／块标识}{文件分成多个块；handle 确定读写哪一块。}
+\term{primary / secondary replica}{主副本／次副本}{主副本排修改顺序，其他副本按同一顺序执行。}
+\term{mutation / append}{修改／追加}{mutation 指数据变更；append 写在末尾。}
+\term{heartbeat / re-replication}{心跳／再复制}{探测存活；故障后补齐副本。}
+\term{fault domain / correlated failure}{故障域／相关故障}{同机架掉电可能同时影响多副本。}
+\term{shadow master / operation log}{影子主控／操作日志}{影子主控可帮助提供读取；日志支持关键元数据恢复。}
+\term{wall clock / clock skew}{墙上时钟／时钟偏差}{物理时间读数；偏差表示钟之间的差距。}
+\term{clock drift / clock offset}{时钟漂移／时钟偏移}{时钟速率误差造成偏移变化；offset 是当下的时间差。}
+\term{Cristian's algorithm}{克里斯蒂安校时算法}{课件从四个时间戳扣处理时间，用近似对称估计校正量。}
+\term{happens-before}{先发生关系}{进程内顺序、发送到接收以及传递闭包体现因果。}
+\term{concurrent events}{并发事件}{互相都没有 happens-before，不要求同一物理时刻。}
+\term{Lamport clock}{Lamport 逻辑时钟}{收消息取最大加一；标量较小不能单独证明因果。}
+\term{tie-breaking / total order}{平手决胜／全序}{可用进程编号决胜，让每对事件可比较。}
+\term{partially ordered / incomparable}{偏序的／不可比较的}{向量某项小、另一项大时，两事件并发。}
+\term{vector clock}{向量时钟}{接收逐项取最大再加自己的维度，可比较因果。}
+\term{totally ordered multicast}{全序组播}{让所有副本以相同顺序交付更新。}
+\term{FIFO channel / deliver}{先进先出信道／交付}{FIFO 是同一来源路径的顺序保证；deliver 常指应用更新。}
+\end{terms}
+\section{并行计算与集合通信}
+\noindent{\small\color{muted}课件 15--16}\par
+\begin{terms}
+\term{worker / rank}{工作进程／编号}{rank 可对应进程或设备在通信组里的编号。}
+\term{task parallelism / dataflow}{任务并行／数据流}{沿依赖图分发可同时执行的任务。}
+\term{directed acyclic graph (DAG)}{有向无环图}{表达任务依赖，源到终点不存在环。}
+\term{critical path / makespan}{关键路径／作业完成时间}{必然串行的最长依赖链；所有必要任务完成时刻。}
+\term{speedup / efficiency}{加速比／并行效率}{固定规模时分别常用 T1/Tp、speedup/p。}
+\term{strong scaling / weak scaling}{强扩展／弱扩展}{固定总负载／固定每 worker 的负载。}
+\term{collective communication}{集合通信}{一组参与者共同完成结构化的数据交换。}
+\term{point-to-point communication}{点到点通信}{一对端点交换数据，常用于描述一轮通信的成本。}
+\term{root / reduction operator}{根节点／归约运算}{root 是发送源或结果汇点；归约如逐元素 sum。}
+\term{broadcast / reduce}{广播／归约}{完整数据复制到所有人／各输入归约到一处。}
+\term{scatter / gather}{分发／聚集}{分不同片给参与者／在根拼回各参与者的片。}
+\term{allgather}{全聚集}{每个参与者得到全部分片的有序拼接。}
+\term{reduce-scatter}{归约分发}{归约后每人拿结果的一片。}
+\term{allreduce}{全归约}{每人拿到相同的完整归约结果。}
+\term{all-to-all}{全互换}{每人向各目的方发对应数据；专家并行为实例。}
+\term{startup latency / bandwidth term}{启动时延／带宽项}{一次通信常建模为固定成本加数据量乘单位传输时间。}
+\term{computation overhead}{计算开销}{Reduce 中每轮还需要进行本地归约。}
+\term{minimum spanning tree (MST)}{最小生成树}{16 课件用 MST 指逻辑树式通信算法族。}
+\term{ring algorithm / split into chunks}{环形算法／切成分片}{每轮传一小片，通常多轮换取链路并行利用。}
+\term{bandwidth-optimal / latency-optimal}{带宽最优／时延最优}{结论取决于拓扑、消息规模和使用的成本模型。}
+\term{Message Passing Interface (MPI)}{消息传递接口}{常见于高性能计算的通信标准。}
+\term{NVIDIA Collective Communications Library (NCCL)}{NVIDIA 集合通信库}{常用于多 GPU 集合通信。}
+\term{Unified Communication X (UCX)}{统一通信框架 UCX}{课件给出的 HPC 与深度学习通信工具之一。}
+\end{terms}
+\section{分布式训练与推理系统}
+\noindent{\small\color{muted}课件 17}\par
+\begin{terms}
+\term{forward pass / backward pass}{前向传播／反向传播}{前向得到预测和损失，反向计算参数梯度。}
+\term{weight / gradient / activation}{权重／梯度／激活}{持久模型参数、优化方向信息、中间计算结果。}
+\term{data parallelism (DP)}{数据并行}{拆样本，每设备存模型副本，常需梯度归约。}
+\term{parameter server (PS)}{参数服务器}{负责接收梯度、聚合更新或发回结果。}
+\term{model parallelism}{模型并行}{每设备保存模型的一部分。}
+\term{tensor parallelism (TP)}{张量并行}{在同一层内部拆运算和张量。}
+\term{pipeline parallelism (PP)}{流水线并行}{沿层切成阶段，跨设备传激活等中间结果。}
+\term{mini-batch / micro-batch}{小批次／微批次}{mini-batch 常对应一次更新；micro-batch 是调度切片。}
+\term{pipeline bubble / pipeline flush}{流水线气泡／流水线排空}{填充或排空产生空闲槽；比值先看分母。}
+\term{in-flight micro-batch / 1F1B}{在途微批次／一前一后}{交替前向反向，控制保存的在途激活。}
+\term{inference / model serving}{推理／模型服务}{推理计算模型输出；服务还负责排队、调度和响应。}
+\term{service-level objective (SLO)}{服务等级目标}{例如某比例请求必须满足延迟阈值。}
+\term{requests per second (RPS)}{每秒请求数}{服务吞吐的一种计量；另可用 tokens/s。}
+\term{autoregressive decoding}{自回归解码}{后续 token 生成依赖已生成的前缀。}
+\term{prefill / decode}{预填充／解码}{先处理提示并建立 KV，再逐步生成后续 token。}
+\term{time to first token (TTFT)}{首 token 延迟}{从请求提交到收到第一个 token。}
+\term{time per output token (TPOT)}{每输出 token 时间}{常指首 token 后平均生成间隔。}
+\term{static batching / continuous batching}{静态批处理／连续批处理}{固定一批；或每轮用新请求补已完请求的槽位。}
+\term{compute-bound / memory-bound}{计算受限／内存受限}{找是哪种设备资源限制完成时间。}
+\term{KV cache / KV head}{键值缓存／键值头}{存注意力 K、V；算大小用 KV 头数。}
+\term{PagedAttention / block table}{分页注意力／块表}{映射逻辑块到物理块，按需分配 KV。}
+\term{RadixAttention / prefix reuse}{基数树注意力／前缀复用}{相同 token 前缀可复用缓存。}
+\term{distributed KV cache}{分布式 KV 缓存}{存储与推理服务分开，考虑位置与传输开销。}
+\term{sequence parallelism (SP)}{序列并行}{课件沿 token 维拆计算和缓存。}
+\term{mixture of experts (MoE)}{混合专家}{路由器为 token 选择少量专家，执行稀疏计算。}
+\term{expert parallelism (EP)}{专家并行}{专家分到不同设备，token 分派与返回常依赖 All-to-all。}
+\term{disaggregated prefill and decoding}{预填充与解码分离}{两阶段分别调度，需要转交请求的 KV。}
+\term{cold start / autoscaling}{冷启动／自动扩缩容}{按请求量启停实例；新实例可能需加载权重。}
+\term{model multicast}{模型组播}{把相同模型权重高效分发给多台机器。}
+\term{remote direct memory access (RDMA)}{远程直接内存访问}{高速集群互连常见机制，用于搬运数据。}
+\term{GPUDirect RDMA (GDR)}{GPU 直接 RDMA}{支持设备直接访问 GPU 内存的 RDMA 路径。}
+\term{execute-while-load}{边加载边执行}{模型部分到达后可配合协作推理，减少等待。}
+\end{terms}
+
+\section{教材版新增的预备概念与边界词}
+这些词在正文首次出现时已解释；此处用于阅读英文题时快速回查。课件编号保留，但教材阅读顺序经过重排。
+\begin{terms}
+\term{program / process / thread}{程序／进程／线程}{程序是指令描述，进程是运行实例，线程是进程内执行路径。}
+\term{operating system / kernel}{操作系统／内核}{管理资源、调度执行与提供系统调用；内核实现网络协议服务。}
+\term{buffer / cache}{缓冲区／缓存}{buffer暂存待处理数据；cache保存可复用结果，常涉及有效期。}
+\term{interface / endpoint}{接口／端点}{IP关联网络接口；socket端点还含端口等通信信息。}
+\term{bit / byte / octet}{位／字节／八位组}{小写b与大写B区分；本课程1 B=8 bit。}
+\term{decimal / binary / hexadecimal}{十进制／二进制／十六进制}{地址计算看位权；两位十六进制表示一个字节。}
+\term{bitwise AND / mask}{按位与／掩码}{IP与掩码逐位相与得到网络部分。}
+\term{half-open interval}{半开区间}{[a,b)包括a、不包括b，长度为b-a。TCP字节边界常用。}
+\term{expected sequence number}{期望序号}{接收方下一个需要的编号；先确认题目按包还是按字节。}
+\term{cumulative vs. selective acknowledgment}{累计与选择确认}{累计覆盖连续前缀；选择信息描述单包或指定范围。}
+\term{wraparound / sequence space}{回绕／序号空间}{有限编号用完再从头开始；旧新窗口重叠会混淆。}
+\term{simultaneous open / close}{同时打开／同时关闭}{双方主动SYN或FIN交叉，按状态机处理，不等同必失败。}
+\term{partial read / partial write}{部分读取／部分写入}{一次I/O只完成部分字节，按返回长度推进偏移。}
+\term{message framing / length prefix}{消息定界／长度前缀}{TCP只给字节流；应用定义一条消息在哪里结束。}
+\term{blocking / nonblocking}{阻塞／非阻塞}{条件不满足时等待，或立即报告暂时无法推进。}
+\term{readiness / EOF}{就绪／文件结束}{就绪表示可尝试操作；正长度read返回0表示读方向结束。}
+\term{race condition / atomic}{竞态条件／原子的}{并发交错影响结果；原子步骤不能被观察为执行一半。}
+\term{side effect / idempotent}{副作用／幂等}{修改外部状态；重复同一操作不额外改变相关效果，但仍要考虑乱序。}
+\term{pending / committed}{执行中／已提交}{pending尚无最终结果；committed须说明持久性和故障保证。}
+\term{watermark / epoch}{水位／世代}{水位表示已完成的连续前缀；世代区分重启或新一轮身份。训练epoch另指遍历数据。}
+\term{clock offset / clock drift}{时钟偏移／时钟漂移}{当前读数差与走速误差不同，校时延迟估计也有误差。}
+\term{partial order / total order}{偏序／全序}{因果可能无法比较；全序对任意两项给出固定先后。}
+\term{causal / concurrent}{有因果先后／并发}{依据本地顺序和消息链判断，不是只比较物理钟。}
+\term{partitioning / network partition}{数据分区／网络分区}{分配不同键与机器组无法互通，是两种不同问题。}
+\term{linearizability}{线性一致性}{操作像按符合真实先后的一条序列瞬时执行；仲裁交集本身不足以证明。}
+\term{failure domain / durability}{故障域／持久性}{相关故障影响范围；已接受数据在约定故障下不丢。}
+\term{read repair / reconciliation}{读修复／冲突协调}{传播选定版本与决定如何选择或合并版本不同。}
+\term{scale up / scale out}{纵向扩展／横向扩展}{换更强机器与增加机器分担工作。}
+\term{data locality}{数据本地性}{尽量在数据附近处理，减少远距离搬运。}
+\term{predecessor / successor}{前驱／后继}{环上实际存在的相邻节点；注意空编号与回绕。}
+\term{concatenate / element-wise sum}{拼接／逐元素求和}{不同输出位置拼接，同一位置多份贡献相加。}
+\term{reduction operator / associativity}{归约算子／结合律}{决定如何合并；浮点舍入使实数结合律不完全适用。}
+\term{rank / root / barrier}{进程编号／根／屏障}{编号确定数据位置；根为指定起终点；屏障协调阶段到达。}
+\term{critical-path time / network traffic}{关键路径时间／网络流量}{同轮可并行；全网字节求和不能直接当运行秒数。}
+\term{loss / derivative / chain rule}{损失／导数／链式法则}{误差量、局部变化率、复合函数变化率相乘。}
+\term{gradient descent / learning rate}{梯度下降／学习率}{最小化损失沿负梯度；步长过大可能增大损失。}
+\term{shape / dimension / tensor}{形状／维度／张量}{先列每轴长度，再检查乘法内维和通信数组大小。}
+\term{optimizer state / activation gradient}{优化器状态／激活梯度}{更新所需历史量；反向跨流水阶段传的中间导数。}
+\term{weighted average / global batch}{加权平均／全局批次}{各worker样本数不同须按样本量加权。}
+\term{iteration / epoch / step}{迭代／遍历轮／更新步}{明确在问生成迭代、训练更新，还是一遍训练集。}
+\term{all-to-all / dispatch}{全互换／派发}{每台可给不同设备发不同数据；专家并行通常派发token激活。}
+\term{prefix / block table / eviction}{前缀／块表／淘汰}{相同token前缀可复用；块表定位物理存储；淘汰释放缓存。}
+\end{terms}
+
+\end{document}

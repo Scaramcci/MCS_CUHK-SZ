@@ -1,0 +1,240 @@
+\chapter{数据库里的小程序：函数、过程与触发器}{ch:pl}
+\source{PLpgSQL，1--72 页。示例采用 PostgreSQL 的 PL/pgSQL 语法。}
+\subsection{为什么一条查询有时不够}
+取款不是简单执行 balance=balance-amount：先要确认账户存在，金额为正，余额足够，再执行更新并返回结果。普通 SQL 擅长一次处理一组行；涉及变量、分支、循环和异常时，可以使用数据库服务器上的过程语言。应用也可以通过客户端接口发送 SQL；把部分逻辑放服务器可以减少来回通信并集中规则，但会增加对特定数据库语言的依赖。
+
+\term{函数}{function}通常返回值，可被表达式调用；\term{存储过程}{stored procedure}通过 CALL 调用，能力与事务限制依数据库及调用上下文而定。课件介绍 SQL/PSM 的 IN、OUT、INOUT，是输入、输出、双向参数的概念，不应把它们简单解释成“所有数据库中输入参数不可赋值”。以下专门学习 PL/pgSQL 的实际结构。
+\subsection{最小函数逐行读}
+\begin{code}
+CREATE FUNCTION add_tax(price numeric)
+RETURNS numeric
+LANGUAGE plpgsql AS $$
+DECLARE
+  result numeric;
+BEGIN
+  result := price * 1.10;
+  RETURN result;
+END;
+$$;
+SELECT add_tax(100); -- 110.00
+\end{code}
+CREATE FUNCTION 给出名称与参数；RETURNS 说明结果类型；LANGUAGE 说明函数体用什么语言；\$\$ 是包住函数体的字符串定界符，避免每个内部单引号都要转义。DECLARE 声明局部变量，BEGIN/END 包住执行语句，:= 赋值，RETURN 返回结果。这里的 BEGIN 是程序块开始，不等同于第14章开始一个数据库事务的 BEGIN 命令。
+
+调用时 price=100，初始 result 为 NULL，赋值后110，再返回110。函数可以重载，即同名但参数类型列表不同；调用匹配签名，而不是只看名字。简单 SQL 函数也能用 LANGUAGE SQL，并可按语境使用参数名或 \$1、\$2 引用参数。
+\subsection{类型、域与记录变量}
+CREATE DOMAIN PositiveMoney AS numeric CHECK(VALUE>=0) 定义带约束的域，VALUE 表示被检查值；仍要另行考虑 NULL。正则校验手机号若想约束整个字符串，需要起止锚点，不能只验证字符串内部包含一段合法数字。
+
+CREATE TYPE 定义复合类型并不自动创建存放数据的表。变量可声明为 Student.sid\%TYPE，跟随某列类型；Student\%ROWTYPE 表示整行结构；record 可接收运行中确定结构的查询行。使用这些形式可减少修改列类型后函数变量仍沿用旧类型的问题。
+\subsection{从一个返回值扩展到一行和一组行}
+课件SQL函数maxPrice先对指定啤酒的Sells行筛选，再求MAX。参数\$1表示调用者传入的啤酒名，而不是第一列。
+\begin{code}
+CREATE FUNCTION maxPrice(text) RETURNS numeric AS $$
+  SELECT MAX(price) FROM Sells WHERE beer=$1;
+$$ LANGUAGE sql;
+SELECT maxPrice('New');
+\end{code}
+课件数据New的售价2.25、2.80、2.20、2.30，最大值2.80。如果没有这种啤酒的售价，MAX返回NULL；不能把NULL解释成免费。函数不是新存一张表，只是把查询封装起来供多次调用。
+
+如果想返回“各酒吧的完整信息”，单个numeric已不够。Bars已有行类型，RETURNS SETOF Bars表示返回零行或多行Bars记录：
+\begin{code}
+CREATE FUNCTION hotelsIn(text) RETURNS SETOF Bars AS $$
+  SELECT * FROM Bars WHERE addr=$1;
+$$ LANGUAGE sql;
+SELECT * FROM hotelsIn('The Rocks');
+\end{code}
+课件结果为Australia Hotel与Lord Nelson两行。SELECT * FROM把函数输出当作关系展开；若函数只返回一条复合记录，SELECT func(...)显示一个复合值，而FROM形式可展开各字段。
+
+还可自定义只含所需字段的类型：
+\begin{code}
+CREATE TYPE CourseSummary AS (cid text,title text);
+CREATE FUNCTION four_credit_courses() RETURNS SETOF CourseSummary
+LANGUAGE plpgsql AS $$
+BEGIN
+  RETURN QUERY SELECT c.cid::text,c.title
+               FROM Course c WHERE c.credits=4;
+END;
+$$;
+\end{code}
+这里沿用第7章Course结构，没有dept列，因此按4学分过滤，函数名也明确表示四学分课程。RETURN QUERY把查询的多行加入返回集合；RETURN NEXT可逐条追加，最后RETURN结束，不是第一次追加就立即退出。两者与普通标量RETURN的控制流不同。
+
+函数还可返回void表示无业务返回值。课件的多态参数例表达“同一函数接受一类相关类型”，PostgreSQL经典伪类型写作anyelement，不能照抄any\_element。多态并不让不支持加法的类型自动可相加；函数体的运算仍必须对实际类型存在。函数重载不能仅靠返回类型区分两个同名同参数签名，例如add(integer,integer)不能只换RETURNS就变成另一个可区分函数。
+
+\example{一个复合值怎样展开成字段}
+\begin{code}
+CREATE TYPE Point2D AS (x numeric,y numeric);
+CREATE FUNCTION make_point(numeric,numeric) RETURNS Point2D
+LANGUAGE sql AS $$ SELECT ROW($1,$2)::Point2D; $$;
+SELECT make_point(2,3);       -- 一列复合值 (2,3)
+SELECT * FROM make_point(2,3);-- 两列 x=2, y=3
+SELECT (make_point(2,3)).x;   -- 单独取 x，得到2
+\end{code}
+ROW把多个字段组成一个记录，::Point2D声明其类型，点号取某个字段。括号区分“函数返回值的字段”与普通表别名。它与SETOF的区别在于基数：这里返回一条记录，集合返回可产生零条、多条；与CREATE TABLE的区别在于没有创建任何永久数据行。
+
+多态可用不依赖加法的最小例理解：
+\begin{code}
+CREATE FUNCTION same_value(anyelement) RETURNS anyelement
+LANGUAGE sql AS $$ SELECT $1; $$;
+SELECT same_value(3);          -- 实际类型绑定为integer
+SELECT same_value('CS'::text); -- 实际类型绑定为text
+\end{code}
+返回类型跟随调用时的实际输入类型。文本字面量显式转text，让类型有明确依据；伪类型不是一个可以在表中存放“任意未知东西”的普通列类型。
+
+\subsection{SELECT INTO 与“没有行”}
+在 PL/pgSQL 中，SELECT ... INTO variable 把结果放入变量，与顶层 SQL 创建新表的某些 INTO 用法不同。
+\begin{code}
+SELECT balance INTO current_balance
+FROM Account WHERE account_id=p_id;
+IF NOT FOUND THEN
+  RAISE EXCEPTION 'Account does not exist';
+END IF;
+\end{code}
+FOUND 是最近有关语句设置的状态。没有匹配行与匹配到一行但 balance 为 NULL 是两种情况，不能只用变量 IS NULL 混为一谈。普通 INTO 多行时可能只取一行，若无 ORDER BY 不能依赖是哪一行；INTO STRICT 要求恰好一行，零行或多行引发异常。明确的唯一键查询通常能保证至多一行，但仍需处理不存在。
+\subsection{分支与循环都要追踪状态}
+\begin{code}
+IF score >= 90 THEN
+  label := 'A';
+ELSIF score >= 80 THEN
+  label := 'B';
+ELSE
+  label := 'C';
+END IF;
+\end{code}
+这里 score 是独立的数值教学变量，不是前面 Tutorial 的字母 grade。score=85 时先判断90不满足，再判断80满足，设置 B，不继续进入 ELSE。如果 score 为 NULL，比较无法为 TRUE，应根据需求单独处理未评分，不能默默给 C。
+
+循环可以用 LOOP 配合 EXIT，WHILE 在每轮前判断条件，FOR 遍历整数或查询结果。计算1到3之和：total 从0开始，第1轮加1得1，第2轮加2得3，第3轮加3得6。循环中必须说明变量何时改变、退出条件何时检查，否则容易多算一轮。
+\begin{code}
+total := 0;
+FOR i IN 1..3 LOOP
+  total := total + i;
+END LOOP;
+\end{code}
+若本质是对表求和，优先 SELECT SUM(...)，不必为了使用循环把集合运算手工拆成逐行程序。
+\subsection{游标怎样把查询结果逐行取出}
+\term{游标}{cursor}保存一个查询的遍历位置。OPEN 准备结果，FETCH 取下一行，FOUND 判断是否取到，CLOSE 释放。重要顺序是先 FETCH，再检查是否取到，最后处理记录；若在失败的 FETCH 后仍处理变量，可能重复使用旧值或空值。
+\begin{code}
+OPEN cur;
+LOOP
+  FETCH cur INTO rec;
+  EXIT WHEN NOT FOUND;
+  total := total + rec.amount;
+END LOOP;
+CLOSE cur;
+\end{code}
+FOR rec IN SELECT ... LOOP ... END LOOP 会管理常见遍历细节。游标适合确实需要逐行状态的任务；查询结果太大时还涉及持有资源、事务生命周期等问题，不能把游标理解为无成本数组。
+\example{完整游标例：三次取到记录，第四次才结束}
+先准备独立教学表CursorPayment，按编号排序，避免把未规定的返回顺序当作算法依据。
+\begin{code}
+CREATE TABLE CursorPayment(pid integer PRIMARY KEY,amount numeric NOT NULL);
+INSERT INTO CursorPayment VALUES(1,20),(2,35),(3,15);
+CREATE FUNCTION payment_total() RETURNS numeric
+LANGUAGE plpgsql AS $$
+DECLARE
+  cur CURSOR FOR SELECT pid,amount FROM CursorPayment ORDER BY pid;
+  rec record;
+  total numeric := 0;
+BEGIN
+  OPEN cur;
+  LOOP
+    FETCH cur INTO rec;
+    EXIT WHEN NOT FOUND;
+    total := total + rec.amount;
+  END LOOP;
+  CLOSE cur;
+  RETURN total;
+END;
+$$;
+\end{code}
+\begin{data}{llll}
+FETCH次数 & 取得记录 & FOUND & total变化\\\midrule 
+1 & (1,20) & TRUE & 0→20\\
+2 & (2,35) & TRUE & 20→55\\
+3 & (3,15) & TRUE & 55→70\\
+4 & 无行 & FALSE & 立即退出，仍70\\\end{data}
+循环总共尝试FETCH四次，却只加三次金额。若输入表为空，第一次FETCH就结束，返回0；而SELECT SUM(amount)在空表上返回NULL，需要COALESCE(SUM(amount),0)才与这个函数约定一致。这个边界说明“功能相同”也需要检查空输入。
+
+\subsection{异常处理不是让错误消失}
+RAISE NOTICE 输出说明，RAISE EXCEPTION 终止当前正常路径并引发错误。EXCEPTION 块可以捕获指定错误，决定如何报告或补救。在带异常处理的 PL/pgSQL 块内，失败会回滚该块的数据库修改，但局部变量不一定恢复为进入块前的值。
+\example{变量与表的回滚范围不同}
+进入块时 x=3，表中余额100；先执行 x:=x+1 得4，再 UPDATE 把余额改90，随后除以0出错。异常处理分支中，表更新被撤销回100，变量 x 仍可为4。这说明变量状态与数据库持久状态不是一回事。不能在捕获异常后仅凭变量值断言某条 UPDATE 已经成功保存。
+\subsection{触发器把规则绑定到事件}
+\term{触发器}{trigger}在指定 INSERT、UPDATE、DELETE 等事件发生时自动执行。可按事件—条件—动作理解：发生更新，检查条件，执行动作。BEFORE 在行操作前，适合校正或拒绝数据；AFTER 在操作后，适合依赖已完成操作的处理。FOR EACH ROW 每个受影响行执行一次；语句级触发器每条语句一次，哪怕影响很多行，不能混算调用次数。
+
+行级触发器中 NEW 表示新行，OLD 表示旧行：INSERT 用 NEW，DELETE 用 OLD，UPDATE 两者都有。BEFORE 行触发器通常返回 NEW 继续写入更新后的行，返回 NULL 可跳过该行；DELETE 的相应返回语义与 OLD 有关。AFTER 触发器返回值通常不用于修改已完成的行。
+\begin{code}
+CREATE FUNCTION normalize_student() RETURNS trigger
+LANGUAGE plpgsql AS $$
+BEGIN
+  NEW.name := trim(NEW.name);
+  RETURN NEW;
+END;
+$$;
+CREATE TRIGGER student_name_before
+BEFORE INSERT OR UPDATE ON Student
+FOR EACH ROW EXECUTE FUNCTION normalize_student();
+\end{code}
+插入 ' 林悦 ' 时，触发器先删除首尾空白，保存 '林悦'。PL/pgSQL 中调用一个返回值不需要的查询应使用 PERFORM，不能像交互式 SQL 那样裸写 SELECT 却不接收结果。
+\example{维护部门工资总额为什么要覆盖三类变化}
+若汇总表保存总工资，INSERT 员工要加 NEW.salary，DELETE 要减 OLD.salary，UPDATE 同部门工资要加 NEW.salary-OLD.salary。若员工调部门，应从旧部门减旧工资、向新部门加新工资。只为 INSERT 写触发器，之后删除和调薪就会让汇总与明细不一致。还要考虑并发更新与 NULL；因此教学上先理解变化规则，工程上再决定实时计算或维护汇总。
+\subsection{完整取款例：每个失败分支都对应一种输入}
+先建立教学账户表。下面程序用于理解顺序执行的取款流程；最后一节会解释并发时为什么还需额外保护。
+\begin{code}
+CREATE TABLE Account(
+  account_id integer PRIMARY KEY,
+  balance numeric NOT NULL CHECK(balance>=0)
+);
+INSERT INTO Account VALUES(1,100);
+CREATE FUNCTION withdraw_once(p_id integer,p_amount numeric)
+RETURNS numeric LANGUAGE plpgsql AS $$
+DECLARE current_balance Account.balance%TYPE;
+BEGIN
+  IF p_amount IS NULL OR p_amount<=0 THEN
+    RAISE EXCEPTION 'Amount must be positive';
+  END IF;
+  SELECT balance INTO current_balance
+  FROM Account WHERE account_id=p_id;
+  IF NOT FOUND THEN
+    RAISE EXCEPTION 'Account does not exist';
+  END IF;
+  IF current_balance<p_amount THEN
+    RAISE EXCEPTION 'Insufficient funds';
+  END IF;
+  UPDATE Account SET balance=current_balance-p_amount
+  WHERE account_id=p_id;
+  RETURN current_balance-p_amount;
+END;
+$$;
+\end{code}
+调用withdraw\_once(1,30)，参数检查通过，查询读100，余额足够，写70并返回70。再取80时，读取70，余额判断失败，UPDATE尚未执行，余额仍70。查不存在的账户2，在FOUND检查处失败；金额NULL或负数在最早处失败。按路径逐条检查，比只看“成功返回70”更能验证函数表达了哪些业务条件。
+
+第7章的主键保证查询最多一行，NOT NULL保证存在账户的余额不是未知，CHECK保证最终余额非负。程序检查提供明确错误信息，表约束继续作为最后一道数据规则。每个工具解决的问题不同。
+\subsection{完整工资触发器：先追踪差额，再写代码}
+为了避免维护“部门不存在”这类额外情形，本例明确部门汇总行已存在且总额初始0，员工表初始空，所有增删改都经过触发器。SalaryDept的dept是主键，PayrollEmployee.dept外键引用它。
+\begin{code}
+CREATE TABLE SalaryDept(dept text PRIMARY KEY,total numeric NOT NULL DEFAULT 0);
+CREATE TABLE PayrollEmployee(
+  eid integer PRIMARY KEY,
+  dept text NOT NULL REFERENCES SalaryDept(dept),
+  salary numeric NOT NULL CHECK(salary>=0)
+);
+CREATE FUNCTION maintain_salary_total() RETURNS trigger
+LANGUAGE plpgsql AS $$
+BEGIN
+  IF TG_OP='DELETE' OR TG_OP='UPDATE' THEN
+    UPDATE SalaryDept SET total=total-OLD.salary WHERE dept=OLD.dept;
+  END IF;
+  IF TG_OP='INSERT' OR TG_OP='UPDATE' THEN
+    UPDATE SalaryDept SET total=total+NEW.salary WHERE dept=NEW.dept;
+  END IF;
+  RETURN NULL; -- AFTER 行触发器不靠返回值改原行
+END;
+$$;
+CREATE TRIGGER payroll_total_after
+AFTER INSERT OR UPDATE OR DELETE ON PayrollEmployee
+FOR EACH ROW EXECUTE FUNCTION maintain_salary_total();
+\end{code}
+TG\_OP说明当前事件类型。部门CS、Math初始总额都0；插入E1到CS、工资100，得到CS=100。再插E2到CS、工资150，得到250。把E1调到Math且工资改120：先从CS减OLD.salary=100得到150，再向Math加NEW.salary=120得到120。删除E2后CS=0，Math=120。每一步都能与员工明细重新SUM核对。
+
+同部门调薪同样先减旧再加新，净变化等于差额。使用total=total+差额使更新基于数据库当前行值；并发锁序与死锁仍属第14章的问题。若已有员工数据，安装触发器前必须先初始化正确汇总，不能从0假装旧员工不存在。课件第65页的无目标SELECT调用要改为PERFORM；第55页游标例返回变量名与累积变量不一致时应统一，不能把排版笔误当语言规则。
+
+\subsection{取款程序还有一个尚未解决的问题}
+两个会话可能同时读到余额100，各自判断能取80，然后都扣款。即使单次函数的 IF 写得正确，并发仍可能破坏规则。第14章会学习锁、事务与隔离来解决，不能把“代码放进函数”当作自动保证并发安全。到这里我们已经会创建表、查询和执行逻辑，接下来回头检验表本身是否设计合理。

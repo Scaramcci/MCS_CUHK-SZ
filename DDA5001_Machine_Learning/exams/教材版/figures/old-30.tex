@@ -1,0 +1,10 @@
+\begin{studyfigure}{一个 Pre-Norm Transformer 层的两次残差相加。两条长箭头分别绕过注意力和 FFN 子层。}
+\foreach \x/\id/\txt in {0/x/$X$,2/n1/Norm,4/a/Attention,5.8/s1/$+$,7.5/n2/Norm,9.15/f/FFN,10.75/s2/$+$}{
+ \node[stepbox] (\id) at (\x,0){\txt};
+}
+\foreach \a/\b in {x/n1,n1/a,a/s1,s1/n2,n2/f,f/s2}\draw[flowline](\a)--(\b);
+\draw[flowline,accent](x.north)--++(0,1)-|(s1.north);
+\draw[flowline,accent](s1.south)--++(0,-1)-|(s2.south);
+\node[above] at (2.65,1.33){原始输入的捷径};
+\node[below] at (8.3,-1.30){第一次相加结果的捷径};
+\end{studyfigure}

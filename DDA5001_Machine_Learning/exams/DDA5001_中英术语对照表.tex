@@ -1,0 +1,272 @@
+% !TeX program = xelatex
+\documentclass[11pt,a4paper,fontset=fandol]{ctexart}
+\usepackage[margin=21mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,longtable,array,xcolor,fancyhdr}
+\usepackage[colorlinks,linkcolor=blue!45!black,bookmarksnumbered]{hyperref}
+\definecolor{inkblue}{HTML}{163A54}
+\definecolor{accent}{HTML}{016C66}
+\ctexset{section/format=\Large\bfseries\color{inkblue}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{inkblue}DDA5001 \enspace 机器学习}\fancyhead[R]{\small\color{inkblue}中英术语对照表}\fancyfoot[C]{\thepage}
+\setlength{\parskip}{4pt}
+\setlength{\LTpre}{4pt}
+\setlength{\LTpost}{7pt}
+\renewcommand\arraystretch{1.24}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newenvironment{terms}{\small\begin{longtable}{@{}P{.30\textwidth}P{.22\textwidth}P{.43\textwidth}@{}}
+\toprule
+\textbf{English} & \textbf{中文} & \textbf{题里怎么理解}\\
+\midrule\endfirsthead
+\toprule
+\textbf{English} & \textbf{中文} & \textbf{题里怎么理解}\\
+\midrule\endhead
+\midrule\multicolumn{3}{r}{\footnotesize 续下页}\\\endfoot
+\bottomrule\endlastfoot}{\end{longtable}}
+\newcommand{\term}[3]{\textbf{#1} & #2 & #3\\}
+\begin{document}
+\noindent{\large\color{accent}\bfseries DDA5001 \quad MACHINE LEARNING}\par
+\noindent{\huge\bfseries\color{inkblue} 机器学习中英术语对照表}\par
+\medskip
+\noindent{\large 按课件主题与英文题干查阅}\par
+\bigskip
+
+按 DDA5001 第 1--22 讲和语言模型 Tutorial 的术语分组，配合《中文复习讲义》使用。先找题干的动词和量词，确定要交代的是数值、条件、推导还是反例。英文缩写和常用别称都可在 PDF 中搜索。
+
+\tableofcontents
+
+\section{看懂英文题干}
+\begin{terms}
+\term{derive / show that}{推导／证明给定结论}{写假设、代数步骤与结论。例：从高斯密度乘积推导平方损失。}
+\term{compute / evaluate}{计算／求值}{写代入与结果。若对象是模型，evaluate 常指在指定数据集评估。}
+\term{perform one iteration}{执行一轮迭代}{从指定初值走完一次更新。聚类题注意一轮是否含分配和更新中心。}
+\term{update / initialize}{更新／初始化}{检查看哪个点的梯度，以及第一次递推从什么状态开始。}
+\term{determine whether / justify}{判断是否／说明理由}{给结论与依据，例如用 Hessian 判定凸性。}
+\term{compare and contrast}{比较异同}{围绕共同维度比较，例如目标、输出、每步计算量或收敛保证。}
+\term{interpret / explain intuitively}{解释含义／直觉}{把数值或公式联系到模型行为，例如为什么更大的权重衰减可能欠拟合。}
+\term{give a counterexample}{给反例}{一个满足前提且推翻结论的例子就够，例如零梯度的局部最大点。}
+\term{state the assumptions}{列出假设}{说清独立性、损失范围、满秩、凸性或步长等条件。}
+\term{hold fixed / with respect to}{固定／关于}{区分视作常量的变量和求导、优化的变量。}
+\term{upper bound / lower bound}{上界／下界}{分别对应不超过、不低于。界可很松。}
+\term{at most / at least}{至多／至少}{对应 $\le$ 与 $\ge$。at least $1-\delta$ 是成功概率下限。}
+\term{for any / there exists}{任意／存在}{对应 $\forall,\exists$。证明 VC 维下界只需一组点。}
+\term{up to a constant}{相差一个常数}{读清是加性常数还是比例倍率，以及它是否依赖待优化参数。}
+\term{in closed form}{以闭式给出}{写显式公式，例如岭回归解。}
+\term{with high probability}{以高概率}{通常针对数据或算法的随机性，写明 $1-\delta$。}
+\term{entry-wise / row-wise}{逐元素／逐行}{softmax 的归一化轴与 Hadamard 积的逐坐标规则不同。}
+\term{shape / dimensionality}{形状／维数}{矩阵题直接写 $n\times d$，并说明每个轴代表什么。}
+\term{asymptotic complexity}{渐近复杂度}{明确哪项随 $n$ 变化、哪些量固定，分别给时间与存储。}
+\end{terms}
+
+\section{学习框架与线性代数（第 1--3 讲）}
+\begin{terms}
+\term{supervised learning}{监督学习}{训练样本同时有输入和目标标签。}
+\term{unsupervised learning}{无监督学习}{无目标标签时寻找数据结构，例如 PCA 和聚类。}
+\term{classification / regression}{分类／回归}{目标分别为离散类别、连续数值。logistic regression 通常用于分类。}
+\term{sample / observation}{样本／观测}{一条数据。batch 是一次处理的一组样本。}
+\term{feature / label / target}{特征／标签／目标值}{常写为 $x$ 和 $y$。题里的 target function $g$ 是生成标签的结构。}
+\term{underlying pattern}{潜在规律}{希望从有限样本推断并用于新数据的结构。}
+\term{hypothesis / hypothesis space}{假设／假设空间}{一个候选预测函数 $f$／所有候选函数的集合 $\mathcal H$。}
+\term{feature map}{特征映射}{$\phi(x)$ 可将原始输入映射为多项式特征等表示。}
+\term{parameter / hyperparameter}{参数／超参数}{训练学权重，验证可选 $\lambda$、网络宽度或簇数。}
+\term{loss / objective function}{损失／目标函数}{loss 可指每个样本的代价。目标常是损失均值加正则项。}
+\term{empirical risk minimization (ERM)}{经验风险最小化}{在观测样本上最小化平均损失。}
+\term{linear combination / span}{线性组合／张成空间}{$\sum_j a_jv_j$／全部线性组合组成的集合。}
+\term{linearly independent / basis}{线性独立／基}{只有全零系数产生零向量。基还需张成所讨论空间。}
+\term{rank / full column rank}{秩／列满秩}{独立列最大个数。列满秩时 $X^\mathsf TX$ 可逆。}
+\term{column space / null space}{列空间／零空间}{所有 $Xv$ 的集合／所有满足 $Xv=0$ 的 $v$。}
+\term{transpose / inverse}{转置／逆}{分别写 $A^\mathsf T,A^{-1}$。乘积的转置及逆均颠倒顺序。}
+\term{inner product / outer product}{内积／外积}{$x^\mathsf Ty$ 为标量，$xy^\mathsf T$ 为矩阵。}
+\term{Hadamard product}{逐元素乘积}{$\odot$，同形状数组在对应位置相乘。}
+\term{norm / Frobenius norm}{范数／Frobenius 范数}{$\lVert x\rVert_2$ 是向量长度，$\lVert A\rVert_F$ 为矩阵元素平方和开方。}
+\term{orthogonal / orthonormal}{正交／正交归一}{内积为零／同时每个向量的范数还为 1。}
+\term{projection}{投影}{$AA^\mathsf T x$ 在 $A$ 的列正交归一时为正交投影。}
+\term{symmetric matrix}{对称矩阵}{$A=A^\mathsf T$，实对称矩阵有正交特征分解。}
+\term{positive semi-definite (PSD)}{半正定}{任意 $z$ 有 $z^\mathsf TAz\ge0$，允许零特征值。}
+\term{positive definite (PD)}{正定}{对非零 $z$ 严格大于零。对称正定矩阵可逆。}
+\term{eigenvalue / eigenvector}{特征值／特征向量}{$Av=\lambda v$，$v\ne0$。}
+\term{quadratic form / trace}{二次型／迹}{$x^\mathsf T A x$／矩阵对角元素之和。}
+\end{terms}
+
+\section{感知机、最小二乘与概率（第 3--4 讲）}
+\begin{terms}
+\term{weight / intercept / bias term}{权重／截距／偏置项}{$w^\mathsf Tx+b$ 中的 $b$ 可吸收到增广输入。统计 bias 另有含义。}
+\term{augmented feature vector}{增广特征向量}{在 $x$ 加常数坐标 1，便于把偏置写进矩阵乘法。}
+\term{score / decision boundary}{得分／决策边界}{二分类的线性得分为 $w^\mathsf Tx+b$，默认阈值下边界是得分零点。}
+\term{hyperplane / signed distance}{超平面／带符号距离}{距离为 $(w^\mathsf Tx+b)/\lVert w\rVert$，符号标出哪一侧。}
+\term{linearly separable / margin}{线性可分／间隔}{存在直线或超平面严格分开两类。注意是否除以权重范数。}
+\term{misclassified point}{错分点}{预测标签错误的样本。边界点是否触发更新按题意。}
+\term{perceptron (PLA)}{感知机（学习算法）}{记 $\pm1$ 标签，错分时用 $y_ix_i$ 改权重。}
+\term{least squares (LS)}{最小二乘}{使残差平方和最小。ordinary least squares 简写 OLS。}
+\term{design matrix}{设计矩阵}{回归中一行一条样本，常加全 1 截距列。}
+\term{residual / residual sum of squares (RSS)}{残差／残差平方和}{通常 $e=y-X\hat\theta$，RSS 为 $\lVert e\rVert^2$。}
+\term{normal equations}{正规方程}{$X^\mathsf TX\hat\theta=X^\mathsf Ty$，normal 在这里和正态分布无关。}
+\term{minimum-norm solution / pseudoinverse}{最小范数解／伪逆}{$X^+y$ 在所有 LS 解中具有最小欧氏范数。}
+\term{overdetermined / underdetermined}{超定／欠定}{方程数多于／少于变量数。是否有精确解仍要看秩及右侧。}
+\term{conditional probability / independence}{条件概率／独立性}{$P(A\mid B)$ 是在 $B$ 已发生时 $A$ 的概率。独立时联合概率分解。}
+\term{independent and identically distributed (i.i.d.)}{独立同分布}{每次抽样相互独立且来自同一分布。}
+\term{expectation / variance / covariance}{期望／方差／协方差}{平均水平、离散强度、两个分量共同变化的量。}
+\term{Bernoulli distribution}{伯努利分布}{单次二值随机试验，取 1 的概率为 $p$。}
+\term{Gaussian / normal distribution}{高斯／正态分布}{$\mathcal N(\mu,\sigma^2)$，第二个参数为方差。}
+\term{probability density function (PDF)}{概率密度函数}{连续分布在一个区间的概率通过积分求出。也留意 PDF 可能表示文件格式。}
+\term{likelihood / log-likelihood}{似然／对数似然}{固定观察值，问哪组参数使数据更可能出现。}
+\term{maximum likelihood estimation (MLE)}{最大似然估计}{最大化观测数据的似然，等价于最小化 NLL。}
+\term{negative log-likelihood (NLL)}{负对数似然}{用负号把极大化变为极小化。题目可能用总和或均值。}
+\term{estimator / estimate}{估计量／估计值}{前者是数据的函数，后者是给定样本算出的数。}
+\term{unbiased estimator / bias}{无偏估计量／统计偏差}{$\mathbb E[\hat\theta]=\theta$ 就是无偏。偏差为两者之差。}
+\term{homoscedasticity / heteroscedasticity}{同方差性／异方差性}{误差方差相同／随样本或输入变化。已知异方差可做加权 LS。}
+\term{degrees of freedom}{自由度}{估计均值后样本方差常以 $n-1$ 作分母。}
+\end{terms}
+
+\section{泛化理论与逻辑回归（第 5--8 讲）}
+\begin{terms}
+\term{in-sample error}{样本内误差}{训练集上平均损失，写 $E_{\rm in}$。}
+\term{out-of-sample error}{样本外误差}{目标数据分布上的期望损失，写 $E_{\rm out}$。}
+\term{test error / generalization gap}{测试误差／泛化差距}{测试误差是留出测试集上的样本均值。差距为 $E_{\rm out}-E_{\rm in}$。}
+\term{generalization bound}{泛化界}{在一定假设和成功概率下，用训练误差加复杂度项控制总体误差。}
+\term{zero-one loss}{0--1 损失}{对为 0、错为 1，均值即错误率。}
+\term{concentration inequality}{集中不等式}{控制随机量偏离期望很远的概率。}
+\term{sub-Gaussian / tail probability}{次高斯／尾概率}{尾部可按高斯型上界控制。tail 指超过某偏差阈值的事件。}
+\term{Hoeffding's inequality}{Hoeffding 不等式}{利用独立且有界变量，界控制和或平均值的偏差。}
+\term{union bound / uniform bound}{并集界／一致界}{前者用坏事件概率之和。后者要求界对所有候选同时成立。}
+\term{confidence / failure probability}{置信水平／失败概率}{常写 $1-\delta$ 和 $\delta$，与允许偏差 $\epsilon$ 分开。}
+\term{dichotomy}{二分标记}{在给定输入点集上，某个分类器产生的一种正负标签排列。}
+\term{growth function}{增长函数}{在所有同样大小的点集中取最多可实现的标签排列数。}
+\term{shatter / shattered}{打散／可打散}{一个点集的所有二分标记均能由假设类产生。}
+\term{VC dimension / Sauer's lemma}{VC 维／Sauer 引理}{VC 维为能打散的最大点数。Sauer 上界用 VC 维限制增长函数。}
+\term{sample complexity / pseudo-dimension}{样本复杂度／伪维}{为达误差与置信目标所需的样本量／实值函数类的容量刻画。}
+\term{Bayes optimal classifier}{贝叶斯最优分类器}{等错分代价下选择真实后验概率最大的类。}
+\term{sigmoid / logistic function}{S 形函数／逻辑函数}{逻辑回归常用 $\sigma(s)=1/(1+e^{-s})$。}
+\term{odds / log-odds / logit}{优势比／对数优势／logit}{$p/(1-p)$ 为 odds，取对数是 logit。多分类中 logits 泛指 softmax 前分数。}
+\term{logistic regression (LR)}{逻辑回归}{将线性得分转成条件概率。此处 LR 也可能缩写 learning rate。}
+\term{binary cross-entropy (BCE)}{二元交叉熵}{$-y\log p-(1-y)\log(1-p)$，常用 $0/1$ 标签。}
+\term{softmax / one-hot encoding}{Softmax／独热编码}{前者归一化指数，后者只有真实类别坐标为 1。}
+\term{cross-entropy (CE)}{交叉熵}{$H(q,p)=-\sum_j q_j\log p_j$，$q$ 是目标分布。}
+\term{class probability / threshold}{类别概率／阈值}{从概率到标签要选判定阈值，二类常用 0.5。}
+\term{argmax / argmin}{取极大／极小的自变量}{$\max$ 给最大值，$\arg\max$ 给使其最大的参数或索引。}
+\end{terms}
+
+\section{优化、模型选择与正则化（第 9--13 讲）}
+\begin{terms}
+\term{gradient / Hessian}{梯度／Hessian 矩阵}{一阶偏导列向量／二阶偏导矩阵。}
+\term{directional derivative / Taylor expansion}{方向导数／Taylor 展开}{方向一阶变化为 $\nabla L^\mathsf Tu$，局部近似支撑 GD 推导。}
+\term{convex / strictly convex / nonconvex}{凸／严格凸／非凸}{严格凸且解存在时最优解唯一。非凸驻点可为极大值或鞍点。}
+\term{stationary point / saddle point}{驻点／鞍点}{梯度为零／某些方向上升、另一些方向下降。}
+\term{local / global minimizer}{局部／全局极小点}{在邻域／在整个可行域达到最小。凸问题的局部极小点也是全局极小点。}
+\term{Lipschitz continuous gradient}{Lipschitz 连续梯度}{梯度变化不超过参数变化的 $L_s$ 倍。}
+\term{gradient descent (GD)}{梯度下降}{$\theta\gets\theta-\eta\nabla L$。通常指全量梯度。}
+\term{learning rate / step size}{学习率／步长}{乘到搜索方向上的缩放系数，常写 $\eta$。}
+\term{line search / stopping criterion}{线搜索／停止准则}{按目标变化选步长／决定何时停止迭代。}
+\term{convergence rate / suboptimality gap}{收敛速率／次优差距}{课件 GD 的速率常指 $L(\theta_k)-L^*$ 的缩小速度。}
+\term{momentum / look-ahead point}{动量／前瞻点}{累积历史方向／Nesterov 中用于计算梯度的外推点。}
+\term{accelerated gradient descent (AGD)}{加速梯度下降}{课件的 Nesterov 法在相应凸光滑条件下目标差为 $O(1/k^2)$。}
+\term{overfitting / underfitting}{过拟合／欠拟合}{前者贴合训练噪声而泛化差，后者连主要规律也拟合不足。}
+\term{holdout / validation set}{留出／验证集}{用数据的一部分估计候选表现、选超参数。}
+\term{model selection / refitting}{模型选择／重新拟合}{选定候选设置后可用全部开发数据重训。}
+\term{test set / data leakage}{测试集／数据泄漏}{测试用于最终评估。预处理若看见了验证或测试信息，会污染估计。}
+\term{data snooping}{数据窥探}{反复从同一数据挖选择依据，容易给出过乐观的评价。}
+\term{cross-validation (CV)}{交叉验证}{轮流以一部分开发数据为验证，其余重训。CV 在别处也可能指计算机视觉。}
+\term{\(K\)-fold / leave-one-out (LOOCV)}{\(K\) 折／留一法}{每轮验证一折。留一法中每折一个样本。}
+\term{regularization / regularizer}{正则化／正则项}{惩罚不希望出现的解。$\lambda$ 调整惩罚强度。}
+\term{ridge regression / \(\ell_2\) penalty}{岭回归／\(\ell_2\) 惩罚}{通常惩罚权重平方和，向零收缩。}
+\term{Lasso / \(\ell_1\) penalty}{Lasso 回归／\(\ell_1\) 惩罚}{惩罚权重绝对值和，可产生精确零。}
+\term{shrinkage / sparsity}{收缩／稀疏性}{收缩是系数幅度变小。稀疏指大量坐标恰为零。}
+\term{weight decay}{权重衰减}{乘一个小于 1 的因子收缩权重。AdamW 将衰减与数据梯度解耦。}
+\term{subgradient / proximal operator}{次梯度／近端算子}{凸的不可微点仍可用次梯度。近端算子在近邻内直接处理惩罚项。}
+\term{proximal gradient descent (PGD)}{近端梯度下降}{先作光滑部分的梯度步，再作非光滑部分的近端更新。}
+\term{soft-thresholding / bias--variance trade-off}{软阈值／偏差--方差权衡}{前者向零平移，进阈值范围置零。加正则通常以偏差换更低方差。}
+\end{terms}
+
+\section{降维、低秩与聚类（第 14--15 讲）}
+\begin{terms}
+\term{dimensionality reduction (DR)}{降维}{对高维数据保留较少的表示坐标。}
+\term{principal component analysis (PCA)}{主成分分析}{寻找最大保留方差的线性子空间，也最小化平方重建误差。}
+\term{centering / empirical covariance matrix}{中心化／经验协方差矩阵}{先减样本均值，再计算中心化外积的均值。}
+\term{scatter matrix}{散布矩阵}{在课件 PCA 中可指未除样本数的 $X_cX_c^\mathsf T$。}
+\term{principal direction / principal component score}{主方向／主成分得分}{前者是轴向量，后者是一个样本在该轴上的投影坐标。}
+\term{explained variance ratio}{解释方差比例}{所选方向的特征值之和除以全部特征值之和。}
+\term{reconstruction / reconstruction error}{重建／重建误差}{从低维坐标回到原空间，PCA 中要加回样本均值。}
+\term{eigendecomposition / spectral decomposition}{特征分解／谱分解}{协方差可写 $U\Lambda U^\mathsf T$。}
+\term{singular value decomposition (SVD)}{奇异值分解}{$X=U\Sigma V^\mathsf T$。奇异值非负，平方与 $XX^\mathsf T$ 的特征值对应。}
+\term{truncated SVD / low-rank approximation}{截断 SVD／低秩近似}{只保留最大的 $k$ 个奇异方向，得到最佳 Frobenius 低秩近似。}
+\term{matrix factorization / low-rank update}{矩阵分解／低秩更新}{以两个较窄矩阵的乘积表示原矩阵或其更新。}
+\term{low-rank adaptation (LoRA)}{低秩适配}{冻结原权重，训练小秩更新的两个因子。}
+\term{clustering / cluster assignment}{聚类／簇分配}{对无标签点分组，分配变量用簇编号或 one-hot 表示。}
+\term{centroid / cluster center}{质心／簇中心}{平方欧氏距离中，固定分组后质心等于均值。}
+\term{within-cluster sum of squares (WCSS)}{簇内平方和}{每点到所分簇中心的平方距离之和。}
+\term{\(k\)-means / \(k\)-means++}{\(k\) 均值／\(k\) 均值++}{前者交替更新中心和簇分配。后者是选择初始中心的方法。}
+\term{alternating minimization}{交替最小化}{每次固定一组变量、优化另一组，例如先分配后更新均值。}
+\term{empty cluster / random restart}{空簇／随机重启}{空簇无法求均值，要按题设处理。多初值运行可降低选到差解的风险。}
+\term{elbow method / cosine similarity}{肘部法／余弦相似度}{找目标下降变缓的位置以选 $k$／比较向量方向的点积归一化值。}
+\term{\(k\)-medians / spherical \(k\)-means}{\(k\) 中位数／球面 \(k\) 均值}{前者用 $\ell_1$ 距离，后者按方向相似性分组。}
+\end{terms}
+
+\section{神经网络与优化器（第 16--20 讲）}
+\begin{terms}
+\term{neural network (NN) / neuron}{神经网络／神经元}{神经元对输入加权、加偏置，再用激活函数。}
+\term{hidden layer / output layer}{隐藏层／输出层}{前者形成内部表示，后者产生任务所需输出。}
+\term{linear layer / affine map}{线性层／仿射映射}{框架里的 linear layer 常含偏置。严格地说 $Wx+b$ 是仿射。}
+\term{pre-activation / activation}{激活前值／激活值}{分别是 $a=Wx+b$ 和 $z=\sigma(a)$。}
+\term{activation function / ReLU}{激活函数／修正线性单元}{常用非线性之一为 $\max(0,a)$。}
+\term{hyperbolic tangent (tanh)}{双曲正切}{将输入映到 $(-1,1)$，绝对值过大时导数趋近零。}
+\term{representation learning}{表示学习}{权重训练的同时学内部特征，供后续层使用。}
+\term{universal approximation}{通用逼近}{适当激活和足够宽度下的表达能力结果。}
+\term{feed-forward network (FFN) / multilayer perceptron (MLP)}{前馈网络／多层感知机}{信息向输出方向传播。Transformer 的 FFN/MLP 一般逐 token 处理。}
+\term{computational graph / chain rule}{计算图／链式法则}{记录依赖，反传时用局部导数逐层组合。}
+\term{forward pass / backward pass}{前向传播／反向传播}{前向算值，反向算梯度。}
+\term{backpropagation (BP)}{反向传播}{使用链式法则计算每层的梯度。}
+\term{upstream gradient / Jacobian}{上游梯度／Jacobian 矩阵}{已从下游传来的损失梯度。Jacobian 存储向量函数对输入的偏导。}
+\term{finite-sum structure}{有限和结构}{目标写成所有样本损失的有限和或平均。}
+\term{stochastic gradient descent (SGD)}{随机梯度下降}{用抽取的样本或小批量估计全量梯度。}
+\term{full batch / mini-batch}{全批量／小批量}{一次求梯度用全部样本／一小组样本。}
+\term{iteration / epoch}{迭代／训练轮次}{一次参数更新／约一遍训练样本数量。}
+\term{with replacement / random reshuffling}{有放回抽样／随机重洗}{重洗一般每轮打乱后无放回遍历。}
+\term{learning-rate schedule / cosine annealing}{学习率调度／余弦退火}{学习率由步数控制，余弦调度从初始值平滑降到最小值。}
+\term{adaptive learning rate / AdaGrad}{自适应学习率／AdaGrad}{AdaGrad 用历史梯度平方和逐坐标缩放。}
+\term{exponential moving average (EMA)}{指数移动平均}{越早的观测权重指数衰减。}
+\term{first / second raw moment}{一阶矩／二阶原点矩}{Adam 跟踪梯度平均与平方的平均，后者未减均值平方。}
+\term{Adam / bias correction}{Adam／偏差修正}{动量结合逐坐标缩放。用 $1-\beta^t$ 修正移动平均的零初始化。}
+\term{AdamW / decoupled weight decay}{AdamW／解耦权重衰减}{先用纯数据梯度更新统计量，另对权重直接缩放。}
+\term{Muon / matrix orthogonalization}{Muon／矩阵正交化}{对动量等形成的矩阵更新方向作近似正交化。}
+\term{Newton--Schulz iteration}{Newton--Schulz 迭代}{课件 Muon 用矩阵多项式迭代近似 SVD 正交化方向。}
+\term{checkpoint / early stopping}{检查点／早停}{保存某步模型状态，可按验证表现恢复最佳轮次。}
+\term{convolutional neural network (CNN)}{卷积神经网络}{用局部连接与共享核提取空间特征。}
+\term{kernel / filter / feature map}{卷积核／滤波器／特征图}{卷积核在位置间共享。此处 feature map 指输出的空间激活图。}
+\term{stride / padding / receptive field}{步幅／填充／感受野}{窗口移动距离／输入边缘补值／某个输出可读到的输入区域。}
+\term{channel / pooling / max pooling}{通道／池化／最大池化}{通道为特征图深度。池化汇总窗口，最大池化取极大值。}
+\term{autoencoder / bottleneck}{自编码器／瓶颈}{编码后重建输入，压缩层可形成低维表示。}
+\end{terms}
+
+\section{Transformer 与语言模型（第 21--22 讲及 Tutorial）}
+\begin{terms}
+\term{token / tokenization / vocabulary}{词元／分词／词表}{词元可为字符或子词，分词器负责离散 ID 与文本的映射。}
+\term{embedding / positional encoding}{嵌入／位置编码}{将词元映射成向量，并补充序列位置信息。}
+\term{sequence length / context window}{序列长度／上下文窗口}{前者指当前 token 数，后者也常指模型可使用的最大上下文范围。}
+\term{query, key, value (Q/K/V)}{查询、键、值}{query 与 key 打分，再用权重汇总 value。}
+\term{self-attention}{自注意力}{Q、K、V 都来自同一输入序列。}
+\term{scaled dot-product attention}{缩放点积注意力}{对 $QK^\mathsf T$ 除以 $\sqrt{d_k}$，逐行 softmax 再乘 $V$。}
+\term{attention score / attention weight}{注意力分数／注意力权重}{归一化前的匹配值／归一化后的读取比例。}
+\term{attention head / multi-head attention (MHA)}{注意力头／多头注意力}{各头独立投影，拼接头输出后再做输出投影。}
+\term{causal mask / padding mask}{因果掩码／填充掩码}{前者屏蔽未来位置，后者屏蔽被填充的 key 位置。}
+\term{masked softmax / numerical stability}{掩码 softmax／数值稳定性}{屏蔽项常在指数前设为 $-\infty$。减去行最大值可避免指数溢出。}
+\term{FlashAttention / online softmax}{FlashAttention／在线 softmax}{分块处理权重和归一化，避免显式保存整张分数矩阵。}
+\term{residual connection / shortcut}{残差连接／捷径分支}{$x+F(x)$ 的恒等分支可以直接传递梯度。}
+\term{gated MLP / SiLU}{门控 MLP／SiLU}{一个上投影分支经 SiLU 后逐元素调制另一个分支。}
+\term{Layer Normalization (LayerNorm)}{层归一化}{对单 token 的特征减均值并按标准差缩放，再用可学缩放和平移。}
+\term{Root Mean Square Normalization (RMSNorm)}{均方根归一化}{按特征的均方根缩放，不做均值中心化。}
+\term{Pre-Norm / Post-Norm}{前归一化／后归一化}{分别在子层输入处、残差相加后执行归一化。}
+\term{compute complexity / activation memory}{计算复杂度／激活存储}{注意力和 FFN 的计算量与中间结果存储需分别计。}
+\term{autoregressive language model (LM)}{自回归语言模型}{把联合概率分解为每个 token 给定前缀的条件概率。}
+\term{next-token prediction / shifted labels}{下一词元预测／移位标签}{当前位置输出用来预测下一位置的真实 token。}
+\term{prompt / prefix / response}{提示词／前缀／应答}{prefix 指当前可用上下文，通常包含 prompt 以及已有的响应部分。}
+\term{teacher forcing / exposure bias}{教师强制／暴露偏差}{训练用参考前缀，生成用自身预测，可能遇到训练中少见的前缀。}
+\term{pre-training / post-training}{预训练／后训练}{前者获取基础语言能力，后者适配任务、指令或偏好。}
+\term{loss mask / response-only loss}{损失掩码／仅应答损失}{控制哪些标签位置计入损失。prompt 可作为上下文。}
+\term{perplexity (PPL)}{困惑度}{每 token 平均 NLL 的指数。比较时保持分词与统计口径相同。}
+\term{supervised fine-tuning (SFT)}{监督微调}{在有参考应答的数据上继续用交叉熵训练。}
+\term{knowledge distillation / soft target}{知识蒸馏／软目标}{用教师监督学生，软目标保留多个候选的概率。}
+\term{on-policy / off-policy distillation}{在策略／离策略蒸馏}{Tutorial 用学生生成前缀／预先准备的教师前缀。}
+\term{rollout / frozen teacher}{生成轨迹／冻结教师}{学生采样的一段应答序列／只提供监督而不更新的教师。}
+\term{top-\(K\) alignment / forward KL}{前 \(K\) 项对齐／正向 KL}{课件 OPD 在教师选出的集合上重新归一化，再算 $D_{\rm KL}(q_{\rm teacher}\Vert p_{\rm student})$。}
+\term{pass@\(\boldsymbol{k}\) / benchmark}{\(k\) 次内通过率／基准}{pass@$k$ 衡量 $k$ 个候选里至少一个正确的概率。}
+\term{padding token (PAD) / end of sequence (EOS)}{填充标记／序列结束标记}{PAD 为对齐批形状，EOS 表示序列结束。}
+\end{terms}
+\end{document}

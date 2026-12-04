@@ -1,0 +1,196 @@
+\clearpage
+\section{08 PL/pgSQL 函数、流程控制与触发器：中文学习笔记}
+\readgoal{PLpgSQL.pptx 第 2--72 张。先使用第 06 篇的 Course 模式，再看讲义中的州代码和部门工资例子。}{区分 SQL 函数和 PL/pgSQL，读懂变量、分支、返回类型、SELECT INTO 和游标，针对每种事件写出触发器需要的行版本。}
+
+\topic{应用程序调用 SQL，与在数据库内写过程}
+\slidespan{2--17}
+课件用取款说明过程式控制。用户提出取款，先获得当前余额，再判断余额足不足，最后返回不同信息并在成功时更新记录。单条 SQL 可以用带条件的 UPDATE 做部分工作。PL/pgSQL 可以把取数、赋值、分支、异常与返回组织在一起。多个动作涉及同一余额时，还要考虑并发更新（见第 13 章）。
+\begin{diagram}
+\node[box] (a) at (0,0) {应用请求};
+\node[box] (b) at (3.1,0) {读取并检查余额};
+\node[box] (c) at (7,1) {余额足够\\更新并给新余额};
+\node[box] (d) at (7,-1) {余额不足\\返回错误信息};
+\node[box] (e) at (10.5,0) {结果返回应用};
+\draw[flow] (a)--(b);\draw[flow] (b)--(c);\draw[flow] (b)--(d);
+\draw[flow] (c)--(e);\draw[flow] (d)--(e);
+\end{diagram}
+应用可通过调用接口传入 SQL，可以用嵌入式 SQL，也可把数据访问逻辑写成数据库内函数。数据库里的例程比较接近数据，可少一次次往返，但往往依赖某个数据库的语法。课件介绍 SQL/PSM 为标准化过程扩展，后面实际示例用 PostgreSQL 的 PL/pgSQL。
+\topic{域、复合类型、SQL 函数与 PL/pgSQL 函数}
+\slidespan{18--38}
+\begin{code}
+CREATE DOMAIN nonnegative_money AS numeric(10,2) CHECK (VALUE >= 0);
+CREATE TYPE postal_address AS (street text, suburb text);
+
+CREATE FUNCTION add_two(x integer, y integer)
+RETURNS integer LANGUAGE sql AS $$ SELECT x + y $$;
+
+CREATE FUNCTION label(x text, y text)
+RETURNS text LANGUAGE plpgsql AS $$
+BEGIN
+  RETURN x || ': ' || y;
+END;
+$$;
+\end{code}
+域在已有类型上增加限制。复合类型由一组命名字段组成。SQL 函数直接用 SQL 表达逻辑。PL/pgSQL 函数还可使用块、变量和控制语句。函数参数可用名字或位置写法 \qline{\$1}。重载允许同名函数有不同输入签名，单改返回类型无法区分同一输入签名。课件还给出多态参数思路，让调用的实际参数类型决定结果类型，但函数体操作仍需该类型支持。
+\begin{datatab}{lp{.51\linewidth}}
+\textbf{写法}&\textbf{调用者获得什么}\\\midrule
+\qline{RETURNS integer} & 单个整数。\\
+OUT / INOUT 参数 & 分别给出输出，或既作输入又作输出。\\
+\qline{RETURNS SETOF ...} & 一组该类型的值或记录。用 RETURN NEXT / RETURN QUERY 交出行。\\
+\qline{RETURNS TABLE(...)} & 返回多行及明确列名和类型。\\
+\qline{RETURNS void} & 执行过程逻辑，不返回业务值。\\
+\end{datatab}
+\topic{DECLARE、分支、循环、行变量与异常}
+\slidespan{39--52}
+在 DECLARE 声明变量，用 \qline{v := 0} 赋值。\qline{Course.credits\%TYPE} 引用已有列类型，\qline{Course\%ROWTYPE} 按已知表行结构声明，\qline{record} 可随查询行获得具体结构。\qline{IF / ELSIF / ELSE} 用布尔条件分支，也可用 CASE。LOOP 可写 EXIT WHEN，WHILE 循环在条件真时继续，FOR 可走整数范围或一条查询的结果。
+\begin{code}
+CREATE FUNCTION credit_band(p_cid text)
+RETURNS text LANGUAGE plpgsql AS $$
+DECLARE v_credits Course.credits%TYPE;
+BEGIN
+  SELECT c.credits INTO STRICT v_credits
+  FROM Course AS c WHERE c.cid = p_cid;
+  IF v_credits >= 4 THEN
+    RETURN 'high';
+  ELSIF v_credits IS NULL THEN
+    RETURN 'pending';
+  ELSE
+    RETURN 'standard';
+  END IF;
+EXCEPTION WHEN NO_DATA_FOUND THEN
+  RETURN 'missing';
+END;
+$$;
+\end{code}
+此例假设 Course.cid 唯一。\qline{INTO STRICT} 要求恰好一行。无行触发 NO\_DATA\_FOUND，多行触发 TOO\_MANY\_ROWS。普通 INTO 只取第一行（要先用 ORDER BY 定义“第一”），无行时目标变量设 NULL，可用 FOUND 区分“没找到行”和“找到但列值 NULL”。
+\Needspace{12\baselineskip}
+\ex{写一条返回课程和学分的表函数。}
+\begin{code}
+CREATE FUNCTION courses_for(p_dept text)
+RETURNS TABLE(course_id text, course_credits integer)
+LANGUAGE plpgsql AS $$
+BEGIN
+  RETURN QUERY
+    SELECT c.cid, c.credits FROM Course AS c WHERE c.dept = p_dept;
+END;
+$$;
+\end{code}
+\sol 假定 cid 为 text、credits 为整数。函数可在 \qline{SELECT * FROM courses\_for('CS')} 中调用。限定 \qline{c.dept} 可减少列、参数或输出变量同名时的歧义。返回行数可以为 0、1 或更多。
+\ex{函数返回某门课程的选课记录数。什么情况下结果为零？}
+\begin{code}
+CREATE FUNCTION enrol_count(p_cid text)
+RETURNS bigint LANGUAGE plpgsql AS $$
+DECLARE n bigint;
+BEGIN
+  SELECT COUNT(*) INTO n FROM Enrolled AS e WHERE e.cid = p_cid;
+  RETURN n;
+END;
+$$;
+\end{code}
+\sol 假设 \texttt{cid} 为文本，查询无匹配时 COUNT 仍产生一行且值为 0。这个函数数记录，跨学期同一学生的选课也会分别计数。要数不同学生，用 \texttt{COUNT(DISTINCT e.sid)}。\par
+
+\topic{游标与一次取一行}
+\slidespan{53--58}
+游标像一个可以逐行取结果的位置。声明查询，OPEN 开启，FETCH 取一行，FOUND 为真就处理，为假就退出，CLOSE 关闭。
+\Needspace{17\baselineskip}
+\begin{code}
+CREATE FUNCTION total_credits() RETURNS bigint LANGUAGE plpgsql AS $$
+DECLARE
+  cur CURSOR FOR SELECT credits FROM Course ORDER BY cid;
+  v Course.credits%TYPE;
+  total bigint := 0;
+BEGIN
+  OPEN cur;
+  LOOP
+    FETCH cur INTO v;
+    EXIT WHEN NOT FOUND;
+    total := total + COALESCE(v, 0);
+  END LOOP;
+  CLOSE cur;
+  RETURN total;
+END;
+$$;
+\end{code}
+假设学分为整数。若三行学分为 4、NULL、3，变量依次为 4、4、7。这里只做求和用 SQL 聚合更直接；游标的例子用于理解逐行处理和终止条件。
+\topic{触发器的事件、时机和粒度}
+\slidespan{59--72}
+\begin{datatab}{lccc}
+\textbf{行级事件}&\textbf{OLD}&\textbf{NEW}&\textbf{常见用途}\\\midrule
+INSERT & 无 & 有 & 写入前校验或标准化。\\
+UPDATE & 有 & 有 & 审计字段变化，维护跨表汇总。\\
+DELETE & 有 & 无 & 依据旧记录减掉汇总值。\\
+\end{datatab}
+\par
+课件第 64--65 张以州代码为例。BEFORE ROW 可以先用 \qline{upper(trim(NEW.state))} 标准化，再验证格式和引用。在 PostgreSQL 的 PL/pgSQL 里，如果只想检查是否有匹配行，可以用 \qline{PERFORM 1 FROM ...} 后检查 FOUND，或用 IF NOT EXISTS。示例假定 state 必填；若允许未知州代码需明确对 NULL 的处理。简单参照完整性优先由外键直接表达。
+\Needspace{17\baselineskip}
+\begin{code}
+CREATE FUNCTION normalize_state() RETURNS trigger LANGUAGE plpgsql AS $$
+BEGIN
+  NEW.state := upper(trim(NEW.state));
+  IF NEW.state IS NULL OR NEW.state !~ '^[A-Z][A-Z]$' THEN
+    RAISE EXCEPTION 'Invalid state code format';
+  END IF;
+  PERFORM 1 FROM States s WHERE s.code = NEW.state;
+  IF NOT FOUND THEN
+    RAISE EXCEPTION 'Unknown state code: %', NEW.state;
+  END IF;
+  RETURN NEW;
+END;
+$$;
+CREATE TRIGGER check_state BEFORE INSERT OR UPDATE OF state ON Person
+FOR EACH ROW EXECUTE FUNCTION normalize_state();
+\end{code}
+\ex{怎样维护课件的部门薪资总额？}
+\sol 假设 salary 非空，部门无员工时合计为 0。INSERT 把 NEW.salary 加到 NEW.dept。DELETE 从 OLD.dept 减 OLD.salary。UPDATE 必须先从旧部门减旧工资，再给新部门加新工资；未换部门相当于只加差额。例：A 当前 100，B 当前 60，一人从 A 的工资 25 变为 B 的 30，更新后 A 为 75、B 为 90。
+\begin{diagram}
+\node[box] (old) at (0,0) {OLD.dept=A\\OLD.salary=25};
+\node[box] (a) at (3.9,0) {A：100 减 25\\得到 75};
+\node[box] (new) at (0,-1.3) {NEW.dept=B\\NEW.salary=30};
+\node[box] (b) at (3.9,-1.3) {B：60 加 30\\得到 90};
+\draw[flow] (old)--(a);\draw[flow] (new)--(b);
+\end{diagram}
+若使用行级 AFTER 触发器，返回值通常不用于改变被写入的记录。语句级触发器每条语句运行一次，普通 OLD 和 NEW 行变量不用于代表整批行。删除、迁移、涨薪都要从事件表中对照覆盖。
+
+\ex{每笔预约金额修改时留一条审计记录，应选什么触发器？}
+\sol 选 \texttt{AFTER UPDATE FOR EACH ROW}，比较 \texttt{OLD.amount IS DISTINCT FROM NEW.amount}，只在实际变化时写入审计表。一次 UPDATE 改五行时，可用每行的 OLD 和 NEW 分别记录五组历史值。
+
+
+\topic{贯穿例子：追踪学分函数、汇总和审计}
+\source{自编，配合本篇的 credit\_band、课程查询与触发器}
+以第 06 篇的课程模式为基础，有 C1 对应 4，C2 对应 3，C3 尚未设置学分（NULL）。将调用结果写出来再读语句。
+\begin{datatab}{p{.35\linewidth}p{.50\linewidth}}
+输入与事件 & 可见结果\\\midrule
+调用 \texttt{credit\_band('C1')} & 恰好一行且学分至少 4，走第一个 RETURN，得到 high。\\
+调用 \texttt{credit\_band('C3')} & 查到一行，学分为 NULL，进入 ELSIF，得到 pending。\\
+调用 \texttt{credit\_band('C9')} & 没有行，STRICT 触发 NO\_DATA\_FOUND，返回 missing。\\
+将 C3 学分从 NULL 改成 4 & 对列编写审计触发器时可用 IS DISTINCT FROM。普通不等比较得到 UNKNOWN。\\
+\end{datatab}
+这组数据既测了无行，也测了有行但没有值。若题目换成新学分 4 与旧学分 4，审计应没有实际差异记录。
+
+\subsection{易混点速查}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.39\linewidth}>{\raggedright\arraybackslash}X@{}}
+\toprule 容易混用的概念 & 判断的方法\\\midrule
+SELECT INTO 与 INTO STRICT & 普通 INTO 可取第一行。STRICT 要求恰好一行，可以分别处理查不到和查到多行。\\
+FOUND 与字段为 NULL & 字段 NULL 时可能已经找到一行。FOUND 用来判断操作有没有匹配到行。\\
+行级与语句级 & 一条 UPDATE 改 10 行时，行级触发器执行 10 次，语句级触发器按该语句执行一次。\\
+\bottomrule
+\end{tabularx}
+
+\Needspace{11\baselineskip}
+\subsection{复习清单与英文表达}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.39\linewidth}>{\raggedright\arraybackslash}X@{}}
+\toprule 英文题面 & 下笔前检查\\\midrule
+Return all rows matching the condition. & 确认返回类型为集合或表，再决定用 RETURN QUERY 还是逐行 RETURN NEXT。\\
+Fire before each update. & BEFORE 决定时机，FOR EACH ROW 决定粒度。\\
+Maintain a department total. & 分别推演插入、删除、换部门和只改工资，确认 OLD 和 NEW 分别更新哪里。\\
+\bottomrule
+\end{tabularx}
+
+\begin{itemize}[label=$\square$]
+\item 能区分没有查到行、查到 NULL、查到多行。
+\item 能按 INSERT、UPDATE、DELETE 列出 OLD 和 NEW。
+\end{itemize}
+
+\subsection{来源与整理记录}
+
+主课件为 PLpgSQL 第 2--72 张。第 59--72 张对应触发器，州代码示例用 PERFORM 和 FOUND 表达存在检查。

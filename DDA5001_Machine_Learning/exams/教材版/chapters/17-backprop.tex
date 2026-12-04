@@ -1,0 +1,87 @@
+\chapter{把错误一层层传回去：完整反向传播}
+\src{Lecture 17；Lecture 18(1) 手算补充。}
+
+\section{先在一条标量链上看“反向”为什么方便}
+第 3 章已介绍链式法则，现在把它组织成可复用的计算图。令 $a=wx+b$，$h=a^2$，$z=vh$，$\ell=(z-y)^2/2$。输入 $x=2,y=3$，参数 $w=1,b=0,v=1$。前向依次得 $a=2,h=4,z=4,\ell=1/2$。
+
+从损失开始，$\partial\ell/\partial z=z-y=1$；通过 $z=vh$，得到 $\partial\ell/\partial v=h\cdot1=4$，$\partial\ell/\partial h=v\cdot1=1$；通过 $h=a^2$，得到 $\partial\ell/\partial a=2a\cdot1=4$；最后 $\partial\ell/\partial w=x\cdot4=8$、$\partial\ell/\partial b=4$。每个局部导数都很简单，困难是把路径上的乘法与分叉处的求和组织对。
+
+反向顺序的优点是，下游已经算出的“损失对中间量的导数”可以给上游所有参数复用。若对每个参数从头展开整条函数，会反复做相同工作。这里的平方激活只是教学例，不是本课默认网络激活；下一节把同样原则推广到向量与实际分类损失。
+\begin{studyfigure}{标量计算图同时标出前向值和反向到达的梯度。}
+\node[stepbox](a){$a=2$\\$\delta_a=4$};\node[stepbox,right=8mm of a](h){$h=4$\\$\delta_h=1$};\node[stepbox,right=8mm of h](z){$z=4$\\$\delta_z=1$};\node[stepbox,right=8mm of z](l){$\ell=0.5$};\draw[flowline](a)--node[above]{$a^2$}(h);\draw[flowline](h)--node[above]{$vh$}(z);\draw[flowline](z)--(l);\draw[warm,-{Stealth}](z.south)--++(0,-.5)-|(h.south);\draw[warm,-{Stealth}](h.south)--++(0,-.9)-|(a.south);
+\end{studyfigure}
+
+\section{前向保存中间量，反向重复使用它们}
+沿用 $a=Vx+b,h=\phi(a),z=Wh+c,q=\softmax(z)$。单样本真实标签为 one-hot $y$，损失 $\ell=-\sum_jy_j\log q_j$。前向从输入走到损失；反向计算损失对每个中间量的偏导，并通过局部链式法则组合。
+
+第 8 章已经推出 $\delta_z=\partial\ell/\partial z=q-y\in\R^K$。现在看输出层第 $(j,m)$ 个权重：$z_j=\sum_mW_{jm}h_m+c_j$，所以
+$\partial\ell/\partial W_{jm}=\delta_{z,j}h_m$。把元素排成矩阵，
+\[
+\nabla_W\ell=\delta_z h\T\in\R^{K\times M},\qquad
+\nabla_c\ell=\delta_z.
+\]
+这是外积，不是两个向量的内积；需要给每个权重一个梯度，所以结果必须是矩阵。
+
+\section{为什么反传要乘权重的转置}
+隐藏单元 $h_m$ 会影响所有输出 $z_j$，所以它收到的总梯度是所有路径之和：
+$\partial\ell/\partial h_m=\sum_j\delta_{z,j}W_{jm}$，即
+$\delta_h=W\T\delta_z\in\R^M$。
+再穿过逐元素激活，$\delta_a=\delta_h\odot\phi'(a)$，其中 $\odot$ 表示同位置相乘，不混合坐标。最后
+\[
+\boxed{\nabla_V\ell=\delta_a x\T,\qquad \nabla_b\ell=\delta_a.}
+\]
+每一层都遵循“先算本层输出误差，再乘输入的转置形成权重梯度”。计算 $\delta_h$ 时必须使用本次前向的旧 $W$，不能边算边修改权重。
+
+\begin{studyfigure}{一次反向传播中的三种乘法各有任务。}
+\node[stepbox](z){$\delta_z=q-y$};\node[stepbox,left=6mm of z](h){$W\T\delta_z$\\汇总各路径};\node[stepbox,left=6mm of h](a){$\odot\phi'(a)$\\通过激活};\draw[flowline](z)--(h);\draw[flowline](h)--(a);\node[stepbox,below=8mm of z](w){$\delta_z h\T$\\输出权重外积};\node[stepbox,below=8mm of a](v){$\delta_a x\T$\\输入权重外积};\draw[flowline](z)--(w);\draw[flowline](a)--(v);
+\end{studyfigure}
+\section{完整算例：两输入、两隐藏单元、两类别}
+\ex{前向、损失、所有梯度与同步更新}
+取
+\[
+x=\begin{pmatrix}1\\2\end{pmatrix},\quad
+V=\begin{pmatrix}1&0\\0&1\end{pmatrix},\quad b=0,\quad
+W=\begin{pmatrix}1&-1\\0&0\end{pmatrix},\quad c=0,
+\]
+隐藏激活为 ReLU，真实类别为第二类 $y=(0,1)\T$，学习率 $0.1$。
+\sol 前向：$a=Vx=(1,2)\T$，两项均正，所以 $h=(1,2)\T$。输出 logits 为 $z=(-1,0)\T$。Softmax 得
+$q=(p,1-p)\T$，其中 $p=1/(1+e)\approx0.2689414214$。损失 $-\log(1-p)=\log(1+e^{-1})\approx0.3132616875$。
+
+输出误差 $\delta_z=(p,-p)\T$。于是
+\[
+\nabla_W\ell=\begin{pmatrix}p&2p\\-p&-2p\end{pmatrix},\quad
+\nabla_c\ell=\begin{pmatrix}p\\-p\end{pmatrix}.
+\]
+向隐藏层反传，$W\T\delta_z=(p,-p)\T$，ReLU 导数均为 $1$，所以 $\delta_a=(p,-p)\T$。因此
+\[
+\nabla_V\ell=\begin{pmatrix}p&2p\\-p&-2p\end{pmatrix},\quad
+\nabla_b\ell=\begin{pmatrix}p\\-p\end{pmatrix}.
+\]
+全部旧参数减去 $0.1$ 倍各自梯度：
+\begin{align*}
+V'&=\begin{pmatrix}0.973105858&-0.053788284\\0.026894142&1.053788284\end{pmatrix},&
+b'&=\begin{pmatrix}-0.026894142\\0.026894142\end{pmatrix},\\
+W'&=\begin{pmatrix}0.973105858&-1.053788284\\0.026894142&0.053788284\end{pmatrix},&
+c'&=\begin{pmatrix}-0.026894142\\0.026894142\end{pmatrix}.
+\end{align*}
+新隐藏预激活为 $(1-0.6p,2+0.6p)\T\approx(0.838635147,2.161364853)\T$，仍为正。重新前向会提高真实第二类概率，新 logits 约为 $(-1.488434328,0.165704622)$，损失降到 $0.175008772$；这是本次实际数值更新的检查，不是所有非凸梯度步都必然下降的定理。
+
+\section{用有限差分检查，而不是相信看起来对的公式}
+对某个参数元素 $\theta_j$，固定其他元素，计算
+\[
+g_j^{\rm num}=\frac{L(\theta+\epsilon e_j)-L(\theta-\epsilon e_j)}{2\epsilon}.
+\]
+与反向传播梯度比较。应使用双精度、适中 $\epsilon$，避开 ReLU 零点等不可微位置。过大 $\epsilon$ 有截断误差，过小则有浮点消减误差。只核对一项不足以发现转置、偏置或平均因子错误，应覆盖每类参数。数值梯度计算很慢，适合小例子验证，不适合训练大网络。
+
+\section{多个样本的梯度与低秩结构}
+批次大小 $B$，平均损失梯度是 $B^{-1}\sum_i\delta_{z,i}h_i\T$。每个外积至多秩一，因此输出权重梯度秩至多 $\min(B,K,M)$；Softmax 误差向量分量和为零，还可进一步受 $K-1$ 限制。不能一般断言秩恰好等于 $B$，因为不同样本方向可能相关或为零。
+
+下面先对单个样本写递推，批次平均需将各样本结果求和再除以批次大小。对多层网络，令 $h_0=x$、$a_l=W_lh_{l-1}+b_l$、$h_l=\phi_l(a_l)$。已知 $\delta_l=\partial L/\partial a_l$，则
+\[
+\nabla_{W_l}L=\delta_lh_{l-1}\T,\quad
+\nabla_{b_l}L=\delta_l,\quad
+\delta_{l-1}=(W_l\T\delta_l)\odot\phi'_{l-1}(a_{l-1}).
+\]
+这是反向传播的递推式。自动微分系统按计算图执行这些局部规则；它能算给定程序的导数，却不能保证损失定义、数据划分或模型本身符合题意。
+
+\checkit{某个隐藏单元当前 ReLU 输入为负，它相关的权重梯度会怎样？}{在该样本的这条路径上激活导数为零，因此传回该单元的误差为零，输入权重梯度也为零。其他样本或其他路径仍可能给相关参数非零梯度。}

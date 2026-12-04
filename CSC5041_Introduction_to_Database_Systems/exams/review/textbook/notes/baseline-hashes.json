@@ -1,0 +1,19 @@
+{
+  "study-guide.tex": "9d67e6770f4f00804bc8fc361cc7658ee34867376c1f7823ddc97d82ed159037",
+  "数据库复习资料.pdf": "d18a1f10cad47ba32138c7f0004d0d23ab48c30656610c5ef0425a2cccfcdc26",
+  "guide/01-introduction.tex": "f3e2758c90e567c3afcd19b1a27ed92ab222d046010efc92b46f2b7bf5b9efab",
+  "guide/02-er.tex": "d88fec1b1d1b9d7be71411eeed10507775951a63d2b19d92e1ba1500c3aca0c7",
+  "guide/03-mapping.tex": "3f1016f12d72b32e9b9fb0030b67202a046bb697616b9116cc10d1174b4861b4",
+  "guide/03-relations.tex": "e4811be20400438c21267886d9a8eb79f1c84d63564b5786006d04e585497f07",
+  "guide/04-algebra.tex": "01d852ed72ec2da738c479c7a65ff460a5f03df5dc0dc3e765cc9d42f0083908",
+  "guide/05-sql.tex": "9c2969ab864024bb4d530df03f17017a48ea53cb295302859a586651a4bdab78",
+  "guide/06-sql-advanced.tex": "90750a287104b5c4f73f7341dd6ddd07d84743266dd182e8898f12034ceb70a9",
+  "guide/07-plpgsql.tex": "f9ee104c4483927e62b234b7424fea974839d9cefc35a30705e334d300bf315b",
+  "guide/08-fd.tex": "1c165356737ed5cbfd4d6b91704b35002a6c4f8fd0a8958a24dd3b921dc94e35",
+  "guide/09-normal-forms.tex": "e9fead2388ace234105f8031291f41cc8bc419a0ae08e871d1224160320b29f6",
+  "guide/10-decomposition.tex": "d2043caa1650eec10e184cf3e4f3eebb1ec3c18b63bab2269143f8a561a15b59",
+  "guide/11-storage.tex": "eb16e0ec77e53b72df9190640aad2d2154d5181c76580829420ed16dc03189c7",
+  "guide/12-index.tex": "6cf5e7dcd330e1c3b6710bd09ce1bf2bb56baa7849f46615cfddc06c3b8cc130",
+  "guide/13-transactions.tex": "a918fe9cce3bd896be5586314bb0e8e3ee33f6d9f1f1608e129bac1ad2f4c6c1",
+  "guide/14-review.tex": "6a97c8e3f721aab7598bacced5084651a6930758abe676a87bf636b2bce21f4a"
+}

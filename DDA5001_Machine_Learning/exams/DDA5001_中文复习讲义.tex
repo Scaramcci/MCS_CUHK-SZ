@@ -1,0 +1,1676 @@
+% !TeX program = xelatex
+\documentclass[11pt,a4paper,fontset=fandol]{ctexart}
+\usepackage[margin=23mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools,booktabs,tabularx,xcolor,fancyhdr,enumitem,needspace,tikz}
+\usepackage[colorlinks,linkcolor=blue!45!black,bookmarksnumbered,bookmarksdepth=3]{hyperref}
+\definecolor{inkblue}{HTML}{572768}
+\definecolor{accent}{HTML}{016C66}
+
+\ctexset{
+ section/format=\Large\bfseries\color{inkblue},
+ section/number=\ifnum\value{section}<10 0\fi\arabic{section},
+ subsection/format=\large\bfseries\color{inkblue},
+ subsubsection/format=\normalsize\bfseries
+}
+\renewcommand{\thesubsection}{\arabic{section}.\arabic{subsection}}
+\renewcommand{\thesubsubsection}{\thesubsection.\arabic{subsubsection}}
+
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{inkblue}DDA5001 \enspace 机器学习}\fancyhead[R]{\small\color{inkblue}中文复习讲义}\fancyfoot[L]{\footnotesize\color{gray}DDA5001 · 期末学习笔记}\fancyfoot[R]{\small\thepage}
+\setlength{\parskip}{3pt}
+\setcounter{tocdepth}{2}
+\AddToHook{cmd/section/before}{\Needspace{8\baselineskip}}
+\setlist{nosep}
+\allowdisplaybreaks[2]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\T}{^{\mathsf T}}
+\newcommand{\src}[1]{\par{\small\color{accent}\raggedright\noindent 来源\quad #1\par}}
+\newcommand{\ex}[1]{\refstepcounter{exercise}\par\Needspace{7\baselineskip}\medskip\noindent\textcolor{accent}{\bfseries 例题 \theexercise\quad #1}\par\nopagebreak}
+\newcounter{exercise}
+\newcommand{\sol}{\par\noindent\textbf{解析}\quad}
+\newcommand{\checkit}[1]{\par\smallskip\noindent\textbf{自检}\quad #1\par}
+\newcommand{\softmax}{\operatorname{softmax}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\argmin}{\operatorname*{arg\,min}}
+\newcommand{\argmax}{\operatorname*{arg\,max}}
+\newcommand{\sign}{\operatorname{sign}}
+
+\usetikzlibrary{arrows.meta,positioning,calc,patterns}
+\definecolor{warm}{HTML}{A5482A}
+\tikzset{stepbox/.style={draw=inkblue!80,rounded corners=3pt,fill=inkblue!5,
+ inner sep=6pt,align=center}, flowline/.style={-{Stealth[length=2mm]},thick,inkblue},
+ axisline/.style={-{Stealth[length=1.8mm]},gray!85},
+ diagram/.style={font=\small}}
+\newcounter{studyfig}
+\setlength{\emergencystretch}{1.5em}
+\newenvironment{studyfigure}[1]
+ {\par\medskip\noindent\begin{minipage}{\linewidth}\centering
+  \def\studycaption{#1}\begin{tikzpicture}[diagram]}
+ {\end{tikzpicture}\par\smallskip\refstepcounter{studyfig}
+  {\small\color{inkblue}\textbf{图 \thestudyfig}\quad\studycaption}
+  \par\end{minipage}\par\medskip}
+\newcommand{\road}[1]{\par\noindent\textbf{本节目标}\quad #1\par\medskip}
+
+\newcommand{\plainstep}[1]{\par\medskip\noindent\textbf{#1}\quad}
+\newcommand{\reading}[2]{\subsection{阅读说明与学习目标}#1\par\medskip
+ \noindent\textbf{学完后应能}\quad #2\par}
+\newcommand{\method}[4]{\subsection{做题顺序}
+ \begin{enumerate}[leftmargin=2em,itemsep=2pt]
+  \item #1\item #2\item #3\item #4
+ \end{enumerate}}
+\newenvironment{compare}{\subsection{易混点速查}\par\smallskip\noindent
+ \begin{tabular}{@{}>{\raggedright\arraybackslash}p{.30\linewidth}p{\dimexpr.70\linewidth-2\tabcolsep\relax}@{}}
+ \toprule
+ 容易混淆 & 正确区分\\
+ \midrule
+ }{\bottomrule\end{tabular}\par}
+\newcommand{\review}[3]{\par\Needspace{14\baselineskip}\subsection{复习清单与英文表达}
+ \begin{itemize}[label=$\square$,leftmargin=2em,itemsep=2pt]
+  \item #1\item #2\item #3
+ \end{itemize}\par\smallskip\noindent\textbf{可用于英文简答的表达}\par}
+\newcommand{\english}[2]{\begin{quote}\small #1\par
+  {\color{black!68}#2}\end{quote}}
+\newcommand{\lesson}[2]{\par\Needspace{9\baselineskip}\subsection{#1}\src{#2}}
+\newcommand{\partnotes}[2]{\clearpage\section{#1}\noindent{\small\color{black!63}DDA5001 · #2}\par}
+
+
+
+
+\begin{document}
+\thispagestyle{empty}
+\noindent{\large\bfseries The Chinese University of Hong Kong, Shenzhen}\par
+\noindent{\small\color{gray}Personal study materials}\par
+\vspace{1em}
+\noindent{\color{warm}\rule{\linewidth}{.6pt}}\par
+\vspace{2.7cm}
+\noindent{\huge\bfseries\color{inkblue}DDA5001 机器学习}\par
+\bigskip
+\noindent{\LARGE 期末复习笔记（中文）}\par
+\medskip
+\noindent{\large\color{black!65}第 1--22 讲 \quad 图解、例题与英文简答}\par
+\vfill
+\noindent{\small 2026 年秋季\hfill 2026-12-01}\par
+\clearpage
+
+\section*{怎么使用这套笔记}
+\noindent 第 1 讲（\texttt{slides1\_JY(1).pdf}，PDF 第 28 页）说明期末覆盖全课。本笔记把现有第 1--22 讲按学习顺序合成六篇，附语言模型 Tutorial 的概念和跨讲练习。来源采用 PDF 阅读器的页码，从 1 开始计数。相同知识点的动画揭示页合并讲解。
+ 
+\noindent 每篇从一个小规模自编例子开始。先写清输入与目标，读到相应公式时回头用同一份输入代入。再遮住解析尝试各节例题，最后根据做题顺序、易混点表和复习清单检查。可用于英文简答的句子放在各篇末尾，术语的完整对照另见《中英术语对照表》。
+ 
+\noindent\textbf{全书记号}\quad 回归的设计矩阵每行一个样本，PCA 和聚类每列一个样本，Transformer 每行一个 token。分类标签可能写为 $\{-1,+1\}$、$\{0,1\}$ 或 one-hot。题目中 $\frac12$、$\frac1n$ 会影响梯度尺度。$\log$ 表示自然对数。
+ 
+{\small\setlength{\parskip}{0pt}\tableofcontents}
+
+
+\partnotes{学习框架、感知机与线性回归}{第 1--3 讲}
+
+\reading{第 1--3 讲。先识别任务，再把原始记录变成模型可读的向量，最后比较感知机与线性回归的输出。}
+{说明一行数据中哪些是特征、哪些是目标；写出含截距的设计矩阵；手算感知机更新与最小二乘解，并检查参数是否唯一。}
+\subsection{贯穿例子：同三位申请人，两种预测目标}
+下表为自编教学数据。$x$ 是已经编码的单个特征。表里的审批标签和数值目标是并列的两项记录，各自对应一个任务。
+
+\begin{center}
+\small\begin{tabularx}{.91\linewidth}{@{}lXXX@{}}
+\toprule
+申请人&特征 $x$&是否审批通过 $y_{\rm cls}$&给定的额度数值 $y_{\rm reg}$\\\midrule
+A&0&$-1$&1\\
+B&1&$+1$&2\\
+C&2&$+1$&2\\
+\bottomrule
+\end{tabularx}
+\end{center}
+先遮住两个目标列，试着写出一位申请人的输入形式。若模型带截距，单个样本写 $x_i^{\rm aug}=(1,x_i)^\mathsf T$，总表把三个增广向量按行叠起来。到了感知机，给定权重后读得分的符号。到了回归，直接读 $b+wx$ 的数值。下文的线性回归例题将用到这三条输入。
+
+\lesson{第 1 讲 机器学习在做什么}{\texttt{slides1\_JY(1).pdf} 3--20、29--31 页。}
+
+\road{看见一个实际需求，能判断它属于分类、回归、聚类或降维，并说清楚模型是用什么信息学到的。}
+\subsubsection{从一份表格开始理解机器学习}
+\src{第 17--21 页（学习任务）；第 3--14 页（应用背景）。}
+想象银行有一张历史表，每行是一位申请人，列里有收入、已有债务、过往还款情况和审批结果。写传统规则时，人先决定“债务超过多少就拒绝”。做监督学习时，人先确定输入、目标和允许的模型，算法从历史数据里寻找可以把输入映射到目标的规则。部署时来了一位新申请人，系统能读取收入和债务，这部分是输入。模型输出一个预测或概率，之后才由业务规则决定是否批准。
+
+在课件的应用例子中，人脸识别、图像判别、信用审批都可以读成“输入是什么、希望返回什么”。给照片贴一个类别是分类，预测收入是回归，给一批未标注用户自动找相似小组是聚类。将一张图像压缩成少量数字，之后能近似恢复图像，这是降维。用语音识别作类比，模型把声音片段映射成文字序列，输出比单个类别复杂，但训练仍然需要明确数据和目标。语言模型每一步预测一个 token；由这些条件分布连起来得到文本生成能力。
+
+\begin{studyfigure}{从原始记录到新样本预测。上排的标签参与训练，下排输入的是一位新申请人。}
+\node[stepbox] (d) at (0,0){历史特征 $x_i$\\历史标签 $y_i$};
+\node[stepbox] (t) at (4,0){训练\\拟合参数 $\hat\theta$};
+\node[stepbox] (m) at (8,0){学得的模型\\$f_{\hat\theta}$};
+\node[stepbox] (n) at (0,-2){新特征 $x_{\rm new}$};
+\node[stepbox] (p) at (8,-2){新预测 $f_{\hat\theta}(x_{\rm new})$};
+\draw[flowline](d)--(t);
+\draw[flowline](t)--(m);
+\draw[flowline](n)--(p);
+\draw[flowline](m)--(p);
+\end{studyfigure}
+
+\subsubsection{同一批数据可以提出不同的任务}
+\begin{center}
+\small\begin{tabularx}{\linewidth}{@{}lXX@{}}
+\toprule
+任务&给定什么&需要返回什么\\\midrule
+分类&申请特征与历史批准／拒绝记录&类别，或类别概率后再作决策\\
+回归&房屋特征与历史成交价&连续的预计成交价\\
+聚类&用户的消费与使用记录，无分组标签&相似用户所在的簇以及簇的描述\\
+降维&许多图像的像素数值，无类别标签&每张图的少量坐标，可用于压缩或可视化\\\bottomrule
+\end{tabularx}
+\end{center}
+课件把机器学习放在人工智能的大背景下讨论。机器学习提供从数据拟合模型的方法，深度学习用多层网络学习表示，大语言模型是用大量文本训练的模型实例。本课前半段先用手能算的小模型建立数据、误差与优化的语言，之后把这些概念带入神经网络与 Transformer。
+
+\subsubsection{从信贷审批理解监督学习}
+每个历史申请人对应一条输入 $x$，例如收入及欠款。已知审批结果 $y$ 时，可以从样本 $S=\{(x_i,y_i)\}_{i=1}^n$ 学分类器。若 $y$ 是连续的待预测金额，任务变为回归。只拿到申请人的特征时，也可以在没有标签的情况下做聚类，或用 PCA 压缩表示。判断任务时先确定“训练时能观察什么”和“需要输出什么”。
+
+常用框架含四个对象。目标规律 $g$ 生成标签，实际数据也可用条件分布 $P(Y\mid X)$ 表示有噪声的结果。假设空间 $\mathcal H$ 给出允许选择的函数。损失 $\ell$ 衡量预测与标签的差距。学习算法读取 $S$，输出 $f_{\hat\theta}\in\mathcal H$。在线性模型里，参数 $\theta$ 由训练数据拟合，正则强度或多项式次数通常由验证数据选定，属于超参数。
+\[
+L(\theta)=\frac1n\sum_{i=1}^n\ell(f_\theta(x_i),y_i).
+\]
+经验风险最小化以训练平均损失为目标。改变损失可能改变最优模型，即使候选函数完全相同。不同算法也可能近似求解同一个目标。特征映射 $\phi(x)$ 能让 $\theta\T\phi(x)$ 对原输入呈非线性，同时保留对 $\theta$ 的线性。例：$b+w_1x+w_2x^2$。
+
+\ex{同一份校园消费记录可以问哪几种问题}
+给校园商店近半年的消费记录，有每笔金额、时间、商品类别，没有用户画像。如果想（1）预测明天销售额，（2）把用户按消费习惯分群，（3）根据已标注的正常／异常交易预测新交易，分别属于什么任务？
+\sol （1）目标数值连续，历史每日销售额可当作标签，因此是回归。（2）只给特征，希望发现自然分组，是聚类。（3）有离散标签且要判新样本，是分类。任务改变时，特征、标签和评价指标也要相应改变。
+\checkit{选一项你熟悉的机器学习应用，能否分别写出训练时和使用时可观察到的量？}
+
+\lesson{第 2 讲 数学工具与监督学习的形式化}{\texttt{slides2\_JY.pdf} 3--53 页。\texttt{slides2\_JY(1).pdf} 27、33、37、45 页。}
+
+\road{熟练读矩阵的行列含义，用投影、梯度、概率与最优化表达小型监督学习问题。}
+\subsubsection{用收入与负债练习“样本”和“特征”}
+假定收入与负债已换到可比较的单位，三位申请人的二维特征分别为 $(2,1),(0,2),(1,0)$。回归通常把样本排成三行两列。模型有两个系数，矩阵乘列向量会产生三条预测。把每位申请人单独拿出来时，可将其特征当作列向量 $x_i$。组装 $X$ 时，放入的是 $x_i^\mathsf T$。这种“单个样本用列向量，样本表每行一个”的约定，在第 3、8、9 讲会反复出现。
+
+\begin{studyfigure}{矩阵乘法的形状。右边的三个数依次对应三位申请人。}
+\node[stepbox] (x) at (0,0){$\displaystyle X=\begin{pmatrix}2&1\\0&2\\1&0\end{pmatrix}$\\$3\times2$，每行一位申请人};
+\node (times) at (3.15,0){$\times$};
+\node[stepbox] (w) at (5,0){$\displaystyle w=\begin{pmatrix}3\\-1\end{pmatrix}$\\$2\times1$};
+\node at (6.75,0){$=$};
+\node[stepbox] at (8.55,0){$\displaystyle \begin{pmatrix}5\\-2\\3\end{pmatrix}$\\$3\times1$};
+\end{studyfigure}
+先理解点积。如果 $w=(3,-1)$，第一条记录的得分为 $3\times2-1\times1=5$。矩阵乘法做的是许多次这样的点积。反向传播还会用相反方向的运算：把两根向量拉成一张“配对表”。例如 $u=(2,-1)\T,v=(3,4)\T$ 的外积是 $\begin{pmatrix}6&8\\-3&-4\end{pmatrix}$，每一列都是 $u$ 的倍数，所以秩为 1。
+
+\subsubsection{线性代数：先写形状，再运算}
+\src{主课件第 4--29 页（向量、矩阵及正定性）。}
+\begin{itemize}
+\item 线性组合为 $\sum_j a_jv_j$，所有组合构成张成空间。线性独立表示 $\sum_j a_jv_j=0$ 只有全零系数，基是线性独立且张成空间的一组向量。秩是独立列的最大数，也等于独立行的最大数。
+\item 对列向量 $x,y$，内积 $x\T y$ 是标量且为零时两向量正交。外积 $xy\T$ 是矩阵，非零时秩为 1。若 $A\in\R^{m\times p},B\in\R^{p\times n}$，则 $(AB)_{ij}=\sum_k A_{ik}B_{kj}$，也可写为 $AB=\sum_k A_{:k}B_{k:}$，第 $j$ 列为 $AB_{:j}$。$(AB)\T=B\T A\T$。
+\item $\norm{x}_1=\sum_i|x_i|$，$\norm{x}_2=(\sum_i x_i^2)^{1/2}$，$\norm{x}_\infty=\max_i|x_i|$，$\norm{A}_F^2=\sum_{ij}A_{ij}^2=\tr(A\T A)$。Cauchy--Schwarz 给出 $|x\T y|\le\norm x_2\norm y_2$。列正交归一表示 $U\T U=I$。长方形 $U$ 的 $UU\T$ 则投影到其列空间。
+\item 实对称矩阵 $A$ 半正定（PSD）意味着任意 $z$ 有 $z\T Az\ge0$，等价于所有特征值非负。正定（PD）要求非零 $z$ 严格大于零。$B\T B$ 总是 PSD，列满秩时才是 PD。$\lambda>0$ 时 $B\T B+\lambda I$ 总是 PD。
+\end{itemize}
+
+\subsubsection{微积分与概率：后面每章都会用到}
+\src{主课件第 31--41 页（微积分、概率与优化）。}
+梯度是各偏导组成的列向量。沿单位向量 $u$ 的方向导数为 $\nabla L(\theta)\T u$。一阶 Taylor 给出 $L(\theta+h)\approx L(\theta)+\nabla L(\theta)\T h$。Hessian 是二阶偏导组成的矩阵。对二次式 $q(\theta)=\theta\T A\theta+b\T\theta+c$，
+\[
+\nabla q=(A+A\T)\theta+b,\qquad \nabla^2q=A+A\T.
+\]
+若 $A=A\T$，梯度的二次项写成 $2A\theta$。在无约束且可微的情形，局部最优点须有梯度为零。要推出全局最优，还需要凸性等条件。
+
+条件概率 $P(A\mid B)=P(A\cap B)/P(B)$，独立时联合概率分解成乘积。i.i.d. 包含“彼此独立”和“同分布”。期望的线性无需独立，独立使方差可以相加。若 $X_i$ 独立同方差 $\sigma^2$，则 $\operatorname{Var}(\bar X)=\sigma^2/n$。随机向量协方差是 $\E[(X-\mu)(X-\mu)\T]$，对角线是各分量方差。若 $X\sim\mathcal N(\mu,\Sigma)$，则 $AX+b\sim\mathcal N(A\mu+b,A\Sigma A\T)$。$\mathcal N(\mu,\sigma^2)$ 的第二项是方差，正态密度的指数项为 $-(x-\mu)^2/(2\sigma^2)$。
+
+\subsubsection{长度、夹角与投影}
+$\ell_1$ 把各坐标绝对值相加，$\ell_2$ 是平面上的直线长度，$\ell_\infty$ 只问最大的坐标绝对值。例如 $(-3,4)$ 的三种长度为 $7,5,4$。范数需满足非负且仅零向量取零、缩放时乘绝对值、以及三角不等式。一般的 $\ell_p$ 为 $(\sum_j |x_j|^p)^{1/p}$（$p\ge1$）。内积和角度的关系为 $x\T y=\norm{x}_2\norm y_2\cos\varphi$，由 $|\cos\varphi|\le1$ 得 Cauchy--Schwarz。设 $u$ 是单位方向时，$u\T x$ 是沿它的带符号长度。再乘 $u$ 才能得到原空间中的投影向量。例如 $x=(3,2)\T,u=(1,0)\T$，坐标是 3，投影是 $(3,0)\T$，残差为 $(0,2)\T$。
+
+\subsubsection{为什么正定性和导数经常一起出现}
+曲率描述斜率本身的变化。以 $F(s,t)=s^2+4t^2$ 为例，当前点 $(1,1)$ 的梯度为 $(2,8)\T$，同样增加一点 $t$ 会比增加 $s$ 更快上升。Hessian 为 $\diag(2,8)$，沿任意非零方向的二次曲率都为正。对一般矩阵 $A$，$x\T Ax$ 是标量，转置后等于 $x\T A\T x$，所以可以先将 $A$ 换成 $(A+A\T)/2$ 再对称求导。遇到只要判断 PSD 的题，直接找二次型的平方和往往比手算全部特征值快。
+
+把最优化写成 $\min_{\theta\in\Theta}L(\theta)$ 时，$\Theta$ 表示允许的参数，$L$ 表示好坏，$\argmin$ 返回达到最小的参数，$\min$ 返回最小值。$L(t)=(t-2)^2$ 在全实数上最优点为 2，若要求 $t\le1$，最优点变为边界 1。此时导数为 $-2$，所以“最优点梯度零”的结论需看有没有边界。
+
+\subsubsection{概率分布、密度与条件化}
+离散概率对各可能值求和，连续概率对密度积分。连续变量的单点概率通常为零。高斯的密度曲线越窄，在均值附近的峰可越高，曲线下面积仍是 1。若 $Y$ 为二类标签，$\E[Y\mid X=x]$ 在 $Y\in\{0,1\}$ 时恰等于 $P(Y=1\mid x)$。独立与同分布要分开：一枚公平硬币连续独立抛三次通常满足二者；把一枚硬币只抛一次，然后将结果抄三遍，边缘分布相同但观测高度相关。后者对估计正面率只提供了一次独立观测的信息。
+
+\plainstep{代回贯穿例子} 三行增广特征给
+$X=\begin{pmatrix}1&0\\1&1\\1&2\end{pmatrix}$。若回归参数为 $(b,w)=(1,1)$，$X(b,w)^\mathsf T=(1,2,3)^\mathsf T$。与额度标签 $(1,2,2)^\mathsf T$ 相减，第三条多预测了 1。这样能直接看出为何矩阵乘积的每一项恰对应一个申请人。
+
+\ex{一阶展开的误差从哪里来}
+令 $F(s,t)=s^2+4t^2$。在 $(1,1)$ 沿 $(0.1,-0.1)$ 移动，用一阶展开预测新函数值，与实际值比较。
+\sol 原值 5。梯度 $(2,8)$，一阶变化为 $0.2-0.8=-0.6$，预测 4.4。精确值 $1.1^2+4(0.9)^2=4.45$。差 $0.05$ 是被略去的二阶项 $0.1^2+4(-0.1)^2$。
+
+\ex{数据类型与参数}
+有 1,000 张没有类别标签的图像，要取出 20 个线性坐标以便压缩。若改为预测已有的十种类别，要输出什么？若正则强度从三种值里选，谁是参数？
+\sol 压缩是无监督降维，PCA 可输出每图 20 维坐标。十分类是监督学习，可输出十类概率并取最大概率的类别。拟合得到的权重属于参数，外部选择的正则强度属于超参数。
+
+\ex{半正定与退化}
+令 $B=\begin{pmatrix}1&2\\2&4\end{pmatrix}$。求 $\rank B$，判断 $B\T B$、$B\T B+I$ 的正定性，并写 $\norm{Bz}_2^2$ 的梯度。
+\sol 第二列是第一列的两倍，故秩为 1。$B(2,-1)\T=0$，所以 $B\T B$ 半正定且奇异。加 $I$ 后对任何非零 $z$ 二次型至少为 $\norm z_2^2$，因此正定。梯度为 $2B\T Bz=\begin{pmatrix}10&20\\20&40\end{pmatrix}z$。
+
+\ex{条件概率与样本均值}
+$P(Y=1)=0.2$，$P(A\mid Y=1)=0.9$，$P(A\mid Y=0)=0.1$。求 $P(Y=1\mid A)$。另有 25 个独立同方差 4 的观测，求样本均值的方差。
+\sol 事件 $A$ 的总概率为 $0.18+0.08=0.26$，故后验是 $0.18/0.26=9/13$。均值方差为 $4/25=0.16$，标准差为 $0.4$。
+\checkit{能否从矩阵维数判断点积、外积、投影的结果形状？能否解释 i.i.d. 的两个条件分别起什么作用？}
+
+\lesson{第 3 讲 线性分类、感知机与线性回归}{\texttt{slides3\_JY(1).pdf} 5--45 页。}
+
+\road{画出一条分类线并手算更新，能从逐样本平方误差推到正规方程并辨认解是否唯一。}
+\subsubsection{一条分界线够不够}
+用 $x_1$ 表示两个特征中的第一个，$x_2$ 表示第二个。令 $w=(1,1)\T,b=-3$，边界 $x_1+x_2=3$。给新点 $(2,2)$，得分 $1$，落在正类一侧。给 $(0,1)$，得分 $-2$，落在负类一侧。两点方向变化时，决定得分变化的是在 $w$ 方向上的位移。沿着分界线走，得分保持为 0；把 $b$ 改为 $-4$，分界线平移而方向不变。若 $w,b$ 同乘一个正数，分类保持，原始得分的尺度改变。换算成几何距离时会除以 $\norm w$，抵消这个尺度。
+
+\begin{studyfigure}{仿射分类的几何。沿法向量 $w$ 行走得分增加，虚线短段表示点到边界的垂直距离。}
+\begin{scope}[x=.92cm,y=.92cm]
+\fill[accent!10] (0,3)--(3,0)--(4,0)--(4,4)--(0,4)--cycle;
+\fill[warm!8] (0,0)--(3,0)--(0,3)--cycle;
+\draw[axisline] (0,0)--(4.4,0) node[right]{$x_1$};
+\draw[axisline] (0,0)--(0,4.4) node[above]{$x_2$};
+\draw[thick,inkblue] (0,3)--(3,0) node[below right]{$w^\mathsf T x+b=0$};
+\fill[warm] (0.6,1) circle(2.1pt) node[below right]{负侧};
+\fill[accent] (2.6,2.4) circle(2.1pt) node[below right]{正侧};
+\draw[dashed,thick] (2.6,2.4)--(1.6,1.4);
+\draw[flowline] (2.45,.55)--(3.2,1.3) node[right]{$w$};
+\end{scope}
+\end{studyfigure}
+感知机每步只处理一个错分点。收到真标签 $+1$ 就加输入向量，收到 $-1$ 就减输入向量。要理解这个动作，可固定所选样本。更新后的分数与原分数差为 $y_i x_i\T x_i$；正样本得分上升，负样本得分下降。一个权重改动也会通过 $x_j\T x_i$ 改变其他样本的得分，所以更新后要重新检查。分类任务的预测空间是有限标签。换成预测房价时，使用 $\theta\T x$ 本身作为数值预测，残差的大小有直接含义。
+
+\subsubsection{直线怎么分两类}
+\src{第 8--20 页（边界、增广和感知机更新）。}
+得分 $s=w\T x+b$，分界面 $s=0$，分类由 $\sign(s)$ 决定。$w$ 垂直于分界面，$b$ 影响分界面的位置。带符号距离为 $s/\norm w_2$（$w\ne0$）。可扩充 $x\leftarrow(1,x\T)\T$，把 $\theta=(b,w\T)\T$ 写进同一个内积。此时距离的分母仍用原 $w$ 的范数。
+\[
+\text{带符号得分 }m_i=y_i\theta\T x_i,\qquad
+\theta\leftarrow\theta+y_i x_i\quad\text{当所选点错分时。}
+\]
+对该点，更新后 $m_i$ 增加 $\norm{x_i}_2^2$，但其他点的得分也会移动。手算题经常把 $m_i=0$ 也作为更新条件，若题目给出边界判法，按题目执行。一轮检查无错才停止。线性严格可分、输入有界时，感知机有有限更新保证。不可分时应设最大更新次数或说明可能一直循环。感知机的预测边界可受初值和样本访问顺序影响。
+
+若要求说明收敛，设单位方向 $u$ 满足 $y_i u\T x_i\ge\gamma>0$，且 $\norm{x_i}\le R$，从零开始。每次更新使 $u\T\theta$ 至少增加 $\gamma$。错分时 $2y_i\theta\T x_i\le0$，所以 $\norm\theta^2$ 每次最多增加 $R^2$。$T$ 次更新后有 $T\gamma\le u\T\theta_T\le\norm{\theta_T}\le R\sqrt T$，从而 $T\le R^2/\gamma^2$。
+
+\subsubsection{最小二乘：让残差垂直于列空间}
+\src{第 26--45 页（回归、正规方程和秩的两种情形）。}
+设 $X\in\R^{n\times p}$ 每行一条输入（可含截距列），$y\in\R^n$，用平方差衡量预测误差：
+\[
+L(\theta)=\tfrac12\norm{X\theta-y}_2^2,\quad
+\nabla L=X\T(X\theta-y),\quad \nabla^2L=X\T X.
+\]
+梯度为零给出正规方程 $X\T X\hat\theta=X\T y$。$X\T X$ 半正定，所以满足正规方程的点都是全局最优。此时 $X\T e=0$，其中 $e=y-X\hat\theta$。$X\hat\theta$ 是 $y$ 在 $X$ 列空间上的正交投影。有全 1 列时，$e$ 与全 1 向量正交，故 $\sum_i e_i=0$。
+\begin{itemize}
+\item 列满秩时，$X\T X$ 可逆，唯一解为 $(X\T X)^{-1}X\T y$。行数不少于列数只是必要条件，还需检查线性独立。
+\item 若 $X$ 秩不足，最优拟合值仍唯一，权重可加任何零空间向量而不变。若 $n<p$ 且行满秩，可拟合任何 $y$。其中最小范数解是 $X\T(XX\T)^{-1}y$，因为它位于行空间且与零空间正交。一般可用伪逆 $X^+y$ 表示最小范数解。
+\item 拟合目标为绝对误差时，大残差的惩罚线性增长，通常对异常值更稳健。对只拟合一个常数的模型，平方误差最优值为均值，绝对误差最优值为中位数。
+\end{itemize}
+
+\subsubsection{为什么平方和会生出一个投影}
+逐样本预测残差 $r_i=x_i\T\theta-y_i$。对第 $j$ 个权重求导时，$r_i$ 对它的导数是 $X_{ij}$，所以半平方的导数为 $r_iX_{ij}$，把每个样本往上加起来得到 $X^\mathsf T r$。把所有可预测的向量 $X\theta$ 想象成 $\R^n$ 中的一个平面，找离 $y$ 最近的点就像把 $y$ 垂直压到平面上。若残差还沿平面有分量，沿那个方向稍微移动就能进一步减小距离，因此最优残差必须垂直。
+
+\begin{studyfigure}{最小二乘投影。灰线为可拟合的方向；对只含截距的三样本问题，这一方向就是全 1 向量。}
+\fill[inkblue!7] (0,0) -- (6,0) -- (7.1,1.1) -- (1.1,1.1) -- cycle;
+\draw[thick,gray] (.3,.47)--(6.5,.47) node[right]{$\mathrm{col}(X)$};
+\coordinate (o) at (1,.47); \coordinate (p) at (4,.47); \coordinate (y) at (4,2.5);
+\draw[flowline] (o)--(y) node[above]{$y$};
+\draw[flowline,accent] (o)--(p) node[midway,below]{$X\hat\theta$};
+\draw[dashed,warm,thick] (p)--(y) node[midway,right]{$e=y-X\hat\theta$};
+\draw (3.8,.47)--(3.8,.67)--(4,.67);
+\end{studyfigure}
+
+是否唯一要看线性方程组在哪一个空间求解。样本数 $n\ge p$ 时仍可能有重复特征，意味着参数并不唯一。$n<p$ 时至少有一个零空间方向，多个参数可以解释同一组观测。如果题目要求最小范数，等价于在所有等好的解里找离原点最近的那一个。若题目讨论泛化，恰好插值只说明训练误差为零，预测新点还要判断模型复杂度和数据分布。
+
+\plainstep{用同三位申请人比较两个输出} 如果分类线取 $b=-1/2,w=1$，A、B、C 的得分分别是 $-1/2,1/2,3/2$，三个标签都分对。回归若也用这组系数，预测数值与额度列并不吻合。回归例题会从额度标签另求一组参数，得到 $b=7/6,w=1/2$。同样三个输入，用哪个目标决定了怎么算好坏。
+
+\ex{判断严格线性可分}
+四点 $(0,0),(1,1)$ 标为负类，$(1,0),(0,1)$ 标为正类。可否严格线性分开？
+\sol 对两对角线而言，中点都是 $(1/2,1/2)$。任意仿射得分在中点等于两端得分的平均。负类两端要求中点得分为负，正类两端要求同一点为正，矛盾。因而第 3 讲的感知机有限停机结论在这组数据上无从应用。第 16 讲会用非线性网络解决这个 XOR 例子。
+
+\ex{手算两步感知机}
+数据按顺序为 $x=0,y=-1$ 和 $x=2,y=1$。扩充输入为 $(1,x)\T$，从 $(b,w)=(0,0)$ 开始，$m\le0$ 更新。写出一轮结果并判断是否已分开。
+\sol 第一点加 $(-1,0)\T$，得到 $(-1,0)$。第二点的得分为 $-1$，加 $(1,2)\T$，得到 $(0,2)$。此时 $x=0$ 在边界，按题意还需更新。下一次访问第一点得到 $(-1,2)$，两点得分为 $-1,3$，均正确。阈值在 $x=1/2$。
+
+\ex{带截距回归与残差}
+用 $b+wx$ 拟合 $(0,1),(1,2),(2,2)$。求权重、训练预测和残差。
+\sol 设计矩阵有常数列 $(1,1,1)\T$ 和特征列 $(0,1,2)\T$。正规方程为 $3b+3w=5$、$3b+5w=6$，得 $w=1/2,b=7/6$。预测为 $(7/6,5/3,13/6)\T$，残差为 $(-1/6,1/3,-1/6)\T$。残差和为零，且与特征列的内积为 $1/3-2/6=0$。
+
+\ex{一条样本、两个权重}
+给 $X=(1,2)$、$y=5$，列出所有最小二乘解并求最小范数解。
+\sol $a+2b=5$ 的所有 $(a,b)\T$ 都使损失为零。用行满秩公式得 $X\T(XX\T)^{-1}y=(1,2)\T$。任意其他解可写成 $(1,2)\T+t(-2,1)\T$，两项正交，平方范数为 $5+5t^2$。
+\checkit{若参数不唯一，哪些量仍唯一？若输入做了截距扩充，几何距离的分母应取哪个向量？}
+
+\method{先圈出题目希望预测的量，它决定损失的定义。}
+{写清 $x_i$、$y_i$、$X$ 的形状。有截距时加常数列。}
+{分类先写得分和标签，再按错分条件更新。回归先写残差，再对误差平方和求导。}
+{代回训练点检查符号或残差。问唯一性时检查秩。}
+\begin{compare}
+审批标签 / 审批得分 & 标签取离散值。得分可为任意实数，再根据阈值转成预测。\\
+内积 / 外积 & 前者整合成一个标量，后者保留每一对坐标相乘形成的矩阵。\\
+参数唯一 / 预测唯一 & 最小二乘参数可以沿零空间移动，所有训练拟合值仍是同一个投影。\\
+\end{compare}
+\review{写出 A、B、C 的增广设计矩阵。}
+{说明为什么感知机处理超平面两侧的符号。}
+{用 $X^\mathsf Te=0$ 检查一组候选回归残差。}
+\english{Supervised learning fits a predictor using labeled examples.}{说明监督学习使用带标签的样本。}
+\english{The residual is orthogonal to the column space of the design matrix.}{解释最小二乘解的几何性质。}
+
+\partnotes{最大似然、泛化与逻辑回归}{第 4--8 讲}
+
+\reading{第 4--8 讲。把概率模型转成损失，再用独立抽样理解训练误差与总体误差的关系。本篇回到分类，解释概率输出、泛化界和模型选择时各自回答的问题。}
+{写出给定观测的似然和 NLL，分辨固定模型与训练选出的模型，能数阈值类的标记并手算二类或多类交叉熵。}
+\subsection{贯穿例子：同样的输入也会有不同审批结果}
+改用四条自编观测。两条的 $x=0$，标签分别为 0、1。另两条的 $x=1$，标签都是 1。给一个预先指定、尚未用这四条拟合的模型，分数为 $s(x)=x\log 3$。因此 $p(0)=1/2$、$p(1)=3/4$。它为四条实际观察标签给的概率依次是 $1/2,1/2,3/4,3/4$。独立时，这一条观测序列的似然为 $9/64$。若题面规定 $p>1/2$ 判正类，则四条中错一条，样本内错误率为 $1/4$。
+ 
+这组数据会被反复使用：先算似然，再说明“错一条”和“把真实类概率调低了多少”衡量的是不同对象。由于模型在观测前固定，讨论抽样偏差时可用固定模型的界。若先看同一张表再从多种斜率里挑一个，就需要一致界或独立评估。
+
+\lesson{第 4 讲 最大似然估计与高斯噪声}{\texttt{slides4\_JY.pdf} 15--55 页。}
+
+\road{能把观测写成似然，在正确的位置取对数、求导，再给出估计量的统计含义。}
+\subsubsection{从“已知硬币”转成“猜硬币”}
+给定硬币正面概率 $p=0.7$，可以问“抛出 H、T、H 的概率是多少”。这个方向从参数走到数据。统计估计做相反的事：已经看到了 H、T、H，比较 $p=.2,.5,.8$ 哪个使该记录更可能。写下的函数仍是 $p^2(1-p)$，这次在横轴变动的是 $p$，记录固定。比较结果时无需把这条曲线除到面积为 1。若需要对参数作概率推断，还要引入先验和后验。
+
+\begin{studyfigure}{观测 H、T、H 的似然随 $p$ 的变化。两个端点都无法产生这一记录，最大点位于 $2/3$。}
+\begin{scope}[x=8cm,y=15cm]
+\draw[axisline] (0,0)--(1.09,0) node[right]{$p$};
+\draw[axisline] (0,0)--(0,.18) node[above]{似然};
+\draw[accent,very thick,domain=0:1,samples=75] plot (\x,{\x*\x*(1-\x)});
+\draw[dashed] (0.66667,0)--(0.66667,.148148);
+\fill[accent] (.66667,.148148) circle(2pt) node[above right]{$\mathcal L(2/3)=4/27$};
+\node[below] at (0,0){0};
+\node[below] at (.66667,0){$2/3$};
+\node[below] at (1,0){1};
+\end{scope}
+\end{studyfigure}
+写似然时先问“哪些观测可以相乘”。若是同一抛掷的多个派生量，则不能误乘。条件独立的回归中，通常将 $X$ 视为给定，乘 $p(y_i\mid x_i,\theta)$。聚合很多小概率直接相乘会接近数值零；取对数后可逐项加总。把训练目标除以样本数改变梯度尺度，极值位置不变。熟悉这个套路后，可以用 Bernoulli 得到逻辑回归，用分类分布得到 softmax 损失。
+
+\subsubsection{从联合概率到可微目标}
+\src{第 16--25 页。}
+观测 $S$ 后，把模型中观测概率（连续时用密度）当成参数的函数 $\mathcal L(\theta;S)$。条件于输入且各标签独立时，$\mathcal L=\prod_i p_\theta(y_i\mid x_i)$。对数单调，把乘积变成和。最大化 $\sum_i\log p_\theta(y_i\mid x_i)$ 等价于最小化负对数似然（NLL）。如果有参数边界，内部驻点之外还要检查边界。似然随参数变化，参数的后验分布需要另外指定先验。
+
+Bernoulli 抛硬币中，记正面 $1$，观测 $n$ 次、正面 $s$ 次。对固定观测序列，
+\[
+\log\mathcal L(p)=s\log p+(n-s)\log(1-p).
+\]
+内部导数为 $s/p-(n-s)/(1-p)$，解为 $\hat p=s/n$，对数似然凹，极大值成立。全反面与全正面对应边界 $\hat p=0,1$。若观测的是正面次数而非序列，额外的组合数与 $p$ 无关，估计结果相同。
+
+\subsubsection{为什么高斯噪声导向平方损失}
+\src{第 27--35 页；高斯方差估计另见第 50--55 页。}
+假设 $y_i=x_i\T\theta+\epsilon_i$，$\epsilon_i$ 条件独立且服从零均值、同方差 $\mathcal N(0,\sigma^2)$，
+\[
+-\log\mathcal L(\theta,\sigma^2)=\frac n2\log(2\pi\sigma^2)+\frac{\norm{X\theta-y}_2^2}{2\sigma^2}.
+\]
+固定 $\sigma^2>0$ 后，第一项与 $\theta$ 无关，第二项只差常数倍率，故对 $\theta$ 的 MLE 是最小二乘。若各点噪声方差已知但不同，平方误差要按 $1/\sigma_i^2$ 加权。若噪声协方差为一般已知的 PD 矩阵 $\Sigma$，则损失为残差的二次型 $(y-X\theta)\T\Sigma^{-1}(y-X\theta)$。
+
+固定 $X$ 且列满秩、$\E[\epsilon\mid X]=0$ 时，$\hat\theta=\theta+(X\T X)^{-1}X\T\epsilon$，故条件无偏。同方差且误差不相关时，协方差为 $\sigma^2(X\T X)^{-1}$。弱可识别方向对应小特征值，权重估计在这些方向容易波动。无偏性是对重复抽样的平均性质。
+
+\subsubsection{估计高斯的均值与方差}
+令 $z_i\overset{\mathrm{iid}}{\sim}\mathcal N(\mu,\sigma^2)$。最优均值使 $\sum_i(z_i-\mu)^2$ 最小，故 $\hat\mu=\bar z$。固定均值后对 $\sigma^2$ 求导，令 $n/(2\sigma^2)-\sum_i(z_i-\bar z)^2/(2(\sigma^2)^2)=0$，得 $\hat\sigma^2_{\rm ML}=\frac1n\sum_i(z_i-\bar z)^2$（残差平方和为正时）。利用
+\[
+\sum_i(z_i-\bar z)^2=\sum_i(z_i-\mu)^2-n(\bar z-\mu)^2
+\]
+取期望为 $(n-1)\sigma^2$，故 $n>1$ 时除以 $n-1$ 得无偏估计。若均值已知，则用真实均值计算偏差平方并除以 $n$ 可无偏。拓展到满秩线性回归，残差自由度为 $n-p$，在同方差条件下 $\norm e^2/(n-p)$ 无偏（$n>p$）。
+
+\subsubsection{把高斯似然逐行展开}
+对一个回归样本，密度为 $(2\pi\sigma^2)^{-1/2}\exp[-(y_i-x_i\T\theta)^2/(2\sigma^2)]$。先乘 $n$ 个归一化常数得到 $(2\pi\sigma^2)^{-n/2}$。再乘 $n$ 个指数，指数相加。取负对数后，常数部分成为 $\tfrac n2\log(2\pi\sigma^2)$，残差平方成为正的惩罚。只有在优化变量为 $\theta$ 而 $\sigma^2$ 给定时才能丢掉第一项；同时估计方差时第一项会阻止任意扩大方差。两个样本独立的协方差矩阵为对角阵，同方差时为 $\sigma^2I$；一般联合高斯密度用 $\det\Sigma$ 控制归一化，用 $\Sigma^{-1}$ 控制误差椭圆形状。
+
+\subsubsection{同样的估计量换一批数据会怎样}
+均值只有一个真实值，但 $\bar z$ 对每一份样本可能不同。无偏性问“在相同条件下把这项实验重复很多次，估计量中心落在哪里”。方差问“估计量每次跳动多大”。一个有偏但波动很小的估计有时均方误差更低。单参数下 $\E[(\hat\theta-\theta)^2]=\operatorname{Var}(\hat\theta)+(\E\hat\theta-\theta)^2$，由加减 $\E\hat\theta$ 展开可见交叉项均值为零。用样本均值计算方差时，残差有一条约束 $\sum_i(z_i-\bar z)=0$，这就是少一个自由度的直观解释。课件第 38--48 页由估计过渡到泛化：同样靠有限观察猜总体特征，下讲用抽球来量化这种猜测的可信程度。
+
+\plainstep{代回贯穿例子} 似然为 $(1/2)^2(3/4)^2=9/64$。取负对数得到总 NLL $2\log2+2\log(4/3)$，除以 4 得平均 NLL，约为 $0.4904$。一条记录的预测概率若从 0.75 降到 0.51，可能仍会判正，NLL 却上升了。这解释了为何同一组预测的错率与训练损失可以向不同方向变化。
+
+\ex{硬币似然与边界}
+5 次里正面 3 次，比较 $p=0.5,0.8$ 的似然，求 MLE。
+\sol 固定顺序下分别为 $0.5^5=0.03125$、$0.8^3(0.2)^2=0.02048$。求导得到 $\hat p=0.6$。若只观察正面计数，两似然都乘 $\binom53$，比较关系不变。
+
+\ex{方差 MLE 与无偏估计}
+样本为 $1,2,6$。求均值 MLE、方差 MLE 与无偏方差。
+\sol $\bar z=3$，平方偏差和为 $4+1+9=14$。方差 MLE 是 $14/3$，无偏方差是 $14/2=7$。后者修正了对同一批数据估计均值所引入的缩减。
+
+\ex{噪声改变时，最优预测怎么变}
+只拟合一个常数 $\theta$。两个观测为 $0,10$，已知独立高斯噪声方差分别为 $1,4$。求 MLE。
+\sol 目标与 $\theta^2+(10-\theta)^2/4$ 成正比。导数为 $2\theta+(\theta-10)/2$，解得 $\theta=2$。较可靠的第一个观测权重更大。同方差时给出 5。
+\checkit{能否从给定误差密度写出损失？能否在两样本全部相同的高斯例子中解释为什么方差趋近零会使密度无界？}
+
+\lesson{第 5 讲 抽样、集中不等式与训练测试}{\texttt{slides5\_JY.pdf} 5--37 页。\texttt{slides5\_JY(1).pdf} 见同标题章节。}
+
+\road{能用抽球类比解释统计式学习，知道 Hoeffding 控制的是哪一个随机事件。}
+\subsubsection{有限数据为何能告诉我们一些东西}
+在课件的学习可行性示意里，有限训练标签固定后，未见位置仍可以有不同的真实标签。比如训练中见到 $x=0,2$ 都标正类，$x=1$ 可以由不同规律给出正或负。要对未见数据做出有根据的陈述，就需要假设训练样本与未来样本在统计上有共同来源。随机抽样下的保证是概率式的：大多数重复抽样里，某个量的观察值接近总体值。是否命中每个单独预测要另外判断。
+
+\begin{studyfigure}{抽球类比。观察比例 $\nu$ 随抽样变，罐内总体比例 $\mu$ 视作固定未知。}
+\draw[thick,inkblue,rounded corners] (-.4,-.3) rectangle (3.55,1.95);
+\foreach \x/\y in {0/0,1/0,2/0,3/0,0/0.7,1/.7,2/.7,3/.7,0/1.4,1/1.4,2/1.4,3/1.4}
+  \fill[gray!35] (\x,\y) circle(4pt);
+\foreach \x/\y in {0/0,2/.7,3/1.4}
+  \fill[warm] (\x,\y) circle(4pt);
+\node at (1.6,-.7){总体红球比例 $\mu$};
+\draw[flowline](3.7,.8)--(6.4,.8) node[midway,above]{独立有放回抽取};
+\foreach \x in {7,7.7,8.4,9.1} \fill[gray!35] (\x,.8) circle(4pt);
+\fill[warm] (7.7,.8) circle(4pt);
+\node at (8.1,-.1){样本红球比例 $\nu$};
+\end{studyfigure}
+用 $Z_i=1$ 记抽到红球，未抽到记 0。观察 $n$ 次的红球比例就是平均 $\nu$。若正好抽到一串红球，$\nu$ 会偏高。重复很多次整套实验后，我们可以问“有多少套的 $\nu$ 偏差超过 0.1”。集中不等式提供这一比例的上界。在分类问题中，将“红球”改成“一个预先固定的分类器在这一条上犯错”，同一个数学推理便能服务于泛化。
+
+\subsubsection{训练误差与总体误差}
+一个二分类器的损失可写成 $\ell_f(x,y)=\mathbf 1[f(x)\ne y]$。记训练集为 $S$，独立测试集为 $T$，目标分布为 $P$，
+\[
+ E_{\mathrm{in}}(f)=\frac1{|S|}\sum_{(x,y)\in S}\ell_f(x,y),\quad
+ E_{\mathrm{test}}(f)=\frac1{|T|}\sum_{(x,y)\in T}\ell_f(x,y),\quad
+ E_{\mathrm{out}}(f)=\E_{(X,Y)\sim P}[\ell_f(X,Y)].
+\]
+$E_{\rm out}$ 是未知总体期望，独立同分布测试集上可用 $E_{\rm test}$ 估计。课件把 $E_{\rm out}-E_{\rm in}$ 称为泛化误差，也常叫泛化差距。对同一训练集扩大嵌套假设空间，最小训练误差不会上升，但泛化差距的上界可能增大。若训练与部署分布变化，基于原分布的保证需要重审。
+
+\subsubsection{从抽球到 Hoeffding}
+\src{主课件第 11--23 页。}
+有放回地从箱子抽 $n$ 次，令 $Z_i\in\{0,1\}$ 表示是否抽到红球，真实红球比例为 $\mu$。一般地，若独立 $Z_i\in[a_i,b_i]$，两侧尾界为
+\[
+\Pr\!\left(\left|\sum_i (Z_i-\E Z_i)\right|\ge t\right)
+ \le 2\exp\!\left(-\frac{2t^2}{\sum_i (b_i-a_i)^2}\right).
+\]
+单侧版本去掉前面的 2。取 $t=n\epsilon$、$a_i=0,b_i=1$ 得 $\Pr(|\bar Z-\mu|\ge\epsilon)\le2e^{-2n\epsilon^2}$。同一个模型 $f$ 固定时，可把红球换成“预测错误”，把 $\bar Z$ 换成 $E_{\rm in}(f)$。用课件的次高斯记号，若中心化变量 $Z-\E Z$ 的矩生成函数满足 $\E e^{s(Z-\E Z)}\le e^{s^2\sigma^2/2}$，则尾概率至多为 $2e^{-t^2/(2\sigma^2)}$。有界变量可取 $\sigma=(b-a)/2$。正态变量本身是次高斯，但平方后可能只有普通指数衰减。
+
+\subsubsection{读懂尾界的每个符号}
+把 Hoeffding 的概率式读成一句话：独立的有界观测，平均值与期望相差至少 $\epsilon$ 的机会随 $n\epsilon^2$ 增大迅速减小。双侧事件包含“偏高”和“偏低”。假设 $n$ 固定，把允许偏差减半会把指数绝对值缩到四分之一；若想保住同等界，通常要四倍样本。第 5 讲先比较分布的尾部，再代入 0--1 变量。高斯的中心化平方是一个提示：对变量取平方改变尾部衰减，所以不能看到原输入是高斯便对任何损失套用同一个次高斯结论。平方回归损失可超出 $[0,1]$。若误差有统一上限 $B$，可先除以 $B$ 再用有界版；一般要检查噪声和模型范围。
+
+
+\subsubsection{从平均正确到有限样本保证}
+对预先固定的 $f$，每个样本的 $\ell_f(X_i,Y_i)$ 有同一个期望 $E_{\rm out}(f)$。期望可逐项相加，得 $\E_S[E_{\rm in}(f)]=E_{\rm out}(f)$。这意味着平均而言估计没有偏差。若独立同分布且满足相应矩条件，大数定律还告诉我们随 $n$ 增大，样本误差趋向总体误差。考试会给有限 $n$，Hoeffding 则直接界定这一规模下偏差较大的概率。独立性的单位是一条观测，特征列之间可以相关。例如一位申请人的收入与资产可能相关，另一位申请人的整条记录仍可能独立抽得。若同一人重复记录，拆到训练和测试会破坏独立评估。
+
+\ex{从频率读出一个保守区间}
+抽球 $n=200$，得到红球比例 0.40。用双侧 Hoeffding 给置信水平至少 95\% 的区间。
+\sol 取 $2e^{-2n\epsilon^2}=0.05$，得 $\epsilon=\sqrt{\log40/400}\approx0.096$。区间约 $[0.304,0.496]$。重复抽样时，按同样规则构造的区间至少 95\% 包含总体比例。一次抽样里实际偏差可以比界小。
+\checkit{为什么重新训练得到的模型不能直接视作预先固定的分类器？}
+
+\lesson{第 6 讲 从固定模型到 VC 维}{\texttt{slides6\_JY.pdf} 6--44 页。\texttt{slides6\_JY(1).pdf} 24--39 页。}
+
+\road{知道 union bound 为什么出现，能通过列举标记、增长函数与 VC 维处理候选模型过多的情况。}
+\subsubsection{学出的模型是数据选出来的}
+假设有三位选手，每位只按固定规则做预测。各自的训练误差都可能因运气偏低。现在从三位里挑训练表现最佳的人，挑中的规则可能正好赶上有利的数据。若一条界同时控制了三位的偏差，无论数据最后选谁，界都有效。并集界只需要把各个坏事件概率加起来，即使这些坏事件由同一数据产生、彼此相关也可以相加作上界。课件的有限类公式，就是对每条固定规则用 Hoeffding，然后做这个加法。
+
+\begin{studyfigure}{从固定模型到训练后模型的逻辑。只要所有候选通过同一个界，最终选择也受它约束。}
+\node[stepbox] (a) at (0,0){固定 $f_1$};
+\node[stepbox] (b) at (0,-.8){固定 $f_2$};
+\node[stepbox] (c) at (0,-1.6){固定 $f_M$};
+\node[stepbox] (d) at (4.3,-.8){并集界\\同时覆盖 $\mathcal H$};
+\node[stepbox] (e) at (8.6,-.8){也覆盖训练选出的\\$\hat f(S)$};
+\foreach \p in {a,b,c}\draw[flowline](\p.east)--(d.west);
+\draw[flowline](d)--(e);
+\end{studyfigure}
+如果阈值可以取任何实数，候选函数个数无限。可是在给定三个排好序的样本上，阈值只有落到不同间隙才改变预测。两个很接近的阈值即使是不同函数，也可能在三条训练输入上完全一样。VC 分析转而考察有限点集上的输出模式。这是从数“函数”改成数“函数能提供的区分方式”。
+
+\subsubsection{从一个模型到有限个模型}
+\src{主课件第 6--19 页。}
+训练会挑一个依赖 $S$ 的 $\hat f$。固定 $f$ 的界要转成对全体候选同时成立的界，才能覆盖这个挑选过程。若 $M=|\mathcal H|<\infty$，对各 $f$ 的坏事件取并集并加概率，得
+\[
+ \Pr\{\exists f\in\mathcal H:\lvert E_{\rm in}(f)-E_{\rm out}(f)\rvert\ge\epsilon\}
+ \le 2Me^{-2n\epsilon^2}.
+\]
+所以以至少 $1-\delta$ 概率，对全体 $f$ 同时有 $|E_{\rm in}-E_{\rm out}|\le\sqrt{\log(2M/\delta)/(2n)}$。要把界压到 $\epsilon$，可取 $n\ge \log(2M/\delta)/(2\epsilon^2)$。读题时区分“允许误差”$\epsilon$ 与“失败概率”$\delta$。概率是对重新抽训练集而言的。
+
+\subsubsection{无限个模型：数标签序列}
+\src{主课件第 21--42 页。}
+对固定 $n$ 个输入，把每个 $f$ 的 $n$ 位标签输出排成一行，一种不同的标签排列就是一个二分标记（dichotomy）。增长函数 $G_{\mathcal H}(n)$ 在所有 $n$ 点位置中取能产生的最多种数。若某组 $n$ 点能产生全部 $2^n$ 种标记，该组点被打散（shattered）。VC 维 $d_{\rm VC}$ 为可打散的最大点数。证明等于 $d$ 时，要给出一组 $d$ 点可打散，并排除每一组 $d+1$ 点。
+
+带截距的 $d$ 维仿射二分类器 VC 维为 $d+1$，无截距齐次线性分类器为 $d$。对仿射类，下界可取 $0,e_1,\ldots,e_d$，用 $b=y_0,w_j=y_j-y_0$ 逐点取得所需标签。对任意 $d+2$ 点，增广向量 $(1,x_i\T)\T$ 线性相关，可取不全为零的系数 $c_i$，使 $\sum_i c_i=0$ 且 $\sum_i c_ix_i=0$。若每个非零 $c_i$ 都按其符号严格分类，则 $\sum_i c_i(w\T x_i+b)>0$，与等式矛盾。有限点集上的仿射分隔若允许某一类在边界，可把截距微移到该类方向得到严格分隔，因此边界约定不改变此结论。
+
+有限 VC 维时，Sauer 上界给出 $G_{\mathcal H}(m)\le\sum_{j=0}^{d_{\rm VC}}\binom mj$，当 $j>m$ 时组合数视为零。课件给出以至少 $1-\delta$ 概率同时成立的上界
+\[
+ E_{\rm out}(f)\le E_{\rm in}(f)+
+ \sqrt{\frac8n\log\frac{4G_{\mathcal H}(2n)}{\delta}} .
+\]
+可代入粗界 $G_{\mathcal H}(2n)\le (2n)^{d_{\rm VC}}+1$，得到隐式样本量不等式，通常用试值或数值求解。与参数个数有关的简洁数量级用于解释复杂度权衡。若回归用伪维（pseudo-dimension）讨论类似现象，还要同时考虑实值损失的有界性或尾部条件。
+
+\subsubsection{二维直线的 VC 维动手画一次}
+给三个不共线点，看看八种标记怎么分。全正、全负时，把直线摆到点集外适当一侧即可。若只有一个正点，把直线放在它和另两点连成的边之间，把那个顶点切出来；一个负点同理。因此这三点可打散。给四个凸四边形的顶点，沿边走交替标正负时，两类各自的对角线相交，无法用直线让一类都在一侧。这是四点失败的一个例子。要证明任意四点都失败，需要结合原文的线性相关论证或分情况处理共线、内点与四边形。上界所需量词是每组四点，都至少漏掉一种标记。
+
+\begin{studyfigure}{左图为三点可打散中的一种标记。右边凸四边形的两类连线相交，展示某一种无法实现的标记。}
+\foreach \x/\y/\c in {0/0/accent,2/0/warm,1/1.8/warm,5/0/accent,7/0/warm,7/1.8/accent,5/1.8/warm}
+  \fill[\c] (\x,\y) circle(3pt);
+\draw[inkblue,thick] (.65,-.35)--(.25,.95);
+\draw[accent,thick,dashed] (5,0)--(7,1.8);
+\draw[warm,thick,dashed] (7,0)--(5,1.8);
+\node at (1,-.7){把单独的顶点切出来};
+\node at (6,-.7){凸包相交};
+\end{studyfigure}
+
+增长函数为什么取最大值？位置会改变表达能力。二维三个不共线点容易切出各类，三点共线时标签沿线交替就可能办不到。增长函数使用最有利位置，因此足以给任意位置的模式数上界。VC 界里出现 $2n$ 是经典双样本推导的规模：索取一份同样大小的独立样本来比较两组误差，合起来观察时可把假设类造成的模式数控制在 $G_{\mathcal H}(2n)$。使用该定理计算时保留 $2n$。有限 VC 维控制增长函数为多项式，带入对数后比直接用 $2^{2n}$ 有效得多。
+
+\plainstep{固定模型与选出来的模型} 假设贯穿例子里的 $s(x)=x\log3$ 是在看样本前确定的，样本内错误率是一个固定规则上的读数。若在看完四条标签后从 20 种预设阈值中选择错得最少的阈值，应把 $M=20$ 代入一致界。总共只有四条样本，界可能超过 1，此时它只提供很弱的数值保证。
+
+\ex{求保守样本量}
+有 $M=10$ 个预先规定的模型，要求 $|E_{\rm out}-E_{\rm in}|\le0.1$ 同时以至少 95\% 概率成立。给一个足够的 $n$。
+\sol 取 $\delta=.05$，$n\ge\log(20/.05)/(2\cdot.1^2)=\log(400)/.02\approx299.57$，向上取整得 300。若只评估一个固定模型，取 $M=1$，得到 185。此方法给足够样本量的保证，实际估计可能用更少的数据。
+
+
+\ex{用 VC 界反推样本量}
+设 $d_{\rm VC}=3$，需要加在训练误差上的项至多 $0.1$，成功概率至少 90\%。给一个满足课件粗界的整数样本量。
+\sol 解 $n\ge800\log\{40[(2n)^3+1]\}$。这是含 $n$ 的隐式条件，可逐步试值。$n=20{,}000$ 时右边约为 $28{,}383$，未满足。$n=30{,}000$ 时右边约为 $29{,}356$，所以取 $30{,}000$ 足够。（第 6 讲 PDF 43--44 页列出的 $22{,}000$ 代回原式不满足，这里以同页公式为准。）
+
+\ex{区分一个阈值和可反向阈值}
+令 $f_t(x)=+1$ 当且仅当 $x\ge t$。三个点 $x_1<x_2<x_3$ 能产生几种标记？允许翻转正负后，VC 维变为多少？
+\sol 移动 $t$ 得 $+++,-++,--+,---$ 四种，所以一般 $G(n)=n+1$，能打散一点但两点缺 $+-$，VC 维为 1。允许翻转后，两点的 4 种标记齐全。三点仍缺交替标签 $+-+$、$-+-$，故 VC 维为 2。
+
+\lesson{第 7 讲 用泛化界读数据与引入概率分类}{\texttt{slides7\_JY.pdf} 6--36 页。}
+
+\road{能读懂固定样本量下的容量曲线，并能从预测概率推到最优二类决策。}
+\subsubsection{复杂度与样本量是两根不同的旋钮}
+本讲第一部分使用泛化界讨论两种情形。若 $n$ 给定，从容量小到容量大比较，训练误差通常下降，允许的泛化差距通常变宽，看曲线的横轴是容量。若模型容量给定，采集更多同分布样本，估计通常变稳定，这时横轴才是样本量。课件的示意图用第一种读法，实际总体误差曲线取决于目标、数据和学习算法。泛化界给的是高概率上界，观察到更低的测试误差也合法。
+
+\begin{studyfigure}{固定样本量时的典型权衡。示意图改绘自第 7 讲 PDF 第 22 页。}
+\begin{scope}[x=.92cm,y=.59cm]
+\draw[->,inkblue] (0,0)--(8.4,0) node[below right]{模型复杂度};
+\draw[->,inkblue] (0,0)--(0,4.15) node[above]{误差};
+\draw[thick,dashed,accent] (.45,3.3) to[out=-53,in=173] (7.9,.36);
+\draw[thick,inkblue] (.45,3.63) to[out=-48,in=180] (3.75,1.77)
+    to[out=0,in=204] (7.9,3.07);
+\draw[densely dotted,gray] (3.75,0)--(3.75,1.77);
+\node[accent,right] at (7.95,.4) {$E_{\rm in}$};
+\node[inkblue,right] at (7.95,3.07) {$E_{\rm out}$};
+\node[below] at (3.75,0){示意最优容量};
+\end{scope}
+\end{studyfigure}
+
+\subsubsection{回归为什么需要另外检查损失}
+二分类的估计误差可直接看像“抽到错分球”的比例，每项只有 0 或 1。平方回归误差会随残差变大，甚至无界。在回归中，可用伪维描述这类实值函数的容量，例如把不同点的函数值与各自给定的阈值比较，看能产生多少高于或低于的标记。课件指出含截距的 $d$ 维线性回归伪维为 $d+1$。泛化分析还要明确使用何种损失以及损失取值范围，直接套二分类常数会遗漏条件。
+
+\subsubsection{同一个申请人可能有不确定的结果}
+老师用信贷例子从硬标签转向概率。想象特征相同的 100 位历史申请人中有 70 位获批。合理的条件模型可以输出“批准概率约 0.7”。若问哪一类的条件误判最少，判批准的错误率为 0.3，判拒绝的错误率为 0.7，故批准。把 $p$ 当作 $P(Y=1\mid X=x)$，这个比较对任意 $x$ 独立成立，积分后也使整体 0--1 风险最小。给概率还有一个额外用处：如果业务成本改变，只需改变阈值便能改变决策规则。
+
+\begin{studyfigure}{Sigmoid 把无界得分映射到 $0$ 与 $1$ 之间。得分等于 0 时，正类概率为 $1/2$。}
+\begin{scope}[x=1.05cm,y=3cm]
+\draw[axisline] (-4.3,0)--(4.55,0) node[right]{得分 $s$};
+\draw[axisline] (0,0)--(0,1.14) node[above]{$P(Y=1\mid x)$};
+\draw[dashed,gray] (-4,1)--(4,1);
+\draw[dotted] (-4,.5)--(0,.5);
+\node[left] at (-4,.5){$1/2$};
+\draw[thick,accent,domain=-4:4,samples=80] plot (\x,{1/(1+exp(-\x))});
+\fill[accent] (0,.5) circle(2pt);
+\foreach \x in {-4,-2,0,2,4}\node[below] at (\x,0){$\x$};
+\end{scope}
+\end{studyfigure}
+$e^s$ 是 odds。得分从 0 增加到 $\log 3$，odds 从 1 增加到 3，意味着正类和负类概率之比从 $1:1$ 变为 $3:1$，正类概率为 $3/4$。线性的是 $s$ 和对数 odds，所以在阈值固定时，可用一个超平面作分类。概率曲线本身弯曲，靠近 0 和 1 时，进一步变化的幅度逐渐变小。
+
+\ex{条件最优预测与整体错误率}
+人群一半属于 $x=a$（真实正类概率 0.9），一半属于 $x=b$（正类概率 0.4）。等代价时怎么判？总体错误率是多少？
+\sol 判 $a$ 为正，条件错误率为 0.1；判 $b$ 为负，条件错误率为 0.4。总体平均错误率是 $(0.1+0.4)/2=0.25$。若所有人都判正，错误率为 $(0.1+0.6)/2=0.35$。
+
+\ex{如何解释上界}
+某方法训练错率 0.08，$n=10{,}000,d_{\rm VC}=3,\delta=0.1$。按课件粗界给样本外错误率上界。
+\sol 代入得到加项 $\sqrt{8\log(40((20{,}000)^3+1))/10{,}000}\approx0.163$。结果为约 $0.243$，置信度至少 90\%。界中的加项是保守上界，无法据此报真实错误率 24.3\%。
+\checkit{固定假设、有限候选和无限类的保证分别在哪一步需要新工具？为什么二维三个共线点不能用来证明 VC 维的下界？}
+
+\subsubsection{把线性得分变为概率}
+逻辑函数 $\sigma(s)=1/(1+e^{-s})$ 把得分映到 $(0,1)$。有 $\sigma(-s)=1-\sigma(s)$、$\sigma'(s)=\sigma(s)(1-\sigma(s))$。逻辑回归假设条件对数优势为线性：$\log[p/(1-p)]=s=\theta\T x$。因此每个特征变化一个单位，对数优势加对应权重（其他特征固定）。在对称误分类代价下选后验较大的类别，是最小化条件 0--1 风险的 Bayes 决策。用模型概率且阈值取 $0.5$ 时，分界面仍是 $s=0$。若阈值取 $\tau$，分界则为 $s=\log[\tau/(1-\tau)]$。
+
+\lesson{第 8 讲 二分类与多分类逻辑回归}{\texttt{slides8\_JY(2).pdf} 3--26 页。\texttt{slides8\_JY(1).pdf} 3--20 页。}
+
+\road{同一个分类题能在两种标签编码中写损失，多分类时能算概率和每类的梯度信号。}
+\subsubsection{训练时，模型为已经发生的答案给了多少概率}
+二分类模型对一条样本输出正类概率 $p$。若真值是 1，训练要奖励大 $p$，损失是 $-\log p$。若真值是 0，要奖励大 $1-p$，损失是 $-\log(1-p)$。一次用两项写是 $-y\log p-(1-y)\log(1-p)$，系数 $y$ 与 $1-y$ 是“开关”。把独立样本的正确标签概率相乘再取负对数，就得到训练所用的和。用平均只是使不同样本量下的数值较容易比较。
+
+\begin{studyfigure}{损失取决于模型给真实标签的概率。给错答案很大信心时，真实类概率接近零，损失迅速增大。}
+\begin{scope}[x=7.5cm,y=1.35cm]
+\draw[axisline] (0,0)--(1.10,0) node[right]{真实类概率 $p_y$};
+\draw[axisline] (0,0)--(0,3.43) node[above]{$-\log p_y$};
+\draw[very thick,warm,domain=.045:1,samples=85] plot(\x,{-ln(\x)});
+\foreach \x in {.25,.5,1}{\draw[dotted] (\x,0)--(\x,{-ln(\x)});}
+\node[below] at (.25,0){$1/4$};
+\node[below] at (.5,0){$1/2$};
+\node[below] at (1,0){$1$};
+\end{scope}
+\end{studyfigure}
+
+\subsubsection{两种标签编码及梯度}
+\src{主课件第 7--20 页。}
+令 $s_i=\theta\T x_i$。$y_i\in\{-1,+1\}$ 时，正确标签概率为 $\sigma(y_i s_i)$，单样本 NLL 为 $\log(1+e^{-y_is_i})$。用带符号得分 $m_i=y_i s_i$ 表达，正确且很自信时损失接近零，错得越自信损失越大。$y_i\in\{0,1\}$ 时令 $p_i=\sigma(s_i)$，单样本二元交叉熵为
+\[
+ \ell_i=-y_i\log p_i-(1-y_i)\log(1-p_i)
+       =\log(1+e^{s_i})-y_i s_i .
+\]
+后一式对 $s_i$ 的导数为 $p_i-y_i$，所以平均损失梯度为 $X\T(p-y)/n$。Hessian 是 $X\T D X/n$，$D=\diag(p_i(1-p_i))\succeq0$，所以目标凸。完全线性可分时缩放分隔权重可令损失无限逼近零，有限参数的 MLE 可能不存在。加正则是常见处理。
+
+感知机只在错分或题设所定的边界情形更新。逻辑回归中信心不足的正确分类点也贡献梯度。最小二乘回归输出无界数值，平方损失把偏差当作数值距离。逻辑回归通过 Bernoulli 似然建模分类概率。
+
+\subsubsection{多分类：Softmax 让各类概率加起来为 1}
+\src{主课件第 23--26 页。}
+$K$ 类得分 $s_k=w_k\T x$，$\hat p_k=e^{s_k}/\sum_j e^{s_j}$，预测 $\argmax_k s_k$。交叉熵为 $-\sum_k y_k\log\hat p_k$，one-hot 时等于真实类一项 $-\log\hat p_{k^*}$，等价于 $\log\sum_j e^{s_j}-s_{k^*}$。给所有 logits 加相同常数不改变概率。计算指数前常减去最大值，以降低溢出的风险。
+\[
+ \frac{\partial\ell}{\partial s_k}=\hat p_k-y_k,\quad
+ \nabla_{w_k}\ell=(\hat p_k-y_k)x.
+\]
+二分类也可用两类 softmax，其中第一类概率等于 $\sigma(s_1-s_2)$。
+
+\subsubsection{把梯度拆成三个可以手算的量}
+在 $0/1$ 编码下，先对 $p$ 求导得 $-y/p+(1-y)/(1-p)$，再乘 $p$ 对 $s$ 的导数 $p(1-p)$，整理成 $p-y$。最后 $s=\theta\T x$ 对参数的梯度是 $x$，所以单样本梯度是 $(p-y)x$。当真标签是 1 且 $p=0.1$，残差 $p-y=-0.9$，GD 减去这个负数乘 $x$，会提高该条得分。真标签为 0 且 $p=0.9$ 时信号为 $+0.9$，得分就会下降。感知机按是否错分决定更新，逻辑损失以连续幅度表示信心。最小二乘用目标值与输出数值的平方距离，建模假设不同。
+
+\subsubsection{多个类别共享一个分母}
+多分类用一行得分 $s_1,\ldots,s_K$。分母相同，所以最大得分的索引也有最大概率。交叉熵对 logits 写为 $\log\sum_j e^{s_j}-\sum_j y_js_j$。前项对第 $k$ 类的导数是 $e^{s_k}/\sum_j e^{s_j}$，后项导数是 $-y_k$，因此每类梯度仍是“预测概率减目标”。所有坐标梯度的和为 0，反映给全部 logits 同加一个常数时目标不变。若 $s=(1000,1001)$，手算或代码中可先减 1001，再求两个指数。直接算 $e^{1001}$ 一般会溢出。
+
+\plainstep{同四条记录的训练信号} 对已给出的斜率 $w=\log3$，只有 $x=1$ 的两条记录对斜率梯度有贡献。它们的标签均为 1，每条贡献 $(3/4-1)\cdot1=-1/4$，故四条平均斜率梯度为 $-1/8$。下降一步会增加斜率，让这两条的正类概率更高。$x=0$ 的得分在这个无截距模型里始终为 0。
+
+\ex{手算一次二分类梯度下降}
+两条已含截距的输入为 $(1,0)\T$、$(1,2)\T$，标签为 $0,1$。从零参数出发，学习率 1，目标为平均交叉熵。求一步更新及新概率。
+\sol 起初两个概率都是 $1/2$。梯度为 $\big[0.5(1,0)-0.5(1,2)\big]\T/2=(0,-0.5)\T$，故新权重为 $(0,0.5)\T$。分数依次为 0 和 1，概率为 $0.5$ 与约 $0.731$。原平均损失 $\log2$，更新后为 $[-\log(0.5)-\log(0.731)]/2\approx0.503$。
+
+\subsubsection{用协方差理解多类交叉熵的凸性}
+两类时，$\mathrm d p/\mathrm ds=p(1-p)$。多类时，提高某一类得分会提高该类概率，同时降低其他类概率，因此不能对每类单独套二分类的导数。直接对共同分母求导，
+\[
+ \frac{\partial p_i}{\partial s_j}=p_i(\mathbf 1[i=j]-p_j),\qquad
+ \nabla^2_s\ell=\diag(p)-pp^\mathsf T.
+\]
+任意方向 $u$ 的二次型等于 $\sum_i p_i u_i^2-(\sum_i p_i u_i)^2$，可理解为在类别分布 $p$ 下随机读取 $u_i$ 的方差，因此非负。若所有得分均为参数的线性函数，复合后仍凸。若得分由待训练的深网给出，网络参数的联合问题通常非凸。这个区别贯穿第 9、16 讲。
+
+\ex{怎样从得分算损失和梯度}
+令 $s=\log 3$，$x=(1,2)\T$。求预测正类概率，分别计算真标签 $y=0,1$ 的损失与梯度。
+\sol $p=3/4$。$y=0$ 时损失为 $-\log(1/4)=\log4$，梯度 $0.75x=(0.75,1.5)\T$。$y=1$ 时损失为 $-\log(3/4)=\log(4/3)$，梯度 $-0.25x=(-0.25,-0.5)\T$。若换用 $\pm1$ 编码，第一问的 $y=0$ 变为 $-1$，带符号得分公式给相同结果。
+
+\ex{Softmax 的平移不变性}
+三个 logits 是 $(\log2,\log3,0)$，真实类为第 1 类。算概率、预测、交叉熵及 logits 梯度。各 logit 加 100 后如何？
+\sol 指数的相对权重为 $2:3:1$，概率为 $(1/3,1/2,1/6)$，预测第 2 类，损失 $\log3$。梯度为 $(-2/3,1/2,1/6)$。平移使分子分母同乘 $e^{100}$，四个结果不变。
+
+\ex{不对称成本改阈值}
+误将负类判为正类的成本为 4，漏判正类的成本为 1，正确分类成本为 0。求判正类的阈值。
+\sol 给定 $x$，判正的期望成本是 $4(1-p)$，判负是 $p$。前者较小时 $p>4/5$，因此在 $\log$ 优势得分上阈值为 $\log4$，等号处两决策成本相同。
+\checkit{能否把标签编码改来改去而保留正确标签概率？能否解释“概率非线性但分类边界线性”？}
+
+\method{把已观测的标签固定，注明求似然时哪些参数在变化。}
+{先确定题目是估计总体误差、求泛化差距上界，还是反推样本量。}
+{判断模型是否预先固定、候选是否有限。有限类取并集界，无限二类假设空间考虑增长函数。}
+{计算交叉熵时先找真实类的概率，再按标签编码算损失和梯度。}
+\begin{compare}
+似然 / 后验 & 似然让观测固定并随参数变化。后验需要先验并对参数归一化。\\
+测试误差 / 样本外误差 & 测试误差在有限独立样本上计算，样本外误差是目标分布上的期望。\\
+可打散 / 可实现一个标记 & 可打散要求同一点集上的每种标签排列都能实现。\\
+概率阈值 / 训练损失 & 阈值决定怎样判标签。交叉熵用真实类概率衡量训练信号。\\
+\end{compare}
+\review{写出四条记录的似然、总 NLL 和平均 NLL。}
+{用同一批训练数据挑模型时，能指出固定模型证明的哪一步失效。}
+{给出一组可以被二维仿射分类器打散的三点，并解释为何不能用共线三点。}
+\english{A uniform bound holds for all hypotheses simultaneously.}{说明为什么界能覆盖从候选中挑出的模型。}
+\english{The negative log-likelihood is the sum of the negative log probabilities assigned to the observed labels.}{解释分类 NLL 的来源。}
+
+\partnotes{优化、验证与正则化}{第 9--13 讲}
+
+\reading{第 9--13 讲。先问如何把训练目标降下来，再问哪个设置在留出数据上更可靠。用同一道小回归题同时读梯度、步长、岭回归和 Lasso。}
+{会判断凸性并手算一步；将训练、验证、测试各归其位；根据目标的系数正确写岭回归方程与软阈值。}
+\subsection{贯穿例子：给优化器一条能手算的损失曲线}
+取三个训练点 $(-1,-1),(0,0),(1,3)$，用无截距模型 $f_w(x)=wx$。把损失设为半平方和，得到
+\[
+ g(w)=\tfrac12\big[(w-1)^2+(w-3)^2\big]=w^2-4w+5,\qquad
+ g'(w)=2w-4.
+\]
+中间点预测和标签都是 0，因此这一项没有残差。无正则的最优斜率是 2。若从 $w=0$ 出发、学习率取 $1/4$，第一次更新得到 $w=1$。后续各节沿用这个 $g$：优化问题问怎样走向最优；正则问题问改写目标后最优会移到哪里；模型选择问题把不同 $\lambda$ 拟合出的模型放到独立验证数据上比较。
+
+\lesson{第 9 讲 凸性与梯度下降}{\texttt{slides9\_JY.pdf} 7--35 页。}
+
+\road{能从定义、切线或 Hessian 判断凸性，理解为什么梯度的反方向适合局部下降。}
+\subsubsection{先把学习问题看成寻找谷底}
+参数是地图上的位置，损失是海拔。在一维凸函数上，两点的连线在函数曲线上方，并且每条切线在整条曲线下方。二维有相同的道理，只是切线换成切平面。凸性用来判断找到的谷底是不是全局谷底，光滑性则影响我们能迈多大的步。平方损失和逻辑损失分别通过 $X^\mathsf T X$、$X^\mathsf T D X$ 判断曲率。带有非线性隐藏层的目标通常要到第 16 讲另行分析。
+
+\begin{studyfigure}{$u^2$ 的割线（橙色）位于两个端点之间的曲线上方，$u=0$ 的切线（灰色）提供全局下界。}
+\begin{scope}[x=2cm,y=1.26cm]
+\draw[axisline] (-2.1,0)--(2.18,0) node[right]{$u$};
+\draw[axisline] (0,-.15)--(0,3.4) node[above]{$L(u)$};
+\draw[accent,very thick,domain=-1.75:1.75,samples=60] plot(\x,{\x*\x});
+\draw[warm,thick] (-1.25,1.5625)--(1.55,2.4025);
+\draw[densely dashed,gray,thick] (-1.75,0)--(1.75,0);
+\fill[warm] (-1.25,1.5625) circle(2pt);
+\fill[warm] (1.55,2.4025) circle(2pt);
+\end{scope}
+\end{studyfigure}
+用凸性证明零梯度点是全局极小点只需一步：切平面下界为 $L(v)\ge L(u)+\nabla L(u)^\mathsf T(v-u)$。若梯度为零，得到对所有 $v$ 有 $L(v)\ge L(u)$。反过来，在无约束可微问题中，极小点梯度要等于零，否则沿负梯度可找到更低一点的位置。平坦的谷底也能是凸的，凸性本身允许不止一个解。
+
+\subsubsection{如何判断凸}
+\src{第 7--15 页。}
+在凸定义域上，$L((1-t)u+tv)\le (1-t)L(u)+tL(v)$（$0\le t\le1$）。图像上两点连线在函数图像之上。可微时等价于 $L(v)\ge L(u)+\nabla L(u)\T(v-u)$，切平面提供全局下界。二次可微时可检查 Hessian 处处半正定。凸函数的局部极小点也是全局极小点。若严格凸且最优解存在，则最优解唯一。参数冗余时可能出现一整片最优点。
+
+\subsubsection{一步梯度下降的来源}
+\src{第 18--35 页。}
+一阶项为 $\nabla L(\theta)\T d$。固定 $\norm d_2=1$ 时由 Cauchy--Schwarz 知最陡下降方向与负梯度同向。也可把线性近似加平方位移代价，最小化
+\[
+ L(\theta_k)+\nabla L(\theta_k)\T(\theta-\theta_k)+
+       \frac1{2\eta_k}\norm{\theta-\theta_k}_2^2 .
+\]
+对 $\theta$ 求导得到 $\theta_{k+1}=\theta_k-\eta_k\nabla L(\theta_k)$。学习率过大可能越过谷底来回震荡，过小则收敛慢。停止判据可用梯度范数、步长或目标相对变化加迭代预算。饱和、病态或极小学习率也可能使数值变化很小，应结合多个判据。
+
+若梯度 Lipschitz 常数为 $L_s$（即 $\norm{\nabla L(u)-\nabla L(v)}\le L_s\norm{u-v}$），则
+\[
+ L(\theta-\eta g)\le L(\theta)-\eta(1-L_s\eta/2)\norm{g}_2^2,\qquad g=\nabla L(\theta).
+\]
+凸、光滑、最优解存在且步长 $1/L_s$ 时，课件给出 GD 的目标差上界 $L_s\norm{\theta_0-\theta^*}^2/(2k)$。它给出 $O(1/k)$ 的目标值速率。应用到二元逻辑回归，$p_i(1-p_i)\le 1/4$，可取 $L_s=\norm{X}_{\mathrm{op}}^2/(4n)$，其中 $\norm{X}_{\mathrm{op}}$ 为最大奇异值。
+
+\subsubsection{从迭代式到下降保证}
+通用迭代格式为 $\theta_{k+1}=\theta_k+\eta_k d_k$。方向 $d_k$ 的单位、步长 $\eta_k$ 的作用、初始化和停止条件都需单列。若 $g^\mathsf Td_k<0$，则对足够小的正步长，一阶变化为负。GD 用 $d_k=-g$，得到变化约 $-\eta_k\norm{g}^2$。由 Lipschitz 梯度可把 Taylor 余项界在 $(L_s/2)\norm{h}^2$ 内，代 $h=-\eta g$ 得到前述下降界。这个式子解释了为何 $\eta$ 受曲率上限约束。步子越大，一阶收益线性增长，误差上界则二次增长。
+
+当 $L$ 光滑但非凸且有下界，用固定 $\eta=1/L_s$ 累加下降不等式，有
+\[
+ \frac1k\sum_{j=0}^{k-1}\norm{\nabla L(\theta_j)}_2^2
+ \le \frac{2L_s\big(L(\theta_0)-\inf L\big)}{k}.
+\]
+所以至少有一次梯度范数较小。这与课件凸情形的 $L(\theta_k)-L^*$ 的速率是不同对象，非凸时仍须检查驻点类型。
+
+\ex{用 Jensen 的定义排除凸性}
+$L(u)=(u^2-1)^2$ 在整条实线上是否凸？只用两点的凸性定义说明。
+\sol 取端点 $-1,1$，两端函数值都为 0，中点 $u=0$ 的值为 1，超过两端平均 0。故整条实线上非凸。
+\ex{参数形状下的凸性判断}
+设 $L(\theta)=\frac12\sum_i(a_i^\mathsf T\theta-y_i)^2$，不算具体权重，证明它凸并给出严格凸的充要条件。
+\sol Hessian 是 $\sum_i a_i a_i^\mathsf T$，其方向二次型为 $\sum_i(a_i^\mathsf Tz)^2$，对任意 $z$ 非负。若特征行向量张成全部参数空间，任意非零 $z$ 至少有一个点积不为零，Hessian 正定，目标严格凸。若不张成，沿零空间方向函数为常数，严格凸失败。
+
+\lesson{第 10 讲 学习率、停止条件与加速}{\texttt{slides10\_JY.pdf} 7--25 页。\texttt{slides10\_JY(1).pdf} 见同标题章节。}
+
+\road{理解小步和大步的代价，懂得按题目指定的当前点或前瞻点分别计算动量。}
+\subsubsection{二次函数像一把可以量出来的尺}
+取 $L(t)=\frac12 a t^2$，$a>0$。一步 GD 是 $t_{k+1}=(1-\eta a)t_k$。当 $\eta a<1$，保持符号地缩小；等于 1 时一步到零；介于 1 与 2 时反复跨过零但幅度缩小；超过 2 时越走越远。多维椭圆的不同方向各有一个 $a$，步长需照顾最大曲率，小曲率方向有可能很慢。这就是狭长谷地里常见的锯齿路径。课件提出固定小步与线搜索。线搜索沿当前方向试多个候选，部分任务上效果好，但每次额外求值在大数据训练中会增加工作量。
+
+\begin{studyfigure}{同一个一维目标的参数轨迹。两条曲线均为示意数据 $t_{j+1}=(1-\eta a)t_j$，起点为 1。}
+\draw[axisline] (0,0)--(8.6,0) node[right]{步数};
+\draw[axisline] (0,-1.45)--(0,1.6) node[above]{$t_j$};
+\draw[inkblue,thick,mark=*] plot coordinates {(0,1)(1,.75)(2,.5625)(3,.4219)(4,.3164)(5,.2373)(6,.1780)(7,.1335)(8,.1001)};
+\draw[warm,thick,mark=*] plot coordinates {(0,1)(1,-.7)(2,.49)(3,-.343)(4,.2401)(5,-.1681)(6,.1176)(7,-.0824)(8,.0576)};
+\node[inkblue] at (6.7,1.2){$\eta a=0.25$};
+\node[warm] at (6.7,.75){$\eta a=1.70$};
+\node[below left]at(0,0){0};
+\end{studyfigure}
+
+\subsubsection{动量与 Nesterov}
+\src{主课件第 16--25 页。}
+普通动量（Polyak）在当前点取梯度并叠加上一步位移。平缓方向反复同向可累积，陡峭方向反复改向可抵消。Nesterov 的梯度在外推点计算。按课件常数步长写法，
+\begin{align*}
+\text{动量}\quad &\theta_{k+1}=\theta_k-\eta_k\nabla L(\theta_k)+\beta_k(\theta_k-\theta_{k-1}),\\
+\text{Nesterov}\quad &u_k=\theta_k+\beta_k(\theta_k-\theta_{k-1}),\quad
+   \theta_{k+1}=u_k-\eta_k\nabla L(u_k),\quad \beta_k=(k-1)/(k+2).
+\end{align*}
+首次可先做一步 GD。课件在凸光滑条件、$\eta=1/L_s$ 下给出加速法 $O(1/k^2)$ 的目标差速率。普通动量和 Nesterov 的递推不同，需按题设取梯度点。
+
+\subsubsection{停止是一个读数问题}
+常见读数有：梯度范数 $\norm{\nabla L(\theta_k)}$、单步位移 $\norm{\theta_{k+1}-\theta_k}$、损失变化 $|L_{k+1}-L_k|$、预算允许的最大步数。若学习率很小，位移小并不一定说明梯度小。若损失本身的量纲很大，以 $\max(1,|L_k|)$ 作分母的相对变化更好解释。用验证误差停止称早停，控制的是模型选择，第 20 讲还会回到这个话题。
+
+\subsubsection{两种动量递推如何读}
+普通动量的 $\beta(\theta_k-\theta_{k-1})$ 是上一位移的缩放版。若已经连续多步朝一个方向走，这一项继续推进；若上步过了谷底，新的梯度会与惯性竞争。可以令 $m_k=\theta_k-\theta_{k+1}$ 把式子改写成 $m_k=\eta_k g_k+\beta_k m_{k-1}$。在 Nesterov 中，先用上一位移到前瞻位置 $u_k$，再在那里观察局部梯度，更新从 $u_k$ 出发。课件凸光滑版本使用随 $k$ 变的 $\beta_k$，实际题目若给常数，直接按题设。速率涉及目标差，若需推导“误差减一半需要多少迭代”，应从对应上界解 $k$ 的不等式。
+
+\plainstep{算贯穿例子的第二步} 对 $g'(w)=2w-4$，当前 $w=1$ 时，梯度为 $-2$。继续用学习率 $1/4$ 得 $w_{\rm new}=1.5$，比最优点 2 恰好少 0.5。每次相对最优点的偏差都减半。若把步长改成 1，则更新式为 $w_{\rm new}=4-w$，从 0 出发会在 0、4 之间往返。
+
+\ex{从目标上界读迭代预算}
+同一问题给出 GD 上界 $8/k$、AGD 上界 $16/(k+1)^2$。若仅用该界保证目标差不超过 0.01，各需要多少次迭代？
+\sol GD 要 $k\ge800$。AGD 要 $(k+1)^2\ge1600$ 即 $k\ge39$。这些是由指定上界推出的充分预算，实跑可能更早达到阈值。
+
+\ex{二次目标的稳定步长}
+$L(\theta)=\tfrac12(4\theta_1^2+\theta_2^2)$。计算从 $(1,2)$ 出发、$\eta=1/4$ 的两步，并找出使所有初值收敛的学习率范围。
+\sol 梯度为 $(4\theta_1,\theta_2)$，更新分别把坐标乘 $1-4\eta,1-\eta$。第一步为 $(0,3/2)$，第二步为 $(0,9/8)$。要求两个倍率绝对值小于 1，取交集为 $0<\eta<1/2$。$\eta=1/2$ 时第一坐标符号反转，绝对值不缩小。
+
+\ex{区分梯度取样点}
+$L(t)=t^2/2$，取当前点 $2$、上一步点 $3$，$\eta=1/4,\beta=1/2$。分别算 GD、普通动量、Nesterov 一步。
+\sol GD 为 $2-.25(2)=1.5$。普通动量加 $.5(2-3)=-.5$，得 1。Nesterov 先外推到 1.5，再减 $.25(1.5)$，得 1.125。
+
+\ex{零梯度够不够}
+分别判断 $L(t)=t^4$、$J(t)=(t^2-1)^2$ 中 $t=0$ 的性质。
+\sol $L''(t)=12t^2\ge0$，$L'(0)=0$ 且为全局最小点，即使此处二阶导为零。$J''(0)=-4$，$J'(0)=0$ 但为局部最大点，最小点是 $\pm1$。Hessian 在一个点 PSD 也不能证明全局凸，例如 $-t^4$ 在 0 的二阶导为零。
+\checkit{能否从方向导数以及从二次近似子问题，各推导一次 GD？题目要的是 $\theta_k$ 的距离，还是目标值差？}
+
+\lesson{第 11 讲 过拟合与留出验证}{\texttt{slides11\_JY.pdf} 5--36 页。\texttt{slides11\_JY(1).pdf} 见同标题章节。}
+
+\road{能从训练／验证误差诊断过拟合，并描述单次留出、选择模型、重新训练和最终测试。}
+\subsubsection{能穿过所有训练点的曲线未必还原了规律}
+假想真实价格随房屋面积平稳上升，记录受装修、地段等未入模因素影响。有些训练点位于趋势线上方，有些在下方。一个足够高阶的多项式可从每个点穿过，样本之间却上下抖动。课件还有线性分隔加噪声的例子：少数靠近边界的标签被翻转，高度弯曲的线把这些点包进去，却可能在邻域误判更多新点。样本少令覆盖不足，随机噪声令标签波动，未能用合适表示解释的目标结构也会成为“看起来像噪声”的残留。用训练误差、验证误差与不同容量的候选一起判断症状。
+
+\begin{studyfigure}{横轴是模型容量。训练样本上的误差持续下降，留出误差在中等容量明显更好（示意）。}
+\draw[axisline] (0,0)--(9.0,0) node[right]{模型容量};
+\draw[axisline] (0,0)--(0,3.48) node[above]{误差};
+\draw[accent,thick,dashed] (.4,2.75) to[out=-48,in=175] (8,.32) node[right]{训练};
+\draw[warm,thick] (.4,3.08) to[out=-53,in=180] (4.4,1.31)
+ to[out=0,in=211] (8,2.77) node[right]{验证};
+\draw[dotted] (4.4,0)--(4.4,1.31);
+\node[below]at(1.3,0){欠拟合};
+\node[below]at(4.4,0){验证最优};
+\node[below]at(7.5,0){过拟合};
+\end{studyfigure}
+
+\subsubsection{训练得好与选得好的差别}
+样本量小、观测噪声大、目标结构复杂时，训练集可能不足以区分稳定规律和偶然模式。过拟合常见表现为训练误差低、验证误差高。欠拟合时训练误差本身也可能较高。课件的多项式图将高阶曲线、少量带噪点和验证表现联系起来。只比较一个训练数字，很难判断是模型容量问题、数据稀少还是优化未完成。
+
+留出验证时，用 $n-k$ 点拟合候选，用 $k$ 点估计每个候选的表现。候选训练与验证独立时，可条件于训练集应用固定模型界，给出量级 $O(1/\sqrt k)$。验证点太少使估计波动大，留出太多会使训练数据不足。对 $M$ 个固定候选用同一验证集选择，需考虑约 $\sqrt{\log M/k}$ 的选择效应。确定超参数后可用全部开发数据重新训练，最终用独立测试集评估；多用数据常有帮助，课件的重训误差降低关系属于经验判断而非逐次保证。
+
+\subsubsection{留出时每份数据的职责}
+先把数据分成开发数据与最终测试。开发数据内再切分，训练部分负责拟合每个候选，验证部分负责比较设置。如果候选是两阶和十阶多项式，为两阶拟合一组参数，为十阶拟合另一组，再在同一验证集上算损失。选定设置以后，用完整开发集重训可让模型看到更多同分布样本。由于验证时只用部分开发集拟合，原验证误差的直接估计对象是当时的模型。重训所得模型需要新的独立测试才能估计其表现。验证点太少使模型间的小差异可能只是噪声；验证点太多又会削弱每个候选的训练质量。反复试很多设置还会让“验证最小值”乐观，原理与第 6 讲挑训练冠军相同。
+
+\begin{studyfigure}{训练与模型选择的数据流。最终测试只接收锁定设置后重训出来的模型。}
+\node[stepbox] (train) at (0,0){训练部分};
+\node[stepbox] (fit) at (3.0,0){拟合候选};
+\node[stepbox] (val) at (0,-1.35){验证部分};
+\node[stepbox] (sel) at (6,0){锁定设置};
+\node[stepbox] (refit) at (6,-1.35){全部开发数据重训};
+\node[stepbox] (test) at (10.0,-1.35){测试集评估};
+\draw[flowline](train)--(fit);
+\draw[flowline](fit)--(sel);
+\draw[flowline](val.east)-|(sel.south west);
+\draw[flowline](sel)--(refit);
+\draw[flowline](refit)--(test);
+\end{studyfigure}
+
+\plainstep{先用独立点比较两个模型} 给贯穿例子另添一条只用于验证的记录 $(2,2)$。无正则模型 $w=2$ 的预测为 4，验证平方误差为 4。待比较的 Ridge 若得到 $w=0.8$，预测为 1.6，验证平方误差为 $0.16$。该小例用来展示打分步骤，单点验证会有较大抽样波动。
+
+\ex{验证最小的是谁，最终评估值是什么}
+三种训练设置在验证集上的错误分别为 12\%、10\%、15\%。用第二种设置重训后，独立测试为 11\%。分别写模型选择结果与最终样本估计。
+\sol 选第二种设置，因为其验证错误最低。最终 11\% 是重训模型在测试集上的观测错误率。10\% 是模型选择使用的验证读数，比较了三次后取最小，角色与 11\% 不同。
+
+\lesson{第 12 讲 交叉验证与 L2 正则化}{\texttt{slides12\_JY 2.pdf} 8--38 页。\texttt{slides12\_JY.pdf} 11--23 页。}
+
+\road{能逐折执行交叉验证，能写出岭回归方程并解释加正规项为何让奇异问题有唯一解。}
+\subsubsection{同一条数据可以换班做验证}
+单次留出可能遇到特别容易或困难的一组验证样本。交叉验证轮流让每一折当“考试”，每次独立拟合模型。以三折为例：第一折当验证时用第二、三折训练；第二折当验证时用第一、三折训练；第三折当验证时用第一、二折训练。候选设置有几个，就完整重复几次。若同一轮还需要填补缺失值、标准化或 PCA，那些统计量都在当轮训练折估计。
+
+\begin{studyfigure}{三折交叉验证。每行是一轮新的拟合，橙色格是该轮留出的验证折。}
+\foreach \y/\val in {2/1,1/2,0/3}{
+  \pgfmathtruncatemacro{\roundno}{3-\y}
+  \node[left] at (-.2,\y){第 \roundno\ 轮};
+  \foreach \j in {1,2,3}{
+    \ifnum\val=\j
+    \node[stepbox,minimum width=2.15cm,fill=warm!14,draw=warm] at (\j*2.5-1.3,\y){折 \j：验证};
+    \else
+    \node[stepbox,minimum width=2.15cm,fill=accent!10] at (\j*2.5-1.3,\y){折 \j：训练};
+    \fi
+  }
+}
+\end{studyfigure}
+折数越大，每次训练时留出的比例越小。LOOCV 的每次训练接近数据全集，但候选很多时成本高，训练集彼此高度重叠。若样本按病人、用户或视频片段成组，划分时让相关观测留在同组通常更符合泛化情境。时间预测的场景要检查训练和验证的时间先后。课件主要讨论独立的样本，分组和时间是应用时需要额外注明的划分条件。
+
+\subsubsection{交叉验证与数据泄漏}
+\src{主课件第 11--21 页（交叉验证）；第 13 讲 PDF 第 37--38 页（数据窥探）。}
+$K$ 折将开发数据分成 $K$ 组。每折重新用其余 $K-1$ 组训练，用该折计算损失。等大小折可直接平均折均值，不等大小折可按样本数加权。留一法（LOOCV）令 $K=n$，每个样本轮流作为唯一验证点，训练代价高。各折训练集重叠，折误差也有关联。若比较多个超参数，训练次数约为候选数乘折数，再加一次最终重训。标准化、特征选择、PCA 必须在每折的训练部分拟合，随后应用到那折验证样本。用全量数据先选择特征，或反复根据测试结果调参，属于窥探数据（data snooping）或泄漏。
+
+\subsubsection{Ridge：给复杂解一个代价}
+\src{主课件第 23--38 页。}
+课件使用 $L=\norm{X\theta-y}_2^2+\lambda\norm\theta_2^2$。设 $\lambda>0$，
+\[
+ \nabla L=2(X\T X+\lambda I)\theta-2X\T y,\qquad
+ \hat\theta_\lambda=(X\T X+\lambda I)^{-1}X\T y .
+\]
+二次型里有 $\lambda\norm z^2>0$，所以即使 $X$ 列相关也有唯一解。对 $X=U\Sigma V\T$，权重沿右奇异向量的系数为 $\sigma_j(u_j\T y)/(\sigma_j^2+\lambda)$。相对最小二乘，信号被乘以 $\sigma_j^2/(\sigma_j^2+\lambda)$，小奇异值方向更强地被压缩。增大 $\lambda$ 往往降低方差、增加偏差。若截距不惩罚，$\lambda I$ 替换为相应坐标取零的对角矩阵，唯一性依赖整体 Hessian。若用 $g(\theta)+(\lambda/2)\norm\theta^2$，普通 GD 等价于先按 $(1-\eta\lambda)\theta$ 衰减再减 $\eta\nabla g$。自适应预条件下需区分 Adam 里的耦合惩罚和 AdamW 的解耦衰减。
+
+\subsubsection{正则化既可以写成预算，也可以写进损失}
+先假想训练有一个权重长度预算：在球里找拟合误差最低的参数。也可用 $\lambda$ 将“长权重耗费多少”写进损失。若 $\hat\theta_\lambda$ 为惩罚式的最优解，则对于约束 $\norm{\theta}\le\norm{\hat\theta_\lambda}$，它也是约束式的一个最优解。否则能以不大于它的惩罚换到更低误差，违背惩罚式最优。实际算式使用哪种约定要看题面。$L=\frac{1}{2n}\norm{X\theta-y}^2+\frac{\lambda}{2}\norm{\theta}^2$ 时正规方程是 $(X^\mathsf T X+n\lambda I)\theta=X^\mathsf T y$。课件在另一种尺度下写 $+\lambda I$，区别来自两个系数的比例。
+
+\plainstep{在同一个目标上加平方惩罚} 取 $g(w)+(\lambda/2)w^2$ 且 $\lambda=3$。新梯度为 $2w-4+3w=5w-4$，令其为零，得 $w=4/5$。因此斜率从无惩罚的 2 收缩到 0.8。正则前后的训练数据相同，变化来自目标函数。
+
+\ex{四点上的留一验证}
+只有一个截距，标签分别是 $1,2,2,7$，用最小二乘拟合。算留一验证的 MSE。
+\sol 每轮训练所得截距为其余三点的均值。留出 1 时预测 $11/3$，平方误差 $64/9$；留出任意一个 2 时预测 $10/3$，各有平方误差 $16/9$；留出 7 时预测 $5/3$，平方误差 $256/9$。平均为 $(64+16+16+256)/(4\cdot9)=88/9$。这已经包含四次训练，每轮都使用自己的均值。
+
+\ex{只给一部分坐标加惩罚}
+只有截距 $b$ 与一个非恒定特征 $x$，令 $\lambda>0$ 只惩罚斜率 $w$。写出 Ridge 的系数矩阵，并解释为什么这里仍有唯一解。
+\sol 系数矩阵为 $X^\mathsf T X+\diag(0,\lambda)$。若方向 $(u,v)$ 的二次型为零，$\lambda v^2=0$ 迫使 $v=0$，而截距列全为 1，$\norm{X(u,0)^\mathsf T}^2=nu^2$ 迫使 $u=0$。所以矩阵正定。
+
+\ex{选超参数并保留公平测试}
+用 100 条开发数据做五折交叉验证，比较 4 个 $\lambda$，另有 30 条独立测试。说明训练次数与标准化怎么做。
+\sol 每个 $\lambda$ 各训练 5 次，总共 20 次。每折用 80 条拟合标准化与模型，用剩余 20 条评估。选平均验证损失最低者，用 100 条开发数据重新拟合标准化和模型，第 21 次得到最终模型，再对 30 条测试数据评估一次。若阶段性按测试误差调整 $\lambda$，该测试集也参与了选择。
+
+\ex{岭回归如何处理列相关}
+沿用 $X=(1,2)$ 和 $y=5$，目标 $\norm{X\theta-y}^2+5\norm\theta^2$。求权重及预测。
+\sol $X\T y=(5,10)\T$，$X\T X+5I=\begin{pmatrix}6&2\\2&9\end{pmatrix}$，解方程得到 $(1/2,1)\T$。预测为 $2.5$。相对于无正则最小范数解 $(1,2)\T$，非零奇异值的平方为 5，收缩比例为 $5/(5+5)=1/2$。
+
+\lesson{第 13 讲 Lasso、近端梯度与数据窥探}{\texttt{slides13\_JY.pdf} 4--44 页。\texttt{slides13\_JY(1).pdf} 见同标题章节。}
+
+\road{理解稀疏解为何卡在零，能完整执行一次近端梯度，同时辨认验证或测试的信息泄漏。}
+\subsubsection{为什么 Lasso 给出精确的零}
+先看只有一个参数且光滑步已走完的情况。当前拟议值是 $a=0.3$，软阈值预算是 $0.5$。继续保留 $0.3$ 要付绝对值的惩罚；回到 0 只需付一点二次位移代价。最优解就在 0。若 $a=2$，向零走 $0.5$ 比直接归零更好，保留 $1.5$。线性代价的折角让一段区间都被压到零，平方惩罚是平缓的，通常把系数压小但仍留非零。
+
+\begin{studyfigure}{软阈值的输入输出图。橙色段对应整个区间 $[-\tau,\tau]$，输出都为零。}
+\begin{scope}[x=1.2cm,y=.85cm]
+\draw[axisline] (-4.6,0)--(4.62,0) node[right]{$a$};
+\draw[axisline] (0,-3.1)--(0,3.1) node[above]{$\operatorname{soft}(a,\tau)$};
+\draw[densely dotted] (-3,-3)--(3,3) node[above right]{原样通过};
+\draw[accent,very thick] (-4.1,-3.1)--(-1,0);
+\draw[warm,very thick] (-1,0)--(1,0);
+\draw[accent,very thick] (1,0)--(4.1,3.1);
+\draw[dotted] (-1,0)--(-1,-.8) node[below]{$-\tau$};
+\draw[dotted] (1,0)--(1,-.8) node[below]{$\tau$};
+\end{scope}
+\end{studyfigure}
+
+\subsubsection{Lasso：为什么会出现精确的零}
+\src{主课件第 19--26、41--44 页。}
+Lasso 目标 $g(\theta)+\lambda\norm\theta_1$，$g$ 为光滑平方损失。$\ell_1$ 项在零处不可微，可以先对 $g$ 梯度下降得到 $a=\theta_k-\eta\nabla g(\theta_k)$，再求
+\[
+ \argmin_\theta\left\{\tfrac12\norm{\theta-a}_2^2+\eta\lambda\norm\theta_1\right\}.
+\]
+每个坐标独立，可比较 $u>0,u<0,u=0$。正支导数 $u-a+\eta\lambda$，负支导数 $u-a-\eta\lambda$。零点的次梯度区间含零当且仅当 $|a|\le\eta\lambda$。因此解为 $\sign(a_j)\max(|a_j|-\eta\lambda,0)$，称软阈值。$\ell_2$ 让权重连续缩小，$\ell_1$ 更容易形成稀疏解。只改变 $\lambda$ 通常不改变原假设类的形式 VC 维。课件用“有效复杂度”说明解的选择倾向。
+
+\subsubsection{把 Lasso 近端步骤做完}
+设目标为 $g(\theta)+h(\theta)$，其中 $g$ 光滑、$h$ 允许不可微。先把 $g$ 在当前点写成一阶近似，再加 $\norm{\theta-\theta_k}^2/(2\eta)$ 限制移动，且保留完整的 $h$。将线性项与二次项配方，得到
+\[
+ \theta_{k+1}=\operatorname{prox}_{\eta h}
+       (\theta_k-\eta\nabla g(\theta_k)),\qquad
+ \operatorname{prox}_{\eta h}(a)=
+       \argmin_u\big(\tfrac12\norm{u-a}^2+\eta h(u)\big).
+\]
+当 $h=\lambda\norm{u}_1$，每个坐标独立，得到软阈值。若把 $h$ 换成一个约束集的指示函数（集合内取零，集合外取 $+\infty$），近端步就变成投影。$h$ 的结构决定第二步怎样解。同样是“PGD”缩写，英文题有时也指 projected gradient descent，要依据题干辨认。
+
+\subsubsection{怎样读正则强度实验}
+课件用少量带噪点拟合高阶曲线。$\lambda=0$ 时曲线可剧烈摆动；中等 $\lambda$ 让解平滑，验证可能更好；过大 $\lambda$ 会压掉决定趋势的系数。把正则曲线与验证误差一起读，可以区分“训练被压住了”和“泛化改善”。固定假设空间时，改变算法的偏好通常不改变整个空间的 VC 维。若把空间明确限制为某类低范数或稀疏解，才有另一类容量问题。课件将“有效自由度变少”用作理解正则效果的直觉。
+
+\subsubsection{用一个例子识别 data snooping}
+某同学先用五折 CV 得到一个 $\lambda$，在测试集报错率 14\%。之后他按这张测试表改特征，再测到 11\%，便只报告 11\%。第二轮的特征选择已经受第一次测试影响，这张测试表实际上成了额外的验证数据。类似问题还会发生在看验证标签挑特征、对全量样本拟合 PCA、或按验证结果决定删哪些困难点时。数据泄漏时，报告数字仍可准确描述那张表上的结果，但用它估计部署误差会变得乐观。要恢复独立评估，完成全部选择后需要另一批此前没有参与决策的数据。对于训练集内部的候选比较，应在每一折重新拟合预处理。
+
+\plainstep{换绝对值惩罚继续算} 取 $g(w)+3|w|$。若 $w>0$，导数为 $2w-4+3$，正半轴的解为 $w=1/2$。若 $w<0$，导数为 $2w-7<0$。零点处次梯度区间为 $[-7,-1]$，不含零，所以这题最终保留 $1/2$。把系数提高到 4 时，区间变为 $[-8,0]$，零点便成为最优。也可把平方项写成 $(w-2)^2+1$，对 2 使用阈值 $\lambda/2$ 得同一组结果。
+
+\ex{给定输入，完整走完一次 Lasso 更新}
+取 $g(\theta)=\tfrac12\norm{\theta-(3,-1)^\mathsf T}^2$，$h(\theta)=\norm\theta_1$，初值 $\theta=(1,1)^\mathsf T$，$\eta=1/2$。求更新结果。
+\sol $\nabla g=(-2,2)^\mathsf T$，光滑一步给 $a=(2,0)^\mathsf T$。阈值 $\eta\lambda=0.5$，第一项变 1.5，第二项仍为 0。新参数 $(1.5,0)^\mathsf T$。
+
+\ex{一次近端更新}
+设光滑步后 $a=(2,-0.4,-1,0.5)$，$\eta\lambda=0.5$。求新参数。
+\sol 各项向零移动 0.5，小于等于阈值时设为零，得 $(1.5,0,-0.5,0)$。若题目写平方损失为 $\norm{X\theta-y}^2$，计算 $a$ 时要加上梯度的 2。
+
+\ex{从误差表找过拟合}
+三个嵌套多项式模型按复杂度从低到高排列，训练/验证 MSE 依次是 $0.40/0.42$、$0.16/0.19$ 和 $0.02/0.38$。在相同训练预算下会选哪一个？
+\sol 选第二个作为当前候选。第一个训练损失已经高，容量不足是一个解释。第三个训练损失下降但验证损失反弹，符合过拟合。若仍需最终性能估计，用未参与选型的测试集。
+\checkit{能否证明 Ridge 正定并解释 Lasso 的零系数？能否区分在一折内拟合和在完整开发集重训？}
+
+\method{明确目标系数和计算梯度的位置，写出学习率与停止条件。}
+{按是否可微选择更新。Ridge 可解线性方程，Lasso 先走光滑梯度再做软阈值。}
+{为每个候选设置重做相同的验证划分及预处理；选择后用开发数据重训。}
+{确定最后一次独立测试对应哪个已锁定设置的模型。}
+\begin{compare}
+小梯度 / 小参数更新 & 学习率很小时，即使梯度偏大，实际更新也能很小。\\
+普通动量 / Nesterov & 普通动量在当前位置取梯度，课件的 Nesterov 在前瞻位置取梯度。\\
+Ridge / Lasso & 平方惩罚连续收缩；绝对值惩罚能在一段阈值内产生精确零。\\
+验证 / 测试 & 验证支持选设置，测试支持最终独立评估。\\
+\end{compare}
+\review{对贯穿例子的二次函数执行两步 GD，并用第二导数解释曲率。}
+{写出 $K$ 折中每一折谁参与拟合标准化。}
+{将同一个 $g$ 分别加上两种正则项，确认系数改变后最优斜率如何变。}
+\english{For a convex differentiable objective, a zero gradient is sufficient for global optimality.}{答凸目标中梯度为零说明什么。}
+\english{Fit each preprocessing step on the training portion of each fold.}{答怎样在交叉验证里避免预处理泄漏。}
+
+\partnotes{PCA 与聚类}{第 14--15 讲}
+
+\reading{第 14--15 讲。PCA 和聚类都在无标签的数据中找结构。本篇让同一批点先生成连续坐标，再生成离散簇编号。}
+{能中心化并求主方向、投影和重建；会按最近中心分组并更新均值；说明两种方法各保留了什么。}
+\subsection{贯穿例子：先写出四个无标签点}
+给 $(3,1),(-1,1),(1,0),(1,2)$。设每列一个样本，两个特征各占一行。PCA 先问所有点如何用一条直线描述，最终每个点获得一个沿线坐标。聚类先设 $k=2$，问每个点交给哪个中心代表，最终每点只有一个编号。两种操作都可以写成“逼近原数据矩阵”，但控制误差的方式由表示规则决定。读题时先找要输出的是新坐标、重建向量、中心，还是簇编号。
+
+\lesson{第 14 讲 PCA、SVD 与低秩表示}{\texttt{slides14\_JY.pdf} 3--38 页。\texttt{slides14\_JY(1).pdf} 见同标题章节。}
+
+\road{能从二维点云看出 PCA 的目的，写出三种等价目标，并用特征分解或 SVD 做投影和重建。}
+\subsubsection{把例子缩成二维，想象每个点垂直落到一条线}
+假设一群人的身高、臂展高度相关，散点沿一根斜线分布。将两列信息从二维缩成一维，可以让每个人只记“沿线走了多远”。再用同一根线和这个数，就能近似恢复原来两个值。线穿过均值，因此压缩坐标对均值位置取零。投影方向若沿点云较长的轴，点落在线上时需要走的垂直距离较短；保留的长轴坐标变化最大。课件先从重建距离出发，再用正交分解改写为最大方差，最后写成迹并求最优。
+
+\begin{studyfigure}{点云的第一主方向。空心点是实心点在主轴上的投影，虚线表示被丢弃的垂直残差。}
+\draw[axisline] (-.25,0)--(8.03,0) node[right]{$x_1$};
+\draw[axisline] (0,-.25)--(0,4.4) node[above]{$x_2$};
+\draw[inkblue,thick] (.48,.34)--(7.15,3.675) node[right]{主轴};
+\foreach \x/\r in {1.25/.3,2/-.45,2.75/.45,3.25/-.3,4.25/-.3,4.75/.45,5.5/-.45,6.25/.3}{
+ \coordinate (P) at (\x,{.5*\x+.10});
+ \coordinate (S) at ({\x-.5*\r},{.5*\x+.10+\r});
+ \draw[warm,dashed](P)--(S);
+ \filldraw[fill=white,draw=inkblue](P)circle(1.8pt);
+ \fill[accent](S)circle(2.4pt);
+}
+\draw[flowline,accent](3.75,1.975)--(5,2.6) node[midway,above]{$a$};
+\fill[warm](3.75,1.975)circle(2pt) node[below right]{$\bar x$};
+\end{studyfigure}
+
+\subsubsection{PCA：找与点云最接近的低维平面}
+\src{主课件第 8--29 页。}
+给 $x_i\in\R^d$，令 $\bar x=\sum_i x_i/n,\ \tilde x_i=x_i-\bar x$，$X_c=[\tilde x_1,\ldots,\tilde x_n]\in\R^{d\times n}$。找 $A\in\R^{d\times k}$（$A\T A=I_k$）和坐标 $z_i$，最小化 $\sum_i\norm{x_i-\mu-Az_i}^2$。对固定 $\mu,A$，由正规方程得 $z_i=A\T(x_i-\mu)$。最小化 $\sum_i\norm{(I-AA\T)(x_i-\mu)}^2$ 时可取 $\mu=\bar x$，最优仿射子空间经过均值。原坐标的重建必须加回均值：
+\[
+ z_i=A\T\tilde x_i,\qquad \hat x_i=\bar x+AA\T\tilde x_i .
+\]
+投影与残差正交，故 $\norm{\tilde x_i-AA\T\tilde x_i}^2=\norm{\tilde x_i}^2-\norm{A\T\tilde x_i}^2$。最小重建误差等价于最大保留方差，再写成
+\[
+ \max_{A\T A=I_k}\tr(A\T S A),\qquad S=X_cX_c\T/n .
+\]
+课件有时用未除 $n$ 的散布矩阵，方向和解释方差比相同，特征值尺度差 $n$ 倍。$S=U\diag(\lambda_j)U\T$，以 $\lambda_1\ge\cdots\ge0$ 排序。每个特征方向对迹的贡献是 $\lambda_j\norm{A\T u_j}^2$，权重介于 0 和 1 且总和为 $k$。取前 $k$ 个特征向量可让前 $k$ 个权重都为 1，因而最优。总方差为正时，保留方差比例为 $\sum_{j\le k}\lambda_j/\sum_j\lambda_j$，平均重建平方误差是 $\sum_{j>k}\lambda_j$。向量正负号可翻转，若截断处有重复特征值，最优子空间也可能不唯一。
+
+从 SVD $X_c=U\Sigma V\T$ 可以直接取 $U_k$，因为 $\lambda_j=\sigma_j^2/n$。$X_c\approx U_k\Sigma_kV_k\T$ 是 Frobenius 范数下的最佳秩 $k$ 近似。若允许自由因子 $A,Z$ 并去掉正交条件，可把奇异值平方根分给两个因子。$AR,R^{-1}Z$ 也给同一乘积（$R$ 可逆）。课件的人脸例子把图像展平成列，把主方向还原成图像查看。LoRA 借用低秩约束，冻结 $W_0$，仅训练形如 $AB$ 的权重增量，$A\in\R^{m\times r},B\in\R^{r\times d}$，训练参数由 $md$ 变为 $r(m+d)$。两因子直接通过任务损失学习。
+
+\subsubsection{三个等价目标怎样连起来}
+给一根单位轴 $a$，先固定均值与轴，只优化某个样本的坐标。$\norm{x-\mu-az}^2$ 对 $z$ 求导为 $-2a^\mathsf T(x-\mu)+2z$，得 $z=a^\mathsf T(x-\mu)$。若有 $k$ 根正交轴，$A^\mathsf TA=I$ 让同样的消去成立。再考虑均值，令 $P=AA^\mathsf T$，平方误差是 $\sum_i\norm{(I-P)(x_i-\mu)}^2$。写成 $x_i-\bar x+\bar x-\mu$，求和时交叉项因为 $\sum_i(x_i-\bar x)=0$ 而消失。剩下 $\mu$ 相关项是 $n\norm{(I-P)(\bar x-\mu)}^2$，选 $\mu=\bar x$ 即最小。沿主轴调整 $\mu$ 可被坐标改变吸收，最优仿射平面仍经过样本均值。
+
+最后对 $A$ 优化时，勾股式把平方误差改成总变差减保留变差。迹的线性性质允许把求和集中到两侧的轴矩阵之间：
+\[
+ \sum_i\norm{A^\mathsf T\tilde x_i}^2
+   =\sum_i\tr(A^\mathsf T\tilde x_i\tilde x_i^\mathsf T A)
+   =n\tr(A^\mathsf T S A).
+\]
+$S$ 的排序特征值解释每根轴最多能留多少变差。若 $k=1$，将单位候选轴展开为 $a=\sum_jc_ju_j$，则保留量 $\sum_j\lambda_jc_j^2$ 是加权平均，最高能达到 $\lambda_1$。多轴时不能复制第一方向，因为要正交且单位长。
+ 
+\subsubsection{PCA 到图像压缩与 LoRA}
+\src{主课件第 30--38 页。}
+课件人脸例子中将 $92\times112$ 的一张图拉直为 10,304 个坐标，所有图叠成样本列。前 40 个特征向量可重新排成灰度图，课件画的是主方向（eigenfaces）。单张人脸的低维表示是这 40 个轴上的坐标；要还原近似照片，用这些坐标作加权组合加回平均脸。实际重建是从同维的 $A$ 与 $\bar x$ 恢复。若把低秩思想用到大模型权重，目标变为限制增量秩，因子根据新的训练损失拟合；这解释了课件为什么在 PCA 后介绍 LoRA。
+
+\ex{从奇异值看压缩代价}
+中心化样本矩阵有奇异值 $6,2,1$。取秩 1，求保留方差比例和矩阵重建误差平方。
+\sol 保留比例为 $6^2/(6^2+2^2+1^2)=36/41$。矩阵的 Frobenius 重建误差平方是 $2^2+1^2=5$。若问每样本平均误差，再除样本数。
+
+\ex{四点 PCA}
+点为 $(3,1),(-1,1),(1,0),(1,2)$。计算均值、第一主方向、第一点的坐标与重建，以及保留方差比例。
+\sol 均值 $(1,1)$，中心化后为 $(2,0),(-2,0),(0,-1),(0,1)$。$S=\diag(2,1/2)$，故可取第一主方向 $(1,0)\T$。第一点坐标为 $2$，重建 $(1,1)+(2,0)=(3,1)$。保留比例为 $2/(2+1/2)=80\%$，平均重建平方误差为 $1/2$。若用未除 $n$ 的矩阵，特征值变为 $8,2$。
+
+\ex{由协方差读主方向}
+如果 $S=\begin{pmatrix}2&1\\1&2\end{pmatrix}$，求第一主方向。中心化点 $(3,1)\T$ 投影后的坐标和向量是什么？
+\sol $(1,1)\T$、$(1,-1)\T$ 分别对应特征值 3 和 1。归一化第一方向 $a=(1,1)\T/\sqrt2$，坐标 $a\T x=2\sqrt2$，在原坐标系中的投影是 $(2,2)\T$，平方残差为 2。
+
+\ex{低秩更新能省多少参数}
+$W_0$ 是 $100\times80$ 矩阵，LoRA 取秩 4。两个因子的形状和参数量是什么？
+\sol 可取 $A\in\R^{100\times4}$ 和 $B\in\R^{4\times80}$。乘积是 $100\times80$，秩最多 4。训练参数共 $400+320=720$，直接学习完整增量需 $8000$ 个参数。
+
+\lesson{第 15 讲 聚类与 k-means}{\texttt{slides15\_JY 2.pdf} 6--38 页。\texttt{slides15\_JY.pdf} 12--31 页。}
+
+\road{从“无标签分组”准确写出目标，读懂中心分配、均值更新、初值敏感性和肘部图。}
+\subsubsection{用一个代表点代替一组数据}
+将顾客按购买频率和客单价聚成 $k$ 簇。规定每位顾客只选一个簇，中心可以想成这一组的“平均顾客”。$c_i$ 是选择，$\mu_j$ 是第 $j$ 个代表点。如果中心固定，每条记录自己选最近的即可。若分组固定，要让某群的平方偏差和最小，把中心移到算术平均值。两个操作都简单，联合决定却很难：将 $n$ 个点分配给 $k$ 个有编号的簇，允许空簇时组合有 $k^n$ 种。交替最小化换成一次解一半变量，再检查分组是否改变。
+
+\begin{studyfigure}{一次分配和中心更新。圆点为数据，叉为当前中心，虚线是最近中心边界。}
+\foreach \offset/\lx/\ly/\rx/\ry in {0/.5/.75/3.1/1.05,6/.84/.94/3.33/.85}{
+ \begin{scope}[xshift=\offset cm]
+ \draw[axisline] (0,0)--(4.25,0) node[right]{$x_1$};
+ \draw[axisline] (0,0)--(0,2.5) node[above]{$x_2$};
+ \fill[accent](.50,.75)circle(2pt);
+ \fill[accent](1.18,1.13)circle(2pt);
+ \fill[warm](3.10,1.05)circle(2pt);
+ \fill[warm](3.56,.65)circle(2pt);
+ 
+ \pgfmathsetmacro{\midX}{(\lx+\rx)/2}
+ \pgfmathsetmacro{\midY}{(\ly+\ry)/2}
+ \pgfmathsetmacro{\lowX}{\midX-(.23-\midY)*(\ry-\ly)/(\rx-\lx)}
+ \pgfmathsetmacro{\highX}{\midX-(2.14-\midY)*(\ry-\ly)/(\rx-\lx)}
+ \draw[dashed,gray] (\lowX,.23)--(\highX,2.14);
+ \node[font=\Large,accent] at (\lx,\ly) {$\times$};
+ \node[font=\Large,warm] at (\rx,\ry) {$\times$};
+ \end{scope}
+}
+\draw[flowline](4.60,1.05)--(5.81,1.05) node[midway,above]{更新};
+\end{studyfigure}
+
+\subsubsection{\texorpdfstring{$k$}{k}-means：把点换成最近中心}
+定义 $c_i\in\{1,\ldots,k\}$、中心 $\mu_1,\ldots,\mu_k$，目标为 $J=\sum_i\norm{x_i-\mu_{c_i}}_2^2$。固定中心，每点独立选平方距离最小的中心。固定分组，对非空簇求导得到中心为簇内均值。两步分别最小化一组变量，因此目标不升。把旧分组和中心写在每轮记录里，直到分组不再变。距离并列时采用一致的规则，出现空簇时按题意保留或重置中心。非凸目标对初值敏感，可多次重启保留目标最小结果，也可用 $k$-means++，以到最近已有中心的平方距离作为抽样权重。肘部法观察 $J$ 下降何时明显趋缓，作为选簇数的启发式。特征量纲不同会改变距离，可以按任务对各维缩放。
+
+用每列一个 one-hot 的 $C\in\R^{k\times n}$ 指定分组，中心矩阵 $M\in\R^{d\times k}$，则 $MC$ 的每列就是一个中心，损失等于 $\norm{X-MC}_F^2$。PCA 的每个样本坐标可以是任意实数向量，此处只有离散中心可选。若改用 $\ell_1$ 距离，每个坐标取中位数得到 $k$-medians。单位化输入并按余弦相似度分组得到球面 $k$-means，中心方向也需归一化。
+
+\subsubsection{为什么均值是中心，为什么迭代仍可能停在差解}
+给一个簇 $C$、均值 $\bar x_C$。对任意中心 $m$，
+\[
+ \sum_{i\in C}\norm{x_i-m}^2=
+ \sum_{i\in C}\norm{x_i-\bar x_C}^2+|C|\norm{\bar x_C-m}^2 .
+\]
+交叉项因为中心化后求和为零而消失，第二项最小为零，所以更新取均值。目标单调不升且下界非负，所以目标值能收敛。要求参数或分组有限步稳定时，还要规定并列和空簇处理。课件画了长方形四点：正确的距离结构可能是左右两组，两枚初始中心若都落在左边，算法也可能走到按上、下分组的状态。多次随机初值只能降低这个风险。$k$-means++ 逐个挑中心，让离已有中心很远的点更可能被选中。
+
+\begin{studyfigure}{肘部法示意。每增加一簇都可能降低目标，图中第 3 簇以后收益明显变小。}
+\draw[axisline](0,0)--(8.0,0)node[right]{簇数 $k$};
+\draw[axisline](0,0)--(0,3.4)node[above]{簇内平方和};
+\draw[thick,accent,mark=*] plot coordinates{(1,3.1)(2,1.83)(3,.95)(4,.78)(5,.69)(6,.64)(7,.61)};
+\foreach \x in {1,2,3,4,5,6,7}\node[below]at(\x,0){\x};
+\draw[dotted](3,0)--(3,.95);
+\node[above right,warm]at(3,.95){候选肘部};
+\end{studyfigure}
+
+\plainstep{让 PCA 例题里的四个点做一次聚类} 初始中心取 $(-1,1)$ 和 $(3,1)$，平方距离并列时选第一个中心。中间上下两点到两个初始中心的平方距离同为 5，因此第一簇由 $(-1,1),(1,0),(1,2)$ 组成，第二簇只有 $(3,1)$。更新后中心为 $(1/3,1)$ 和 $(3,1)$。PCA 的一维坐标则是 $2,-2,0,0$。一个结果是簇编号，另一个是带方向和大小的连续坐标。
+
+\ex{固定分配时，均值或中位数}
+一个簇只有一维点 $0,1,20$。若损失用平方距离，中心是多少？若换绝对距离呢？
+\sol 平方距离的导数是 $2(3m-21)$，给均值 7。绝对距离的最小点为中位数 1。极端的 20 对均值拉动较明显，中位数较稳健。
+
+\ex{执行两轮 \texorpdfstring{$k$}{k}-means}
+一维点 $0,2,3,9$，初始中心 $0$ 和 $3$。写两轮“分配，再更新均值”，并求最后目标值。
+\sol 首轮分为 $\{0\},\{2,3,9\}$，均值为 $0,14/3$。第二轮阈值为 $7/3$，分为 $\{0,2\},\{3,9\}$，均值为 $1,6$。此时阈值 $3.5$，第三次分配不变。目标为 $1+1+9+9=20$。若分为 $\{0,2,3\},\{9\}$，目标为 $14/3$，说明本次收敛到较差的分组。
+
+\checkit{能否从勾股分解重建误差？能否说明“PCA 的全局闭式解”和“聚类每轮目标下降”各保证什么？}
+
+\method{PCA 先求均值并中心化，再求协方差或直接做 SVD。}
+{取排序后的主方向，先给出低维坐标，再加回均值写重建。}
+{聚类先抄下中心和并列规则，给每个点比距离，然后分簇更新均值。}
+{说明终止结论：PCA 的矩阵解对应最小重建误差，聚类的目标不升还受初值影响。}
+\begin{compare}
+主方向 / 主成分坐标 & 主方向在原空间，低维坐标表示一个样本沿主方向走了多远。\\
+特征值 / 奇异值 & 用 $X_cX_c^\mathsf T/n$ 时，协方差特征值是 $X_c$ 奇异值的平方除以 $n$。\\
+投影 / 聚类分配 & PCA 允许实数坐标，$k$-means 用 one-hot 选择一个中心。\\
+\end{compare}
+\review{能用四点写出中心化矩阵与一维重建。}
+{给任意新初值，能做一轮最近中心分配和均值更新。}
+{画出肘部曲线，并说明它在什么情况下比较难读。}
+\english{PCA minimizes squared reconstruction error over affine subspaces of a fixed dimension.}{答 PCA 所优化的目标。}
+\english{Each assignment or centroid update weakly decreases the clustering objective.}{答为什么 Lloyd 的目标不会上升。}
+
+\partnotes{神经网络、反向传播与优化器}{第 16--20 讲}
+
+\reading{第 16--20 讲。把一条样本依次送入隐藏层、输出层、损失和反向传播，再让优化器用梯度改参数。最后理解层数、卷积和池化改变了哪里。}
+{写出权重和激活的形状，逐层求梯度，说明批次如何影响更新，并手算基础优化器和 CNN 输出尺寸。}
+\subsection{贯穿例子：一条输入、两个隐藏坐标、两个类别}
+使用后文完整反向传播题的数据。输入 $x=(1,2)^\mathsf T$，隐藏层权重 $V=\diag(1,-1)$，隐藏激活用 ReLU，输出层用
+$W=\begin{pmatrix}\log3&1\\0&-1\end{pmatrix}$。真实类别为第 2 类。先从维度看，$V$ 有两行，每行对应一个隐藏单元。$W$ 的两行对应两类 logits。所有计算分三次读：前向找到真实类概率；反向找到一个具体权重的梯度；最后才用 SGD 或 Adam 改动这个权重。这样能区分同一个量在什么阶段出现。
+
+\lesson{第 16 讲 神经网络如何构造非线性特征}{\texttt{slides16\_JY.pdf} 8--43 页。\texttt{slides16\_JY(1).pdf} 14--46 页。}
+
+\road{能从单个神经元写到矩阵形式，按任务选择最后一层，判断为什么隐藏非线性能扩展决策边界。}
+\subsubsection{先用一个神经元做决定}
+一个神经元可以先算加权总分 $a=w^\mathsf T x+b$，再把它送入激活函数 $\sigma(a)$。如果直接返回 $a$，是线性回归形式；如果返回 sigmoid，得到二分类概率。把一组神经元并起来，每个算自己的一种特征，模型便同时建立许多得分。下一层把这些特征混合成最终输出。隐藏层的参数随数据一起学到，所以网络可以为任务形成定制表示。比如看手写数字时，一层可产生笔画响应，后续层可把笔画组合成数字线索。
+
+\begin{studyfigure}{一个隐藏层的网络。每条边可有自己的权重，隐藏层每个圆都先加权求和再经过激活。}
+\foreach \x/\yt/\name in {0/.65/输入,4/1.2/隐藏层,8/.65/输出}
+ {\node[inkblue,above] at (\x,2.45){\name};}
+\foreach \i in {1,2}{\node[circle,draw=inkblue,minimum size=9mm] (x\i) at (0,2.35-1.15*\i){$x_{\i}$};}
+\foreach \i in {1,2,3}{\node[circle,draw=accent,fill=accent!8,minimum size=9mm] (z\i) at (4,2.6-1.10*\i){$z_{\i}$};}
+\foreach \i in {1,2}{\node[circle,draw=warm,minimum size=9mm] (s\i) at (8,2.35-1.15*\i){$s_{\i}$};}
+\foreach \i in {1,2}{\foreach \j in {1,2,3}{\draw[gray!75,-{Stealth[length=1.4mm]}](x\i)--(z\j);}}
+\foreach \i in {1,2,3}{\foreach \j in {1,2}{\draw[gray!75,-{Stealth[length=1.4mm]}](z\i)--(s\j);}}
+\node[below] at (2,-1.15){矩阵 $V$};
+\node[below] at (6,-1.15){矩阵 $W$};
+\end{studyfigure}
+
+\subsubsection{隐藏层学习新特征}
+设输入宽 $d$、隐藏层宽 $M$、输出 $K$ 个 logits。省略或吸收偏置时，
+\[
+ a=Vx,\quad z=\sigma(a),\quad s=Wz,\qquad
+ V\in\R^{M\times d},\quad W\in\R^{K\times M}.
+\]
+回归可直接输出 $s$，二分类用 sigmoid，多分类用 softmax。激活 $\sigma$ 逐坐标作用。常见隐藏激活有 $\operatorname{ReLU}(t)=\max(0,t)$、$\tanh(t)$ 和 sigmoid。ReLU 在正区间导数为 1，在负区间为 0，零点按指定约定处理。所有层若都是仿射，复合仍是仿射，堆叠本身无法产生非线性分界。固定特征映射后只学最后一层，与同时学习特征及分类头相比，优化性质可以不同。后一情形即使用凸的交叉熵，整体目标一般也非凸。单隐藏层的通用逼近说的是：在紧集上用合适的非线性激活及足够宽度，可逼近连续目标到任意精度。样本量、找解和模型泛化是独立的问题。
+
+\subsubsection{输出的形式与训练损失成对出现}
+输入层通常不计为可训练层。一个隐藏层再加输出层就是课件说的 two-layer network。偏置可单写，也可使用常数分量：输入增加 $x_0=1$ 吸收第一层偏置，隐藏特征增加 $z_0=1$ 吸收输出偏置。若 $d=4,M=3,K=2$，在原始维数记法中，$V$ 含 $3\times4$ 权重，额外 3 个隐藏偏置；$W$ 含 $2\times3$ 权重，额外 2 个输出偏置。
+
+\begin{center}
+\small\begin{tabularx}{\linewidth}{@{}lXX@{}}
+\toprule
+学习任务&最后一层&典型损失\\\midrule
+单／多输出回归&返回数值得分 $s$&$\frac12\norm{s-y}^2$\\
+二分类&单个 logit 经 sigmoid&二元交叉熵，标签用 $0/1$ 或按题设改写\\
+互斥多分类&多 logits 经 softmax&多类交叉熵，使用类别索引或 one-hot\\\bottomrule
+\end{tabularx}
+\end{center}
+
+\subsubsection{表达能力、优化与泛化是三件事}
+若隐藏层没有非线性，$W(Vx+b)+c=(WV)x+(Wb+c)$，始终是一层仿射变换。加入 ReLU 后，每个隐藏单元在自己的分界线一侧变为线性、另一侧变为零。多个单元的“折点”叠在一起，可以构造远比一个超平面灵活的函数。通用逼近讲的是存在某些权重，能对紧集上的连续函数作高精度逼近。拿到有限训练数据，能否通过优化找到合适权重、这些权重对新数据是否稳定，是另两个问题。一个最小例子是两层各有一个线性权重，输出为 $wvx$。对固定输入与目标，平方误差涉及乘积 $wv$；即使固定另一层时二次凸，联合优化仍可非凸。
+
+\plainstep{前向跑完贯穿例子的两个隐藏单元} $Vx=(1,-2)^\mathsf T$，经过 ReLU 后 $(1,0)^\mathsf T$。第 2 个单元在这条样本上不激活，所以乘 $W$ 时只剩第一列，得到 logits $(\log3,0)^\mathsf T$。两类概率为 $(3/4,1/4)$。因为实际是第 2 类，损失取 $-\log(1/4)=\log4$。
+
+\ex{用两根折线构造 XOR}
+令 $t=x_1+x_2$，$x_1,x_2\in\{0,1\}$。取 $z_1=\operatorname{ReLU}(t)$，$z_2=\operatorname{ReLU}(t-1)$。输出 $z_1-2z_2$ 的三个可能值是什么？
+\sol $t=0$ 时两项均零。$t=1$ 时 $(z_1,z_2)=(1,0)$，输出 1。$t=2$ 时 $(z_1,z_2)=(2,1)$，输出 0。恰好只有一个输入为 1 时输出为 1，处理了第 3 讲的非线性可分例子。
+
+\lesson{第 17 讲 神经网络训练与反向传播}{\texttt{slides17\_JY.pdf} 8--39 页。\texttt{slides17\_JY 2.pdf} 21--41 页。\texttt{slides18\_JY(1).pdf} 9--10 页。}
+
+\road{能拿笔画计算图，逐步得到每层的误差信号、权重梯度与偏置梯度。}
+\subsubsection{为什么需要从输出往回算}
+训练流程以一条输入开始：线性预激活、逐坐标激活、输出 logits、预测概率、损失。我们最终想知道上游某个权重微调一点会如何影响损失。若从每个权重重新展开整个复合函数，许多中间导数会重复计算。反向传播沿计算图倒着走，每个节点集中接收后续传回的梯度，再用自己的局部导数传给前一节点。保存前向的 $a,z,s,q$，能直接得到 ReLU 的开关及要乘的输入向量。
+
+\begin{studyfigure}{两层网络的计算图。实箭头是前向值，橙色反向箭头标出梯度如何回传。}
+\foreach \x/\name/\txt in {0/x/$x$,2/a/$a=Vx$,4/z/$z=\sigma(a)$,6/s/$s=Wz$,8/q/$q=\mathrm{softmax}(s)$,10.5/l/$\ell$}
+ {\node[stepbox] (\name) at (\x,0){\txt};}
+\foreach \u/\v in {x/a,a/z,z/s,s/q,q/l} \draw[flowline](\u)--(\v);
+\draw[-{Stealth},thick,warm] (10,-1)--(6,-1) node[midway,below]{$\delta=q-p$};
+\draw[-{Stealth},thick,warm] (6,-1)--(4,-1) node[midway,below]{$W^\mathsf T\delta$};
+\draw[-{Stealth},thick,warm] (4,-1)--(2,-1) node[midway,below]{$\odot\,\sigma'(a)$};
+\draw[dotted] (6,-.38)--(6,-.98);
+\draw[dotted] (2,-.38)--(2,-.98);
+\end{studyfigure}
+
+\subsubsection{链式法则：存中间量，沿局部导数回传}
+\src{主课件第 21--39 页。}
+记目标分布 $p$（通常 one-hot），网络预测 $q=\softmax(s)$。损失
+\[
+ \ell=-p\T\log q=\log\sum_j e^{s_j}-p\T s.
+\]
+对 $s$ 求导得到 $\delta=q-p$，因为 $\sum_jp_j=1$。逐节点往回计算：
+\[
+ \nabla_W\ell=\delta z\T,\qquad
+ \nabla_z\ell=W\T\delta,\qquad
+ \varepsilon=(W\T\delta)\odot\sigma'(a),\qquad
+ \nabla_V\ell=\varepsilon x\T,\qquad
+ \nabla_x\ell=V\T\varepsilon .
+\]
+其中 $\odot$ 表示逐元素相乘。线性层 $s_i=\sum_j W_{ij}z_j$，故 $\partial s_i/\partial W_{ij}=z_j$，由此得到外积。偏置若独立书写，偏置梯度分别为 $\delta,\varepsilon$。对 $B$ 条数据求平均，权重梯度是 $B$ 个外积的均值，秩至多为 $B$ 也至多为矩阵最短边。反向传播算梯度，优化器用梯度改变参数。
+
+推广到深层网络：若 $a^{(l)}=W_l z^{(l-1)}+b_l$、$z^{(l)}=\sigma_l(a^{(l)})$，则 $\nabla_{W_l}\ell=\delta^{(l)}(z^{(l-1)})\T$，上游回传是 $W_l\T\delta^{(l)}$，再乘上一层激活导数。如一值沿两条路径影响最终损失，回传时贡献要相加。
+
+\subsubsection{用微扰读懂转置和外积}
+对线性层 $s=Wz$，分别扰动两输入得到 $\mathrm ds=(\mathrm dW)z+W(\mathrm dz)$。若上游梯度为列向量 $\delta$，那么 $\mathrm d\ell=\delta^\mathsf T(\mathrm dW)z+\delta^\mathsf TW(\mathrm dz)$。第二项可写成 $(W^\mathsf T\delta)^\mathsf T\mathrm dz$，所以梯度回到输入时要乘转置。第一项逐元素展开为 $\sum_{ij}\delta_i z_j\,\mathrm dW_{ij}$，故第 $(i,j)$ 个权重的梯度是 $\delta_i z_j$。如果线性层有 $b$，加 $\delta^\mathsf T\mathrm db$，偏置梯度就是 $\delta$ 自身。激活层的雅可比是对角阵，所以乘雅可比等价于逐元素乘 $\sigma'(a)$。
+
+\subsubsection{做多样本题时注意平均位置}
+同一批次的前向使用更新前的同一套权重，分别计算每个 $\delta_i$、$z_i$，然后平均外积。一般 $\frac1B\sum_i\delta_i z_i^\mathsf T$ 不等于 $\left(\frac1B\sum_i\delta_i\right)\left(\frac1B\sum_i z_i\right)^\mathsf T$。将批所有特征按列放成 $Z$，上游信号按列放成 $\Delta$，就得到 $\Delta Z^\mathsf T/B$。可从矩阵尺寸找出转置：权重若把 $M$ 维映到 $K$ 维，梯度必须为 $K\times M$。若损失已经在上游做了批均值，就不能在每层重新除一次。
+
+\ex{同一个值有两条梯度回传路径}
+令 $z=wx$，$u=z^2+3z$，损失为 $\ell=u$。$x=2,w=1$，求 $w$ 的梯度。
+\sol 前向得到 $z=2$。$z^2$ 支路传回 $2z=4$，$3z$ 支路传回 3，所以 $\partial\ell/\partial z=7$。再乘 $\partial z/\partial w=x=2$，得到 14。这个“一个节点、多个用途要把梯度相加”的规则也会在残差连接中使用。
+
+\ex{一次完整反向传播}
+令 $x=(1,2)\T$，$V=\diag(1,-1)$，$W=\begin{pmatrix}\log3&1\\0&-1\end{pmatrix}$，隐藏激活 ReLU，类别目标 $p=(0,1)\T$。求 $\ell,\nabla_W\ell,\nabla_V\ell$。
+\sol 前向依次得到 $a=(1,-2)\T$、$z=(1,0)\T$、$s=(\log3,0)\T$ 和 $q=(3/4,1/4)\T$，$\ell=\log4$。输出误差信号 $\delta=(3/4,-3/4)\T$，所以
+\[
+ \nabla_W\ell=\begin{pmatrix} 3/4&0\\ -3/4&0\end{pmatrix}.
+\]
+$W\T\delta=(3\log3/4,3/2)\T$，经 ReLU 后误差信号变成 $(3\log3/4,0)\T$。故
+\[
+ \nabla_V\ell=\begin{pmatrix} 3\log3/4&3\log3/2\\0&0\end{pmatrix}.
+\]
+第二隐藏单元的输入低于零，因此该样本对它的入权重梯度为零。在输出层它的激活也为零，故输出权重梯度第二列为零。
+
+\ex{读维数、数参数}
+输入 4 维、隐藏层 3 个单元、输出 2 类，有独立偏置。参数总共多少？两样本平均后，第一层梯度秩上界是多少？
+\sol 第一层有 $3\cdot4+3=15$ 个，第二层有 $2\cdot3+2=8$ 个，共 23。两个样本各贡献秩至多 1 的外积，因此第一层权重梯度秩至多 2。
+
+\checkit{拿到一个反向传播题，能否标出前向每一步的形状、反传信号形状和权重梯度形状？}
+
+\lesson{第 18 讲 小批量、随机梯度与学习率调度}{\texttt{slides18\_JY.pdf} 10--34 页。\texttt{slides18\_JY(1).pdf} 20--37 页。}
+
+\road{能解释全量梯度、单样本与小批量的关系，分辨有放回抽样和随机重洗，并会算余弦调度。}
+\subsubsection{为什么一千条样本不必每步全算}
+全量梯度平均了所有样本的方向，给一张比较平滑的地图。单样本梯度只拿当前一条的建议，平均起来方向正确，单次则可能差很多。训练数据极多时，处理一个批次便立即更新，可以用同样读数据的成本做更多次参数更新。批次太小方向抖动且并行利用有限；批次大通常更稳定，但每次计算和中间激活存储也增加。若每个 epoch 都完整遍历 $n$ 条、最后不足 $B$ 条也使用，步数为 $\lceil n/B\rceil$。
+ 
+\begin{studyfigure}{同样有五条观测。有放回可能重复某条并漏掉另一条；随机重洗的一轮恰好遍历全部五条。}
+\node[left] at (0,.9){有放回};
+\node[left] at (0,-.25){随机重洗};
+\foreach \i/\a/\b in {1/2/2,2/2/5,3/5/3,4/4/1,5/2/4}{
+ \node[stepbox,minimum width=1cm] at (\i*1.42-.55,.9){\a};
+ \node[stepbox,minimum width=1cm,fill=accent!10] at (\i*1.42-.55,-.25){\b};
+}
+\end{studyfigure}
+
+\subsubsection{为什么用随机梯度}
+\src{主课件第 10--27 页。}
+$L(\theta)=\sum_i\ell_i(\theta)/n$。全量 GD 每步用全部样本。SGD 均匀独立抽一个索引 $i_t$，$g_t=\nabla\ell_{i_t}(\theta_t)$。给定当前点，$\E[g_t\mid\theta_t]=\nabla L(\theta_t)$。非均匀采样通常需要相应加权才保持无偏。小批量梯度为 $g_t=\sum_{i\in B_t}\nabla\ell_i(\theta_t)/|B_t|$，独立抽样时方差约按批大小缩减，每步计算也会增大。一个 epoch 约等于走过一遍样本数量，每次参数更新称一个 step。随机重洗（RR）在每轮开头打乱样本，无放回地顺次访问。每个 epoch 恰好遍历全部数据，轮次内部后续索引与已用数据有关，因此不能直接套用独立抽样的条件无偏论证。
+
+学习率可固定、衰减或按余弦调度。设总步数 $T$，余弦调度
+\[
+ \eta_t=\eta_{\min}+\tfrac12(\eta_0-\eta_{\min})(1+\cos(\pi t/T)).
+\]
+起点、终点分别为 $\eta_0,\eta_{\min}$，在 $T/2$ 为两者的算术平均。将“每步用多少数据”的问题与“单步沿梯度走多远”分开考虑。
+
+\subsubsection{调度如何产生一条训练轨迹}
+固定大步在接近最优时仍会响应样本噪声，可能围绕低谷波动。课件还给出 $\eta_k=c/\sqrt{k}$（$k\ge1$）或分段降低的做法。逐步衰减或余弦调度让前段有较大的移动能力，后段减少抖动。调度通常按每个 optimizer step 或 epoch 更新，必须看清 $T$ 的单位。随机梯度加动量时可以按普通动量的状态递推理解，将 $g_t$ 换成小批量梯度，用指数加权或直接叠加的版本按题面取。动量可以缓和高频正负波动，也会积累持续方向。第 18 讲 PDF 第 32 页用同一个简单最小二乘问题比较重洗和有放回抽样，图中横轴为 epoch。重洗在这个例子达到更低目标所需轮次更少，图中结论取决于该实验。
+
+\begin{studyfigure}{归一化余弦步长 $(\eta_t-\eta_{\min})/(\eta_0-\eta_{\min})$。中点为两端平均。}
+\begin{scope}[x=8cm,y=2.8cm]
+\draw[axisline](0,0)--(1.08,0)node[right]{$t/T$};
+\draw[axisline](0,0)--(0,1.13)node[above]{归一化步长};
+\draw[accent,thick,domain=0:1,samples=64] plot(\x,{(1+cos(180*\x))/2});
+\draw[dotted](.5,0)--(.5,.5)--(0,.5);
+\node[below]at(.5,0){$1/2$};
+\node[below]at(1,0){$1$};
+\node[left]at(0,.5){$1/2$};
+\node[left]at(0,1){$1$};
+\end{scope}
+\end{studyfigure}
+
+\plainstep{把反传得到的一个数交给 SGD} 贯穿例子里的输出权重 $W_{11}$ 从 $\log3$ 开始，梯度为 $3/4$。若批大小 1、学习率 $0.1$，一步变成 $\log3-0.075$。若同时多采一条样本，给这个坐标的梯度为 $-1/4$，两条平均为 $1/4$，一步变成 $\log3-0.025$。其它坐标照各自的平均梯度更新。
+
+\ex{判断 epoch、step 与真实采样数量}
+训练集有 13 条，批大小 5，采用随机重洗。每轮有几个更新？若丢弃不满批，另有怎样的变化？
+\sol 保留最后不满批时批大小为 $5,5,3$，共 3 步，遍历全部 13 条。丢弃时一轮 2 步，只使用前 10 条。重新洗牌后被丢的 3 条可以改变。若调度以 step 为单位，需要按照实际每轮更新次数设 $T$。
+
+\ex{SGD 无偏与波动}
+在某一点三个单样本一维梯度为 $2,-1,5$，均匀抽一项。求全量梯度和随机梯度方差。
+\sol 均值 $(2-1+5)/3=2$，即全量梯度。方差为 $(0^2+(-3)^2+3^2)/3=6$。独立有放回抽两项再平均，方差为 3。随机一步仍可能与全量梯度方向相反。
+
+\lesson{第 19 讲 AdaGrad、Adam、AdamW 与 Muon}{\texttt{slides19\_JY.pdf} 5--37 页。\texttt{slides19\_JY 2.pdf} 9--43 页。}
+
+\road{理解历史梯度如何影响更新，能分别手算 AdaGrad／Adam，解释 AdamW 解耦及 Muon 对矩阵做的事情。}
+\subsubsection{同一个梯度，坐标之间的尺度可能差很多}
+一个参数每步收到大小约 10 的梯度，另一个收到约 0.1。若一律乘同一个学习率，第一个坐标移动可以是第二个的百倍。AdaGrad 将每个坐标自己的平方梯度存到累计量，历史变化大的坐标分母更大。课件展示自适应步长可协同动量使用。Adam 的一阶移动平均主要回答“近期梯度往哪走”，二阶原点矩回答“这个坐标近期信号量级多大”。若梯度不断反向，一阶平均可接近零但二阶仍较大，所以更新能够抑制来回振荡。
+
+\begin{studyfigure}{Adam 的数据流。两个状态都用同一小批量梯度，计算修正值后才组成更新方向。}
+\node[stepbox] (g) at (0,0){当前 $g_t$};
+\node[stepbox] (m) at (3,.72){一阶 EMA $m_t$};
+\node[stepbox] (v) at (3,-.72){平方的 EMA $v_t$};
+\node[stepbox] (b) at (6.35,0){偏差修正\\$\hat m_t,\hat v_t$};
+\node[stepbox] (u) at (10.02,0){更新方向\\$\hat m_t/(\sqrt{\hat v_t}+\epsilon)$};
+\draw[flowline](g)--(m);
+\draw[flowline](g)--(v);
+\draw[flowline](m)--(b);
+\draw[flowline](v)--(b);
+\draw[flowline](b)--(u);
+\end{studyfigure}
+
+\subsubsection{逐坐标缩放与动量}
+\src{主课件第 7--22 页。}
+AdaGrad 累积 $G_t=G_{t-1}+g_t^{\odot2}$，用 $\eta_t/(\sqrt{G_t}+\epsilon)$ 作为逐坐标有效学习率。频繁或很大的梯度会抬高分母。累计和单调增，会让部分有效步长越来越小。Adam 用两个指数移动平均，$t$ 从 1 开始，$m_0=v_0=0$：
+\begin{align*}
+ m_t&=\beta_1m_{t-1}+(1-\beta_1)g_t,&
+ v_t&=\beta_2v_{t-1}+(1-\beta_2)g_t^{\odot2},\\
+ \hat m_t&=m_t/(1-\beta_1^t),&
+ \hat v_t&=v_t/(1-\beta_2^t),\\
+ \theta_t&=\theta_{t-1}-\eta_t\,\hat m_t/(\sqrt{\hat v_t}+\epsilon).
+\end{align*}
+递推保留未修正的 $m_t,v_t$。偏差修正补偿零起点造成的权重和缺口。例如若 $g_t=g$ 恒定，则 $m_t=(1-\beta_1^t)g$。$v_t$ 是平方梯度的平均，即未中心化二阶矩。它用来缩放每个坐标的更新，动量负责平滑方向。平方、开方与除法逐元素进行。
+
+若把 $\lambda\theta$ 加进 Adam 的梯度，这一项也进入两个移动平均和坐标缩放。AdamW 用纯数据梯度计算 $\hat m_t,\hat v_t$，对应用衰减的参数另加 $-\eta_t\lambda\theta_{t-1}$，更新可写为
+\[
+ \theta_t=(1-\eta_t\lambda)\theta_{t-1}-
+   \eta_t\hat m_t/(\sqrt{\hat v_t}+\epsilon).
+\]
+普通 GD 的耦合与解耦版本代数等价。AdamW 对衰减项使用独立的收缩，和 Adam 直接优化加有 $\ell_2$ 项的损失通常产生不同轨迹。这里采用“由 $\theta_{t-1}$ 算梯度、更新到 $\theta_t$”的一致编号。
+
+\subsubsection{Muon：处理矩阵更新的奇异方向}
+\src{主课件第 24--37 页。}
+对隐藏层矩阵梯度 $G_t$ 先积累动量，课件写作 $M_t=\beta M_{t-1}+G_t$。可取 $B_t=M_t$，或用 Nesterov 形式 $G_t+\beta M_t$。设薄 SVD $B_t=U\diag(s_j)V\T$，理想正交化方向为 $UV\T$，相当于保留非零奇异方向并把奇异值变为 1。满列秩高矩阵时方向的列正交归一，满行秩宽矩阵时行正交归一。正交化针对更新量，更新后的权重无需满足正交约束。
+
+逐步做 SVD 代价较高，可用课件给出的 Newton--Schulz 型迭代。先取 $X_0=B_t/(\norm{B_t}_F+\epsilon)$，反复用 $A_j=X_jX_j\T$，$X_{j+1}=aX_j+bA_jX_j+cA_j^2X_j$。它把每个奇异值 $s$ 变成 $as+bs^3+cs^5$。课件示例用五步与经验系数，结果是近似方向，奇异值无需恰为 1。接着可按形状乘 $\sqrt{\max(1,p/q)}$（$p\times q$ 矩阵）再作下降更新。课件示例将 Muon 用于隐藏层权重矩阵，嵌入、输出头、标量或向量交给 AdamW。不同变体的尺度与参数分组以题设为准。
+
+\subsubsection{把移动平均展开一次}
+令 $m_0=0$，连续三步分别收到 $g_1,g_2,g_3$。则 $m_3=(1-\beta)(\beta^2g_1+\beta g_2+g_3)$。权重和是 $1-\beta^3$，所以若每一步的梯度都为 $g$，未修正的 $m_3$ 正好少这一因子。除以 $1-\beta^3$ 令权重和回到 1，最新梯度仍相对更重。$v$ 同理，但输入换成 $g^2$。$\epsilon$ 防止分母接近零。课件的算法页把新旧量都写作 $m_k,v_k$，实际递推先保留未修正状态，再另外计算带帽值。
+
+\subsubsection{AdamW 和 Muon 该怎样读实验图}
+AdamW 表中的“解耦”可以想成两支手：用数据梯度决定更新方向，同时独立把权重朝零缩一点。直接将 $\lambda\theta$ 加到 Adam 梯度，收缩受到一阶、二阶状态和坐标缩放影响。用相同训练配置比较时要看随步数的训练曲线和验证指标，第 19 讲 PDF 第 21--22 页用 MNIST 十分类，配 64 个 ReLU 隐藏单元，展示比较 SGD、两种动量与 Adam 家族的方法。图里的相对结果属于该实验。
+
+Muon 用于矩阵参数时，更新方向可分成互相正交的奇异方向。假如奇异值为 10、1，原更新更偏向第一个方向；精确正交化把两者都设为 1，保持左右奇异方向不动。Newton--Schulz 用矩阵乘法近似该步骤，适合设备上计算。令 $X=U\Sigma V^\mathsf T$，则 $XX^\mathsf TX=U\Sigma^3V^\mathsf T$，再乘一组 $XX^\mathsf T$ 得五次幂，因此多项式会逐奇异值起作用。秩不足时原来为零的方向仍为零。课件的一组近似系数为 $(3.4445,-4.7750,2.0315)$，用于 $a,b,c$，稳定常数为 $10^{-7}$，示例迭代五次（PDF 第 32--34 页）。这些系数和次数是示例配置。第 35 页还提到三类变体：MuonClip 在注意力分数过大时重新缩放查询／键投影，Muon Split 可按注意力头分别处理，混合 Newton--Schulz 用不同迭代阶段改善近似。它们保留“动量加矩阵方向调整”的主线。第 36 页以一个 800M 参数、训练 100B token 的预训练比较展示验证交叉熵，课件报告后期 Muon 配方达到更低验证损失。曲线是课件所引用的实验，正交化本身会增加每步运算。
+
+\plainstep{相同梯度交给 Adam 或 AdamW} 仍取单样本的 $g=3/4$、学习率 $0.1$。零初值下，首次修正的 $\hat m=3/4,\hat v=9/16$，忽略稳定常数时 Adam 沿该坐标减 $0.1$，得到 $\log3-0.1$。若 AdamW 的衰减系数为 $0.2$，再减 $0.02\log3$。每种算法都从同一个 $\log3$ 出发，因此能把结果差异归到更新规则。
+
+\ex{AdaGrad 如何缩放下一次更新}
+两个坐标前一步的累计平方和分别是 $15,0$，当前梯度是 $(1,-1)$，学习率 2，忽略稳定常数，求这次参数改变量。
+\sol 新累计平方为 $(16,1)$，坐标有效学习率为 $(2/4,2/1)=(0.5,2)$，参数改变为 $(-0.5,+2)$。第一坐标仍按当前梯度符号下降，只是历史强度让它移动较小。
+
+\ex{Adam 第一步与 AdamW}
+$\theta_0=(2,-4)\T$，$g_1=(2,-4)\T$，$\eta_1=0.1,\lambda=0.2$，忽略 $\epsilon$。分别求 Adam、AdamW 第一步。
+\sol 零初值偏差修正后，$\hat m_1=(2,-4)$，$\hat v_1=(4,16)$，坐标方向为 $(1,-1)$。Adam 得 $(1.9,-3.9)$。AdamW 另减 $0.02(2,-4)$，得 $(1.86,-3.82)$。
+
+\ex{Muon 理想正交化}
+令 $B=\diag(9,-2)$，精确正交化后的 $O$ 是什么？学习率 $0.1$ 时矩阵各坐标变化多少？
+\sol 可取 $U=\diag(1,-1),\Sigma=\diag(9,2),V=I$，得 $O=\diag(1,-1)$。方阵的课件形状比例为 1，因此更新为减 $0.1O$，即第一对角元减 $0.1$、第二对角元加 $0.1$。符号由奇异方向决定。
+\checkit{能否解释 SGD 的无偏条件、Adam 的偏差修正与 AdamW 的衰减各在解决什么问题？}
+
+\lesson{第 20 讲 深层网络、卷积、池化与自编码器}{\texttt{slides20\_JY(1).pdf} 12--34 页。\texttt{slides21\_JY(1).pdf} 2--6 页。}
+
+\road{能数深层网络的参数，按窗口手算 CNN，在给定曲线里选早停点，并说明自编码器怎样压缩数据。}
+\subsubsection{从一层网络积木到多层表示}
+令 $z^{(0)}=x$，第 $l$ 层计算 $z^{(l)}=\sigma_l(W_lz^{(l-1)}+b_l)$。网络宽度描述同一层含多少坐标，深度描述堆了多少次映射。图像的典型层次可以从局部边缘到纹理组合再到物体特征。反向传播依次将当前误差信号往上一层传，深度越大，复合的导数链越长。训练还需要合适初值、优化器和验证策略。课件把“选足够表达力的模型，再用正则、早停约束学习过程”作为理解深度网络的线索。最终模型容量和训练轮次都影响泛化。课件列出多项共同因素：自动微分让复杂计算图可以反传，Adam 家族等优化器可训练大参数网络，GPU 可并行矩阵计算，合适的数据、正则和早停提高验证表现。
+
+\begin{studyfigure}{卷积与池化在空间上的动作。左侧画一次窗口，卷积核随后滑向下一块；右侧示意步幅 1 的池化。}
+\foreach \i in {0,1,2,3}\foreach \j in {0,1,2,3}
+ {\draw[gray!65] (\i*.42,\j*.42) rectangle ++(.42,.42);}
+\fill[accent!26] (0,.84) rectangle (.84,1.68);
+\draw[accent,thick] (0,.84) rectangle (.84,1.68);
+\draw[gray!65] (0,1.26)--(.84,1.26) (.42,.84)--(.42,1.68);
+\node[below] at (.84,-.16){输入特征图};
+\draw[flowline](1.93,1.12)--(4.0,1.12)node[midway,above]{共享核滑动};
+\foreach \i in {0,1,2}\foreach \j in {0,1,2}
+ {\draw[gray!65] (4.25+\i*.45,.20+\j*.45) rectangle ++(.45,.45);}
+\fill[accent] (4.47,1.32)circle(2.8pt);
+\node[below] at (4.91,-.16){卷积输出};
+\draw[flowline](5.85,1.12)--(8,1.12)node[midway,above]{池化下采样};
+\draw[gray!80,fill=inkblue!10] (8.28,.89) rectangle ++(.5,.5);
+\draw[gray!80] (8.78,.89) rectangle ++(.5,.5);
+\draw[gray!80] (8.28,.39) rectangle ++(.5,.5);
+\draw[gray!80] (8.78,.39) rectangle ++(.5,.5);
+\node[below] at (8.78,-.16){更小的特征图};
+\end{studyfigure}
+
+\subsubsection{深层网络学逐级抽象}
+设第 $l$ 层输入和输出宽度为 $d_{l-1},d_l$，前馈网络的 $W_l$ 形状为 $d_l\times d_{l-1}$，偏置长 $d_l$。每层做仿射变换加非线性。越深可以逐层组合局部或低级特征。训练仍用前向计算、损失、反传梯度和优化器更新。扩展层数或层宽通常提升表达能力，但是否过拟合还取决于样本、噪声、早停及其他正则。早停把不同训练轮次视作候选，用验证误差记录最佳 checkpoint，测试集保留到最终评估。
+
+\subsubsection{卷积把同一探测器滑过图像}
+\src{主课件第 27--33 页。}
+全连接层每个输出都可以访问所有像素。卷积把连接限制为局部感受野，并在不同位置共享一套权重。常用 CNN 实现沿窗口直接逐元素相乘求和（数学上是互相关），再加偏置、过激活。若输入空间宽度 $N$、核宽 $F$、padding $P$、stride $S$，不考虑 dilation 时输出宽度为
+\[
+ \left\lfloor\frac{N+2P-F}{S}\right\rfloor+1 .
+\]
+卷积核会读入所有输入通道。$F_h\times F_w$ 核、$C_{\rm in}$ 输入通道、$C_{\rm out}$ 输出通道、有偏置时参数量为 $(F_hF_w C_{\rm in}+1)C_{\rm out}$。最大池化把窗口里的最大激活留下，降低空间分辨率并提高对小位置变化的容忍度。普通池化没有需要学习的卷积参数。自编码器通过 $x\to z\to\hat x$ 学重建，低维瓶颈可做降维。线性自编码器在合适的平方损失设置下可学习 PCA 的最优子空间，编码坐标未必与 PCA 选取的正交基一致。
+
+\subsubsection{对一个输出像素，网络到底读了哪些值}
+把卷积核叠在输入小块上，同位置相乘并求和，输出就是匹配分数。例如核左列给负权、右列给正权，会对从暗到亮的边缘产生较高响应。下一位置重复完全一样的乘法，所以同一条边出现在不同位置也可被检测到。padding 控制扫到边缘时是否补值，stride 决定两次扫窗口之间相隔几个像素。一个卷积核负责一个输出通道，输入有三个通道时，要在三个通道一起做匹配并相加。池化通常在每个输出通道内单独进行。若取最大值，指明是每个窗口最大，重叠与否由步幅决定。
+
+\subsubsection{整条 CNN 与自编码器路径}
+完整图像分类可以用“卷积、ReLU、池化”重复多组，再把空间特征汇总，经过输出分类层。卷积层学习该看什么，池化控制分辨率，分类层将得到的特征变为标签概率。若任务是压缩，可以用编码器产生低维瓶颈 $z$，再让解码器尽量重建同一幅输入。标签取自 $x$ 本身，损失例如 $\norm{x-\hat x}^2$。线性结构下可与 PCA 比较，非线性编码有机会表示弯曲的低维结构。
+
+\ex{计算三层前馈网络的参数量}
+宽度为 $4\to5\to3\to2$，每个可训练仿射层有独立偏置。求参数量，并写最后一层在两类互斥分类下可用的输出。
+\sol 参数量 $(4+1)5+(5+1)3+(3+1)2=51$。最后得到两个 logits，再沿类别轴做 softmax，交叉熵使用对应真实类的概率。
+
+\ex{卷积、ReLU 与池化}
+输入 $\begin{pmatrix}1&0&2\\0&1&3\\2&1&0\end{pmatrix}$，核 $\begin{pmatrix}1&-1\\0&1\end{pmatrix}$，步幅 1，无 padding、偏置 0。用不翻转核的 CNN 约定计算结果，再过 ReLU 和 $2\times2$ 最大池化。
+\sol 左上窗口给 $1-0+1=2$，右上 $0-2+3=1$，左下 $0-1+1=0$，右下 $1-3+0=-2$。卷积输出 $\begin{pmatrix}2&1\\0&-2\end{pmatrix}$，ReLU 将 $-2$ 置零，池化得 2。
+
+\ex{空间尺寸与参数量}
+输入 $32\times32\times3$，有 16 个 $3\times3$ 核，步幅 1、padding 1。再用 $2\times2$ 步幅 2 的无 padding 最大池化。求两层输出形状和参数量。
+\sol 卷积输出 $32\times32\times16$，训练参数 $(3\cdot3\cdot3+1)\cdot16=448$。池化输出 $16\times16\times16$，无训练参数。核在 $32\times32$ 个位置使用，权重仍只数一次。
+
+\ex{训练了 5 轮该选谁}
+某网络训练损失从第 1 到第 5 轮持续下降，验证损失依次 $0.8,0.55,0.49,0.50,0.56$。问早停如何保存结果。
+\sol 选第 3 轮的 checkpoint。若设 patience，可继续训练若干轮观察是否回落，结束后恢复最佳权重。仅比较训练误差会选第 5 轮，却忽略了验证损失反弹。
+\checkit{能否解释卷积为什么比同尺寸的全连接少参数？池化在减少哪一维？}
+
+\method{前向先写 $x,a,z,s,q,\ell$ 的数值和形状。}
+{从损失向回算 $\delta=q-p$，权重的梯度用外积，输入梯度乘转置。}
+{用批内样本梯度平均，一次应用题目指定的优化器更新。}
+{卷积题标出每次窗口移动、填充和通道数，再算输出尺寸。}
+\begin{compare}
+反向传播 / 优化器 & 前者计算梯度，后者用梯度和状态决定参数更新。\\
+一阶矩 / 二阶原点矩 & Adam 对梯度和梯度平方分别作移动平均。二阶原点矩未中心化。\\
+epoch / step & 一轮通常对应一遍训练数据，单步是一次权重更新。\\
+卷积核共享 / 输出通道 & 一个核在多个空间位置重复用，同层不同输出通道可各用不同核。\\
+\end{compare}
+\review{从贯穿例子的输入算到交叉熵，再求输出层第一列梯度。}
+{给定同一步梯度，能分别解释 SGD、AdamW、Muon 在更新前怎样处理它。}
+{能手算一次卷积和池化，数清只学习一次的共享权重。}
+\english{The weight gradient is the outer product of the upstream gradient and the layer input.}{说明单样本线性层的反传结果。}
+\english{AdamW applies weight decay separately from the adaptive gradient step.}{解释解耦衰减的动作。}
+
+\partnotes{Transformer 与注意力}{第 21--22 讲}
+
+\reading{第 21--22 讲。先从一个 token 怎么读上下文开始，再把多个注意力头、FFN、归一化和残差拼成完整的一层。后面的补充篇沿用这个序列格式解释语言模型训练。}
+{能按行算带掩码的注意力，跟踪多头矩阵的形状，画出前归一化与后归一化，并分别数注意力和 FFN 的计算量。}
+\subsection{贯穿例子：三个 token 上分别计算“读谁”和“读到什么”}
+取序列 A、B、C，每个位置 $q_i=1$。key 为 $0,\log2,\log4$，value 为 $1,3,9$，且 $d_k=1$。例如 query B 的三个原始分数为 $0,\log2,\log4$。因果掩码允许读 A 和 B，屏蔽 C。有效权重为 $(1/3,2/3,0)$，输出是 $1\cdot1/3+3\cdot2/3=7/3$。这串数值只解释注意力步骤；真实网络中它们来自三个学到的投影。到了整层结构，注意力的输出先投回与输入相同的宽度，才能走残差相加。
+
+\lesson{第 21 讲 Transformer I：从 token 到自注意力}{\texttt{slides21\_JY(1).pdf} 7--37 页。}
+
+\road{能沿一个 query 手算注意力、解释 Q/K/V，每行画出掩码并追踪多头的张量尺寸。}
+\subsubsection{一个词的含义为什么要问周围的词}
+课件用英文 \emph{bank} 的两个语境说明，同一个词在“过河”附近可以指河岸，在“取现金”附近可以指银行。模型输入先把每个 token 变成向量。右侧某个词对当前词的含义影响大，希望它在当前词的上下文混合中权重大。注意力为每个 query 位置产生一组“该读谁”的权重。将值向量做加权平均时，权重为 0 的位置不会影响结果，一项对结果的贡献是权重与值向量的乘积；在值向量尺度相近时，较大的权重意味着较大的贡献幅度。决定权重和被读取的内容是两套量，故可以单独训练 $W_K,W_Q,W_V$。
+
+\begin{studyfigure}{同一个词可以根据上下文得到不同表示。箭头只示意其中一种可能学到的权重分配。}
+\foreach \x/\tok/\wordlabel in {0/river/河流,3/bank/当前词,6/cash/现金}{
+ \node[stepbox] (\tok) at (\x,0){\tok\\\wordlabel};
+}
+\node[stepbox,fill=accent!10] (q) at (3,2){查询位置：bank};
+\draw[flowline,very thick,accent](q)--(river)node[midway,above left]{过河语境};
+\draw[flowline,very thick,warm](q)--(cash)node[midway,above right]{取钱语境};
+\draw[flowline](q)--(bank);
+\end{studyfigure}
+
+\subsubsection{注意力：每个位置选择读谁}
+\src{第 17--28 页。}
+将 $n$ 个 token 的向量按行叠成 $X\in\R^{n\times d}$。第 $i$ 行的 query 表示当前要找的内容，与各 key 点积得到匹配分数，最后按权重汇总各 value。无可学投影的示意为 $\softmax_{\rm row}(XX\T)X$。实际层用可训练矩阵投影，
+\[
+ Q=XW_Q,\quad K=XW_K,\quad V=XW_V,\qquad
+ Y=\softmax_{\rm row}(QK\T/\sqrt{d_k}+M)V .
+\]
+$Q,K$ 的末维同为 $d_k$，$V$ 的末维可为 $d_v$。分数矩阵和注意力权重都为 $n\times n$，$Y$ 为 $n\times d_v$。第 $i$ 行是 query $i$ 对各可见 key 的概率分布，行和为 1。若各坐标乘积近似独立且方差相近，点积方差随 $d_k$ 增长，除以 $\sqrt{d_k}$ 可控制尺度、缓解 softmax 饱和。位置编码帮助模型区分序列位置。作为思考补充，无位置编码也无掩码时，把输入行整体置换，只会把输出行同样置换。
+
+多头时各头有独立 $Q_h,K_h,V_h$，输出 $n\times d_v$。拼接得 $n\times(Hd_v)$，再乘 $W_O\in\R^{Hd_v\times d}$ 恢复宽度 $d$，以便残差相加。用 $H$ 个头的好处是允许不同匹配模式，头数和每头维度共同决定参数与计算。
+
+
+\begin{studyfigure}{先算匹配权重，再按权重读出内容。据第 21 讲 PDF 第 23、35--36 页绘制。}
+\begin{scope}[>=stealth,box/.style={draw=inkblue, rounded corners=2pt, fill=inkblue!4, inner sep=5pt}]
+\node[box] (q) at (0,0) {$Q,K$};
+\node[box] (s) at (3.1,0) {$QK\T/\sqrt{d_k}+M$};
+\node[box] (a) at (6.3,0) {逐行 softmax};
+\node[box] (y) at (9.1,0) {$Y=AV$};
+\node[box] (v) at (9.1,-1.2) {$V$};
+\draw[->] (q)--(s);
+\draw[->] (s)--(a);
+\draw[->] (a)--node[above]{$A$}(y);
+\draw[->] (v)--(y);
+\end{scope}
+\end{studyfigure}
+\subsubsection{掩码在 softmax 前加到分数}
+\src{第 29--37 页。}
+因果掩码使第 $i$ 个 query 只能读第 $j\le i$ 个位置，故 $j>i$ 的分数加 $-\infty$。填充掩码把所有指向 PAD 的 key 列置为 $-\infty$。被遮住的权重为零，剩余权重重新归一化。仅把分数置零不会屏蔽，因为 $e^0=1$。若一整行全被遮住，普通 softmax 无有效归一化；实现需要单独处理该行。是否把某个位置计入损失由损失掩码控制，与能看见哪些 key 的注意力掩码用途不同。
+
+\subsubsection{自己填一次因果掩码}
+表格的第 $i$ 行固定当前 query，向第 $j$ 列的 key 打分。若在第 2 个位置预测下一 token，可以看第 1、2 个输入 token。第 3 个输入 token 常恰好就是下一位置的真值，训练时把它屏蔽才能与自回归生成的条件相符。因果表的保留区在主对角线和下三角。若序列最后一个位置是 PAD，填充掩码会屏蔽最后一列。合用两个掩码时，只要任一个要求屏蔽，该格就加 $-\infty$。
+ 
+\begin{studyfigure}{四位置因果掩码。颜色较深的下三角含对角线，可以读取；在 softmax 后浅色区的权重为零。}
+\foreach \i in {1,2,3,4}{
+ \node[left] at (0,4.5-\i){query \i};
+ \node[above] at (\i-.5,4){key \i};
+ \foreach \j in {1,2,3,4}{
+  \ifnum\j>\i
+   \filldraw[fill=warm!7,draw=white] (\j-1,4-\i)rectangle ++(1,1);
+   \node[warm] at (\j-.5,4.5-\i){$-\infty$};
+  \else
+   \filldraw[fill=accent!20,draw=white] (\j-1,4-\i)rectangle ++(1,1);
+   \node[accent] at (\j-.5,4.5-\i){$0$};
+  \fi
+ }
+}
+\end{studyfigure}
+
+\subsubsection{缩放和多头各自解决什么}
+缩放 $\sqrt{d_k}$ 处理得分尺度。若 $q_r,k_r$ 独立、均值零、方差 1，那么点积是 $d_k$ 个方差 1 的乘积之和，标准差为 $\sqrt{d_k}$。缩放后，得分数量级相对稳定。多头则允许每组投影分别评估一种关系；例如头 1 可偏向近邻搭配，头 2 可偏向远处相关词，这只是可能的学习结果。先计算各头的输出，再沿最后一维拼接；若误把头沿序列维拼接，残差维度会对不上。输出矩阵 $W_O$ 将多个头融合到每个 token 的同一表示。
+
+\subsubsection{掩码同时有两种约束时检查哪几格}
+若第 3 格是 PAD，在同一 batch 中所有有效 query 都不能读取这个位置。只用因果掩码时，第 4 行原可读取第 1 至 4 列。加入填充掩码后，保留第 1、2、4 列。注意力仍计算“当前有效 query 读哪些有效 key”。若第 3 行的 query 自身也是 PAD，最终学习时要通过损失掩码忽略其目标，或由模型约定不使用该输出。实际 padding 经常放在序列头或尾，但两种约束定义相同。
+
+\ex{因果掩码与 PAD 掩码如何合并}
+四个 key 的得分（已经缩放）为 $(0,\log2,\log4,\log8)$。求 query 2 和 query 4 合用因果掩码且屏蔽第 3 列后的权重。
+\sol 第 2 行只保留列 1、2，权重 $(1,2,0,0)/3$。第 4 行在因果规则下可读全部，加 PAD 屏蔽后只保留列 1、2、4，权重 $(1,2,0,8)/11$。先按行应用掩码，再归一化。若先做 softmax 再把被遮挡项清零且不重归一化，保留项的行和会小于 1。
+
+\ex{三个 token 手算注意力}
+取 $d_k=1$，$q=(1,1,1)\T,\ k=(0,\log2,\log4)\T$，$v=(1,3,9)\T$。求无掩码与因果掩码时每个位置输出。
+\sol 未遮时每行权重相同，为 $(1,2,4)/7$，每个输出都为 $(1+6+36)/7=43/7$。因果掩码下第一行只能读自己，输出 1。第二行权重 $(1,2,0)/3$，输出 $7/3$。第三行能读全部，输出 $43/7$。若第三个 token 为 PAD，任何有效 query 都不应读它。
+
+\ex{数维度与一层投影参数}
+令 $n=128,d=256,H=4,d_k=d_v=64$，无偏置。说明每头的分数、拼接及投影形状。求 Q/K/V 加输出投影的参数量。
+\sol 每头 $Q,K,V$ 是 $128\times64$，分数为 $128\times128$，头输出为 $128\times64$。拼接 $128\times256$，$W_O$ 为 $256\times256$，最终 $128\times256$。参数共 $3\cdot4\cdot256\cdot64+256^2=262{,}144$。
+
+\lesson{第 22 讲 Transformer II：组装整层与理解成本}{\texttt{slides22\_JY.pdf} 15--40 页。}
+
+\road{能画一整个 Transformer 层，手算归一化和残差梯度，并分别计算注意力和 FFN 的代价。}
+\subsubsection{注意力和前馈层在处理不同的轴}
+假如 $X$ 的每一行是一个词元，注意力使第 $i$ 行读取其他行。读完后，当前行有了混合上下文的表示。FFN 接着对这一行的各特征做加工，对所有 token 使用同样的 $W_1,W_2$ 或门控参数。进出子层的形状都要回到 $n\times d$，原矩阵才能与更新作残差相加。扩张的通常是 FFN 内部隐藏维数，序列长度不因此改变。
+
+\begin{studyfigure}{一个 Pre-Norm Transformer 层的两次残差相加。两条长箭头分别绕过注意力和 FFN 子层。}
+\foreach \x/\id/\txt in {0/x/$X$,2/n1/Norm,4/a/Attention,5.8/s1/$+$,7.5/n2/Norm,9.15/f/FFN,10.75/s2/$+$}{
+ \node[stepbox] (\id) at (\x,0){\txt};
+}
+\foreach \a/\b in {x/n1,n1/a,a/s1,s1/n2,n2/f,f/s2}\draw[flowline](\a)--(\b);
+\draw[flowline,accent](x.north)--++(0,1)-|(s1.north);
+\draw[flowline,accent](s1.south)--++(0,-1)-|(s2.south);
+\node[above] at (2.65,1.33){原始输入的捷径};
+\node[below] at (8.3,-1.30){第一次相加结果的捷径};
+\end{studyfigure}
+
+\subsubsection{从一个头到 Transformer 层}
+\src{第 22--37 页。}
+以 $Y$ 表示已投影回宽度 $d$ 的注意力，$F$ 表示逐 token 的 FFN/MLP。注意力跨 token 混合信息，FFN 在各行内部加工特征。一种 FFN 为 $\sigma(ZW_1)W_2$；课件也给出门控形式 $(\operatorname{SiLU}(ZW_{\rm gate})\odot ZW_{\rm up})W_{\rm down}$，其中 $\operatorname{SiLU}(a)=a\sigma_{\rm sigmoid}(a)$。两个上投影到 $d_{\rm MLP}$，下投影恢复到 $d$。两种归一化放置方案：
+\begin{align*}
+\text{Post-Norm:}\qquad Z&=\operatorname{Norm}(X+Y(X)),&
+ X'&=\operatorname{Norm}(Z+F(Z)),\\
+\text{Pre-Norm:}\qquad Z&=X+Y(\operatorname{Norm}(X)),&
+ X'&=Z+F(\operatorname{Norm}(Z)).
+\end{align*}
+对 Pre-Norm 的残差形式 $Z=X+f(X)$，将矩阵视作拉直的向量后，反传给 $X$ 的梯度是 $(I+J_f\T)\nabla_Z\ell$。恒等分支提供一条直通路径。Post-Norm 的相加结果还要过归一化，整条反传也要乘归一化的 Jacobian。
+
+每个 token 的 LayerNorm 对其 $d$ 个特征计算均值 $\mu$ 和方差 $v$，输出 $\gamma_i(x_i-\mu)/\sqrt{v+\epsilon}+\beta_i$。RMSNorm 用 $\gamma_i x_i/\sqrt{\sum_j x_j^2/d+\epsilon}$，保留均值方向的信息，常见版本只学缩放。LayerNorm 在加入 $\gamma,\beta$ 前近似零均值、单位方差，$\epsilon$ 用于数值稳定。归一化轴是 token 内的特征轴。
+
+\subsubsection{怎么算计算量与中间存储}
+\src{第 15--20、38--40 页。}
+$QK\T$ 的乘法为 $O(n^2d_k)$，加权读取 $AV$ 为 $O(n^2d_v)$。固定头数且总头宽与 $d$ 同阶时，注意力核心计算 $O(n^2d)$，普通实现显式保存 $O(n^2)$ 的注意力矩阵（多头每头一份）。线性投影通常另计 $O(nd^2)$。FFN 计算 $O(ndd_{\rm MLP})$，隐藏激活存储 $O(nd_{\rm MLP})$。固定宽度、仅改变 $n$，全层主导量级关于 $n$ 是二次的；短序列时投影和 FFN 也会占大量计算。FlashAttention 分块计算，用在线 softmax 维护归一化量，避免完整物化 $n\times n$ 分数，课件给出的核心计算仍为 $O(n^2d)$，工作存储约 $O(nd)$。
+
+\subsubsection{正反各走一遍：归一化与残差的作用}
+LayerNorm 的操作顺序是求当前 token 的均值、减均值、算方差、除以稳定化标准差、学缩放和平移。对常数向量 $x=(2,2)$，减均值后是零，因此忽略学习偏置时输出零。RMSNorm 直接用平方均值归一化，常数向量约变成 $(1,1)$。对一个 batch 的每个 token 独立做这些运算。若把整批 token 混着求平均，归一化公式就变成另一种操作。高维情况下 $\gamma,\beta$ 每个特征可不同，最终输出未必严格零均值或单位方差。
+
+残差的加法在反向传播分成两路。对 $Z=X+Y(\operatorname{Norm}(X))$，到 $Z$ 的上游梯度一份原样流向 $X$，另一份通过注意力、归一化两者的导数返回，两份到达 $X$ 后相加。Post-Norm 的 $Z=\operatorname{Norm}(X+Y(X))$ 则先经过归一化的导数，再沿相加的两支路径返回。梯度直达是前归一化常用的直觉解释，训练稳定性还受其他设置影响。
+
+\subsubsection{FlashAttention 怎样在一个块之后接下一个块}
+普通注意力显式形成 $n$ 行、$n$ 列的得分。分块时对同一个 query 依次读 key/value 的块。为了数值稳定，可维护见过分数的最大值 $m$，分母 $l=\sum_j e^{s_j-m}$，以及未归一化值向量和 $u=\sum_j e^{s_j-m}v_j$。若新块让最大值变为 $m'$, 前面累计的 $l,u$ 乘 $e^{m-m'}$ 后，才能和新块在新基准下的贡献相加。所有块结束后输出 $u/l$，与用完整行来算 softmax 加权和的数学表达相同。用这种方式不必在显存里保留全体得分，但仍要计算 token 对之间的匹配。
+
+\plainstep{沿用三个 token 读整层尺寸} 贯穿例子中每个位置 value 只有一维，头输出形状为 $3\times1$。若模型宽度也是 1、输出投影是恒等，则可以直接和 $3\times1$ 的输入做残差相加。在实际题里，若模型宽度为 8、两个头各输出 4 维，拼接为 $3\times8$ 后，再过 $8\times8$ 的输出投影，残差形状仍为 $3\times8$。
+
+\ex{两块分数的在线归一化}
+某个 query 的两块各仅一个 key。第一块分数为 0、value 为 2；第二块分数为 $\log3$、value 为 6。先按在线最大值更新，再求输出。
+\sol 第一块 $m=0,l=1,u=2$。第二块使新最大值变成 $\log3$。旧量乘 $1/3$ 得 $l=1/3,u=2/3$，再加新量 $1,6$，得 $u/l=(2/3+6)/(1/3+1)=5$。与整行权重 $(1,3)/4$ 相符。
+
+\begin{studyfigure}{LayerNorm 与 RMSNorm 的处理顺序。两条路径均按每个 token 的特征轴计算。}
+\node[stepbox] (x) at (0,0){单个 token\\向量 $x$};
+\node[stepbox] (center) at (3.05,.8){中心化\\$x-\mu$};
+\node[stepbox] (sd) at (6.2,.8){按标准差缩放};
+\node[stepbox] (rms) at (6.2,-.8){按均方根缩放};
+\node[stepbox] (ln) at (9.55,.8){乘 $\gamma$ 加 $\beta$};
+\node[stepbox] (rn) at (9.55,-.8){乘 $\gamma$};
+\draw[flowline](x)--(center);\draw[flowline](center)--(sd);\draw[flowline](sd)--(ln);
+\draw[flowline](x.south east) to[out=-20,in=180] (rms.west);\draw[flowline](rms)--(rn);
+\end{studyfigure}
+
+\ex{长序列和宽网络分别推高哪项成本}
+设模型宽度 $d=256$、FFN 内部宽度 $1024$。比较序列长度从 256 到 1024 后，注意力核心与 FFN 的量级各变多少倍。
+\sol 这里 $d$ 和 $d_{\rm MLP}$ 固定，$n$ 变成原来的 4 倍。$n^2d$ 变成 16 倍，$ndd_{\rm MLP}$ 变成 4 倍。普通显式分数矩阵的元素个数由 $256^2$ 变为 $1024^2$，同样变 16 倍。投影开销和其他激活仍要计入实际显存。
+
+\ex{两种归一化与复杂度}
+取 $x=(1,3)$、$\gamma=1,\beta=0$，忽略 $\epsilon$，求 LayerNorm、RMSNorm 的结果。另问固定宽度把序列长度翻倍，分数矩阵与 FFN 激活存储各变几倍？
+\sol LayerNorm 均值 $2$、方差 1，得 $(-1,1)$。RMS 为 $\sqrt{(1+9)/2}=\sqrt5$，得 $(1/\sqrt5,3/\sqrt5)$。注意力分数存储变四倍，FFN 激活存储变两倍。FlashAttention 避免保存整张分数表，注意力计算量级仍二次。
+
+\ex{残差的梯度怎样相加}
+标量简化题：$z=x+f(x)$，$f(x)=x^2$，上游 $\partial\ell/\partial z=3$，$x=2$。求 $\partial\ell/\partial x$。
+\sol 直通给 3，子层给 $3\cdot 2x=12$，共 15。如果整个和之后再经过其他函数，要先把该函数导数纳入上游梯度。
+\checkit{能否逐行写出因果掩码并指出 query、key 对应的轴？能否区分注意力核心、投影和 MLP 的复杂度？}
+
+\method{先声明第 $i$ 行为 query、第 $j$ 列为 key，写 $QK^\mathsf T$ 的形状。}
+{先缩放、加掩码，再逐行 softmax，最后乘 value。}
+{各头沿特征轴拼接并投回模型宽度，再按题设写范数与残差顺序。}
+{分开核算匹配、加权读取、投影、FFN，以及是否要显式保存分数矩阵。}
+\begin{compare}
+注意力分数 / 注意力权重 & 前者是归一化前的匹配度，后者在有效 key 之间加总为 1。\\
+因果掩码 / 填充掩码 & 一个屏蔽未来，一个屏蔽无效 key。两者可以同时作用。\\
+LayerNorm / RMSNorm & 两者按 token 的特征轴处理。LayerNorm 先减均值，RMSNorm 直接用均方根。\\
+注意力层 / FFN & 注意力跨位置读取信息；FFN 在每一位置内部处理特征。\\
+\end{compare}
+\review{手算贯穿例子中 A、B、C 的输出并检查每行权重。}
+{画出 Pre-Norm 的两条捷径，写出一条残差反传的梯度和。}
+{解释 FlashAttention 减少的存储量，以及为什么算术量级仍含 $n^2$。}
+\english{The causal mask blocks future keys before the row-wise softmax.}{说清掩码作用时点和归一化轴。}
+\english{The feed-forward network applies the same feature transformation separately to each token.}{答 FFN 与注意力处理轴的区别。}
+
+\partnotes{补充篇：语言模型与跨讲练习}{Tutorial 概念与综合自测}
+
+\reading{语言模型把第 8 讲的分类损失与第 21 讲的因果注意力组合起来。本篇先读预训练与蒸馏，再回到回归、优化和泛化做综合练习。}{写出移位目标、区分两种掩码，并能解释教师前缀与学生前缀分别产生什么监督。}
+
+\subsection{自回归、预训练与蒸馏}
+
+
+\src{\texttt{tutorial1\_slides.pdf} 2--6 页。\texttt{DDA5001\_Tutorial2\_Slides.pdf} 3--9、15--18 页。\texttt{Part2\_Tutorial.pdf} 3--9 页。}
+
+\road{能读懂从 token 移位到语言模型训练的全过程。进一步了解项目课件中的预训练、监督微调和在策略蒸馏。}
+\subsubsection{三份 Tutorial 提到的概念各有什么用}
+第一份介绍用代码工具阅读、修改与检查机器学习项目。用于学习时，可以先用一个包含两条样本的小算例手算预期值，再对照代码的前向与梯度输出。只看到程序退出成功，只说明程序完成了设定的计算；是否答对需要检查隐藏的假设，如标签对齐、维度或划分。后两份分别用字符级 GPT 和数学解题作为例子，把课上讲的交叉熵、因果注意力、LoRA 与训练评估连起来。下面用小数据讲理论。
+
+\begin{studyfigure}{自回归训练的输入与标签。第 $i$ 个位置的输出针对下一 token；因果掩码避免直接读到它。}
+\foreach \i/\a/\b in {0/A/B,1/B/C,2/C/D,3/D/E}{
+ \node[stepbox,minimum width=1.15cm] (x\i) at (1.7*\i,1.12){\a};
+ \node[stepbox,minimum width=1.15cm,fill=accent!10] (y\i) at (1.7*\i,-.12){\b};
+ \draw[flowline](x\i)--(y\i);
+}
+\node[left] at (-.8,1.12){输入};
+\node[left] at (-.8,-.12){标签};
+\end{studyfigure}
+用字符级 GPT 时，一个字符对应一个 token，例如空格与换行也可能有自己的 ID。子词模型可以把一个词拆成多个片段，输入长度和预测粒度会不同。训练时先得到每位置的词表 logits，应用 softmax 后读取相应目标的概率。生成时从最后一个位置的分布选 token，把它追加到输入，再计算下一步。这样可把第 8 讲的一次分类重复到每个序列位置。
+
+\subsubsection{语言模型把句子概率拆成条件概率}
+分词器将文本转成 token ID，嵌入再把 ID 映射成实数向量。token 可以是字符、子词或其他单位。自回归模型使用概率链式法则
+\[
+ P_\theta(t_{1:T})=\prod_{i=1}^T P_\theta(t_i\mid t_{<i}),
+\]
+其中第一项可用开始标记或空前缀定义。训练输入 $[t_0,t_1,t_2]$ 的目标依次为 $[t_1,t_2,t_3]$。位置 $i$ 的因果掩码确保不能读到未来目标。用真实前缀并行训练称为 teacher forcing，生成时把前一步生成的 token 接回前缀后继续预测。以有效目标 token 数 $N$ 作分母，平均 NLL 为 $-\sum_i\log p_i/N$，$p_i$ 是正确目标的概率。困惑度是平均 NLL 的指数，对比时应采用相同的分词与损失统计口径。因果掩码控制信息流，loss mask 控制哪些位置参与目标函数。微调时可以提示词只作为上下文、仅对应答 token 计损失。
+
+\subsubsection{后训练中，教师给的是标签还是分布}
+Tutorial 的离策略 SFT（监督微调）用教师预先生成的参考回答。学生在教师前缀上提高实际教师 token 的概率，损失为交叉熵，目标是 one-hot。上线生成时前缀来自学生，前缀分布的偏移可能导致错误累积，即暴露偏差。该课件的在策略蒸馏（OPD）先由学生生成回答，再在这些学生前缀上用冻结教师提供软分布。对教师 top-$K$ 选出的集合同时重新归一化两者概率，记教师与学生分布为 $q_t,p_t$，使用
+\[
+ \frac1T\sum_{t=1}^T D_{\rm KL}(q_t\Vert p_t),\qquad
+ D_{\rm KL}(q\Vert p)=\sum_{v:q(v)>0}q(v)\log\frac{q(v)}{p(v)}.
+\]
+教师固定时，$D_{\rm KL}(q\Vert p)=H(q,p)-H(q)$，对学生的梯度与软标签交叉熵相同。当教师是 one-hot 时，对应目标位置的 $-\log p$。LoRA 可以用冻结底座 $W_0$ 加 $\alpha BA/r$ 的形式仅训适配器。$K$、$r$、$\alpha$ 属于方法或配置，不由上述公式指定固定值。
+
+Tutorial 的 pass@$k$ 表示从一次题目的 $n$ 个候选样本里，均匀选 $k$ 个时至少一个正确的概率。若有 $c$ 个正确，组合数给出 $1-\binom{n-c}{k}/\binom nk$。对多个问题通常先按题算再取均值。
+
+\subsubsection{两种蒸馏的关键问题是“前缀从哪来”}
+离策略 SFT 先保存教师完整答案，然后学生读教师的前缀，预测教师真实的下一 token。希望给学生纠错时，也可以让学生先生成自己的解答，教师在那个前缀上提供多个后续 token 的分布。此时计算的 forward KL 对教师认为合理的候选给更高权重。若损失只在教师 top-$K$ 集合求，学生的分布也在同一集合上重新归一化，所得数值指向截断后的匹配。提示词可以出现在注意力上下文中，同时通过 loss mask 从平均目标里排除。评价同一组问题时，需要让比较方法用一致的采样预算和判分规则；单次正确率与多次至少一次正确率回答的是不同问题。
+
+\ex{移位标签与平均损失}
+序列为 A, B, C, D。假设三个目标的概率分别为 $1/2,1/4,1/2$。写输入与标签，求总 NLL、平均 NLL 和困惑度。
+\sol 输入 A,B,C，标签 B,C,D。总 NLL 为 $\log2+\log4+\log2=\log16$，均值 $(\log16)/3$，困惑度 $16^{1/3}$。若仅最后两个目标计损失，则均值为 $(\log4+\log2)/2=(\log8)/2$。
+
+\ex{教师分布与 pass@$k$}
+教师 $q=(3/4,1/4)$，学生 $p=(1/2,1/2)$。算 forward KL。某题 $n=4,c=1$，再算 pass@2。
+\sol $D_{\rm KL}(q\Vert p)=\frac34\log(1.5)+\frac14\log(0.5)\approx0.1308$。至少一个正确等于 1 减去两个都选错的概率，故 $1-\binom32/\binom42=1/2$。
+\checkit{能否区分 attention mask 和 loss mask？学生自己采样的前缀与教师参考前缀会怎样改变训练信号？}
+
+\subsection{跨讲综合练习}
+
+\ex{从统计假设走到算法}
+某人有带偏置的线性预测模型，标签有独立同方差高斯噪声，输入有两列完全相同。解释（1）为什么可以用最小二乘，（2）为何权重不唯一，（3）如何得到唯一解并公平评估。
+\sol 高斯 NLL 去掉常数后与残差平方和成正比。重复列使两权重之差不可识别，沿零空间修改权重不影响任何训练预测。对全部坐标加正 Ridge 后，$X\T X+\lambda I$ 正定且解唯一。开发集交叉验证选 $\lambda$，每折在训练部分拟合预处理，选定后重训，用独立测试集统计误差。估计的是重训模型在相关分布上的表现。
+
+\ex{同一个 softmax 在三个地方的轴}
+在十分类网络、单头自注意力、语言模型输出层中，分别说明在什么轴归一化、输出代表什么。
+\sol 十分类沿类别轴，得到该样本十类的分布。自注意力固定一个 query，沿 key 位置轴归一化，得到对各上下文 token 的读取权重。语言模型固定每个预测位置，沿词表轴归一化，得到下一 token 的概率。自注意力中的位置权重不能代入下一 token 的 NLL。
+
+\ex{为什么三个“下降”不等价}
+比较最小二乘 GD 的收敛、$k$-means 的交替更新、训练神经网络时验证曲线下降。分别说清楚目标和能下的结论。
+\sol 最小二乘是凸光滑问题，合适步长下 GD 的训练目标可趋于全局最小值。$k$-means 的每一步降低或保持当前分组目标，只保证局部交替改进，初值可能影响最终分组。神经网络验证损失下降是在独立留出数据上观测到改善，可辅助早停；反复按该曲线选模型后，测试仍需独立完成。训练目标、优化保证和泛化证据各有对应量。
+
+\review{分别写出提示词掩码控制的损失位置和因果掩码允许的注意力位置。}
+{算给定目标概率的 NLL 和困惑度。}
+{说明蒸馏时哪些分布固定，以及 forward KL 的两个参数。}
+\english{The target sequence is shifted by one position for next-token prediction.}{说明自回归训练中输入与标签的对齐。}
+\english{On-policy distillation evaluates teacher feedback on prefixes sampled from the current student.}{说明本课 Tutorial 中在策略蒸馏的前缀来源。}
+\end{document}

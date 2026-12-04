@@ -1,0 +1,423 @@
+\documentclass[UTF8,11pt,a4paper,fontset=fandol]{ctexart}
+\newcommand{\volumename}{中文参考答案}
+\input{review-style}
+\tikzset{ent/.style={draw,rounded corners=0pt,minimum height=7mm,minimum width=15mm,inner sep=3pt},weak/.style={ent,double,double distance=1pt},rel/.style={diamond,draw,aspect=2,inner sep=1pt,minimum width=13mm,minimum height=6mm,font=\small},idr/.style={rel,double,double distance=1pt},tot/.style={double,double distance=1.1pt},lab/.style={font=\scriptsize,fill=white,inner sep=1pt},txn/.style={circle,draw,minimum size=8mm}}
+\begin{document}
+\heading{Tutorial 与作业｜中文参考答案}
+题号对应《中文题目册》。课程原件见各节。以下推导供个人复习。HW02 原件第 4 页允许用 AI 理解题目或获取提示，并规定完全由 AI 生成的提交属于学术不端。
+\tableofcontents
+\clearpage
+\section{Tutorial 1｜连锁兽医诊所}
+\source{\texttt{Tutorial1.pdf} 第 1 页，Q1(a)--(d)}
+\subsection*{(a) 实体、属性与标识}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule 实体 & 键和其他属性 \\\midrule
+Clinic & $clinicID$。复合地址含 city、street、postcode，另有 phone。\\
+Vet & $empID$。另有 name、specialisation、salary。\\
+Owner & $ownerID$。另有 name、phone、email。\\
+Pet（弱）& 由 Owner 经 Owns 标识，部分键 $petNo$，完整键 $(ownerID,petNo)$。另有 name、species、birthDate。\\
+Treatment（弱）& 由 Pet 经 Receives 标识，部分键 $treatNo$，完整键 $(ownerID,petNo,treatNo)$。另有 date、diagnosis、fee。\\
+Medication & $medCode$。另有 name、unitPrice。\\
+\bottomrule
+\end{tabularx}
+
+\subsection*{(b) 联系、参与和 ER 图}
+\begin{tabularx}{\linewidth}{@{}lccX@{}}
+\toprule 联系（按所列实体顺序）& 基数比 & 每侧参与次数 & 业务说明 \\\midrule
+Employs (Clinic,Vet)&$1:N$&$(1,N),(1,1)$& 两侧全参与。\\
+Manages (Clinic,Vet)&$1:1$&$(1,1),(0,1)$& 诊所全参与。管理者必须在该诊所任职。\\
+Registers (Clinic,Owner)&$1:N$&$(0,N),(1,1)$& 主人全参与，假设诊所可以尚无注册人。\\
+Owns (Owner,Pet)&$1:N$&$(1,N),(1,1)$& 两侧全参与，是标识联系。\\
+Receives (Pet,Treatment)&$1:N$&$(0,N),(1,1)$& 诊疗全参与，是标识联系。\\
+Performs (Vet,Treatment)&$1:N$&$(0,N),(1,1)$& 诊疗全参与，兽医可以未执行过诊疗。\\
+Uses (Treatment,Medication)&$M:N$&$(0,N),(0,N)$& 假设药物目录可有尚未使用的药。数量是联系属性。\\
+\bottomrule
+\end{tabularx}
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[ent] (c) at (0,0) {Clinic};
+\node[ent] (v) at (10.3,0) {Vet};
+\node[rel] (e) at (5.1,.83) {Employs};
+\node[rel] (m) at (5.1,-.65) {Manages};
+\draw[tot] (c.east)--node[lab,above,pos=.19]{1}(e.west);
+\draw[tot] (e.east)--node[lab,above,pos=.8]{N}(v.west);
+\draw[tot] (c.east)--node[lab,below,pos=.19]{1}(m.west);
+\draw (m.east)--node[lab,below,pos=.8]{1}(v.west);
+\node[rel] (r) at (0,-1.65) {Registers};
+\node[ent] (o) at (0,-3.3) {Owner};
+\draw (c)--node[lab,left]{1}(r);
+\draw[tot] (r)--node[lab,left]{N}(o);
+\node[idr] (op) at (2,-3.3) {Owns};
+\node[weak] (p) at (3.9,-3.3) {Pet};
+\node[idr] (pt) at (5.9,-3.3) {Receives};
+\node[weak] (t) at (8.05,-3.3) {Treatment};
+\draw[tot] (o)--node[lab,above]{1}(op);
+\draw[tot] (op)--node[lab,above]{N}(p);
+\draw (p)--node[lab,above]{1}(pt);
+\draw[tot] (pt)--node[lab,above]{N}(t);
+\node[rel] (f) at (10.3,-1.65) {Performs};
+\draw (v)--node[lab,right]{1}(f);
+\draw[tot] (f)--node[lab,right,pos=.55]{N}(t);
+\node[rel] (u) at (8.05,-4.7) {Uses};
+\node[ent] (d) at (8.05,-6.05) {Medication};
+\node[draw,ellipse,inner sep=2pt] (q) at (10.45,-4.7) {quantity};
+\draw (t)--node[lab,left]{M}(u);
+\draw (u)--node[lab,left]{N}(d);
+\draw (u)--(q);
+\end{tikzpicture}
+\end{center}
+双线标全参与。属性及部分键见 (a)，图中省略已列出的实体属性。假设一次诊疗中同一药物只记一条合计数量。题面允许确定管理者与其工作诊所一致，但未要求兽医只能治疗在同一诊所注册的宠物。
+\subsection*{(c) 关系模式}
+\begin{quote}\small\ttfamily
+Clinic(\pk{clinicID}, city, street, postcode, phone, \fk{managerEmpID})\par
+Vet(\pk{empID}, name, specialisation, salary, \fk{clinicID})\par
+Owner(\pk{ownerID}, name, phone, email, \fk{clinicID})\par
+Pet(\pk{\fk{ownerID}}, \pk{petNo}, name, species, birthDate)\par
+Treatment(\pk{\fk{ownerID}}, \pk{\fk{petNo}}, \pk{treatNo}, date, diagnosis, fee, \fk{empID})\par
+Medication(\pk{medCode}, name, unitPrice)\par
+Uses(\pk{\fk{ownerID}}, \pk{\fk{petNo}}, \pk{\fk{treatNo}}, \pk{\fk{medCode}}, quantity)
+\end{quote}
+Treatment 的 $(ownerID,petNo)$ 是一个整体外键，Uses 的前三列也是一个整体外键。管理关系合入全参与的 Clinic，经理列加唯一和非空约束。四个 $1:N$ 非管理联系（雇用、注册、拥有、接受诊疗）及执行诊疗均由多端外键保存。Uses 是 $M:N$，须单独成表。经理必须为本店兽医可由 $(clinicID,managerEmpID)$ 指向 Vet 的唯一对 $(clinicID,empID)$ 来实施，两个方向的引用可用延迟检查处理插入顺序。
+\subsection*{(d) 只声明主键和外键仍缺的约束}
+\begin{enumerate}
+\item 每个 Owner 至少有一个 Pet。Pet 到 Owner 的外键保证方向是“每只宠物有主人”。应在事务结束时检查新建主人及删除、迁移宠物后的计数，例如用延迟约束触发器。
+\item 同一宠物的诊疗编号必须从 1 连续递增并与日期顺序一致。唯一性只排除同宠物同编号重复；它无法比较跨行日期或发现编号缺口。可用事务级检查或在受控写入过程里按宠物串行生成编号并校验日期。
+\end{enumerate}
+
+\clearpage
+\section{Tutorial 2｜大学课程数据库}
+\source{\texttt{Tutorial 2.pdf} 第 1 页，Q1}
+\subsection*{(a) 关系代数}
+令 $S=Student$、$C=Course$、$E=Enrolled$、$T=Teaches$。
+\begin{enumerate}[label=(\roman*)]
+\item $\pi_{title}(\sigma_{dept='CS'\land credits>3}(C))$。先筛系和学分，再取标题。
+\item $\pi_{sname}\bigl(S\bowtie E\bowtie\sigma_{iid='I1'}T\bigr)$。$S,E$ 按 $sid$ 连，$E,T$ 同时按 $cid,term$ 连，确保是 I1 当学期教授的课。
+\item 设 $I_d=\pi_{sid}(E\bowtie\sigma_{dept=d}C)$。分别为
+$\pi_{sname}(S\bowtie(I_{CS}\cup I_{Math}))$ 与
+$\pi_{sname}(S\bowtie(I_{CS}\cap I_{Math}))$。先按 ID 做集合运算，再取姓名，故两个同名者不会被错当成一人。
+\item $\pi_{sname}\bigl(S\bowtie(\pi_{sid}S-\pi_{sid}E)\bigr)$。差集留下一次也未出现的学号。
+\item 令 $I=\pi_{sid}S$、$D=\pi_{cid}(\sigma_{dept='CS'}C)$、$B=\pi_{sid,cid}E$。令 $G=I-\pi_{sid}((I\times D)-B)$，答案为 $\pi_{sname}(S\bowtie G)$。$D$ 非空时也可用 $B\div D$。显式 $I$ 在 CS 空集时保留所有学生。
+\item $\gamma_{dept;\,\mathrm{COUNT}(cid)\to n,\,\mathrm{AVG}(credits)\to avgCredits}(C)$。每条课程只参与其所在系的聚合；可输出的系由 Course 中出现的系决定。
+\end{enumerate}
+\subsection*{(b) SQL}
+\begin{code}
+-- (i)
+SELECT sname, level FROM Student WHERE major IN ('CS', 'Math');
+
+-- (ii)
+SELECT s.sname, c.title, e.term
+FROM Enrolled e
+JOIN Student s ON s.sid = e.sid
+JOIN Course c ON c.cid = e.cid;
+
+-- (iii)
+SELECT DISTINCT c.title
+FROM Teaches t JOIN Course c ON c.cid = t.cid
+WHERE t.iid = 'I1';
+
+-- (iv)
+SELECT DISTINCT sid FROM Enrolled WHERE grade IS NULL;
+\end{code}
+未出分行的 \texttt{grade} 是 NULL，\verb|grade <> 'A'| 的结果为 UNKNOWN，WHERE 只保留 TRUE。
+
+\clearpage
+\section{Tutorial 3｜范式、最小覆盖与分解}
+\source{\texttt{Tutorial3.pdf} 第 1 页，Q1--Q2}
+\subsection*{Q1(a)--(b)｜闭包、候选键和最高范式}
+\[
+\begin{array}{c|cccccc}
+X&A&C&E&AC&AE&BC\\\hline
+X^+&ABD&C&CE&ABCDE&ABCDE&BCD
+\end{array}
+\]
+例如 $AC$ 触发 $AC\to E$，又由 $A\to B\to D$ 补齐全部。$AE$ 用 $E\to C$ 补到 $AC$。$A$ 从未在右部，必须进每个键。若没有 $C$ 或 $E$，两者都推不出来。因此 $AC,AE$ 列全，且删任一属性均失败。主属性 $A,C,E$。以题意默认原子值，最高 1NF。$A\to B$ 的右边 $B$ 非主，左边 $A$ 是键 $AC$（也是 $AE$）的真子集，违反 2NF。
+\subsection*{Q1(c)｜最小覆盖}
+临时去掉 $A\to D$，$A$ 仍经 $B$ 得到 $D$，所以可删。$AC\to E$ 的左部不能再缩，$A^+=ABD$、$C^+=C$ 都没有 $E$。其余左部为单列，空闭包为空。结果为
+\[
+F_c=\{A\to B,B\to D,AC\to E,E\to C\}.
+\]
+依次临时去掉这四条时，对应左部闭包分别为 $A,B,ABCD,E$，都得不到被删右部，故不可再删。最小覆盖通常不唯一。例如 $A\to B,B\to A,A\to C$ 和 $A\to B,B\to A,B\to C$ 是同一闭包的两个最小覆盖。
+\subsection*{Q2(a)｜检查给定分解}
+公共属性 $A$ 的闭包为 $ABD$，决定 $S_1$，故无损。$F_{S_1}$ 的基为 $A\to B,B\to D$（还可推出 $A\to D$）。$F_{S_2}$ 的基为 $AC\to E,E\to C$。两边并集等于 $F_c$，故保持依赖。$S_1$ 的键是 $A$，$B\to D$ 左部非超键、右部非主，所以 $S_1$ 不达 3NF。$S_2$ 键为 $AC,AE$，全为主属性，故达 3NF。
+\subsection*{Q2(b)｜3NF 综合与 chase}
+按 $A,B,AC,E$ 分组产生 $AB,BD,ACE,EC$。$EC$ 包含在 $ACE$ 内，可删；$ACE$ 含候选键 $AC$，无需补表。所有最小覆盖的 FD 都保有容纳它的子模式。$AB,BD$ 是 BCNF，$ACE$ 是 3NF。初始 tableau 如下，所有 $b$ 各不相同。
+\[
+\begin{array}{c|ccccc}
+ &A&B&C&D&E\\\hline
+AB & a_A&a_B&b_{1C}&b_{1D}&b_{1E}\\
+BD & b_{2A}&a_B&b_{2C}&a_D&b_{2E}\\
+ACE&a_A&b_{3B}&a_C&b_{3D}&a_E
+\end{array}
+\]
+第 1 步，AB、ACE 行在 $A$ 一致，按 $A\to B$ 把 $b_{3B}$ 换成 $a_B$。第 2 步，三行在 $B$ 一致，按 $B\to D$ 把 $b_{1D},b_{3D}$ 换成 $a_D$。ACE 行全是 $a$，证得无损。
+\subsection*{Q2(c)｜一个 BCNF 分解}
+\[
+ABCDE\xrightarrow{B\to D}(BD,ABCE),\quad
+ABCE\xrightarrow{E\to C}(EC,ABE),\quad
+ABE\xrightarrow{A\to B}(AB,AE).
+\]
+分裂交集分别是 $B,E,A$，各决定一个子表，所以无损。$BD,EC,AB$ 的非平凡投影依赖分别以 $B,E,A$ 为键，$AE$ 没有非平凡投影，四个表均达 BCNF。三条局部依赖联合后，$(AC)^+=ABCD$，缺 $E$，丢失 $AC\to E$。例如同一个 $a$ 在 AE 匹配 $e_1,e_2$，而 EC 里两者都指向一个 $c$，单独看子表合法，连接后同一 $(a,c)$ 却有两个 $e$，所以需要跨表检查该规则。
+
+\Needspace{12\baselineskip}
+\section{HW01｜ER 建模、关系映射与关系代数}
+\source{\texttt{Assignment\_1\_Questions.pdf} 第 1--3 页，Q1--Q3}
+\subsection*{Q1｜医院门诊预约平台}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule 实体 & 键和属性 \\\midrule
+Hospital & \pk{hospitalCode}，name，location(district, city)。\\
+Department（弱）& 部分键 departmentNo，完整键 $(hospitalCode,departmentNo)$，floor，type。\\
+Doctor & \pk{doctorID}，name，title，licenceNo。执照号是否全局唯一未指定。\\
+Slot & \pk{slotNo, slotDate}，session，startTime，endTime，duration。\\
+QueuePosition（弱）& 部分键 positionNo，完整键 $(slotNo,slotDate,positionNo)$，status，estimatedWait，tags（多值）。\\
+Patient & \pk{patientID}，fullName(firstName,lastName)，gender，birthDate，age，email，phone，address(district,city,postcode)。\\
+Appointment & \pk{appointmentID}，bookingTimestamp，totalFee，paymentMethod，slotCount。\\
+\bottomrule
+\end{tabularx}
+\par
+假设每笔预约至少含一个时段。duration、age 和 slotCount 可由已知时间或联系推导，若要按原题记录，则作为校验过的一致冗余或快照字段保存。此处保留 totalFee 为业务字段，因为未给逐时段收费规则。tags 可以为空集。Slot 用题设的全局组合键，所以是强实体。Department、QueuePosition 分别依赖 Hospital、Slot 标识。
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[ent] (h) at (0,0) {Hospital};
+\node[idr] (hd) at (2.5,0) {Has};
+\node[weak] (d) at (5.0,0) {Department};
+\node[rel] (dd) at (7.8,0) {Employs};
+\node[ent] (dr) at (10.3,0) {Doctor};
+\draw[tot] (h)--node[lab,above]{1}(hd);
+\draw[tot] (hd)--node[lab,above]{N}(d);
+\draw[tot] (d)--node[lab,above]{1}(dd);
+\draw[tot] (dd)--node[lab,above]{N}(dr);
+\node[rel] (dh) at (5,-1.3) {Hosts};
+\node[ent] (s) at (5,-2.55) {Slot};
+\node[idr] (sq) at (7.25,-2.55) {Contains};
+\node[weak] (q) at (10.3,-2.55) {QueuePosition};
+\draw[tot] (d)--node[lab,right]{1}(dh);
+\draw[tot] (dh)--node[lab,right]{N}(s);
+\draw[tot] (s)--node[lab,above]{1}(sq);
+\draw[tot] (sq)--node[lab,above]{N}(q);
+\node[ent] (p) at (0,-2.55) {Patient};
+\node[rel] (pa) at (0,-3.8) {Books};
+\node[ent] (a) at (3,-5.05) {Appointment};
+\node[rel] (as) at (6.6,-5.05) {Assigns};
+\draw (p)--node[lab,left]{1}(pa);
+\draw[tot] (pa)--node[lab,below,pos=.68]{N}(a);
+\draw[tot] (a)--node[lab,above]{1}(as);
+\draw (s)--node[lab,left,pos=.55]{1}(as);
+\draw (q)--node[lab,right,pos=.46]{1}(as);
+\end{tikzpicture}
+\end{center}
+图中双线表示全参与，属性见表。Hospital--Department、Department--Doctor、Department--Slot、Slot--QueuePosition 均为 $1:N$ 且双侧全参与。Patient--Appointment 为 $1:N$，患者可没有预约，预约必须依附患者。\textit{Assigns} 为三元联系。固定预约与时段，最多一个号位。由于同一号位只能分给一笔预约且号位所属时段唯一，另外两端也可标 1。预约至少出现一次，时段和号位可不出现。业务还要求同一号位在所有三元组中最多出现一次，并且号位必须来自对应时段，这两条约束单独写在图旁。
+\par
+可用关系模式复核：分配表以 $(appointmentID,slotNo,slotDate)$ 为键，带 $positionNo$，复合外键 $(slotNo,slotDate,positionNo)$ 指向 QueuePosition，并让这三列唯一，分别实施每预约每时段一个号、只能选本时段的号、号位最多分配一次。预约至少一条分配、科室对应“多个”的最低数（若严格至少二）可另行做事务级检查。
+\subsection*{Q2｜读图转换}
+\begin{quote}\ttfamily
+E1(\pk{A1}, A2)\par
+E2(\pk{\fk{A9}}, \pk{A3}, A4)\par
+E3(\pk{A5})\par
+E3\_A6(\pk{\fk{A5}}, \pk{A6})\par
+E4(\pk{A7}, A8)\par
+E5(\pk{A9}, \fk{A12})\par
+E6(\pk{A12}, A14, A15)\par
+R1(\pk{\fk{A1}}, \pk{\fk{A9}}, \pk{\fk{A3}}, \fk{A7})\par
+R3(\pk{\fk{A5}}, \pk{\fk{A12}}, A16)
+\end{quote}
+\begin{itemize}
+\item E2 是弱实体。R2 的标识信息由 E2 的 A9 外键实现，指向 E5；A3 只在同一个 E5 下唯一。A6 为多值属性，独立成表，A5 引用 E3。A10、A11 是派生属性。A13 是复合属性，拆为 A14、A15。
+\item R4 为 $1:1$。E5 全参与，故在 E5 放指向 E6 的 A12，声明非空且唯一。R3 为 $M:N$，以 A5、A12 为复合键，分别引用 E3 与 E6，保留联系属性 A16。
+\item R1 为三元联系。固定 E1 与 E2 可确定一个 E4（E4 端标 1），因此键为 $(A1,A9,A3)$。A1 指 E1，$(A9,A3)$ 整体指 E2，A7 指 E4。全参与所需覆盖条件为 $\pi_{A1}R1=\pi_{A1}E1$、$\pi_{A7}R1=\pi_{A7}E4$、$\pi_{A12}R3=\pi_{A12}E6$，子表外键只保证包含关系的一边。
+\end{itemize}
+\subsection*{Q3｜关系代数}
+以下自然连接仅在同名连接列恰为目标键时使用。必要时采用条件连接和别名。$\gamma$ 为扩展关系代数分组。
+\begin{enumerate}
+\item 连接 $Trip$ 与 $VehicleType$ 后筛选 $category=\text{'car'}$，再筛六月，最后连回乘客。
+\[
+\begin{aligned}
+J&=\sigma_{category=\text{'car'}}(Trip\bowtie VehicleType),\\
+K&=\sigma_{\text{2025-06-01}\le tripDate\,\land\,tripDate<\text{2025-07-01}}(J),\\
+\text{答案}&=\pi_{riderName}(Rider\bowtie K).
+\end{aligned}
+\]
+\item 先剔除出现过高价行程的 ID，再计算最高付款，避免只留下便宜行程却仍保留有高价行程的乘客。
+\[
+\begin{aligned}
+G&=\pi_{riderID}(Trip)-\pi_{riderID}(\sigma_{fare>10}(Trip)),\\
+\text{答案}&=\gamma_{riderID;\,\mathrm{MAX}(amount)\to maxPay}(G\bowtie Payment).
+\end{aligned}
+\]
+采用“至少有一次行程”的读法，且只对有付款记录的合格乘客输出最大额。若把空行程也视为满足全称，差集第一项换成全体 Rider ID。
+\item 按类别求全称。同一类中的不同型号无需都坐过。
+\[
+\begin{aligned}
+P&=\pi_{riderID,category}(Trip\bowtie VehicleType),\\
+D&=\pi_{category}(VehicleType),\qquad I=\pi_{riderID}(Rider),\\
+G&=I-\pi_{riderID}((I\times D)-P),\\
+\text{答案}&=\pi_{riderID,membershipTier}(Rider\bowtie G).
+\end{aligned}
+\]
+$D$ 非空时 $G$ 也可写成 $P\div D$。输出保留 ID 以对应每位乘客。若只需不同会员等级，再只投影等级。
+\item 先取得区域内所有站点，再明确匹配起点。设 $X_s$ 是把 $X$ 中 $stationID$ 改名为 $startStationID$ 的结果。
+\[
+\begin{aligned}
+X&=\pi_{stationID}(Station\bowtie\sigma_{zoneName=\text{'Xuhui'}}(Zone)),\\
+D&=\sigma_{\text{2025-10-01}\le tripDate\,\land\,tripDate<\text{2025-11-03}}(Trip),\\
+V&=\pi_{tripID,age}(D\bowtie X_s\bowtie Rider),\\
+\text{答案}&=\gamma_{\mathrm{AVG}(age)\to avgAge}(V).
+\end{aligned}
+\]
+$tripID$ 保留到聚合前，同一人多次出发才会按行程多次计入。题面只指定区域名称，若跨区重名则匹配全部同名区中的站点。
+\end{enumerate}
+
+\Needspace{9\baselineskip}
+\section{HW02｜数据库设计、事务与缓冲池}
+\source{\texttt{Assignment\_2\_Questions.pdf} 第 1--3 页，Q1--Q3}
+\subsection*{Q1(1)｜闭包和所有候选键}
+从 $PQ$ 出发，没有规则的左部完全包含其中，故 $(PQ)^+=PQ$，无法推出 $U$。$P,V,X$ 从未出现在右端，所以每个键都包含它们。加 $T$ 后，用 $PT\to SW$ 新增 $S,W$，用 $PS\to Q$ 加 $Q$，用 $QS\to U$ 加 $U$，用 $PTW\to O$ 加 $O$，得到全部属性。加 $W$ 则先用 $PW\to T$，再走同一流程。若初始没有 $T,W$，产生 $T$ 的规则需要 $W$，产生 $W$ 的规则都需要 $T$，闭包无法从零启动这两列。故所有候选键恰为 $PTVX,PWVX$。两者删 $P,V,X$ 中任一列都失败，删 $T$ 或 $W$ 则退回 $(PVX)^+=PVX$。
+\subsection*{Q1(2)｜最高范式}
+主属性为 $P,T,V,W,X$，非主为 $Q,O,S,U$。$PT\to S$ 是候选键 $PTVX$ 的真子集对非主属性的依赖，违反 2NF。题设原子性，最高 1NF。
+\subsection*{Q1(3)｜最小覆盖与 3NF 综合}
+先把 $PT\to SW$ 变成 $PT\to S,PT\to W$。由 $PT\to W$ 再触发 $PTW\to O$，可缩为 $PT\to O$。临时移除 $PT\to W$，还有链 $PT\to S,PS\to Q,QT\to W$，故可删。结果
+\[
+F_m=\{PS\to Q,QS\to U,QT\to W,PT\to S,PW\to T,PT\to O\}.
+\]
+从 $F_m$ 可反推被删的 $PT\to W$ 和 $PTW\to O$，因此与 $F$ 等价。所有左部为两列，单列闭包仅自己。逐条去除后的左部闭包如下，每条被移除的右部都缺失。
+\[
+\begin{array}{c|cccccc}
+\text{暂去规则}&PS\to Q&QS\to U&QT\to W&PT\to S&PW\to T&PT\to O\\\hline
+\text{左部闭包}&PS&QS&QT&PTO&PW&PQSTUW
+\end{array}
+\]
+按相同左部分组，得到 $PSQ,QSU,QTW,PTSO,PWT$。这些表都缺 $V,X$，无原关系候选键。补 $PTVX$，最终分解为
+\[
+\boxed{PSQ,\ QSU,\ QTW,\ PTSO,\ PWT,\ PTVX}.
+\]
+每条覆盖 FD 都能在某张表中施加，保持依赖。按 3NF 综合定理无损，因为使用最小覆盖并补了键表。实际上六张表各自已达 BCNF：投影基分别为 $PS\to Q$、$QS\to U$、$QT\to W$、$PT\to SO$、$\{PW\to T,PT\to W\}$、空集，非平凡依赖的左部在各本地关系内都是超键。
+\subsection*{Q1(4)｜给定分解有损且不保持依赖}
+在 $R_1$ 中 $T,W$ 都不出现且推不出来，非平凡投影的基为 $PS\to Q$。在 $R_2$ 中只有 $QS\to U$ 可生成新本地属性。$R_3$ 中的 $QT$ 可推出 $W$，但 $W$ 不在其列内，也无法进一步生成新本地属性，故无非平凡投影。合并三表的投影基后 $PT$ 的闭包仍为 $PT$，因此原依赖 $PT\to S$ 就无法保持。
+\par
+检验无损用 chase，初始表如下。
+\[
+\begin{array}{c|ccccccccc}
+ &P&Q&O&S&T&U&V&W&X\\\hline
+R_1&a_P&a_Q&a_O&a_S&b_{1T}&b_{1U}&b_{1V}&b_{1W}&a_X\\
+R_2&b_{2P}&a_Q&b_{2O}&a_S&b_{2T}&a_U&b_{2V}&a_W&b_{2X}\\
+R_3&b_{3P}&a_Q&a_O&b_{3S}&a_T&b_{3U}&a_V&b_{3W}&b_{3X}
+\end{array}
+\]
+第 1、2 行在 $QS$ 相同，按 $QS\to U$ 把 $b_{1U}$ 替换成 $a_U$。此后各行 $P$、$T$ 都互异，第 3 行与其他行仍未在 $QS$ 上匹配。没有别的规则能合并，且没有全 $a$ 行，故有损。
+\subsection*{Q1(5)｜逐次无损 BCNF 分解}
+\[
+\begin{aligned}
+PQOSTUVWX&\longrightarrow(QSU,PQOSTVWX) & QS&\to U,\\
+PQOSTVWX&\longrightarrow(PSQ,POSTVWX) & PS&\to Q,\\
+POSTVWX&\longrightarrow(PTSO,PTVWX) & PT&\to SO,\\
+PTVWX&\longrightarrow(PTW,PTVX) & PT&\to W.
+\end{aligned}
+\]
+逐步交集是 $QS,PS,PT,PT$，各决定第一张子表，所以无损。最终 $QSU,PSQ,PTSO,PTW,PTVX$ 均达 BCNF，非平凡投影基对应 $QS\to U,PS\to Q,PT\to SO,\{PT\to W,PW\to T\}$，以及空集。合并后 $(QT)^+=QT$，故丢 $QT\to W$。第 (3) 问的方案则保留了 $QTW$，各表也达 BCNF，因此本题有保持依赖的 BCNF 方案。
+\subsection*{Q2(1)｜原调度的优先图}
+\begin{center}
+\begin{tikzpicture}[>=Stealth]
+\node[txn] (a) at (0,0) {$T_1$};\node[txn] (b) at (4,0) {$T_2$};\node[txn] (c) at (2,1.35) {$T_3$};
+\draw[<->,thick] (a)--node[below]{$y$}(b);\draw[<->,thick] (b)--node[right]{$z$}(c);\draw[<->,thick,accent] (a)--node[left]{$x$}(c);
+\end{tikzpicture}
+\end{center}
+$x$ 上 $r_1(x)$ 在 $w_3(x)$ 前，$r_3(x)$ 在 $w_1(x)$ 前，得到 $T_1\leftrightarrow T_3$。$y$ 上 $r_1(y)$ 在 $w_2(y)$ 前，$r_2(y)$ 在 $w_1(y)$ 前，得到 $T_1\leftrightarrow T_2$。$z$ 上 $r_2(z)$ 在 $w_3(z)$ 前，$r_3(z)$ 在 $w_2(z)$ 前，得到 $T_2\leftrightarrow T_3$。例如 $T_1\to T_3\to T_1$ 已成环，所以原调度不能冲突串行化。
+\subsection*{Q2(2)｜严谨 2PL 的拟执行序列}
+设 $C_i$ 为提交。下列 $X$ 都是升级。每次取得所请求的锁以后，才能做对应的读写。
+\[
+\begin{aligned}
+T_1:{}& S_1(x),r_1(x),S_1(y),r_1(y),X_1(x),w_1(x),X_1(y),w_1(y),C_1,U_1,\\
+T_2:{}& S_2(y),r_2(y),S_2(z),r_2(z),X_2(y),w_2(y),X_2(z),w_2(z),C_2,U_2,\\
+T_3:{}& S_3(z),r_3(z),S_3(x),r_3(x),X_3(z),w_3(z),X_3(x),w_3(x),C_3,U_3.
+\end{aligned}
+\]
+若能完成，最后一次成功升级 $X_1(y),X_2(z),X_3(x)$ 分别是三者的锁点，也就是增长结束处。收缩在提交后统一释放 $U_i$ 时发生。
+\subsection*{Q2(3)｜等待图和实际进度}
+前 6 个读都能取得 S。此时 $T_1$ 持 $S(x),S(y)$，$T_2$ 持 $S(y),S(z)$，$T_3$ 持 $S(z),S(x)$。
+\begin{center}
+\begin{tabular}{llll}
+\toprule 时隙&升级请求&阻塞持锁者&等待边\\\midrule
+$t_7$&$X_3(z)$&$T_2$ 的 $S(z)$&$T_3\to T_2$\\
+$t_8$&$X_1(x)$&$T_3$ 的 $S(x)$&$T_1\to T_3$\\
+$t_9$&$X_2(y)$&$T_1$ 的 $S(y)$&$T_2\to T_1$\\\bottomrule
+\end{tabular}
+
+\begin{tikzpicture}[>=Stealth,thick]
+\node[txn](a)at(0,0){$T_1$};\node[txn](b)at(3.8,0){$T_2$};\node[txn](c)at(1.9,1.25){$T_3$};
+\draw[->](a)--node[left]{$x$}(c);\draw[->](c)--node[right]{$z$}(b);\draw[->](b)--node[below]{$y$}(a);
+\end{tikzpicture}
+\end{center}
+$t_9$ 后形成死锁。三次升级均未成功，后续写还未执行，不能按名义时隙提交或释放原有 S。可撤销一个牺牲事务并释放它的锁，使其他事务继续。实际运行中三个事务都尚未达到自己的锁点。
+\subsection*{Q3(1)--(3)｜逐次缓冲置换}
+以下每格依次给出固定页框中的内容、淘汰页和命中状态。数字 $i$ 代表 $P_i$，横线表示空页框或无淘汰。H 为命中，M 为缺页。
+\begin{center}\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{rr|ccc|ccc|ccc}\toprule
+& & \multicolumn{3}{c|}{LRU} & \multicolumn{3}{c|}{MRU} & \multicolumn{3}{c}{FIFO}\\
+步 & 页 & 页框 & 出 & H/M & 页框 & 出 & H/M & 页框 & 出 & H/M \\\midrule
+1 & 1 & (1,-,-) & - & M & (1,-,-) & - & M & (1,-,-) & - & M\\
+2 & 2 & (1,2,-) & - & M & (1,2,-) & - & M & (1,2,-) & - & M\\
+3 & 3 & (1,2,3) & - & M & (1,2,3) & - & M & (1,2,3) & - & M\\
+4 & 4 & (4,2,3) & 1 & M & (1,2,4) & 3 & M & (4,2,3) & 1 & M\\
+5 & 3 & (4,2,3) & - & H & (1,2,3) & 4 & M & (4,2,3) & - & H\\
+6 & 4 & (4,2,3) & - & H & (1,2,4) & 3 & M & (4,2,3) & - & H\\
+7 & 1 & (4,1,3) & 2 & M & (1,2,4) & - & H & (4,1,3) & 2 & M\\
+8 & 2 & (4,1,2) & 3 & M & (1,2,4) & - & H & (4,1,2) & 3 & M\\
+9 & 4 & (4,1,2) & - & H & (1,2,4) & - & H & (4,1,2) & - & H\\
+10 & 5 & (4,5,2) & 1 & M & (1,2,5) & 4 & M & (5,1,2) & 4 & M\\
+11 & 2 & (4,5,2) & - & H & (1,2,5) & - & H & (5,1,2) & - & H\\
+12 & 1 & (1,5,2) & 4 & M & (1,2,5) & - & H & (5,1,2) & - & H\\
+13 & 3 & (1,3,2) & 5 & M & (3,2,5) & 1 & M & (5,3,2) & 1 & M\\
+14 & 2 & (1,3,2) & - & H & (3,2,5) & - & H & (5,3,2) & - & H\\
+15 & 1 & (1,3,2) & - & H & (3,1,5) & 2 & M & (5,3,1) & 2 & M\\
+16 & 4 & (1,4,2) & 3 & M & (3,4,5) & 1 & M & (4,3,1) & 5 & M\\
+\bottomrule\end{tabular}\end{center}
+\subsection*{Q3(4)｜缺页数与逐步差异}
+LRU、MRU、FIFO 都是 10 次缺页、6 次命中。第 10 次请求 $P_5$ 时 LRU 淘汰 $P_1$，FIFO 淘汰 $P_4$，原因是第 9 次访问 $P_4$ 只刷新前者的最近性。第 12 次请求 $P_1$，LRU 缺页、FIFO 命中。第 13 次均缺页，但分别淘汰 $P_5$、$P_1$。第 15 次请求 $P_1$，LRU 命中、FIFO 缺页，抵消第 12 次的差异。第 16 次均缺页，但分别淘汰 $P_3$、$P_5$。只有第 12、15 次的命中状态不同。所以按本题缺页读盘数衡量，LRU 与 FIFO 相同。
+
+\Needspace{9\baselineskip}
+\section{补充题｜教学计划列出的后续主题}
+\source{题目册 S1--S3，自编}
+\subsection*{S1｜范式与分解}
+$A$ 从未在右端，且 $A^+=ABCD$，故唯一候选键 $A$。空集决定不了非主属性，所以达到 2NF。$B\to C$ 左部非超键、右部非主，违反 3NF。$A\to D$ 可由三条链式依赖推出，最小覆盖为 $A\to B,B\to C,C\to D$。分组建 $AB,BC,CD$，首表含键 $A$，各条 FD 均能局部检查。这三表的非平凡 FD 左部恰好是本地键，均在 BCNF。
+\[
+\begin{array}{c|cccc}
+ & A&B&C&D\\\hline
+AB&a_A&a_B&b_{1C}&b_{1D}\\
+BC&b_{2A}&a_B&a_C&b_{2D}\\
+CD&b_{3A}&b_{3B}&a_C&a_D
+\end{array}
+\]
+$AB$ 和 $BC$ 行同 $B$，按 $B\to C$ 置 $b_{1C}=a_C$。现在三行同 $C$，按 $C\to D$ 把前两行的 $D$ 改成 $a_D$。首行全 $a$，无损。
+\subsection*{S2｜页、索引与哈希}
+\begin{enumerate}
+\item 下表中 LRU 按旧到新，FIFO 按入池先后。从表中的 M 直接计数。
+\begin{center}\small
+\begin{tabular}{cc|ccc|ccc}
+\toprule
+步&请求&LRU 顺序&出&H/M&FIFO 顺序&出&H/M\\\midrule
+1&1&1&-&M&1&-&M\\
+2&2&1,2&-&M&1,2&-&M\\
+3&3&1,2,3&-&M&1,2,3&-&M\\
+4&1&2,3,1&-&H&1,2,3&-&H\\
+5&4&3,1,4&2&M&2,3,4&1&M\\
+6&2&1,4,2&3&M&2,3,4&-&H\\
+7&5&4,2,5&1&M&3,4,5&2&M\\\bottomrule
+\end{tabular}
+\end{center}
+表中 LRU 在第 6 次额外缺页，故实际总数为 LRU 6 次、FIFO 5 次。
+\item 插入 25 后分为 $[10,20]$ 和 $[25,30,40]$，根存 25。插入 35 走右叶，恰满不分裂。范围扫描从左叶的 20 开始，再沿叶链接到右叶，读 25、30、35，遇 40 停。
+\begin{center}
+\begin{tikzpicture}[>=Stealth]
+\node[ent](r)at(0,1.1){25};\node[ent](l)at(-2,0){10, 20};\node[ent](q)at(2,0){25, 30, 35, 40};
+\draw (r)--(l);\draw(r)--(q);\draw[->](l)--(q);
+\end{tikzpicture}
+\end{center}
+\item 偶数桶局部深度等于原全局深度，所以扩目录至 $g=2$。00 指向 $\{0,4\}$，10 指向 $\{2\}$，两桶局部深度 2。01 和 11 都指向原来的 $\{1\}$，该桶局部深度仍为 1。
+\end{enumerate}
+\subsection*{S3｜事务和恢复}
+\begin{enumerate}
+\item 因 $w_1(x)$ 先于 $r_2(x)$，只有边 $T_1\to T_2$，冲突可串行化。$T_2$ 读自 $T_1$，且 $c_1$ 先于 $c_2$，可恢复。读操作在写者提交前，故非无级联，也非严格。
+\item $T_1\to T_2$（等 $y$）且 $T_2\to T_1$（等 $x$）。可撤销 $T_2$ 并释放其锁，$T_1$ 取得 $y$ 后继续。
+\item $T_1$ 已提交，no-force 下可能尚未写盘，因此重做其更新至 $x=15$。$T_2$ 未提交，steal 下更新可能已落盘，因此撤销至 $y=20$。WAL 保证处理这些已写盘更新所需日志先存在。
+\end{enumerate}
+\end{document}

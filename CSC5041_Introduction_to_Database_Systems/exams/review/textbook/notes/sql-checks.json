@@ -1,0 +1,115 @@
+{
+  "engine": "SQLite 3.54.1",
+  "checks": [
+    {
+      "name": "selection",
+      "result": [
+        [
+          "林悦"
+        ],
+        [
+          "王宁"
+        ]
+      ]
+    },
+    {
+      "name": "NULL comparison",
+      "result": [
+        [
+          "S1",
+          "C2"
+        ]
+      ]
+    },
+    {
+      "name": "IS NULL",
+      "result": [
+        [
+          "S2",
+          "C1"
+        ]
+      ]
+    },
+    {
+      "name": "aggregate counts",
+      "result": [
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "name": "left join zero count",
+      "result": [
+        [
+          "S1",
+          2
+        ],
+        [
+          "S2",
+          1
+        ],
+        [
+          "S3",
+          0
+        ]
+      ]
+    },
+    {
+      "name": "having",
+      "result": [
+        [
+          "C1",
+          2
+        ]
+      ]
+    },
+    {
+      "name": "scalar average",
+      "result": [
+        [
+          "C1"
+        ],
+        [
+          "C3"
+        ]
+      ]
+    },
+    {
+      "name": "NOT IN null",
+      "result": [
+        [
+          null
+        ]
+      ]
+    },
+    {
+      "name": "every course missing",
+      "result": []
+    },
+    {
+      "name": "every course fulfilled",
+      "result": [
+        [
+          "S1"
+        ]
+      ]
+    },
+    {
+      "name": "empty requirements",
+      "result": [
+        [
+          "S1"
+        ],
+        [
+          "S2"
+        ],
+        [
+          "S3"
+        ]
+      ]
+    }
+  ],
+  "limitation": "Portable SELECT semantics only. PL/pgSQL, PostgreSQL DDL, views WITH CHECK OPTION and triggers not executed."
+}

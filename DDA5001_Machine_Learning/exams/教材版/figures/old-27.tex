@@ -1,0 +1,9 @@
+\begin{studyfigure}{同一个词可以根据上下文得到不同表示。箭头只示意其中一种可能学到的权重分配。}
+\foreach \x/\tok/\wordlabel in {0/river/河流,3/bank/当前词,6/cash/现金}{
+ \node[stepbox] (\tok) at (\x,0){\tok\\\wordlabel};
+}
+\node[stepbox,fill=accent!10] (q) at (3,2){查询位置：bank};
+\draw[flowline,very thick,accent](q)--(river)node[midway,above left]{过河语境};
+\draw[flowline,very thick,warm](q)--(cash)node[midway,above right]{取钱语境};
+\draw[flowline](q)--(bank);
+\end{studyfigure}

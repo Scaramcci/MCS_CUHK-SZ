@@ -1,0 +1,56 @@
+% !TeX program = xelatex
+\input{preamble}
+\begin{document}
+\begin{titlepage}
+\vspace*{2cm}
+{\Huge\bfseries\color{ink}网络编程与分布式系统\par}
+\vspace{1cm}
+{\LARGE CSC5036 中文学习讲义\par}
+\vspace{.5cm}
+{\Large 零基础教材版 · 01—17章\par}
+\vspace{1.5cm}
+从浏览器打开网页开始，逐步理解数据传输、地址与路由、可靠协议、网络程序、分布式存储，以及多设备计算与机器学习。\par
+\vspace{1cm}
+本书以课程17份PPT与已有Homework为知识边界，重写概念产生的原因、机制的中间状态和计算的推导过程。来源标注供核对，不要求阅读时打开PPT。\par
+\vfill
+{\large 2026年12月2日\par}
+{\color{muted}个人学习资料；教师原件与旧版保留。练习中的新增数字均为教学构造，非实验结果；考点提示不代表教师承诺的考试范围。\par}
+\end{titlepage}
+\frontmatter
+\chapter*{如何顺序阅读}
+本书保留老师的章节编号，但按知识依赖重新安排顺序。先理解链路与数据包，再学习地址和路由；在能够定位目标后，从不可靠传输推导停等与窗口，再落到TCP连接、字节流和调速。之后使用Socket写程序，理解网页应用和RPC，再讨论多机器的因果顺序、查找与存储，最后进入并行计算。
+\begin{center}
+\begin{tabular}{ll}
+基础与寻址 & 01 → 02 → 07 → 08\\
+可靠通信与编程 & 04 → 03 → 05 → 06\\
+应用与分布式系统 & 11 → 12 → 14 → 09 → 10 → 13\\
+并行与机器学习系统 & 15 → 16 → 17
+\end{tabular}
+\end{center}
+因此目录中章节编号不是递增排列，这是有意的。首次阅读按页面顺序，不按数字跳章；复习时可以按课件编号定位。例题请先遮住解析，写下初始状态、单位与目标，再逐步核对。英文题意与答题表达帮助识别考试中的动作词和术语，不要求背诵整段英语。
+
+一张图的箭头通常代表消息或数据依赖，不自动代表同时发生或相同耗时。表格中的中间状态与正文共同构成推理；读到公式时先检查变量含义与成立条件。特别注意包编号与字节编号、数据分区与网络分区、拼接与归约、关键路径时间与全网流量等区别。
+
+课件中的历史测量、简化模型和个别笔误在相关正文处说明。正文后的材料覆盖索引给出主题与来源范围，便于检查范围。新版仍配有独立的专业术语中英文对照表。
+\tableofcontents
+\mainmatter
+\input{chapters/01}
+\input{chapters/02}
+\input{chapters/07}
+\input{chapters/08}
+\input{chapters/04}
+\input{chapters/03}
+\input{chapters/05}
+\input{chapters/06}
+\input{chapters/11}
+\input{chapters/12}
+\input{chapters/14}
+\input{chapters/09}
+\input{chapters/10}
+\input{chapters/13}
+\input{chapters/15}
+\input{chapters/16}
+\input{chapters/17}
+\backmatter
+\input{notes/coverage}
+\end{document}

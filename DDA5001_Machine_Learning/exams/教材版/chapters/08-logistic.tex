@@ -1,0 +1,103 @@
+\chapter{概率分类：Sigmoid、Softmax 与交叉熵}
+\src{Lecture 7--8；Lecture 17，PDF 19--23 页；HW2 Problem 1--2。}
+\section{把任意实数变成零到一之间的数}
+感知机分数 $z=w\T x+b$ 可能为任意实数，不能直接当概率。Sigmoid 函数
+\[
+p=\sigma(z)=\frac1{1+e^{-z}}
+\]
+把它映射到 $(0,1)$。$z=0$ 时 $p=1/2$；$z$ 大则接近 $1$，很负则接近 $0$。将 $p$ 解释为 $P(Y=1\mid x)$，标签现在改用 $y\in\{0,1\}$，不再用感知机的 $\pm1$。阈值 $1/2$ 对应 $z=0$，所以 Logistic regression 虽然名字含 regression，却通常用于分类，决策边界仍是线性的。
+
+从定义可算出 $1-p=e^{-z}/(1+e^{-z})$，所以 $p/(1-p)=e^z$，取对数得
+$\log\frac{p}{1-p}=z$。左侧称 log-odds，右侧的未归一化分数常称 logit。
+对 Sigmoid 求导：$\sigma'(z)=e^{-z}/(1+e^{-z})^2=p(1-p)$，最大值 $1/4$ 出现在零附近，两端趋零。
+
+\input{figures/old-10}
+从横轴分数零出发，向左移得到小于一半的概率，向右移得到大于一半的概率。两端变平解释了 Sigmoid 自身的饱和。
+
+\section{二元交叉熵是 Bernoulli 的负对数似然}
+一个样本的标签条件概率统一写成 $p^y(1-p)^{1-y}$，因此损失
+\[
+\ell(z,y)=-y\log p-(1-y)\log(1-p).
+\]
+$y=1$ 时只剩 $-\log p$，预测真实类别概率越大损失越小；$y=0$ 时只剩 $-\log(1-p)$。若对错误类别非常自信，损失可以很大，而不是被限制在 $1$ 内。
+
+\ex{同样分错，严重程度是否一样}
+真实标签为 $1$，模型甲给 $p=0.4$，乙给 $p=0.01$。两者按阈值都分错，0--1 损失都是 $1$，但交叉熵分别约 $0.9163$ 和 $4.6052$。交叉熵区分“犹豫着错”和“十分自信地错”，并提供可微训练信号。
+
+\warning{Lecture 16 的 BCE 展示存在双重负号问题，正确形式是上式两个对数项前均带负号。若 $y=0$ 而 $p\to1$，损失趋于正无穷，不是趋零。}
+
+逐层使用链式法则：
+\begin{align*}
+\frac{\partial\ell}{\partial p}&=-\frac yp+\frac{1-y}{1-p},\\
+\frac{\partial p}{\partial z}&=p(1-p),\\
+\frac{\partial\ell}{\partial z}&=-y(1-p)+(1-y)p=p-y,\\
+\nabla_w\ell&=(p-y)x,\qquad \frac{\partial\ell}{\partial b}=p-y.
+\end{align*}
+最后一行使用 $z=w\T x+b$ 的局部导数。误差 $p-y$ 是一个标量；乘上 $d$ 维输入才得到 $d$ 维权重梯度。对 $n$ 个样本取平均，则所有梯度也要除以 $n$。
+
+先使用一个将在第 11 章论证的规则：新参数等于旧参数减去学习率乘梯度。学习率控制每次改动的大小。
+\ex{手算一次 Logistic 更新}
+$x=2,y=1,w=0,b=0$，学习率 $\eta=0.2$。先算 $z=0,p=0.5$，再算 $\partial_w\ell=(0.5-1)2=-1$、$\partial_b\ell=-0.5$。同时用旧参数的梯度更新，$w'=0.2,b'=0.1$。新分数 $0.5$，新概率约 $0.62246$，损失从 $\log2\approx0.69315$ 降至约 $0.47408$。先更新 $w$ 再用新 $w$ 算 $b$ 的梯度，会变成另一种算法。
+
+数值计算时可以把损失化为 $\log(1+e^z)-yz$。为避免 $e^z$ 溢出，等价稳定形式为 $\max(z,0)+\log(1+e^{-|z|})-yz$。数学等价不代表浮点计算同样稳定。
+
+\section{多个互斥类别需要一起归一化}
+有 $K$ 个互斥类别时，为每类算分数 $z_j=\theta_j\T x$，Softmax 定义
+\[
+q_j=\frac{e^{z_j}}{\sum_{k=1}^K e^{z_k}},\qquad \sum_jq_j=1.
+\]
+最大概率类别等于最大分数类别，因为指数严格递增且分母相同。把所有分数加同一个常数不改变概率；把所有分数乘同一个正数通常改变概率的尖锐程度，虽然最大类别不变。
+
+\ex{归一化与稳定计算}
+$z=(\log2,0,0)$，指数为 $(2,1,1)$，概率为 $(1/2,1/4,1/4)$。若真实类别为第二类，损失 $-\log(1/4)=\log4$。给所有分数加 $1000$，数学概率不变，但直接指数可能溢出。减去最大分数 $m$ 后算 $e^{z_j-m}/\sum_ke^{z_k-m}$，所有指数不超过 $1$，就能稳定计算。
+
+\input{figures/old-11}
+此图横轴是给真实类别的概率，不论真实类别编号是多少，都希望往右移动；概率接近零时损失没有有限上界。
+
+\section{从商法则推到 Softmax 的全部偏导}
+记 $S=\sum_ke^{z_k}$，$\delta_{jk}$ 在 $j=k$ 时为 $1$，否则为 $0$。商法则给
+\[
+\frac{\partial q_j}{\partial z_k}
+=\frac{\delta_{jk}e^{z_j}S-e^{z_j}e^{z_k}}{S^2}
+=q_j(\delta_{jk}-q_k).
+\]
+同一类的导数为 $q_j(1-q_j)>0$，其他类为 $-q_jq_k<0$：提高某一类分数会挤占其他类概率。把所有偏导排列成矩阵，称 Jacobian（雅可比矩阵），这里是 $\diag(q)-qq\T$。
+
+真实标签写成 one-hot 向量 $y$，只有真类位置为 $1$。交叉熵 $\ell=-\sum_jy_j\log q_j$。对每个分数 $z_k$：
+\begin{align*}
+\frac{\partial\ell}{\partial z_k}
+&=-\sum_j\frac{y_j}{q_j}q_j(\delta_{jk}-q_k)\\
+&=-y_k+q_k\sum_jy_j=q_k-y_k.
+\end{align*}
+若 $y$ 是和为 $1$ 的软标签，此式仍成立。因为 $\partial z_k/\partial\theta_k=x$，于是
+$\nabla_{\theta_k}\ell=x(q_k-y_k)$。
+
+\section{把一个样本的梯度堆成一个批次}
+遵循 HW2：$X\in\R^{n\times d}$ 每行一个样本，$\Theta\in\R^{d\times K}$ 每列一类权重，$Z=X\Theta\in\R^{n\times K}$。逐行 Softmax 得 $Q$，标签矩阵为 $Y$。平均损失的梯度为
+\[
+\boxed{\nabla_\Theta L=\frac1nX\T(Q-Y)\in\R^{d\times K}.}
+\]
+检查元素 $(a,k)$：$n^{-1}\sum_i x_{ia}(q_{ik}-y_{ik})$，正是逐样本梯度平均。神经网络章节常把权重写成 $K\times d$ 并左乘列输入，届时公式会转置；不能仅靠记忆字母顺序。
+
+\ex{两样本三类别的完整梯度}
+设 $X=\bigl[\begin{smallmatrix}1&0\\1&2\end{smallmatrix}\bigr]$，$\Theta=0$，两条标签分别为第 1、3 类。每行概率都是 $(1/3,1/3,1/3)$，所以
+\[
+Q-Y=\begin{pmatrix}-2/3&1/3&1/3\\1/3&1/3&-2/3\end{pmatrix},\quad
+\nabla L=\begin{pmatrix}-1/6&1/3&-1/6\\1/3&1/3&-2/3\end{pmatrix}.
+\]
+取 $\eta=0.3$，更新得到
+$\Theta'=\bigl[\begin{smallmatrix}0.05&-0.10&0.05\\-0.10&-0.10&0.20\end{smallmatrix}\bigr]$。
+第一行是常数特征对应的偏置。第二样本的新分数 $(-0.15,-0.30,0.45)$，第三类上升最多，符合梯度作用方向。
+
+\begin{studyfigure}{多分类计算图；反向传播从真实标签与预测概率的差开始。}
+\node[stepbox](a){$X,\Theta$};\node[stepbox,right=7mm of a](b){$Z=X\Theta$};\node[stepbox,right=7mm of b](c){逐行 Softmax $Q$};\node[stepbox,below=9mm of c](d){$Q-Y$};\node[stepbox,left=7mm of d](e){$X\T(Q-Y)/n$};\draw[flowline](a)--(b);\draw[flowline](b)--(c);\draw[flowline](c)--(d);\draw[flowline](d)--(e);
+\end{studyfigure}
+\checkit{Softmax 的每类概率能分别随意设置吗？}{不能，它们必须非负且和为一；修改一个分数会影响所有类概率。多个标签可同时为真的任务通常需要多个独立 Sigmoid，而不是强制互斥的 Softmax。}
+
+\section{Bayes 分类器与两种标签写法的联系}
+固定 $x$，令真实条件正类概率为 $p^*(x)$。预测 $1$ 的条件错误率为 $1-p^*$，预测 $0$ 的错误率为 $p^*$；在等代价 0--1 损失下，选择概率较大的类最优。因此 Bayes 分类器在 $p^*\geq1/2$ 时预测 $1$。Logistic 用有限数据学习一个近似 $p^*$ 的概率函数，不等于已经知道真实条件分布。若两种误判代价不同，最优阈值也会变化。
+
+课件也用 $y\in\{-1,+1\}$。令 $t=(y+1)/2$ 转成零一标签，代入 BCE，$y=+1$ 时为 $\log(1+e^{-z})$，$y=-1$ 时为 $\log(1+e^z)$，统一为 $\log(1+e^{-yz})$。定义 margin $m=yz$，正值表示方向正确，负值表示错；值越大表示正确侧的分数越高。0--1 损失只看是否错，Logistic 损失随 margin 平滑下降，感知机替代损失 $\max(0,-m)$ 则在正侧为零。边界 $m=0$ 的分类错误还要结合标签及 $\sign(0)$ 约定。
+\begin{studyfigure}{同一个 margin 可以配不同训练目标；曲线是定义的示意，不是实验结果。}
+\draw[axisline](-3,0)--(3,0)node[right]{$m$};\draw[axisline](0,-.1)--(0,3.4);\draw[inkblue,thick,domain=-2.8:2.8,samples=60]plot(\x,{ln(1+exp(-\x))});\draw[accent,dashed,thick](-2.8,2.8)--(0,0)--(2.8,0);\draw[warm,thick](-2.8,1)--(-.05,1);\draw[warm,thick](.05,.03)--(2.8,.03);\node[right]at(1.1,2.7){紫：Logistic};\node[right]at(1.1,2.2){绿虚线：感知机替代};\node[right]at(1.1,1.7){棕：0--1（零点略）};
+\end{studyfigure}

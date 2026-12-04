@@ -1,0 +1,125 @@
+\chapter{先描述现实：实体、属性与联系}{ch:er}
+\source{Week 1B，14--57 页概念与记号、58--68 页图书馆案例；Tutorial 1 全题。}
+\subsection{为什么不直接开始画表}
+学校说：“学生可以选多门课程，每门课程也可以有多个学生。”这句话没有告诉我们应该建几张表，却已经告诉我们要保存哪些事物，以及它们怎样发生联系。先把这些含义画清楚，可以避免一上来就被列名和程序语法牵着走。\term{概念设计}{conceptual design}就是先表达业务世界的规则；\term{实体联系模型}{Entity--Relationship model, ER model}是完成这项工作的工具。
+
+先看三个具体对象：学生林悦、学生陈宇、课程数据库。它们都是可以被单独识别的\term{实体}{entity}。“学生”是同类对象的\term{实体类型}{entity type}；今天学校实际存在的全部学生构成一个\term{实体集}{entity set}。类型像一张空登记表的规定，实体集像已经填好的全部登记记录。不能把“学生类型”与“某一位学生”混为一谈。
+
+我们用\term{属性}{attribute}描述实体。学生的学号、姓名、出生日期都是属性。每个属性允许的值构成它的\term{域}{domain}，例如学分取正整数，出生日期取有效日期。域先限制“值长什么样”；至于一门课最多允许多少学生，是另一层业务规则。
+\begin{fig}
+\node[ent] (s) at (0,0) {学生 Student};
+\node[att] (i) at (-3,1.2) {\underline{学号 sid}};
+\node[att] (n) at (0,1.5) {姓名 name};
+\node[att] (b) at (3,1.2) {出生日期 dob};
+\draw (s)--(i) (s)--(n) (s)--(b);
+\end{fig}
+矩形表示实体类型，椭圆表示属性，下划线表示选作标识的属性。这里先把每一根线读成“学生有这个属性”，暂时不考虑怎样保存到磁盘。
+\subsection{属性也有内部结构}
+“地址”可能需要拆成城市、街道、邮编。这是\term{复合属性}{composite attribute}，其内部组成有独立用途。学号通常不用继续拆，是\term{简单属性}{simple attribute}。拆不拆取决于应用需求：如果系统只打印完整地址，可以把地址作为一个字符串；如果要按城市统计，就应当能单独取得城市。
+
+一个学生可能留两个电话号码。电话号码在这里是\term{多值属性}{multivalued attribute}，与“地址有三个组成部分”不同：前者是同一属性有多个值，后者是一个值有多个部分。Chen 记法用双椭圆表示多值属性。\term{派生属性}{derived attribute}可以从其他数据计算，例如年龄由出生日期和当前日期计算，通常用虚线椭圆表示。直接保存年龄会带来问题：过了生日，即使没有人修改记录，保存的年龄也已过时。
+\begin{data}{lll}
+属性 & 例值 & 需要处理的含义\\\midrule 
+出生日期 & 2003-05-12 & 一个简单值\\
+地址 & 深圳、学园大道、518172 & 一个值分成三个组成部分\\
+电话 & 13800000001；13900000002 & 同一学生有两个值\\
+年龄 & 按查询日期计算 & 从出生日期推导\\
+\end{data}
+某个学生尚未提供电话时，需要表达“缺少值”。\term{空值}{NULL}不是空字符串，也不是数字零。它可能表示未知、不适用或暂未提供；应用最好说明是哪一种情况。把未知成绩填成 0 会错误地把“还没评分”变成“得了零分”。后面的 SQL 查询必须专门处理这种区别。
+\subsection{怎样确认我们说的是同一个对象}
+两个人可能同名，所以姓名不能可靠地区分学生。假设学校保证学号不重复，那么学号就能确定唯一学生。“学号加姓名”也能区分，但姓名是多余的。这引出三个层次：能唯一标识实体的属性集合叫\term{超键}{superkey}；去掉其中任何一个属性就不再能唯一标识的叫\term{候选键}{candidate key}；从候选键中选一个日常使用的叫\term{主键}{primary key}。
+
+假设学校同时保证学号和校园邮箱都唯一，则 \{学号\}、\{邮箱\}都是候选键；\{学号,姓名\}是超键但不是候选键。“最小”指不能再删属性，\textbf{不是所有候选键必须具有同样少的列数}。某种规则下，一个单列键与一个两列键可以同时是候选键。
+\example{只凭眼前几行能认定姓名是键吗？}
+表中目前只有林悦和陈宇，姓名没有重复。这只能说明当前数据没有反例，不能保证将来不会出现另一个林悦。键来自所有合法数据都要满足的业务规则，而不是一次观察。“A key uniquely identifies an entity.” 描述的是规则的保证，不是碰巧不重复。
+\subsection{联系是一条具体事实}
+现在增加事实：“林悦选了数据库。”学生和课程已经存在，这条事实把两个实体关联起来，叫一个\term{联系实例}{relationship instance}。“选课”则是联系类型。联系可以有自己的属性，例如成绩属于“某学生选某课程”这件事，不能只放在学生上，因为一个学生有多门课；也不能只放在课程上，因为不同学生成绩不同。
+\begin{fig}
+\node[ent] (s) at (0,0) {学生};\node[rel] (e) at (3,0) {选课};\node[ent] (c) at (6,0) {课程};\node[att] (g) at (3,-1.5) {成绩};
+\draw (s)--node[above]{M}(e)--node[above]{N}(c);\draw(e)--(g);
+\end{fig}
+图中的 M 和 N 表示两边都可能出现“多个”。要正确读图，应分别固定一边的一个对象：固定林悦，她可以对应多门课程；固定数据库课，它可以对应多个学生。这叫\term{多对多}{many-to-many, M:N}。不是说每个人现在一定选了多门课，而是规则允许多个。
+
+\term{一对多}{one-to-many, 1:N}例如系与学生：假设每个学生只属于一个系，一个系可以有多个学生。\term{一对一}{one-to-one, 1:1}例如部门与经理：假设每个部门最多一个经理，每个人最多管理一个部门。这些最大数量称为\term{基数约束}{cardinality constraint}。判断时必须把“假设”写清楚，现实中一人能否兼任经理并非数据库天然规定。
+\subsection{最多几个，与至少几个，是不同问题}
+“每个学生最多属于一个系”仍允许学生暂时不属于任何系。如果规定每个学生必须属于一个系，就还需要\term{全参与}{total participation}：每个学生都必须出现在该联系中。允许某些学生不参加，就是\term{部分参与}{partial participation}。Chen 图中通常用双线表示全参与。
+\begin{data}{lll}
+一句业务规则 & 最少 & 最多\\\midrule 
+学生必须属于一个系 & 1 & 1\\
+一个系可以暂时没有学生 & 0 & 多个\\
+部门必须有一个经理 & 1 & 1\\
+普通员工可以不任经理 & 0 & 1\\
+\end{data}
+也可以把最少和最多写成 $(1,1)$、$(0,N)$。不要仅画一个“1”就以为同时表达了必须存在和至多一个。这一差别在下一章实施约束时尤其重要。
+\subsection{没有独立编号的对象：弱实体}
+假设宠物诊所给每位主人名下的宠物从 1 开始编号。主人 O1 的宠物 1 是猫，主人 O2 的宠物 1 是狗。单独说“宠物 1”无法定位对象，必须说“主人 O1 的宠物 1”。宠物在这里是\term{弱实体}{weak entity}：它的标识依赖拥有者。petNo 叫\term{部分键}{partial key}，完整标识是 $(ownerID,petNo)$。主人是\term{拥有者实体}{owner entity}，两者之间是\term{识别联系}{identifying relationship}。
+\begin{fig}
+\node[ent] (o) at(0,0){主人 ownerID};\node[rel,double] (r) at(3,0){拥有};\node[ent,double] (p) at(6.5,0){宠物 petNo};
+\draw(o)--node[above]{1}(r);\draw[double](r)--node[above]{N}(p);
+\end{fig}
+双矩形、双菱形和宠物一侧双线分别提示弱实体、识别联系、全参与。宠物必须有主人，且通常只能有一个用于识别它的主人。\textbf{“必须依赖另一个对象才能存在”不自动等于弱实体}：若宠物另有全球唯一芯片号作为独立主键，它可以是强实体，同时仍被要求必须关联主人。
+\example{识别依赖可以连续两层}
+Tutorial 1 给宠物的每次治疗按该宠物内部编号。两只宠物都能有治疗 1，甚至同一主人两只宠物也能各有治疗 1。因此治疗的完整标识是 $(ownerID,petNo,treatNo)$。只加 petNo 不够，因为 petNo 在不同主人之间还会重复。沿着识别链逐层补齐拥有者的键，是处理弱实体题的可靠办法。
+\subsection{角色、自联系与三元联系}
+一个联系可以把同一种实体类型连接到自身。例如员工指导员工，两端应标注“导师”和“被指导者”，否则不知道谁指导谁。这样的联系叫\term{递归联系}{recursive relationship}，并不意味着程序递归；只是参与者属于同一类型。
+
+如果规则是“供应商向某个项目提供某种零件，数量为 q”，数量依赖供应商、项目、零件三个对象，适合\term{三元联系}{ternary relationship}。把它随意拆成三个二元联系会丢失组合信息：知道供应商 S 给项目 J 供货，也知道 S 生产 P，还知道 J 使用 P，未必能推出 S 向 J 提供了 P。三条事实可能分别来自不同的供货安排。
+\begin{data}{llll}
+供应商 & 项目 & 零件 & 数量\\\midrule 
+S1 & J1 & P1 & 10\\
+S1 & J2 & P2 & 20\\
+S2 & J1 & P2 & 30\\
+\end{data}
+若规定“固定项目与零件后至多一个供应商”，那是另外两个参与者共同决定供应商，不是说某个供应商只能供一次货。三元图边上的“1”要按这种固定其余参与者的方式读。把二元联系的直觉直接照搬，会得到错误的键。
+\subsection{从一段文字逐步建模}
+\example{Tutorial 1：诊所业务的第一轮建模}
+先圈出可以独立谈论的对象：诊所 Clinic、兽医 Vet、主人 Owner、宠物 Pet、治疗 Treatment、药品 Medication。然后逐一找标识：clinicID、empID、ownerID、medCode 是独立标识；Pet 和 Treatment 按前文使用复合标识。
+
+接着逐句转换动词和数量。每个兽医受雇于一个诊所，诊所至少雇用一个兽医，所以诊所到兽医是 1:N，双方按该题要求都全参与。每个主人在一个诊所注册；主人拥有至少一个宠物，每只宠物只属于一个主人。每次治疗由一个兽医执行，但兽医可以尚未执行治疗。治疗可以不用药，也可以用多种药；同一种药可以用于多次治疗，数量属于“这次治疗用了这味药”，应放在用药联系上。
+
+最后处理最容易漏的附加规则：每家诊所有一名经理，经理必须是\emph{该诊所}雇用的兽医，且兽医至多管理一家诊所。仅画“诊所—经理”一条线不能完整表达“同诊所雇用”这个跨联系条件，应在图旁写出约束。工资是兽医属性，药品单价是药品属性，治疗费是治疗属性，均不要因为它们都是金额就合并。
+\begin{fig}
+\node[box](a)at(0,0){Clinic};\node[box](b)at(4,0){Vet};\node[box](c)at(0,-2){Owner};\node[box](d)at(4,-2){Pet};\node[box](e)at(8,-2){Treatment};\node[box](f)at(8,0){Medication};
+\draw[arr](a)--node[above]{雇用 1:N}(b);\draw[arr](a)--node[left]{注册 1:N}(c);\draw[arr](c)--node[above]{拥有 1:N}(d);\draw[arr](d)--node[above]{记录 1:N}(e);\draw[arr](b)--node[above,sloped]{执行 1:N}(e);\draw[arr](e)--node[right]{用药 M:N，数量}(f);
+\end{fig}
+这是用来逐条理解需求的概览图，不替代完整 Chen 图中的属性、经理联系和参与约束。做题时先有这张骨架，再补细节，比一开始画满椭圆更容易发现漏项。
+\selfcheck{“一个治疗可以用多种药”是否意味着每次治疗至少用一种药？}{不能。“可以多个”描述上界；本题允许不用药，最小参与数是 0。}
+\subsection{课件图书馆：把七句需求逐句落实}
+课件58页原文说“A book is uniquely identified by its book-id”，先把Book画成实体，以bookID标识，附title、price、availability。这里bookID代表题设中的书对象，不自行改成ISBN；若真实系统区分书目和馆藏副本，需要另建模型，但不是本题偷偷增加的假设。
+
+第二句识别Reader，以readerID标识，附name、phone、address。address展开street、suburb，因为题目明确它有两部分。第三、四句给Publisher(publisherID,name)与Author(authorID,name,phone,birthDate)。先把四类对象各自说明白，才开始画它们之间的线。第62页分步描述出现额外dob字样，而58页总题面未要求Reader生日、示例图也未明确保留；此处按总题面处理，Author的birthDate则明确保留。
+
+第五句“a reader can borrow zero or more books”给读者端最小0、最大多；“a book can be borrowed by zero or more readers”给另一端同样边界。于是Borrow为M:N且双方部分参与，startingDate、endingDate属于借阅联系，而不是书的永久属性。R1在12月1日借B1，R2在12月5日借B1，起止日期不同；放到Book一行里就装不下两段事实。
+
+第六句规定每书恰好一个出版社，而出版社可以暂时没有书：Publisher到Book为1:N，Book全参与，Publisher部分参与。publicationDate属于该出版联系，在“每书一个出版社”规则下转换成表时可随Book一起保存。第七句每书至少一位作者，作者可暂时没有书：Write为M:N，Book全参与，Author部分参与。
+\begin{fig}
+\node[ent](b)at(5,0){Book};\node[ent](r)at(0,0){Reader};\node[rel](br)at(2.5,0){Borrow};\node[ent](p)at(5,3){Publisher};\node[rel](pu)at(5,1.5){Publish};\node[ent](a)at(10,0){Author};\node[rel](w)at(7.5,0){Write};
+\draw(r)--node[above]{M}(br)--node[above]{N}(b);\draw(p)--node[right]{1}(pu);\draw[double](pu)--node[right]{N}(b);\draw[double](b)--node[above]{N}(w);\draw(w)--node[above]{M}(a);
+\node[att](sd)at(0.8,-1.5){startingDate};\node[att](ed)at(4.2,-1.5){endingDate};\draw(br)--(sd);\draw(br)--(ed);\node[att](pd)at(7.5,1.7){publicationDate};\draw(pu)--(pd);
+\end{fig}
+先沿Reader—Borrow—Book读出可选的借阅事实，再沿Publisher—Publish—Book观察书一侧双线，最后沿Book—Write—Author读出“至少一位作者”。实体属性已在前文逐个列出，本图集中显示最容易混淆的联系与参与约束。
+
+\subsubsection*{把属性补齐，形成可照着检查的完整图}
+下列四个属性面板与上一张联系图共同构成完整Chen模型，同名矩形表示同一实体类型，不是新增对象。这样拆页是为保持字号；阅读时可将面板对应到联系图的四个矩形。主键下划线、复合属性的分支、联系的基数和参与线全部保留，不能只用最后的表名列表代替。
+\begin{fig}
+\node[ent](b)at(0,0){Book};
+\node[att](id)at(-3,1.3){\underline{bookID}};\node[att](ti)at(0,1.7){title};\node[att](pr)at(3,1.3){price};\node[att](av)at(0,-1.3){availability};\draw(b)--(id)(b)--(ti)(b)--(pr)(b)--(av);
+\end{fig}
+\begin{fig}
+\node[ent](r)at(0,0){Reader};\node[att](id)at(-4,1.4){\underline{readerID}};\node[att](n)at(-1.4,1.7){name};\node[att](p)at(1.4,1.7){phone};\node[att](ad)at(4,0){address};\node[att](st)at(3,-1.5){street};\node[att](su)at(5.5,-1.5){suburb};\draw(r)--(id)(r)--(n)(r)--(p)(r)--(ad)(ad)--(st)(ad)--(su);
+\end{fig}
+\begin{fig}
+\node[ent](p)at(0,0){Publisher};\node[att](id)at(-3,1){\underline{publisherID}};\node[att](n)at(3,1){name};\draw(p)--(id)(p)--(n);
+\end{fig}
+\begin{fig}
+\node[ent](a)at(0,0){Author};\node[att](id)at(-3,1.3){\underline{authorID}};\node[att](n)at(0,1.7){name};\node[att](p)at(3,1.3){phone};\node[att](d)at(0,-1.3){birthDate};\draw(a)--(id)(a)--(n)(a)--(p)(a)--(d);
+\end{fig}
+核对完成品时，逐句在图中找到对应位置：book-id对应下划线；地址由两部分组成对应两条分支；每书恰好一个出版社对应Publish的N:1与Book双线；每书至少一作者对应Write的Book双线；借阅日期对应Borrow椭圆。没有任何一条要求只能靠打开原PPT才能补齐。
+
+还有一个模型边界值得思考：若同一读者能多次借同一本书，仅以(readerID,bookID)作为联系身份不能区分多次事件。要保留历史，应增加Borrowing事件实体或把开始时间纳入事件标识，并说明时间是否保证唯一。原图用于展示二元联系和属性，考试照题设作答时可以注明这项扩展条件，不能默认为两个编号足以记录任意借阅历史。
+\selfcheck{删除一条借阅记录后，是否应删除读者或书？}{不应。联系事实消失不等于参与的对象消失；这正是把实体和联系分开表达的意义。}
+
+\subsection{怎样检查模型，以及接下来做什么}
+读图时可以逐个对象追问：它靠什么区分？哪个属性会有多个值？哪个值可由其他值计算？每一端最多几个、至少几个？联系属性是否依赖全部参与者？同一个事实是否在两处重复表达？模型应当能够还原原文中的每条业务规则，并允许题目允许的数据。
+
+考试中常见措辞是“Identify the entities, keys, relationships and participation constraints.” 可先回答 “Pet is a weak entity identified by ownerID and petNo.”，再解释部分键为何不够。ER 图已经描述清楚世界，但计算机里的表还没有建立。下一章先认识表的规则，第4章再把图中的每一种结构系统地转换为表。

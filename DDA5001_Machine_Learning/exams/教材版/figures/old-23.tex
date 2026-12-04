@@ -1,0 +1,8 @@
+\begin{studyfigure}{同样有五条观测。有放回可能重复某条并漏掉另一条；随机重洗的一轮恰好遍历全部五条。}
+\node[left] at (0,.9){有放回};
+\node[left] at (0,-.25){随机重洗};
+\foreach \i/\a/\b in {1/2/2,2/2/5,3/5/3,4/4/1,5/2/4}{
+ \node[stepbox,minimum width=1cm] at (\i*1.42-.55,.9){\a};
+ \node[stepbox,minimum width=1cm,fill=accent!10] at (\i*1.42-.55,-.25){\b};
+}
+\end{studyfigure}

@@ -1,0 +1,16 @@
+{
+  "executor": "/root (author self-check, not independent verification)",
+  "pages": 79,
+  "source_zip_files": 46,
+  "source_zip_crc_ok": true,
+  "unpacked_source_compiles": true,
+  "rebuilt_pdf_text_identical": true,
+  "latex_warnings": 0,
+  "overfull_boxes": 0,
+  "figures": 52,
+  "numbered_examples": 66,
+  "pdf_sha256": "0e31899f67ae05ba79f5f9db22c671de53cbc517311a6f3574ee19557b220ce0",
+  "pdf_bytes": 978467,
+  "zip_sha256": "87806e98126ce5e6579e34955a3d62df0849c7608659d97283149edc4b21ef7c",
+  "visual_check": "All pages inspected in contact sheets, selected mathematical/diagram pages enlarged; final two wording changes additionally checked by independent reviewer."
+}

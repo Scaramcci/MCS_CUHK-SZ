@@ -1,0 +1,154 @@
+\lesson{6}{把协议变成程序：Socket 与并发服务器}
+\label{ch:socket}
+\source{06-socket.pdf，第 2--33 页；Homework 2 的 Basic Socket Programming、Simple File Transfer、Dive Deeper。正文示例解释接口与状态，不修改作业代码。}
+已经学会 TCP 怎样维护连接与重传，应用是否要亲自构造这些首部？通常不必。操作系统完成协议细节，应用通过\key{套接字（socket）}请求建立通信、发送字节与读取字节。一个正确程序必须同时理解接口契约与底层字节流：调用成功代表什么，尚未完成的工作又是什么。
+
+\section{文件描述符为什么也能代表网络通信}
+Unix 用一个小整数\key{文件描述符（file descriptor，fd）}索引进程打开的 I/O 对象。它可以代表文件、终端，也可以代表 socket。整数 5 本身不包含远方 IP；内核保存真正的地址、缓存和状态，5 只是当前进程用来引用它的编号。因此两个不同进程都出现 fd=5，不意味着共享同一连接。
+
+创建 socket 的 C 接口形如 \texttt{socket(domain, type, protocol)}。本课程 IPv4/TCP 用 \texttt{AF\_INET,SOCK\_STREAM,0}；IPv4/UDP 用 \texttt{AF\_INET,SOCK\_DGRAM,0}。返回非负整数表示创建成功，失败返回 -1 并通过 errno 报告原因。创建一个对象尚未等于联系上远方。
+
+\section{服务器为什么比客户端多几步}
+客户端知道要联系的服务器 IP/端口，创建 socket 后调用 connect。服务器要先使某个本地地址端口成为可被找到的服务入口：bind 绑定本地地址，listen 把它设为监听，accept 从已到来的连接中接受一条，并返回\emph{新的}已连接 fd。
+\begin{diagram}{监听入口一直保留，每个客户端有自己的已连接对象}
+\begin{tikzpicture}
+\node[box](l)at(0,0){listenfd\\服务器端口 8080};
+\node[box](a)at(5,1.2){accept 返回 connfd A};\node[box](b)at(5,-1.2){accept 返回 connfd B};
+\node[box](ca)at(10,1.2){客户端 A};\node[box](cb)at(10,-1.2){客户端 B};
+\draw[arrow](l)--(a);\draw[arrow](l)--(b);\draw[twoway](a)--(ca);\draw[twoway](b)--(cb);
+\end{tikzpicture}
+\end{diagram}
+从图中看到，listenfd 是等新连接的入口，不用来读取 A 的正文；connfd A 专属于 A 的字节流。服务完 A 关闭 connfd A，不要顺手把 listenfd 关掉，否则 B 以后无法接入。listen 的 backlog 是等待连接队列的相关参数，不是“整个服务器一生只能服务多少客户端”，也不直接等于应用并发上限。
+
+\begin{studytable}{按实际角色理解调用顺序}{p{.25\linewidth}YY}
+\thd{阶段 & 服务器 & 客户端}
+创建对象 & socket & socket\\
+准备入口 & bind→listen & 准备远程 sockaddr\\
+建立一条通信 & accept 返回新 fd & connect 成功\\
+传输 & 在新 fd 上 read/write & 在客户端 fd 上 read/write\\
+结束 & close 新 fd，继续 accept & close 客户端 fd\\
+\end{studytable}
+TCP 握手由内核参与处理；accept 是应用取得连接对象的接口，不应把一个函数调用机械对应成握手中的某一条消息。阻塞（blocking）调用会在条件未满足时等待，例如没有连接时 accept 等待、没有数据时 read 等待。
+
+\section{C 地址结构与字节序}
+IPv4 的专用结构 \texttt{struct sockaddr\_in} 包含地址族 sin\_family、端口 sin\_port、IPv4地址 sin\_addr。通用函数参数使用 \texttt{struct sockaddr *}，所以传入时会看到指针类型转换。清零结构后再填字段可避免无关字节残留。
+
+不同机器对一个多字节整数在内存中的排列可能不同。\key{大端（big-endian）}先放高位字节；\key{小端（little-endian）}先放低位字节。网络字节序（network byte order）约定大端。例如端口8080十进制等于十六进制1F90，网络传两个字节1F、90。小端主机内存中整数8080可能排列90、1F，不能直接照搬。
+
+\texttt{htons} 把16 bit主机整数转为网络序，\texttt{htonl}转换32 bit；\texttt{ntohs/ntohl}反向。\texttt{inet\_pton}把文本地址解析成二进制网络地址；不要先把IP字符串强制转换成整数指针，也不要对已经是网络序的值再次随意转换。
+\begin{Verbatim}[fontsize=\small,breaklines=true]
+struct sockaddr_in addr = {0};
+addr.sin_family = AF_INET;
+addr.sin_port = htons(8080);
+/* inet_pton 成功返回 1；仍须检查失败。 */
+int ok = inet_pton(AF_INET, "127.0.0.1", &addr.sin_addr);
+\end{Verbatim}
+这是字段示意，非完整服务器。127.0.0.1是回环地址，连接本机网络栈；绑定所有本地接口与仅绑定回环地址的可访问范围不同。错误处理应根据返回值判断，而不是看到代码继续执行就假定地址合法。
+
+\teach{把调用顺序写成可以逐行阅读的C骨架}
+下面两段省略头文件与业务处理，仅示意调用和错误分支，不是完整作业答案。服务器先创建入口，再把本地端口与入口关联；每一次accept成功才拥有一个客户端连接。die表示报告错误并结束程序，handle表示处理该连接的业务，这两个名字是说明用占位函数，不是Socket标准库。
+\begin{Verbatim}[fontsize=\small,breaklines=true]
+int lfd = socket(AF_INET, SOCK_STREAM, 0);
+if (lfd < 0) die("socket");
+struct sockaddr_in local = {0};
+local.sin_family = AF_INET;
+local.sin_port = htons(8080);
+local.sin_addr.s_addr = htonl(INADDR_ANY);
+if (bind(lfd, (struct sockaddr *)&local, sizeof(local)) < 0)
+    die("bind");
+if (listen(lfd, 3) < 0) die("listen");
+for (;;) {
+    int cfd = accept(lfd, NULL, NULL);
+    if (cfd < 0) { /* 按errno区分可重试和其他错误 */ continue; }
+    handle(cfd); /* 这是串行示意；并发版改为登记到poll */
+    close(cfd);  /* 只关本次连接，保留lfd */
+}
+\end{Verbatim}
+\texttt{INADDR\_ANY}表示接受本地合适接口上的连接；它是服务器绑定用地址，不是客户端应该connect的远方地址。监听backlog设3对应作业条件。循环中的简化continue只用于显示“某客户端失败不应自动结束整个服务”的控制位置，实际要分类记录errno，避免永久错误引发空转。
+\begin{Verbatim}[fontsize=\small,breaklines=true]
+int fd = socket(AF_INET, SOCK_STREAM, 0);
+if (fd < 0) die("socket");
+struct sockaddr_in remote = {0};
+remote.sin_family = AF_INET;
+remote.sin_port = htons(8080);
+if (inet_pton(AF_INET, "127.0.0.1", &remote.sin_addr) != 1)
+    die("address");
+if (connect(fd, (struct sockaddr *)&remote, sizeof(remote)) < 0)
+    die("connect");
+/* 按实际返回长度发送请求、接收完整响应。 */
+close(fd);
+\end{Verbatim}
+若listenfd=3，两次accept返回4和5，关闭第一个客户端只关闭4；3仍接新连接，5仍服务第二个客户端。connect失败时，不能继续假装已连接去解释read返回值。
+
+\section{read 和 write 的返回值是协议的一部分}
+\texttt{read(fd,buf,len)}表示“最多读 len 字节”，不是“必须等满 len 字节再返回”。正数 $n$ 表示实际读到 $n$ B；0表示对方发送方向有序结束且已无剩余数据；负数表示错误，具体要看 errno。\texttt{write}或send也可能只接收部分待发送内容，应用应从未发送的偏移继续。
+
+设想客户端先写4 B长度，再写100 B正文。服务器第一次read可能只得2 B长度，第二次得剩下2 B长度和部分正文，也可能一次得到104 B。分段取决于字节到达和调用时机，不能用一次send对应一次recv来解析。TCP已保证每个字节的顺序，却没有替应用标记记录边界。
+
+\key{消息定界（message framing）}是规定哪里算一条完整消息。常见方法有固定长度、分隔符、长度前缀、关闭发送方向表示结束。分隔符若也能出现在正文里就需要转义；长度前缀要明确字节序、长度是否含头、最大允许值；用连接结束定界不能在同一方向继续发送下一条独立消息。
+\problem{一条12字节正文被分成三次read}
+协议先发送4字节大端长度12，再发12 B正文；服务器依次读到2、7、7 B。每次应如何解释？
+\answer 第一次2 B不够完整长度头，只缓存，不尝试解析正文。第二次7 B的前2 B补齐长度，解得12；余5 B归正文，当前正文计数5。第三次7 B把正文补成12，才可交给应用。本次总量 $2+7+7=16=4+12$，正好一条记录。若第三次来了10 B，前7 B结束本消息，剩3 B属于下一条长度头，不可丢弃。
+\begin{studytable}{解析状态应随读取量推进}{YYYY}
+\thd{时刻 & 长度头累计 & 正文累计 & 下一步}
+第一次后 & 2/4 & 0 & 再收2 B头\\
+第二次后 & 4/4，值12 & 5/12 & 再收7 B正文\\
+第三次后 & 4/4 & 12/12 & 交付消息并重置状态\\
+\end{studytable}
+写一个“读满N”的循环，累计已读量，直到达到N；途中0表示提前结束，不能继续无限循环；EINTR可按约定重试；非阻塞模式的EAGAIN/EWOULDBLOCK表示目前没数据，应回事件循环，不能当连接永久坏掉。相应“写完”循环也要保存偏移。不要在未留空间时强行写字符串终止符，更不要用strlen决定二进制文件长度，因为文件内可包含零字节。
+
+\teach{先理解阻塞读满，再把它改造成可暂停的状态机}
+在独立线程负责一条连接的阻塞模型中，可以使用下面的读满逻辑。N为所需总字节数，done为已经读到的数量，buffer+done指向尚未填充位置；N-done防止读入超出当前对象的字节。
+\begin{Verbatim}[fontsize=\small,breaklines=true]
+read_exact(fd, buffer, N):
+    done = 0
+    while done < N:
+        k = read(fd, buffer + done, N - done)
+        if k > 0: done += k
+        else if k == 0: report premature EOF; return failure
+        else if errno == EINTR: continue
+        else: report error; return failure
+    return success
+\end{Verbatim}
+写满逻辑同样从done偏移发送N-done，只有正返回值才推进。write返回0时不能原地无限循环，应按无进展错误处理；写成功也只说明内核接受，应用确认仍另行规定。在非阻塞事件循环中不可直接用上述阻塞等待来凑完整消息，否则一个半帧客户端仍会挡住所有人。
+
+\section{一个慢客户端怎样拖住全部用户}
+最简单服务器accept A后一直读A，A迟迟不发，B即使已连接也得不到服务。这叫串行服务的阻塞问题。可以每连接一线程，也可以让一个事件循环同时监视多个fd。线程（thread）是在同一进程中可独立调度的执行路径，通常共享内存；共享计数或队列未经同步会产生竞态（race condition），例如两个线程同时检查“未加入”后各加入一次。
+
+\key{I/O多路复用（I/O multiplexing）}让内核通知“哪些fd现在可以读/写”，程序再对就绪者处理一小段。\texttt{poll}传入pollfd数组，每项有fd、想监视的events、实际发生的revents。POLLIN表示可以尝试读取；POLLHUP、POLLERR等需处理关闭或错误。timeout以毫秒为单位，-1表示无限等待，0表示立即检查。
+
+一轮事件循环先调用poll。若listenfd可读，accept接收新连接并加入监视集合；若某connfd可读，把新字节追加到该连接自己的解析状态；凑成完整消息则生成响应；写缓冲区未清空时监视可写事件继续发送；结束或不可恢复错误时移除并关闭对应fd。每个客户端必须有独立的已读长度和待发偏移，不能让B覆盖A尚未完成的正文。
+\begin{diagram}{poll 的“同时处理”是就绪事件交替推进}
+\chainfour{内核报告\\A、B 可读}{读 A 的部分数据\\保存 A 状态}{读 B，完成消息\\生成 B 响应}{回到 poll\\等待下次事件}
+\end{diagram}
+每次就绪只处理现在可推进的部分，再把控制权交还poll。下面展示一个连接独立的输入缓冲、帧头状态和输出偏移：
+\begin{Verbatim}[fontsize=\small,breaklines=true]
+on_readable(conn):
+    read available bytes into conn.input
+    if temporarily unavailable: return to event loop
+    while conn.input contains at least 4 header bytes:
+        n = decode_network_length(conn.input[0:4])
+        reject n if outside the protocol's allowed range
+        if conn.input has fewer than 4+n bytes: break
+        frame = remove first 4+n bytes
+        append dispatch(frame.payload) to conn.output
+    if EOF and an incomplete frame remains: report truncation
+
+on_writable(conn):
+    k = send(conn.output starting at conn.sent)
+    if k > 0: conn.sent += k
+    if temporarily unavailable: retain offset and return
+    if output complete: clear buffer; stop watching POLLOUT
+\end{Verbatim}
+一个read读到两条半消息时，while会取出两条完整帧，剩下半条仍留在此连接缓冲里。监听fd、每个连接fd的输入和待发队列分别管理。poll返回0是本次等待超时；read在请求正数长度时返回0是EOF，两种0不可混淆。
+
+单线程事件循环减少共享内存竞态，但仍会有逻辑状态错误；课件“no race conditions”应理解为避免线程共享状态带来的那类并发问题，非绝对不会有竞态。poll没有select常见的固定fd集合位图上限，但仍受操作系统资源、内存和扫描成本约束，不能答“连接数无限”。SO\_REUSEADDR常用于服务器地址复用/重启场景，不是让多个已连接客户端合法存在的根本原因，后者由不同连接四元组和accept对象区分。
+
+\section{把接口知识用到 Homework 2}
+作业基本部分要求C实现回显（echo）：服务端把收到的内容回给客户端，监听队列backlog为3，并用poll处理多个连接。客户端固定buffer[1024]不代表最多只能处理1024 B的整个会话，而是一次缓冲容量；应根据返回长度分批处理。30客户端脚本检验的是服务器持续处理与并发路径，不是把backlog改成30就完成并发。
+
+文件部分先发文件名、再发内容，必须让双方知道文件名和正文的边界。大文件超过32 MB的问题应追查终止判断、累计长度类型、接收上限和分批写盘，不能通过一次分配更大数组作为“无限大小”的证明。完整性检查应比较输入输出长度和摘要；摘要是一份由内容计算的紧凑指纹，用于发现传输改变，命令退出成功本身不是内容正确。
+\problem{为什么50 MB文件不需要50 MB接收缓存}
+假设服务器每次最多读4096 B，收到多少就写入文件并累计总数。50 MiB=$50\times2^{20}$ B，若每批恰好4096 B，需要$50\times2^{20}/2^{12}=12800$批。缓存可重复使用，内存规模约4096 B加状态，而非整个文件大小。现实read大小未必恰为4096，因此应由实际返回值推进。若题目给十进制50 MB，批数还需按$50\times10^6$并向上取整，单位不能偷换。
+\eng{Why can a single recv call return fewer bytes than requested?}{TCP provides a byte stream. A read returns the bytes currently supplied up to the requested limit; the application must track message boundaries and accumulate partial reads. 中文答案再补“返回0”和“错误”分支，说明循环如何结束。}
+现在我们能编写传输字节的程序，但浏览器和网站还需约定这些字节的\emph{含义}：哪段表示资源名，哪段表示状态，怎样根据名称找到地址？下一章进入应用协议。

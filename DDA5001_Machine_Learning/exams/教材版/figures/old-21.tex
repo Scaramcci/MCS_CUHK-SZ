@@ -1,0 +1,11 @@
+\begin{studyfigure}{一个隐藏层的网络。每条边可有自己的权重，隐藏层每个圆都先加权求和再经过激活。}
+\foreach \x/\yt/\name in {0/.65/输入,4/1.2/隐藏层,8/.65/输出}
+ {\node[inkblue,above] at (\x,2.45){\name};}
+\foreach \i in {1,2}{\node[circle,draw=inkblue,minimum size=9mm] (x\i) at (0,2.35-1.15*\i){$x_{\i}$};}
+\foreach \i in {1,2,3}{\node[circle,draw=accent,fill=accent!8,minimum size=9mm] (z\i) at (4,2.6-1.10*\i){$z_{\i}$};}
+\foreach \i in {1,2}{\node[circle,draw=warm,minimum size=9mm] (s\i) at (8,2.35-1.15*\i){$s_{\i}$};}
+\foreach \i in {1,2}{\foreach \j in {1,2,3}{\draw[gray!75,-{Stealth[length=1.4mm]}](x\i)--(z\j);}}
+\foreach \i in {1,2,3}{\foreach \j in {1,2}{\draw[gray!75,-{Stealth[length=1.4mm]}](z\i)--(s\j);}}
+\node[below] at (2,-1.15){矩阵 $V$};
+\node[below] at (6,-1.15){矩阵 $W$};
+\end{studyfigure}

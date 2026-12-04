@@ -1,0 +1,73 @@
+% !TEX program = xelatex
+\documentclass[11pt,a4paper]{article}
+\input{preamble}
+\renewcommand{\VolumeShort}{从零学习数据库}
+\renewcommand{\contentsname}{目录}
+\setcounter{secnumdepth}{2}
+\titleformat{\section}{\sffamily\LARGE\bfseries\color{CUHKPurple}}{\thesection}{.6em}{}
+\titleformat{\subsection}{\sffamily\large\bfseries\color{CUHKPurple}}{\thesubsection}{.6em}{}
+\raggedbottom
+\makeatletter
+\renewcommand*{\l@subsection}{\@dottedtocline{2}{1.5em}{3.3em}}
+\makeatother
+\newcommand{\chapter}[2]{\clearpage\section{#1}\label{#2}}
+\newcommand{\term}[2]{\textbf{#1}（#2）}
+\newcommand{\source}[1]{\par\smallskip{\small\color{Muted}材料定位：#1。页码均为原文件页序；本书已在正文解释所用知识。}\par}
+\newcounter{example}[section]
+\newcommand{\example}[1]{\refstepcounter{example}\par\Needspace{5\baselineskip}\subsubsection*{例 \thesection.\arabic{example}\quad #1}}
+\newcommand{\selfcheck}[2]{\par\textbf{停下来想一想。}#1\par\textbf{核对思路。}#2\par}
+\newcommand{\note}[1]{\par\textbf{课件约定与辨析。}#1\par}
+\newenvironment{data}[1]{\begin{center}\small\begin{tabular}{#1}\toprule}{\bottomrule\end{tabular}\end{center}}
+\DefineVerbatimEnvironment{code}{Verbatim}{fontsize=\small,samepage=true,breaklines=true,breakanywhere=true,frame=single,rulecolor=\color{Rule},framesep=4mm}
+\BeforeBeginEnvironment{code}{\par\noindent\begin{minipage}{\linewidth}}
+\AfterEndEnvironment{code}{\end{minipage}\par}
+\tikzset{box/.style={draw=CUHKPurple,rounded corners=2pt,fill=CUHKPurple!4,align=center,font=\small,inner sep=5pt},arr/.style={-{Stealth},thick,draw=CUHKPurple},ent/.style={draw,minimum height=8mm,align=center},rel/.style={draw,diamond,aspect=2.1,inner sep=2pt,align=center},att/.style={draw,ellipse,font=\small,inner sep=3pt}}
+\newenvironment{fig}{\begin{center}\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}}{\end{tikzpicture}\end{adjustbox}\end{center}}
+\hypersetup{pdftitle={数据库系统导论：从零学习的中文教材},bookmarksdepth=2}
+\begin{document}
+\thispagestyle{empty}
+\includegraphics[width=16mm]{assets/CUHK_Logo.png}\hfill{\sffamily CSC5041 · Personal Study Materials}
+\par\vspace{10mm}{\color{CUHKGold}\rule{\linewidth}{1.5pt}}\vspace{20mm}
+{\Huge\sffamily\bfseries\color{CUHKPurple}数据库系统导论}\par\vspace{8mm}
+{\LARGE 从零学习的中文教材}\par\vspace{6mm}
+{\large 从现实需求到数据库设计、查询、存储与事务}\par
+\vfill
+本书依据本地 13 份课程 PPT、教学计划、Tutorial 1--3 及 Homework 1--2 编写。以独立阅读为目标，按知识依赖解释概念、推导和解题过程。例中没有注明原题的数据均为教学自编数据。\par
+2026 年 12 月 2 日 · 教材重写版\par
+个人学习资料，非教师发布教材。旧版讲义及教师原件均保留。
+\clearpage
+\section*{怎样使用这本书}
+\addcontentsline{toc}{section}{怎样使用这本书}
+你不需要先看过课件。本书从学校怎样保存选课记录讲起。每次增加一个新工具，都会先让你看到旧方法解决不了的问题。第一次遇到术语时，先读它描述的具体事情，再记住括号中的英文名。阅读例题时，建议遮住下一行，用纸笔预测下一步；能解释为什么这一步合法，比记住结果更重要。
+
+本书的主线是：先决定要记录什么，再决定用什么表记录，然后学会查询和修改，接着检验表的设计，最后理解这些表如何在存储设备上被查找，以及多人同时操作和机器故障时怎样维持正确。后文出现的大写字母并不是额外数学对象：例如第9章用 $S$ 代替学号，是为了让长的属性名不遮住推理。每次更换字母都会说明含义。
+
+不同章节的例题会明确说明是否沿用此前数据。前八章的基础选课例使用学生 Student、课程 Course 和选课 Enrolled；需要学期时才给 Enrolled 增加 term。第9--11章为了研究错误设计，故意将它们合并成宽表。宽表不是推翻前文设计，而是让我们证明前文为什么要拆表。银行例从第8章的单次取款延伸至第14章的并发转账。
+
+章节末的英文表达用于读考试题和组织答案；它们不是必须背诵的唯一措辞。材料定位用于核对来源，不承担解释正文的任务。原题解析在建立基础后出现。教学计划列出而当前缺少原始课件的内容会注明“教学计划补充”；未获得 Tutorial 4--6 原题，不把自编题冒充原题。
+
+\begin{fig}
+\node[box] (a) at (0,0) {01--04\\需求、模型与建表设计};
+\node[box] (b) at (5,0) {05--08\\查询、修改与数据库程序};
+\node[box] (c) at (5,-1.8) {09--11\\解释冗余并改进表设计};
+\node[box] (d) at (0,-1.8) {12--14\\存储、查找与正确执行};
+\draw[arr] (a)--(b);\draw[arr] (b)--(c);\draw[arr] (c)--(d);
+\end{fig}
+图中每条箭头表示后一部分会使用前一部分已经讲过的知识。例如第11章要把拆开的表连接起来，因此先在第5章学习连接；第14章要区分内存修改和磁盘持久化，因此先在第12章认识页与缓冲池。
+\clearpage\tableofcontents
+\input{chapters/01}
+\input{chapters/02}
+\input{chapters/03}
+\input{chapters/04}
+\input{chapters/05}
+\input{chapters/06}
+\input{chapters/07}
+\input{chapters/08}
+\input{chapters/09}
+\input{chapters/10}
+\input{chapters/11}
+\input{chapters/12}
+\input{chapters/13}
+\input{chapters/14}
+\input{chapters/appendix}
+\end{document}

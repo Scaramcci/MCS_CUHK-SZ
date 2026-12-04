@@ -1,0 +1,172 @@
+{
+  "input_hashes": {
+    "11.tex": "044e5598742ef1f66c9beab11dc2fba21410e1ecb6115bae779246031bddd2fc",
+    "13.tex": "581149d318db11eabf8530a80639f2841a7b848837000b9c81a797c8916cbaac",
+    "14.tex": "0dc1f81eb1d0ee4a4e6fefad3829e217c5cada3367058b01b74b157e5f89a9e5"
+  },
+  "full_projection": {
+    "PQSXO": [
+      "PS->Q",
+      "OPS->Q",
+      "PSX->Q",
+      "OPSX->Q"
+    ],
+    "QSUW": [
+      "QS->U",
+      "QSW->U"
+    ],
+    "QTOV": []
+  },
+  "projection_bases": {
+    "PQSXO": [
+      "PS->Q"
+    ],
+    "QSUW": [
+      "QS->U"
+    ],
+    "QTOV": []
+  },
+  "basis_equivalent": {
+    "PQSXO": true,
+    "QSUW": true,
+    "QTOV": true
+  },
+  "lossless": false,
+  "dependency_preserving": false,
+  "union_projected_closures": {
+    "PS": "PQSU",
+    "QS": "QSU",
+    "QT": "QT",
+    "PT": "PT",
+    "PW": "PW",
+    "PTW": "PTW"
+  },
+  "chase_columns": [
+    "O",
+    "P",
+    "Q",
+    "S",
+    "T",
+    "U",
+    "V",
+    "W",
+    "X"
+  ],
+  "chase_states": [
+    [
+      [
+        "aO",
+        "aP",
+        "aQ",
+        "aS",
+        "b0_T",
+        "b0_U",
+        "b0_V",
+        "b0_W",
+        "aX"
+      ],
+      [
+        "b1_O",
+        "b1_P",
+        "aQ",
+        "aS",
+        "b1_T",
+        "aU",
+        "b1_V",
+        "aW",
+        "b1_X"
+      ],
+      [
+        "aO",
+        "b2_P",
+        "aQ",
+        "b2_S",
+        "aT",
+        "b2_U",
+        "aV",
+        "b2_W",
+        "b2_X"
+      ]
+    ],
+    [
+      [
+        "aO",
+        "aP",
+        "aQ",
+        "aS",
+        "b0_T",
+        "aU",
+        "b0_V",
+        "b0_W",
+        "aX"
+      ],
+      [
+        "b1_O",
+        "b1_P",
+        "aQ",
+        "aS",
+        "b1_T",
+        "aU",
+        "b1_V",
+        "aW",
+        "b1_X"
+      ],
+      [
+        "aO",
+        "b2_P",
+        "aQ",
+        "b2_S",
+        "aT",
+        "b2_U",
+        "aV",
+        "b2_W",
+        "b2_X"
+      ]
+    ]
+  ],
+  "counterexample": [
+    {
+      "O": 0,
+      "P": 0,
+      "Q": 0,
+      "S": 0,
+      "T": 1,
+      "U": 0,
+      "V": 1,
+      "W": 1,
+      "X": 0
+    },
+    {
+      "O": 1,
+      "P": 1,
+      "Q": 0,
+      "S": 0,
+      "T": 2,
+      "U": 0,
+      "V": 2,
+      "W": 0,
+      "X": 1
+    },
+    {
+      "O": 0,
+      "P": 2,
+      "Q": 0,
+      "S": 1,
+      "T": 0,
+      "U": 1,
+      "V": 0,
+      "W": 2,
+      "X": 2
+    }
+  ],
+  "counterexample_satisfies_original_F": true,
+  "joined_count": 8,
+  "zero_tuple_spurious": true,
+  "tree_layers": [
+    12500,
+    125,
+    2,
+    1
+  ],
+  "max_internal_keys": 249
+}

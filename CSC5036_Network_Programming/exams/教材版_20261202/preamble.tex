@@ -1,0 +1,114 @@
+% !TeX program = xelatex
+\documentclass[UTF8,11pt,a4paper,oneside,openany,fontset=fandol]{ctexbook}
+\usepackage[margin=23mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,tabularx,array,longtable,fancyhdr,enumitem,fvextra,needspace,lastpage}
+\usepackage[table]{xcolor}
+\usepackage{tikz,adjustbox}
+\usetikzlibrary{arrows.meta,positioning,calc,decorations.pathreplacing}
+\usepackage[unicode,colorlinks,hypertexnames=false,linkcolor=violet!50!black,bookmarksopen,bookmarksdepth=2]{hyperref}
+\definecolor{ink}{HTML}{55205F}
+\definecolor{muted}{HTML}{43576A}
+
+\ctexset{
+  chapter={name={,},number={\ifnum\value{chapter}<10 0\fi\arabic{chapter}},
+    format={\LARGE\sffamily\bfseries\color{ink}},beforeskip=4pt,afterskip=10pt,
+    aftername=\quad,pagestyle=fancy},
+  section={number=\arabic{section},aftername={.\enspace},
+    format={\large\sffamily\bfseries\color{ink}}},
+  subsection={format={\normalsize\bfseries\color{ink}}}
+}
+\newcommand{\notesection}[1]{\Needspace{5\baselineskip}\subsection*{#1}}
+\newcommand{\groupsection}[2]{\Needspace{7\baselineskip}\section{#1}%
+  {\small\color{muted}来源见本章课件第 #2 页。\par}\nopagebreak}
+\newcommand{\englishline}[2]{\par\smallskip
+  \begin{minipage}{\linewidth}
+  \leftskip=.85em\rightskip=0pt plus 2em\relax
+  \noindent #1\par
+  \noindent{\small\color{muted}#2}\par
+  \end{minipage}\par}
+
+
+\setlength{\parskip}{.46em}
+\setlength{\parindent}{0pt}
+\linespread{1.18}
+\raggedbottom
+\setlength{\emergencystretch}{3em}
+\setlist{nosep,topsep=.4em,leftmargin=2.5em}
+\setcounter{tocdepth}{1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{muted} CSC5036 · Network Programming}
+\fancyhead[R]{\small\color{muted} 零基础教材版}
+\fancyfoot[L]{\footnotesize\color{muted} CSC5036 · 个人复习资料}
+\fancyfoot[R]{\footnotesize\color{muted} \thepage/\pageref*{LastPage}}
+\newcommand{\loc}[1]{\textcolor{muted}{\small〔课件第 #1 页〕}}
+\newcommand{\key}[1]{\textbf{\color{ink}#1}}
+\newcounter{practice}[chapter]
+\renewcommand{\thepractice}{\thechapter.\arabic{practice}}
+\newcommand{\problem}[1]{\par\Needspace{5\baselineskip}\refstepcounter{practice}\medskip\noindent\key{例 \thepractice\enspace #1}\par\nopagebreak}
+\newcommand{\answer}{\par\noindent\textbf{怎么想}\quad}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\definecolor{accent}{HTML}{196977}
+\definecolor{wash}{HTML}{F6F1F6}
+\tikzset{
+  arrow/.style={-{Latex[length=2.3mm]},draw=accent,thick},
+  twoway/.style={{Latex[length=1.9mm]}-{Latex[length=1.9mm]},draw=accent,thick},
+  edge/.style={draw=accent,thick},
+  box/.style={draw=accent!66,rounded corners=2pt,fill=wash,align=center,inner xsep=6pt,inner ysep=5pt,font=\small,minimum height=8mm},
+  flow/.style={box,text width=2.63cm,minimum height=11mm},
+  hint/.style={box,draw=accent!48,fill=orange!12,font=\small},
+  seg/.style={draw=accent!60,font=\small,minimum height=8mm,inner sep=2pt},
+  detail/.style={font=\small,text=ink},
+  vertex/.style={circle,draw=accent!80,fill=wash,minimum size=7.5mm,inner sep=1pt,font=\small},
+  lifeline/.style={dashed,draw=muted!70,thick},
+  brace/.style={draw=accent,decorate,decoration={brace,mirror,amplitude=3pt}}
+}
+\newcounter{coursefigure}[chapter]
+\newcounter{coursetable}[chapter]
+\newenvironment{diagram}[1]{%
+  \par\addvspace{.55\baselineskip}\noindent\begin{minipage}{\linewidth}\centering
+  \stepcounter{coursefigure}%
+  {\small\key{图 \thechapter.\arabic{coursefigure}}\enspace #1\par}\vspace{.48\baselineskip}\begin{adjustbox}{max width=\linewidth}
+}{\end{adjustbox}\par\end{minipage}\par\addvspace{.52\baselineskip}}
+\newcommand{\thd}[1]{\rowcolor{wash}#1\\\midrule}
+\NewDocumentEnvironment{studytable}{m m +b}{%
+  \par\addvspace{.5\baselineskip}\noindent\begin{minipage}{\linewidth}\small
+  \stepcounter{coursetable}%
+  {\key{表 \thechapter.\arabic{coursetable}}\enspace #1\par}\smallskip
+  \renewcommand{\arraystretch}{1.36}%
+  \begin{tabularx}{\linewidth}{@{}#2@{}}\toprule
+  #3
+  \bottomrule\end{tabularx}
+  \end{minipage}\par\addvspace{.5\baselineskip}
+}{}
+\newcommand{\chainfour}[4]{%
+\begin{tikzpicture}
+\node[flow] (one) {#1};
+\node[flow,right=4mm of one] (two) {#2};
+\node[flow,right=4mm of two] (three) {#3};
+\node[flow,right=4mm of three] (four) {#4};
+\draw[arrow] (one)--(two);\draw[arrow] (two)--(three);\draw[arrow] (three)--(four);
+\end{tikzpicture}}
+\newcommand{\chainthree}[3]{%
+\begin{tikzpicture}
+\node[box,text width=3.35cm] (one) {#1};
+\node[box,text width=3.35cm,right=6mm of one] (two) {#2};
+\node[box,text width=3.35cm,right=6mm of two] (three) {#3};
+\draw[arrow] (one)--(two);\draw[arrow] (two)--(three);
+\end{tikzpicture}}
+\newcommand{\checkpoint}[2]{\par\Needspace{5\baselineskip}
+\smallskip\noindent\key{停下来想一想}\quad #1\par
+\noindent\textbf{核对}\quad #2\par\smallskip}
+\hypersetup{pdftitle={CSC5036 网络编程 · 零基础教材版}}
+
+\newcommand{\source}[1]{\par\smallskip{\small\color{muted}来源与范围：#1\par}}
+\newcommand{\lesson}[2]{\setcounter{chapter}{\numexpr#1-1\relax}\chapter{#2}}
+\newcommand{\teach}[1]{\subsection*{#1}}
+\newcommand{\eng}[2]{\paragraph{英文题意与答题表达}#1\par #2}
+\newcommand{\msgdiagram}[5]{\begin{diagram}{#1}\begin{tikzpicture}
+\node[box] at (0,0) {#2};\node[box] at (10,0) {#3};
+\draw[lifeline] (0,-.4)--(0,-3.6);\draw[lifeline] (10,-.4)--(10,-3.6);
+\draw[arrow] (0,-.8)--node[above,sloped,detail]{#4}(10,-1.6);
+\draw[arrow] (10,-2.1)--node[above,sloped,detail]{#5}(0,-2.9);
+\end{tikzpicture}\end{diagram}}

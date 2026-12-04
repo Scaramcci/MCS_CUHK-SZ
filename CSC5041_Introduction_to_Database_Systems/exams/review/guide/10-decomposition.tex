@@ -1,0 +1,144 @@
+\clearpage
+\section{11 无损连接、依赖保持与分解：中文学习笔记}
+\readgoal{Relational Database Design.pptx 第 3--61 张。先分别理解无损和依赖保持，然后跟课件 SHIPPING 算两种 BCNF 路径。}{写出投影依赖、二元无损判据和 chase 的每次替换，完成最小覆盖与 3NF 综合，并检验 BCNF 分解保留了哪些规则。}
+
+\topic{两个设计目标各问一件事}
+\slidespan{3--23}
+用 $R(Employee,Dept,Manager)$ 示意。若 $Dept\to Manager$，将部门经理单独放表很自然。无损回答“投影出去的数据再合起来，会不会给某个员工配一个没实际发生过的经理？”依赖保持回答“未来有人更新这两个表，能不能通过各自的检查保证全局业务规则？”
+\begin{diagram}
+\node[box] (r) at (0,0) {原关系 $R$};
+\node[box] (a) at (3.4,1) {$\pi_{R_1}(R)$};
+\node[box] (b) at (3.4,-1) {$\pi_{R_2}(R)$};
+\node[box] (j) at (7,0) {自然连接 $J$};
+\node[box] (t) at (10.3,0) {$J=R$？};
+\draw[flow] (r)--(a);\draw[flow] (r)--(b);
+\draw[flow] (a)--(j);\draw[flow] (b)--(j);\draw[flow] (j)--(t);
+\end{diagram}
+一定有 $R\subseteq J$，因为同一原行的两个投影能拼回原行。风险是 $J$ 严格更大。假设 $R$ 有 $(e_1,d,m_1)$ 和 $(e_2,d,m_2)$。若业务没有 $Dept\to Manager$，以 Dept 连接两个投影会额外产生 $(e_1,d,m_2)$ 与 $(e_2,d,m_1)$。若题设确有这条 FD，该实例就不合法，需要用合法实例判断。
+
+\topic{投影依赖的手工算法}
+\slidespan{6--15，30--32，40--42}
+把 $F$ 投影到 $S$ 时，对 $S$ 中可能的左部 $X$，在原始全套 $F$ 求闭包，取 $X_F^+\cap S$，再删去 $X$ 自己。如果还有新属性，即得到一条非平凡局部依赖。计算时可借用原表其他列作中间推理，最后限制在 $S$ 内。对小规模考试子表，可枚举所有子集或说明哪些规则无法启动。
+\ex{在 $R(ABCDEG)$ 里若有 $A\to BCD,C\to E,E\to D,C\to G$，把依赖投到 $ABCD$。}
+\sol $A^+$ 含整个子表。$C^+$ 虽经表外的 E，也会到 D，因此 $C\to D$ 在投影中成立。给该子表的一组基可取 $A\to BC,C\to D$。C 是非超键（无法得到 A、B），$C\to D$ 造成 BCNF 失败。课件第 42 张据此把该子表再拆为 ABC 和 CD。
+
+\topic{无损和依赖保持是两个判断}
+无损问：“原表投影后再自然连接，会不会拼出额外行？”每条原记录能回到连接中，所以危险是多出来的伪元组。依赖保持问：“在每张子表局部检查它的 FD，是否足以保证原 FD？”把所有子模式的投影依赖并起来作为 $G$，对原覆盖每条 $X\to A$ 检查 $A\in X_G^+$。投影依赖是 $F^+$ 中两侧都属于子模式的依赖，例如 $A\to B,B\to C$ 投影到 $AC$ 会得到 $A\to C$。
+\par
+二元分解 $R_1,R_2$ 无损，当且仅当公共属性在 $F$ 下决定至少一个子模式。三个以上关系用逐次无损分解的推导或 chase。chase 表每行对应一个子模式，同名列 $j$ 若在该子模式中填 $a_j$，否则填该格特有的 $b_{ij}$。当两行在某 FD 左部完全一致时，统一右部符号，优先保留该列的 $a_j$。所有替换对整个表生效。出现一行全 $a$ 即无损。达到固定点仍无全 $a$ 则有损。
+\ex{$R(ABC)$，$F=\{A\to B,B\to C\}$，分解 $(AB,BC)$。}
+\sol 交集 $B$，$B^+=BC$，决定第二个子模式，所以无损。两条 FD 都完整保存在子表，所以保持依赖。若分解 $(AB,AC)$，交集 $A$ 也足以保证无损，但投影仅需基 $A\to B,A\to C$，算 $B^+=B$，不能保持 $B\to C$。
+\ex{用 $R(ABC),F=\{A\to B\}$ 构造 $(AB,BC)$ 有损的证据。}
+\sol 取原表 $(a_1,b,c_1)$、$(a_2,b,c_2)$，它满足 $A\to B$。连接两张投影后额外产生 $(a_1,b,c_2)$ 与 $(a_2,b,c_1)$。交集 $B$ 无法推出 $A$ 或 $C$。
+\ex{完整走一遍三表 chase}
+$R(A,B,C,D)$，$F=\{A\to B,B\to C,C\to D\}$，分解为 $AB,BC,CD$。
+\[
+\begin{array}{c|cccc}
+ &A&B&C&D\\\hline
+AB&a_A&a_B&b_{1C}&b_{1D}\\
+BC&b_{2A}&a_B&a_C&b_{2D}\\
+CD&b_{3A}&b_{3B}&a_C&a_D
+\end{array}
+\]
+\sol 第 1、2 行的 $B$ 都是 $a_B$，用 $B\to C$ 将 $b_{1C}$ 换成 $a_C$。三行现在同 $C$，由 $C\to D$ 把 $b_{1D},b_{2D}$ 换为 $a_D$。第一行变为 $(a_A,a_B,a_C,a_D)$，因此无损。也可按 $(AB,BCD)$、再 $(BC,CD)$ 说明两次拆分分别由 $B$、$C$ 保证无损。
+
+\topic{Chase 的合并规则与有损停点}
+\slidespan{24--29}
+每个 $b_{ij}$ 是不同的未知号，同一列的 $a_j$ 是被投影保留的已知号。每次触发 FD 后，同列所有出现的旧符号都要替换。若有 $a_j$ 以 $a_j$ 为准；两个都是 b 时可以任选一个代表。没有 FD 可触发新的符号统一时，就到固定点。
+\ex{以 $R(ABC),F=\{A\to B\}$ 检查 $(AB,BC)$。}
+\sol 初始两行为下表。$A$ 上分别是 $a_A,b_{2A}$，值不同，无法使用 $A\to B$ 合并。两行均缺至少一个 $a$，此即固定点，因此有损。
+\begin{datatab}{c|ccc}
+&$A$&$B$&$C$\\\midrule
+$AB$&$a_A$&$a_B$&$b_{1C}$\\
+$BC$&$b_{2A}$&$a_B$&$a_C$\\
+\end{datatab}
+
+\topic{最小覆盖按三个步骤做}
+\begin{enumerate}
+\item 右部拆成一个属性。$A\to BC$ 拆成 $A\to B$ 和 $A\to C$。
+\item 判左部多余属性。对 $X\to A$ 的 $b\in X$，用当前依赖集算 $(X-\{b\})^+$。若含 $A$，可用缩短后的规则替换。此次闭包计算中使用当前依赖集。
+\item 判整条依赖冗余。先暂时删除该规则，用剩余集合算 $X^+$，仍推出 $A$ 就永久删除。每次在最新集合上计算，避免把可互推的两条规则一起删掉。
+\end{enumerate}
+\ex{$F=\{A\to B,AB\to C,A\to D,C\to D\}$，求最小覆盖。}
+\sol $A^+$ 先推出 $B$，再由 $AB\to C$ 取到 $C$，故 $AB\to C$ 可改为 $A\to C$。再临时删 $A\to D$，$A$ 仍经 $C$ 得 $D$。结果 $\{A\to B,A\to C,C\to D\}$，互相可推回且每条不可删。最小覆盖可能有多种，结果用等价性和不可再删证明。
+
+\topic{3NF 综合与 BCNF 递归}
+3NF 综合从最小覆盖出发，按相同左部 $X$ 分组，对每组建 $(X\cup Y)$。删除完全包含在其他表中的子模式。若没有任何子模式包含原表的候选键，补一个候选键模式。覆盖中的每条 FD 尚可局部检查，算法保证无损、保持依赖且各表达 3NF。
+\par
+BCNF 常用递归法：在当前模式 $S$ 找投影中违反 BCNF 的 $X\to Y$，拆成 $X\cup Y$ 与 $S-(Y-X)$。每步交集是 $X$，由 $X\to Y$ 保证无损。回到两个子模式重新求投影并检查。不同拆分顺序可能给出不同结果，最后单独测依赖保持。
+\ex{用 $R(S,C,I)$、$SC\to I,I\to C$ 做 BCNF 分解。}
+\sol 按 $I\to C$ 拆为 $IC,SI$。交集 $I$ 决定 $IC$。$IC$ 里 $I$ 是键，$SI$ 没有非平凡投影依赖，两表都达 BCNF。但联合局部 FD 后 $(SC)^+=SC$，无法推出 $I$。只查子表的约束可能放过同一学生同一课程被配给两位教师的情况。
+
+\ex{分解在各子表内合法时，怎样判断它是否保持依赖？}
+$R(A,B,C)$ 的 $F=\{A\to B,B\to A,AC\to B\}$，考虑分解 $(AB,BC)$。给出投影基并检查原依赖。
+\sol $AB$ 内保有 $A\to B$ 和 $B\to A$，$BC$ 内非平凡投影为空。联合起来，$AC$ 先有 $A$，再用 $A\to B$ 即可到 $B$，故原来的 $AC\to B$ 虽未整体位于子表，仍得到保持。公共属性 $B$ 决定 $AB$，所以也无损。答题时写闭包过程，比只检查每条原 FD 的全体字母是否出现在同一表更可靠。
+
+\topic{课件 SHIPPING：同一题分裂顺序会改变结果}
+\slidespan{33--42，58}
+用 $S,C,D,G,V$ 简记 Ship、Capacity、Date、Cargo、Value。题设 $S\to C,SD\to G,GC\to V$，候选键 $SD$。$S$ 与 $GC$ 都不是原表超键，各自的依赖可以作为第一次分裂依据。
+\begin{datatab}{p{.24\linewidth}p{.31\linewidth}p{.32\linewidth}}
+&\textbf{路线一}&\textbf{路线二}\\\midrule
+第一步 & 用 $S\to C$，得 $SC$ 与 $SDGV$。 & 用 $GC\to V$，得 $CGV$ 与 $SCDG$。\\
+第二步 & $SG$ 可经 $C$ 推出 V，按 $SG\to V$ 再拆 $SDGV$。 & 用 $S\to C$ 把 $SCDG$ 再拆。\\
+终态 & $SC,SDG,SGV$。&$CGV,SC,SDG$。\\
+为何无损 & 两次交集 $S,SG$，各能确定一个子模式。 & 两次交集 $GC,S$，各能确定一个子模式。\\
+依赖保持 & 联合投影后 $(GC)^+$ 仍为 $GC$，丢失 $GC\to V$。 & 三条原 FD 各可在一张表检查。\\
+\end{datatab}
+若在中间只把原来的三条依赖按列过滤，路线一会漏掉投影中的 $SG\to V$，从而提前把 $SDGV$ 误判为 BCNF。
+
+\topic{最小覆盖和 3NF 综合的完整课件例子}
+\slidespan{43--59}
+课件第 51 张设 $R(ABCDEG)$、$F=\{A\to BCD,B\to CDE,AC\to E\}$。
+\begin{enumerate}
+\item 拆右部，得 $A\to B,C,D$ 和 $B\to C,D,E$ 的六条单列规则，再保留 $AC\to E$。
+\item 缩左部。$C^+=C$，去 A 不行。$A^+=ABCDE$，因为 A 得 B 又可得 E，去 C 可行，把最后一条改为 $A\to E$。
+\item 删除冗余。留下 $A\to B$，因为其他规则无从产生 B。$A\to C,D,E$ 均可先得 B 再得到各右端，逐条删。留下 $B\to C,D,E$，它们相互不能补回。
+\item 同左部分组，得 AB 和 BCDE。A、G 不在原依赖右部，且 $(AG)^+$ 为全体，因此 AG 为唯一键。前两表都不含完整键，补 AG。
+\end{enumerate}
+最终 $AB,BCDE,AG$ 保持最小覆盖。也可先按 $A$ 将原关系分为 ABCDE 与 AG，再按 $B$ 把 ABCDE 分成 AB 与 BCDE。交集 A、B 都能各决定一边，所以无损。这个例子说明只把依赖中出现的字母建表会漏掉从未在 FD 中出现的 G。
+\par
+课件第 59 张的 LOTS 例同理。按 propertyID 分一组放 LotNo、Area，按 $(city,lotNo)$ 分组放 propertyID，按 area 分组放 price、city，按 city 放 taxRate。分组结果为 $(propertyID,lotNo,area)$、$(city,lotNo,propertyID)$、$(area,price,city)$、$(city,taxRate)$。前两张已覆盖原候选键中的一组，无需重复补键表。依赖保持来自每条覆盖 FD 可局部检查。
+
+
+\topic{把 SHIPPING 的两条路线写成一张答题草稿}
+\source{Relational Database Design 第 34--38 张}
+\begin{diagram}
+\node[box] (r) at (0,1.6) {$SCDGV$};
+\node[box] (a) at (-4,.15) {$SC,\ SDGV$};
+\node[box] (b) at (4,.15) {$CGV,\ SCDG$};
+\node[box] (c) at (-4,-1.45) {$SC,\ SDG,\ SGV$\\\\失去 $GC\to V$};
+\node[box] (d) at (4,-1.45) {$CGV,\ SC,\ SDG$\\\\保留全部 FD};
+\draw[flow] (r)--node[edgenote,above left]{$S\to C$}(a);
+\draw[flow] (r)--node[edgenote,above right]{$GC\to V$}(b);
+\draw[flow] (a)--node[edgenote,right]{$SG\to V$}(c);
+\draw[flow] (b)--node[edgenote,left]{$S\to C$}(d);
+\end{diagram}
+考试写完两列之后，再分别标每一步用了哪个无损判据、最终保留哪些 FD。左边剩下的 $SG\to V$ 依靠船 S，原条件 $GC$ 里没有 S。右边 $CGV$ 保存容量和货物决定价值，因而可以在一个子表确认同一容量、货物组合的价值不冲突。
+
+\subsection{易混点速查}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.39\linewidth}>{\raggedright\arraybackslash}X@{}}
+\toprule 容易混用的概念 & 判断的方法\\\midrule
+无损连接与依赖保持 & 无损问数据能否原样拼回；依赖保持问局部约束能否推出原约束。\\
+减少左部与删整条规则 & 缩左部时用当前 FD 集；删整条时要临时移除被检验的那条规则。\\
+投影依赖与筛原依赖 & 先在原依赖下求闭包，再投影回子模式。闭包可以借用子表外的列作中间推理。\\
+\bottomrule
+\end{tabularx}
+
+\Needspace{11\baselineskip}
+\subsection{复习清单与英文表达}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.39\linewidth}>{\raggedright\arraybackslash}X@{}}
+\toprule 英文题面 & 下笔前检查\\\midrule
+Is this decomposition lossless? & 二表用交集闭包，三表以上可用 chase 或有证据的逐步无损拆分。\\
+Show the initial tableau and each change. & 列 a／b 初始格，再写触发的 FD、参与行与替换符号。\\
+Does it preserve the dependencies? & 求各子表投影后取并，对原覆盖逐条求闭包。\\
+\bottomrule
+\end{tabularx}
+
+\begin{itemize}[label=$\square$]
+\item 能把无损和依赖保持分别证明。
+\item 能从一条原规则出发选 BCNF 分裂点，再重新检查投影。
+\end{itemize}
+
+\subsection{来源与整理记录}
+
+主课件为 Relational Database Design 第 3--61 张。Tutorial 3 Q2 与 HW02 Q1(3)--(5) 是综合练习。

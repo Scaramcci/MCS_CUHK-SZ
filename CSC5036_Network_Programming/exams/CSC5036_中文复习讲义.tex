@@ -1,0 +1,2480 @@
+% !TeX program = xelatex
+\documentclass[UTF8,11pt,a4paper,oneside,openany,fontset=fandol]{ctexbook}
+\usepackage[margin=23mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,tabularx,array,longtable,fancyhdr,enumitem,fvextra,needspace,lastpage}
+\usepackage[table]{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,decorations.pathreplacing}
+\usepackage[unicode,colorlinks,hypertexnames=false,linkcolor=violet!50!black,bookmarksopen,bookmarksdepth=2]{hyperref}
+\definecolor{ink}{HTML}{55205F}
+\definecolor{muted}{HTML}{43576A}
+
+\ctexset{
+  chapter={name={,},number={\ifnum\value{chapter}<10 0\fi\arabic{chapter}},
+    format={\LARGE\sffamily\bfseries\color{ink}},beforeskip=4pt,afterskip=10pt,
+    aftername=\quad,pagestyle=fancy},
+  section={number=\arabic{section},aftername={.\enspace},
+    format={\large\sffamily\bfseries\color{ink}}},
+  subsection={format={\normalsize\bfseries\color{ink}}}
+}
+\newcommand{\notesection}[1]{\Needspace{5\baselineskip}\subsection*{#1}}
+\newcommand{\groupsection}[2]{\Needspace{7\baselineskip}\section{#1}%
+  {\small\color{muted}来源见本章课件第 #2 页。\par}\nopagebreak}
+\newcommand{\englishline}[2]{\par\smallskip
+  \begin{minipage}{\linewidth}
+  \leftskip=.85em\rightskip=0pt plus 2em\relax
+  \noindent #1\par
+  \noindent{\small\color{muted}#2}\par
+  \end{minipage}\par}
+
+
+\setlength{\parskip}{.46em}
+\setlength{\parindent}{0pt}
+\linespread{1.18}
+\raggedbottom
+\setlist{nosep,topsep=.4em,leftmargin=2.5em}
+\setcounter{tocdepth}{1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{muted} CSC5036 · Network Programming}
+\fancyhead[R]{\small\color{muted} 中文学习笔记}
+\fancyfoot[L]{\footnotesize\color{muted} CSC5036 · 个人复习资料}
+\fancyfoot[R]{\footnotesize\color{muted} \thepage/\pageref*{LastPage}}
+\newcommand{\loc}[1]{\textcolor{muted}{\small〔课件第 #1 页〕}}
+\newcommand{\key}[1]{\textbf{\color{ink}#1}}
+\newcounter{practice}[chapter]
+\renewcommand{\thepractice}{\thechapter.\arabic{practice}}
+\newcommand{\problem}[1]{\par\Needspace{5\baselineskip}\refstepcounter{practice}\medskip\noindent\key{例 \thepractice\enspace #1}\par\nopagebreak}
+\newcommand{\answer}{\par\noindent\textbf{怎么想}\quad}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\definecolor{accent}{HTML}{196977}
+\definecolor{wash}{HTML}{F6F1F6}
+\tikzset{
+  arrow/.style={-{Latex[length=2.3mm]},draw=accent,thick},
+  twoway/.style={{Latex[length=1.9mm]}-{Latex[length=1.9mm]},draw=accent,thick},
+  edge/.style={draw=accent,thick},
+  box/.style={draw=accent!66,rounded corners=2pt,fill=wash,align=center,inner xsep=6pt,inner ysep=5pt,font=\small,minimum height=8mm},
+  flow/.style={box,text width=2.63cm,minimum height=11mm},
+  hint/.style={box,draw=accent!48,fill=orange!12,font=\small},
+  seg/.style={draw=accent!60,font=\small,minimum height=8mm,inner sep=2pt},
+  detail/.style={font=\small,text=ink},
+  vertex/.style={circle,draw=accent!80,fill=wash,minimum size=7.5mm,inner sep=1pt,font=\small},
+  lifeline/.style={dashed,draw=muted!70,thick},
+  brace/.style={draw=accent,decorate,decoration={brace,mirror,amplitude=3pt}}
+}
+\newcounter{coursefigure}[chapter]
+\newcounter{coursetable}[chapter]
+\newenvironment{diagram}[1]{%
+  \par\addvspace{.55\baselineskip}\noindent\begin{minipage}{\linewidth}\centering
+  \stepcounter{coursefigure}%
+  {\small\key{图 \thechapter.\arabic{coursefigure}}\enspace #1\par}\vspace{.48\baselineskip}
+}{\par\end{minipage}\par\addvspace{.52\baselineskip}}
+\newcommand{\thd}[1]{\rowcolor{wash}#1\\\midrule}
+\NewDocumentEnvironment{studytable}{m m +b}{%
+  \par\addvspace{.5\baselineskip}\noindent\begin{minipage}{\linewidth}\small
+  \stepcounter{coursetable}%
+  {\key{表 \thechapter.\arabic{coursetable}}\enspace #1\par}\smallskip
+  \renewcommand{\arraystretch}{1.36}%
+  \begin{tabularx}{\linewidth}{@{}#2@{}}\toprule
+  #3
+  \bottomrule\end{tabularx}
+  \end{minipage}\par\addvspace{.5\baselineskip}
+}{}
+\newcommand{\chainfour}[4]{%
+\begin{tikzpicture}
+\node[flow] (one) {#1};
+\node[flow,right=4mm of one] (two) {#2};
+\node[flow,right=4mm of two] (three) {#3};
+\node[flow,right=4mm of three] (four) {#4};
+\draw[arrow] (one)--(two);\draw[arrow] (two)--(three);\draw[arrow] (three)--(four);
+\end{tikzpicture}}
+\newcommand{\chainthree}[3]{%
+\begin{tikzpicture}
+\node[box,text width=3.35cm] (one) {#1};
+\node[box,text width=3.35cm,right=6mm of one] (two) {#2};
+\node[box,text width=3.35cm,right=6mm of two] (three) {#3};
+\draw[arrow] (one)--(two);\draw[arrow] (two)--(three);
+\end{tikzpicture}}
+\newcommand{\checkpoint}[2]{\par\Needspace{5\baselineskip}
+\smallskip\noindent\key{停下来想一想}\quad #1\par
+\noindent\textbf{核对}\quad #2\par\smallskip}
+\hypersetup{pdftitle={CSC5036 网络编程 · 中文学习笔记}}
+\begin{document}
+\begin{titlepage}
+\thispagestyle{empty}
+\vspace*{12mm}
+{\Large\sffamily\bfseries CSC5036 · Network Programming\par}
+{\small\color{muted} 个人复习资料\par}
+\vspace{5mm}
+{\color{ink}\rule{\linewidth}{.65pt}}
+\vspace{18mm}
+
+{\Huge\sffamily\bfseries\color{ink} CSC5036 网络编程\par}
+\vspace{5mm}
+{\Large 中文学习笔记\par}
+\vspace{4mm}
+{\large\color{muted} 课件 01--17 · 期末复习\par}
+\vspace{14mm}
+
+\notesection{阅读说明}
+每章先列出学习目标，再用一个具体场景串起概念、图表和相关例题。第一次读时可以顺着案例走，复习时可直接用章末的易混点表、勾选清单和英文学术表达。完整的专业术语另见配套《专业术语中英文对照表》。
+
+课件页码从 PDF 封面开始算。导论第 19 页列出期末占 40\%，第 24 页为暂定日程。已提供课件中没有单独列明期末的具体章节范围，本笔记按 01 至 17 整理。图表为学习用重绘，贯穿例子和自测均为学习场景，引用课堂算例时注明原页。
+\vfill
+\end{titlepage}
+\setcounter{page}{2}
+\tableofcontents
+\clearpage
+\ctexset{chapter={break={\clearpage}}}
+
+\chapter[课程导论与系统视角]{课程导论与系统视角 · 中文学习笔记}
+
+{\small\color{muted} CSC5036 · 课件 01 · 01-intro\par}
+
+\notesection{阅读说明与学习目标}
+
+本章对应 \texttt{01-intro.pdf} 第 3--25 页。读完后，应能说清一次网页请求经过哪些系统；区分端到端传输与后台协调；判断并行子任务何时算完成。
+
+\notesection{贯穿例子 · 一笔订单从手机查到后台}
+
+\textbf{情境}\quad 手机点击“查看订单”。服务先花 10 ms 查位置，再并行问两个分区，耗时 40 和 70 ms，最后花 5 ms 汇总。
+
+\textbf{沿着例子读}\quad 先在图里找客户端、数据中心入口和后台。学到并行等待时，再判断两个分区要都返回，还是只需一个副本返回。
+
+\begin{diagram}{从手机到后台，箭头表示一次请求可能经过的环节}
+\chainfour{手机或电脑\\发出请求}{接入网与互联网\\把数据送到服务端}{数据中心入口\\接收并分派请求}{后台机器\\查询、计算、返回}
+\end{diagram}
+想象你在购物网站按下“查看订单”。手机上的页面只做了一个动作。后台却可能要确认用户身份、查两个存储分区，再把订单拼成一张列表。网络回答“请求和回复怎样来回”，分布式系统还要回答“哪个分区知道这个订单、某台机器坏了由谁接手”。下面先把这两层问题分开，看清整门课在解决什么。
+
+\groupsection{先看一笔请求会到哪里}{3--13}
+
+浏览器里输入一个名字，背后至少有三个问题。第一，应用如何知道要联系哪个地址。第二，两个端点如何传字节，途中设备如何将包送到目的地。第三，服务器收到请求后，如何在多台机器上读数据、执行计算并返回结果。网络负责将消息送到远端，分布式系统还要协调多台机器的状态和工作。机房里同样有跨机器、跨机架通信，服务器离得近仍会遇到带宽瓶颈和设备故障。
+\par
+记住三组贯穿全课的问题。端到端可靠传输需要明确\key{怎样知道收到、怎样重发、怎样限速}。面向大规模存储要明确\key{键放哪、复制几份、冲突如何处理}。并行计算要明确\key{谁持有什么数据、最后谁需要哪部分结果、通信要花多久}。课件后半部分围绕这些问题逐层展开。
+
+\notesection{从客户端看服务，从服务商看机器}
+
+\loc{3--13} 搜索、购物、视频和社交都以客户端发出请求为常见起点。服务商一边维持面向用户的连接，一边处理高并发、存储数据、把后台任务分到多机。扩充机器会增加容量，也增加机间通信与协调。可以把数据中心看成许多机架上挂着服务器，机架上的交换设备接入更大的互联网络。跨机架的流量可能集中在上行链路。若多份副本都在同一个机架，交换设备故障也可能让它们一起不可达。后面的副本放置、集合通信和模型扩容都用到这个视角。
+\begin{studytable}{从课件第 13 页读出课程的三层结构}{p{.24\linewidth}YY}
+\thd{层次 & 典型问题 & 本讲义位置}
+分层网络协议 & 发给谁、怎样转发、是否有序、如何确认？ & 第 2--8、11 章的传输、网络、应用层。\\
+编程模型和接口 & 程序怎样收发？找对端还是找键？调用如何表达？ & 第 6、9、12 章的 Socket、P2P、RPC。\\
+网络应用和系统 & 多机怎样存、怎样算，发生故障怎么恢复？ & 第 10、13--17 章的存储、排序、集合通信和机器学习。\\
+\end{studytable}
+
+\problem{定位问题}
+浏览器已经有目标 IP，也建立了 TCP 连接。应用一直等服务器的 JSON 回复。分别给出两个需要核对的层次。
+\answer 传输层可检查连接是否还在、请求字节是否已到接收端。应用层需检查服务器是否收到了完整的一条消息，以及处理过程是否完成。TCP 的 ACK 反映传输端接收情况。它不提供远程业务是否执行成功的信息。
+
+\groupsection{把请求的问题拆成层次}{10--14，18--24}
+
+IP 地址把包指向网络接口，端口帮助主机选出传输端点，应用格式告诉程序如何解释收到的字节。多个请求可能共享一个服务端端口，内核仍可通过不同的连接区分客户端。分布式应用常把一次外部请求拆成几个内部任务，返回时间可能由最慢的必要子任务决定。
+
+\notesection{如何分辨四类题目}
+
+问“传输要多久”时，画链路与时间线。问“故障后是否仍成功”时，画各方状态和可达副本。问“最短路或键归谁”时，写表或按环走。问“哪种并行方案”时，先标每个人手中的数据。后面的练习会不断用到这四种画法。导论第 14--25 页还说明了课程平台、先修要求、在线材料、考核和暂定日程，其中日程应以课程正式通知为准。
+\checkpoint{用户访问视频时，边缘节点直接返回视频段，而后台另有系统训练推荐模型。前者需要怎样的传输？后者要交换什么？}{前者是面向大量用户的内容分发和端到端数据传输。数据并行训练时，后者常在设备间聚合本地梯度。两处都依赖网络，但发送的数据和性能目标不同。}
+
+\problem{串行与并行等待}
+请求先花 10 ms 查询元数据，然后并行向两台机器取结果，分别用 40 ms 和 70 ms。两份结果都要等到，再花 5 ms 汇总。忽略其他开销。
+\answer 总时间是 \(10+\max(40,70)+5=85\) ms。如果题意改为两台是等价副本且任一成功即可，理想等待变成 \(10+\min(40,70)+5=55\) ms。先读清楚是合并结果还是择一返回。
+
+\notesection{易混点速查}
+
+\begin{studytable}{本章三个容易读错的地方}{p{.31\linewidth}Y}
+
+\thd{容易混淆 & 怎样区分}
+
+请求发送 / 请求处理 & 发送描述跨网络交付，处理描述服务器业务是否执行成功。\\
+
+分区 / 副本 & 分区各持一部分数据，通常要汇总；等价副本各持同一份数据，可以择一。\\
+
+串行耗时 / 并行耗时 & 串行步骤相加；必须全部完成的并行分支取最大值。\\
+
+\end{studytable}
+
+\notesection{复习清单与英文表达}
+
+\begin{itemize}[label={\(\square\)},leftmargin=2em]
+
+\item 我能说清一次网页请求经过哪些系统。
+
+\item 我能区分端到端传输与后台协调。
+
+\item 我能判断并行子任务何时算完成。
+
+\end{itemize}
+
+\smallskip\textbf{英文简答可以这样写}
+
+\englishline{A distributed system coordinates work and state across multiple machines.}{分布式系统协调多台机器上的工作和状态。}
+
+\englishline{The request completes when its slowest required branch returns.}{请求要等最慢的必需分支返回才能完成。}
+
+\notesection{来源与整理记录}
+
+教师课件为 \texttt{01-intro.pdf}（PDF 第 3--25 页）。每节开头列出对应位置。图表和练习按本章学习目标重排。
+
+\chapter[网络基础、性能与分层]{网络基础、性能与分层 · 中文学习笔记}
+
+{\small\color{muted} CSC5036 · 课件 02 · 02-network\par}
+
+\notesection{阅读说明与学习目标}
+
+本章对应 \texttt{02-network.pdf} 第 2--38 页。读完后，应能解释分组交换为什么会排队；区分四种时延并计算多跳完工时间；沿协议首部解释逐层封装和解复用。
+
+\notesection{贯穿例子 · 两个包依次过两条链路}
+
+\textbf{情境}\quad 在纸上画主机 A、路由器 R 和主机 B。包长固定，链路 R--B 的出速率低于 A--R。
+
+\textbf{沿着例子读}\quad 先追第一包最后一个 bit 的位置，再看第二包为什么要等。最后在同一张图标出每一跳更换的链路首部。
+
+网络线就像一条有固定出车速度的路。第一辆车能马上发出，但到终点还得在路上跑；如果前面已经排满车，新车还得先等。这正好对应传输、传播和排队三种时延。接下来用这一张时间线分清它们，再看协议怎样把不同的包交给同一条链路。
+\begin{diagram}{一个包经过两跳，每跳先从上方收或发}
+\begin{tikzpicture}
+\node[box] (a) at (0,0) {源主机};
+\node[box] (b) at (5,0) {路由器};
+\node[box] (c) at (10,0) {目的主机};
+\draw[arrow] (a) -- node[above,detail]{第一跳} (b);
+\draw[arrow] (b) -- node[above,detail]{第二跳} (c);
+\node[detail,align=center] at (0,-1) {分组进入发送队列\\依次将 bit 推上链路};
+\node[detail,align=center] at (5,-1) {首 bit 先到，末 bit 后到\\存储转发等末 bit 到齐};
+\node[detail,align=center] at (10,-1) {末 bit 到达时\\单包传输结束};
+\end{tikzpicture}
+\end{diagram}
+
+\groupsection{为什么要把数据切成分组？}{2--11}
+
+多路复用让多方共用传输介质。电路交换先预留端到端资源，空闲时该份额也可能闲置。分组交换把数据切成包，路由器按需将不同用户的包交错送上链路，这叫\key{统计复用}。用户的发送通常有突发有空闲，所以共享容量可以用得更满。当多股流量同时到达、速率大于出链路能力时，包积在队列，队列满后会丢包。平均输入低于容量仍可能有短时排队。
+\par
+信道抽象可以丢包、损坏、乱序或产生重复。协议约定消息格式、顺序和收到消息后的动作。校验和用于探测损坏，ACK 和定时器配合判断何时重发，序号帮助判断新旧与重排。超时意味着在期限内没有收到所需确认，可能是数据没到，也可能是确认丢了或延迟了。
+
+\notesection{从一根链路到共享网络}
+
+\loc{2--11} 只有两个节点时，一根点对点链路即可相连。若每两点都直接连线，\(n\) 点全互连需要 \(n(n-1)/2\) 条链路。加入中间交换设备后，多对主机可复用基础链路。想象 10 人各在有视频时短暂使用 1 Mb/s，接入链路只有 5 Mb/s。固定划 1 Mb/s 可直接保证 5 路，在空闲者多时会空出容量。分组交换可让更多人接入，只要同时活跃的流较少就能满足需求。若 7 人同时满速发且没有别的限制，队列瞬间按 \(7-5=2\) Mb/s 的净速率增长。
+\begin{studytable}{电路交换与分组交换}{p{.22\linewidth}YY}
+\thd{要比较什么 & 电路交换 & 分组交换}
+开始前 & 建立电路并预留资源。 & 把数据切包，按当前状态传送。\\
+空闲时 & 预留份额可能闲置。 & 其他流可利用空出来的发送机会。\\
+遇到突发 & 已建立且在预留量内的流有较可预测的资源。 & 先排队再丢包，单包体验随负载变化。\\
+例题信息 & 需要一条电路的带宽、总容量。 & 需要活跃用户数、入/出速率和缓冲。\\
+\end{studytable}
+
+\groupsection{一个 bit 在路上走，与发送完一个包有何区别？}{12--19}
+
+对一条链路，\(L\) 是包长（bit），\(B\) 是速率（bit/s），\(d\) 是距离，\(v\) 是传播速度。传输时延 \(L/B\) 是把这些位送上链路的时间，传播时延 \(d/v\) 是信号穿过链路的时间。处理时延来自查表、检查首部等工作。排队时延来自等待出链路。带宽升高主要减少传输时间，路径变远主要增加传播时间。
+\par
+存储转发（store-and-forward）先收完整个包才在下一条链路发送。一条串联路径的单包时延为各跳上述时延之和。同速链路上的多包可流水，第一包出清后，后续包在理想情况下每 \(L/B\) 出一个。直通转发（cut-through）可在足以开始转发时边收边发，02 第 13 页的同速理想模型是两跳 \(2d/v+L/B\)。链路容量、端到端持续吞吐量（throughput）、有效吞吐量（goodput）要分别读题。有效吞吐量通常只计有效应用数据。
+\par
+若 RTT 只计传播等往返开销、ACK 发送耗时忽略，停等期间每次用 \(L/B+\mathrm{RTT}\) 传一包。吞吐量约为 \(L/(L/B+\mathrm{RTT})\)。带宽时延积 \(B\times\mathrm{RTT}\) 给出量级，要把链路用满，发送方通常得允许约这么多未确认数据。
+
+\notesection{计算时延前，先标沿途的时间线}
+
+\loc{12--18} 对空链路在 \(t=0\) 推送第一个 bit，它在 \(d/v\) 时刻到达，最后一个 bit 在 \(L/B+d/v\) 时刻到达。两跳存储转发时，第二跳在第 1 个包的末 bit 到路由器并处理后才开始；如果没有等待，听起来像“每跳都付一次传输 + 传播”。连续发 \(k\) 个等长包时，第一包走全程，后面间隔由最慢传输阶段决定。若理想无排队丢包、同路径、忽略处理，固定链路速率 \(B_i\) 下总时间可写成
+\[
+\sum_i (L/B_i+d_i/v_i)+(k-1)\max_i(L/B_i).
+\]
+看到“300 km / 10 Mb/s / 1500 B”时，先问谁决定传播、谁决定发送，不要将所有数字放一个除法里。吞吐量的单位和带宽一样，表示单位时间的数据量。吞吐中若计了重传和头部，应用所见 goodput 会更低。
+\begin{studytable}{算题时各量对应的动作}{p{.22\linewidth}p{.26\linewidth}Y}
+\thd{量 & 公式或单位 & 口语理解}
+传输时间 & \(L/B\)，秒 & 收费口每秒放出多少 bit，放完这批要等多久。\\
+传播时间 & \(d/v\)，秒 & bit 出口以后在链路上走多久。\\
+排队时间 & 随前面积压变化 & 当前包还没有上链路。\\
+RTT & 毫秒或秒 & 出发到回信，题目可能只计传播，也可能含排队等开销。\\
+BDP & \(B\mathrm{RTT}\)，bit & 等一趟回信时链路可以容纳的在途量级。\\
+\end{studytable}
+
+\problem{两条不同速率的链路}
+两条线速分别 12 Mb/s、6 Mb/s，每跳传播都为 1 ms。连续发四个 1500 B 包，无其他开销。求首个和最后一个到达时间。
+\answer 1500 B 为 12000 bit。两跳传输分别为 1 ms、2 ms。第一包用 \(1+1+2+1=5\) ms。第一跳每 1 ms 可出一个包，但第二跳每 2 ms 出一个，因此最后一包在 \(5+3\times2=11\) ms 到达。
+
+\problem{存储转发流水线}
+两跳都是 10 Mb/s，每跳传播 2 ms。连续发送 3 个 1000 B 包，忽略排队、处理和包间空隙，各包何时到目的地？
+\answer \(L/B=8000/10^7=0.8\) ms。首包 \(2(0.8+2)=5.6\) ms，第二包在上游发送时间晚 \(0.8\) ms，到达 \(6.4\) ms，末包 \(7.2\) ms。求单包时延和求一批包完成时间使用不同的时间轴。
+
+\problem{停等与带宽时延积}
+100 Mb/s 链路，传播往返 50 ms，包长 1250 B。忽略 ACK 传输时间，算停等吞吐量及带宽时延积。
+\answer 包长 \(10{,}000\) bit，发送用 \(0.1\) ms，每轮 \(50.1\) ms。吞吐量 \(10{,}000/0.0501\approx 199.6\) kb/s。带宽时延积 \(5\) Mbit \(=625{,}000\) B，约 500 包。若要求避免首个 ACK 返回前出现空档且把首包发送时间也计入，本题需 \(\lceil50.1/0.1\rceil=501\) 包窗口。
+
+\groupsection{首部怎样帮助转发和解复用？}{15--17，20--38}
+
+课件用五层。应用层提供 HTTP 等服务，传输层提供进程间端到端交付，网络层把包跨网络送达，链路层在邻接链路发送帧，物理层以信号传 bit。发送端逐层加首部，收端逐层解释。路由器逐跳去掉入链路帧头、检查 IP 头、决定下一跳，再生成出链路帧头。交换机主要在链路层转发。接收方可先用链路类型认出 IP，再用 IP 的 Protocol 识别 TCP/UDP，最后用端口及连接标识选择 socket。复用是多路数据共用下层，解复用是接收时把它们分回正确的上层对象。
+
+\notesection{协议会怎样应对丢失、损坏和乱序}
+
+\loc{15--38} 通信时，看不见对方机器的进度。发完包后，只能靠确认等消息推断。若包损坏，检查方往往丢弃它；在上层可靠协议看来，这会变成一个待补的缺口。若只是乱序，接收方可缓存后到的包；是否这么做由协议规定。若 ACK 自身丢失，发送方还可能重发一份对方已经收过的包，于是需要序号帮助去重。应用名字、IP 地址、链路地址分别服务于“人要找的对象”“远端网络的接口”“本跳接收设备”。常见的是先用命名服务求映射，网络随后按地址转发。
+\begin{diagram}{逐层封装，外侧首部更靠近链路}
+\begin{tikzpicture}[font=\small]
+\node[seg,minimum width=2.0cm,fill=blue!14] (h1) {链路首部};
+\node[seg,minimum width=2.0cm,fill=cyan!15,right=0mm of h1] (h2) {IP 首部};
+\node[seg,minimum width=2.1cm,fill=teal!16,right=0mm of h2] (h3) {传输首部};
+\node[seg,minimum width=4cm,fill=orange!18,right=0mm of h3] (data) {应用内容};
+\draw[brace] ([yshift=-4mm]h3.south west) -- node[below=3mm,detail]{TCP segment 或 UDP datagram} ([yshift=-4mm]data.south east);
+\draw[brace] ([yshift=-14mm]h2.south west) -- node[below=3mm,detail]{IP packet} ([yshift=-14mm]data.south east);
+\draw[brace] ([yshift=-24mm]h1.south west) -- node[below=3mm,detail]{链路帧（图省略可能存在的尾部）} ([yshift=-24mm]data.south east);
+\end{tikzpicture}
+\end{diagram}
+
+\problem{一次封装与逐跳转发}
+应用发 100 B，TCP 和 IPv4 各加 20 B 首部，暂忽略链路开销。IP 总长度多少？普通路由器收到后如何处理？
+\answer IP 总长度 \(140\) B，IP 负载为 \(120\) B。路由器查目的 IP、减 TTL、更新 IPv4 首部校验和，并在出链路重新封装。TCP 仍由最终通信两端处理。
+
+\notesection{易混点速查}
+
+\begin{studytable}{本章三个容易读错的地方}{p{.31\linewidth}Y}
+
+\thd{容易混淆 & 怎样区分}
+
+Propagation / transmission & 传播看距离和信号速度；传输看包长和链路速率。\\
+
+Capacity / goodput & 容量是发送能力上限；有效吞吐量计最终有效内容。\\
+
+Multiplex / demultiplex & 发送侧让多路流共享；接收侧按字段分流。\\
+
+\end{studytable}
+
+\clearpage
+\notesection{复习清单与英文表达}
+
+\begin{itemize}[label={\(\square\)},leftmargin=2em]
+
+\item 我能解释分组交换为什么会排队。
+
+\item 我能区分四种时延并计算多跳完工时间。
+
+\item 我能沿协议首部解释逐层封装和解复用。
+
+\end{itemize}
+
+\smallskip\textbf{英文简答可以这样写}
+
+\englishline{Transmission delay is the packet length divided by the link rate.}{传输时延等于包长除以链路速率。}
+
+\englishline{With store-and-forward, a router receives the entire packet before forwarding it.}{存储转发需要先把整包收完。}
+
+\notesection{来源与整理记录}
+
+教师课件为 \texttt{02-network.pdf}（PDF 第 2--38 页）。每节开头列出对应位置。图表和练习按本章学习目标重排。
+
+\chapter[传输层、UDP 与 TCP 连接]{传输层、UDP 与 TCP 连接 · 中文学习笔记}
+
+{\small\color{muted} CSC5036 · 课件 03 · 03-transport\par}
+
+\notesection{阅读说明与学习目标}
+
+本章对应 \texttt{03-transport.pdf} 第 4--38 页。读完后，应能根据应用边界和交付需求选 TCP 或 UDP；用序号写出三次握手和累计 ACK；按两个方向解释连接释放。
+
+\notesection{贯穿例子 · 一条连接发送两条消息}
+
+\textbf{情境}\quad 客户端从 ISN 120 开始，服务器从 800 开始。连接建好后客户端先发 40 B 再发 30 B，最后主动结束发送。
+
+\textbf{沿着例子读}\quad 先画三次握手并找第一个数据字节；逆序交付两段再算 ACK。读关闭图时继续沿用客户端先关闭的角色。
+
+同一台服务器可以一边答 DNS，一边提供网站。收到数据后，操作系统首先认出传输协议，再按端口和连接标识分给合适的程序。应用真正要选择的是交付方式：是保留“一条一条消息”的边界，还是得到一串按序的字节。
+\begin{studytable}{用应用需求区分 TCP 和 UDP \loc{5--18}}{p{.21\linewidth}YY}
+\thd{问题 & TCP & UDP}
+读出来长什么样 & 字节流；读取长度可能和应用写入长度不同。 & 数据报；一次读取对应一个报文，缓冲过小可截断。\\
+交付与顺序 & 成功传输时按字节顺序交付；断线可能让应用收到错误。 & 可能丢、乱序、重复；由应用决定是否恢复。\\
+收发前的状态 & 建连，维护每方向序号、确认和窗口。 & 一般能直接发往给定地址与端口。\\
+适合的需求 & 要按序传整条数据，如文件、经典 HTTP。 & 单条消息独立或更看重及时性，如一些实时数据、简单 DNS 查询。\\
+\end{studytable}
+
+\groupsection{端口选哪一个接收者，TCP 与 UDP 交付什么？}{4--18}
+
+IP 尽力交付主机之间的数据。传输端需要找到相应进程，并向应用提供相应语义。UDP 是无连接数据报服务，提供端口和校验和等基本功能。一次发送的数据报有边界，接收缓冲不足时可能丢数据报，用户提供的接收区太小时数据报可能被截断。应用如果需要可靠性、顺序或速率控制，需另行设计或选择合适协议。UDP 首部 8 B，有源端口、目的端口、长度（包括首部）与校验和。
+\par
+TCP 提供可靠、有序、双向的字节流，由收发缓冲区隔开应用写入与网络分段。一次写入可被分成若干段，相邻写入也能由一次读取返回。因此应用需定义消息边界。端口是传输层编号，TCP 与 UDP 各有自己的端口空间。通常一个 TCP 连接由源 IP、源端口、目的 IP、目的端口四元组区分。两边各自维护本方向的字节序列和发收状态。
+
+\notesection{读 UDP 首部和解复用图}
+
+\loc{8--17} 端口可以想成到了某栋楼后找哪一个窗口。IP 首先把包送到对应网络端点，传输头再告诉操作系统该给哪一个套接字。DNS 常用端口 53，Web 服务常见 80 或 443；客户端一侧通常用临时端口，由操作系统协调分配。源端口能让远端回复回正确的客户端端点。两个客户端都能访问同一个服务器端口，只要 TCP 四元组不同，服务端就有办法区分。两种传输可以在同一机使用数值相同的端口，因为先按传输协议区分。
+\begin{diagram}{UDP 的 8 字节首部，四个字段各 16 bit}
+\begin{tikzpicture}[font=\small]
+\node[seg,minimum width=4.7cm,fill=blue!9] (a) {源端口};
+\node[seg,minimum width=4.7cm,fill=blue!9,right=0mm of a] (b) {目的端口};
+\node[seg,minimum width=4.7cm,fill=cyan!12,below=0mm of a] (c) {UDP 长度（含首部）};
+\node[seg,minimum width=4.7cm,fill=cyan!12,below=0mm of b] (d) {校验和};
+\node[seg,minimum width=9.4cm,fill=orange!14,anchor=north west] at (c.south west) {应用数据报的负载};
+\end{tikzpicture}
+\end{diagram}
+UDP 校验和用于发现传输错误。正确的校验和值本身没有确认和重传功能。一台机器的接收队列满了时，发送者也未必察觉。TCP 会在分段和重传过程中重新组织网络报文，因此应用通常只看到完成后的连续字节；读到 20 B 时不必追问网络上原来有几段。
+
+\problem{核对 UDP 长度和服务端四元组}
+应用创建 40 B 的 UDP 数据报。UDP 长度字段是多少？如果客户端 A 和 B 各用源端口 53000 通过 TCP 访问同一个 Web 服务器的 443 端口，连接会冲突吗？
+\answer UDP 长度 \(40+8=48\) B。TCP 侧还比较源 IP 等字段。若 A 和 B 的源 IP 不同，两个四元组就不同。只看两端端口不足以判断冲突。
+
+\problem{写了两次，读了几次}
+分别写 \texttt{ABC} 和 \texttt{DEFG} 到 TCP。列出两种合法的读取分组。
+\answer 读取可一次给出 \texttt{ABCDEFG}，也可先给 \texttt{AB}，再给 \texttt{CDEFG}。顺序保持为 ABCDEFG。若每项是独立消息，可约定定长、分隔符或长度前缀，并让接收方累积到一条完整消息。
+
+\groupsection{三次握手各确认了谁的序号？}{19--29}
+
+客户端发 \(\mathrm{SYN}(\mathrm{SEQ}=x)\)。服务端回 \(\mathrm{SYN+ACK}(\mathrm{SEQ}=y,\mathrm{ACK}=x+1)\)，表示已收到客户端的起点并宣布自己的起点。客户端回 \(\mathrm{ACK}(\mathrm{SEQ}=x+1,\mathrm{ACK}=y+1)\)。SYN 占一个序号；普通纯 ACK 不占。客户端典型状态为 \verb|CLOSED|、\verb|SYN_SENT|、\verb|ESTABLISHED|，服务端为 \verb|LISTEN|、\verb|SYN_RCVD|、\verb|ESTABLISHED|。第三步确认服务端本次使用的初始序号，延迟到来的旧 SYN 本身不足以完成连接。课件也展示了双方同时主动打开的状态转移。
+{\small
+\begin{center}
+\begin{tabularx}{.96\textwidth}{@{}lYl@{}}
+\toprule
+方向 & 连接建立的控制段 & 该步完成后的主要状态 \\
+\midrule
+客户端 \(\rightarrow\) 服务端 & SYN，序号 \(x\) & 客户端 SYN-SENT \\
+服务端 \(\rightarrow\) 客户端 & SYN+ACK，序号 \(y\)，确认 \(x+1\) & 服务端 SYN-RCVD \\
+客户端 \(\rightarrow\) 服务端 & ACK，序号 \(x+1\)，确认 \(y+1\) & 两端 ESTABLISHED \\
+\bottomrule
+\end{tabularx}
+\end{center}
+}
+
+\problem{握手与累计确认}
+客户端 ISN 120，服务端 ISN 800。握手后客户端发两段，分别装 40 和 30 B。若第二段先到，服务端确认号如何变化？
+\answer 三次握手分别用 \((120,-)\)、\((800,121)\)、\((121,801)\)（SEQ, ACK）。第一段覆盖 121--160，第二段覆盖 161--190。若 TCP 缓存第二段，缺口未补时仍回 ACK 121，收到第一段时连续前缀已经到 190，回 ACK 191。
+
+\groupsection{关闭时为什么两个方向要分别结束？}{20--38}
+
+TCP 两个方向可以独立关闭。主动方发送 FIN 后等待 ACK，收到它后仍可能接收对方数据。被动方收到 FIN 后先确认，等本方应用也结束发送，再发自己的 FIN。顺序关闭通常出现 FIN、ACK、FIN、ACK 四个动作，某些动作可放在同一段。FIN 和 SYN 一样各占一个序号。
+\par
+典型主动关闭路径是 \verb|FIN_WAIT_1|、\verb|FIN_WAIT_2|、\verb|TIME_WAIT|、\verb|CLOSED|。被动方收到 FIN 先进入 \verb|CLOSE_WAIT|，本方关闭并发 FIN 后进入 \verb|LAST_ACK|，最后收到 ACK 转入 \verb|CLOSED|。\verb|TIME_WAIT| 保留状态以便重答对方重发的 FIN，也让旧连接中的延迟段有时间消失。课件用 \(2\mathrm{MSL}\) 表达等待时长，具体系统时长可以不同。
+
+\notesection{沿时间线看三次握手与关闭}
+
+\loc{20--38} 把时间画成从上到下。握手的第一条消息只含客户端的起点。第二条消息身兼两件事，确认客户端起点并让客户端看到服务端起点。第三条证明服务端的起点确实被客户端看到。即使一条旧 SYN 晚到，服务端也会为本次响应挑选自己的新起点，旧 ACK 不一定能匹配。极少见的同时打开可理解为双方都先发 SYN，随后各自完成对对端 SYN 的确认。
+\begin{diagram}{典型有序关闭，两个方向可分别结束}
+\begin{tikzpicture}
+\node[box] at (0,0) {发起关闭 A};
+\node[box] at (9,0) {跟随关闭 B};
+\draw[lifeline] (0,-.35)--(0,-4.2);
+\draw[lifeline] (9,-.35)--(9,-4.2);
+\draw[arrow] (0,-.65)--node[above,detail,sloped]{FIN，A 方向不再发数据}(9,-1.02);
+\draw[arrow] (9,-1.35)--node[above,detail,sloped]{ACK，B 还能发数据}(0,-1.72);
+\draw[arrow] (9,-2.32)--node[above,detail,sloped]{FIN，B 方向也结束}(0,-2.69);
+\draw[arrow] (0,-3)--node[above,detail,sloped]{最后的 ACK}(9,-3.36);
+\node[detail,anchor=west] at (.16,-3.78) {A 保留 TIME\_WAIT};
+\node[detail,anchor=east] at (8.84,-3.78) {B 收 ACK 后关闭};
+\end{tikzpicture}
+\end{diagram}
+\begin{studytable}{关闭连接时，在等谁做什么}{p{.26\linewidth}YY}
+\thd{状态 & 已经发生 & 接下来要等}
+FIN\_WAIT\_1 & 主动方已发本方 FIN。 & 通常等本方 FIN 的确认，若同时关闭也可能先遇到对方 FIN。\\
+FIN\_WAIT\_2 & 本方 FIN 已获确认。 & 对方还有发送权，等对方 FIN。\\
+CLOSE\_WAIT & 收到了对方 FIN 并确认。 & 等本地应用完成并关闭本方发送。\\
+LAST\_ACK & 被动方也已经发 FIN。 & 等主动方最后的确认。\\
+TIME\_WAIT & 主动方已确认远端 FIN。 & 保留状态，能处理对方 FIN 的重发。\\
+\end{studytable}
+
+\problem{最后的 ACK 丢了}
+A 主动关闭，收到 B 发来的 FIN 并回复最后一个 ACK，但 ACK 丢失。双方如何恢复？
+\answer B 在 \verb|LAST_ACK| 重传自己的 FIN。A 保留 \verb|TIME_WAIT| 状态，能再次确认，B 收到后释放。这里 A、B 的角色由谁先关闭定义，可能与最初谁主动连接无关。
+
+\notesection{易混点速查}
+
+\begin{studytable}{本章三个容易读错的地方}{p{.31\linewidth}Y}
+
+\thd{容易混淆 & 怎样区分}
+
+本地端口 / 连接四元组 & 服务器可以共享本地端口，具体连接由两端 IP 与端口区分。\\
+
+TCP SEQ / ACK & SEQ 指本段起始位置；ACK 指对方方向下一个所需字节。\\
+
+CLOSE\_WAIT / TIME\_WAIT & 前者通常在等本地应用关闭；后者保留主动关闭后的协议状态。\\
+
+\end{studytable}
+
+\notesection{复习清单与英文表达}
+
+\begin{itemize}[label={\(\square\)},leftmargin=2em]
+
+\item 我能根据应用边界和交付需求选 TCP 或 UDP。
+
+\item 我能用序号写出三次握手和累计 ACK。
+
+\item 我能按两个方向解释连接释放。
+
+\end{itemize}
+
+\smallskip\textbf{英文简答可以这样写}
+
+\englishline{TCP delivers an ordered byte stream and does not preserve application message boundaries.}{TCP 交付有序字节流，应用需自己划分消息。}
+
+\englishline{The final ACK confirms the server’s initial sequence number.}{第三次握手的 ACK 确认服务端初始序号。}
+
+\notesection{来源与整理记录}
+
+教师课件为 \texttt{03-transport.pdf}（PDF 第 4--38 页）。每节开头列出对应位置。图表和练习按本章学习目标重排。
+
+\chapter[滑动窗口、流量控制与超时]{滑动窗口、流量控制与超时 · 中文学习笔记}
+
+{\small\color{muted} CSC5036 · 课件 04 · 04-flow\_control\par}
+
+\notesection{阅读说明与学习目标}
+
+本章对应 \texttt{04-flow\_control.pdf} 第 3--55 页。读完后，应能从一组丢包推演停等、GBN 和 SR；由序号空间判断允许的窗口大小；计算接收窗口和重传超时。
+
+\notesection{贯穿例子 · 第 1 包丢失，后续包照常到达}
+
+\textbf{情境}\quad 发送窗允许发 0--3。0、2、3 到达，1 丢失。
+
+\textbf{沿着例子读}\quad 先判断 2、3 是否留下，再填接收端 ACK。然后分别从发送端和接收端画窗口，最后换成 TCP 的按字节口径。
+
+可靠传输像寄一组有编号的信。每次寄完一封必须等回执，迟迟收不到便要猜“信丢了，还是回执丢了”。滑动窗口让你在等回执时继续发后面的信。代价是你得记下哪些已发、哪些已确认，以及遇到缺口应该重发多少封。
+\begin{diagram}{发送窗口里的三个边界，以按包编号为例}
+\begin{tikzpicture}
+\foreach \i/\tone/\label in {0/gray!15/10,1/gray!15/11,2/orange!26/12,3/orange!26/13,4/teal!17/14,5/teal!17/15,6/gray!8/16} {
+\node[seg,minimum width=1.28cm,fill=\tone] (b\i) at (1.28*\i,0) {\label};}
+\draw[brace] ([yshift=-4mm]b2.south west)--node[below=3mm,detail]{窗口：12--15}([yshift=-4mm]b5.south east);
+\node[detail,above=2mm of b1] {累计已确认};
+\node[detail,above=2mm of b3] {已发未确认};
+\node[detail,above=2mm of b5] {还能发};
+\end{tikzpicture}
+\end{diagram}
+
+\groupsection{怎样边等确认边继续发送？}{3--29}
+
+自动重传请求（Automatic Repeat reQuest，ARQ）用 ACK 与超时支持恢复。停等只允许一个尚未确认的包，长 RTT 下很浪费容量。发送窗口允许连续发出 \(W\) 个序号，保存未确认的副本。一旦确认窗口最左端，它才可以前移；滑动后出现可发的新序号。若课件用最后已发 LFS、最后已累计确认 LAR，未确认包数为 \(\mathrm{LFS}-\mathrm{LAR}\)（这里先忽略序号回绕）。
+
+\notesection{Go-Back-N 与 Selective Repeat}
+
+Go-Back-N（GBN）的接收方只接受当前期待包，丢弃后续乱序包；累计 ACK 表示连续前缀。发送方给最早未确认包计时，超时时从缺口开始重传所有已发未确认包。Selective Repeat（SR）接受接收窗口内的乱序包并单独确认、暂存。发送方只重传未确认包，窗口底端仍须等底端包确认才能跨过缺口。接收方待缺口补齐后连续交付缓存。04 第 18 页的接收状态变量可按已连续交付边界理解；具体逐包 ACK 过程跟第 21 页图。画题之前写清题设 ACK 编的是“这包”还是“下一个”：例如 GBN 课件的 ACK 1 可指已收到包 1，TCP ACK 1 通常表示下一个期待的字节为 1。
+\par
+\(k\) 位序号的空间大小为 \(K=2^k\)，序号 \(0,\dots,K-1\) 后回到 0。GBN 发送窗口至多 \(K-1\)，否则一整窗口已成功到达但 ACK 全丢后，旧重传可能被当成新一轮。等宽 SR 要求 \(2W\le K\)，避免接收窗口与上一轮同宽且可能重传的范围重合。
+
+\notesection{把丢包画成状态变化表}
+
+\loc{4--29} 在停等下，接收方若收到编号 0 的数据，记录它已交付并回 ACK 0。若 ACK 丢失，发送方重发 0，这次只补 ACK，不再交付。交替使用 0、1 可以在停等题的常见假设中辨认紧邻的旧包。当有多个在途包，需要窗口来表达“还能前进多远”。GBN 保存最早未确认包及其后已发包，一旦前方有缺口，接收方不会暂存超前的包。SR 把“收到”与“按序交付”分开：缓冲内容可先收到，业务交付还得等缺口填上。
+\begin{studytable}{发送 0--3，1 丢失时，两种接收方怎样动作}{p{.18\linewidth}YY}
+\thd{到达事件 & GBN & SR}
+0 & 接受并交付 0，更新累计 ACK。 & ACK 0，交付 0，窗口左端前进到 1。\\
+2、3 & 期待的是 1，丢弃 2、3，重复 ACK 0。 & 接受并缓存 2、3，各自回 ACK，暂未交付。\\
+1 超时 & 发送方重传 1、2、3。 & 发送方只重传 1。\\
+补齐 1 & 1 到就交付 1，后续仍等重传的 2、3。 & 已缓存两包，收到 1 后连续交付 1、2、3。\\
+\end{studytable}
+序号回绕题可以在纸上画一个环。比如序号空间 \(K=4\)，SR 窗口误设成 \(W=3\)。接收方刚收完 0、1、2，窗口前移成 \(\{3,0,1\}\)。这时若之前对 0 的确认丢失，重发的旧 0 跟新的 0 落入同一接收窗口。把等宽窗口限制在 \(K/2\)，才把上一轮仍可能重发的编号与允许进来的新编号隔开。课件第 24--25 页的对照图体现的就是这种歧义。
+
+\problem{从累计确认恢复发送窗口}
+GBN 窗口为 4，0--3 已经发完。收到 ACK 0 后又发了 4，随后收到累计 ACK 2。此时哪些已经确认、哪些仍在途、哪些可新发？
+\answer 0--2 已确认；已发但还未确认的是 3、4；窗口变为 \(\{3,4,5,6\}\)，可新发 5、6。确认能一次越过多个旧编号，不用逐条等待。
+
+\problem{相同丢包，两种重传}
+窗口为 4，发送 10、11、12、13，仅 11 丢失，其余均到且没有多发新包。两种机制各重传什么？
+\answer GBN 接收 10，丢弃 12、13，持续确认到 10，超时重发 11、12、13。SR 单独确认并缓存 12、13，发送方在 11 超时后只发 11，接收方补齐后按 11、12、13 交付。
+
+\problem{回绕约束}
+有 3 位序号，发送窗口想设成 5，哪些方案可行？
+\answer 序号有 8 个。GBN 要 \(5+1\le8\)，可行。等宽 SR 要 \(2\times5\le8\)，不满足。3 位时 SR 最大 4；要使 SR 窗口为 5，至少要 4 位。
+
+\groupsection{TCP 怎样跟着接收空间和 RTT 变化？}{29--55}
+
+TCP 按字节编号。ACK \(A\) 表示连续收到了 \(A-1\) 为止。接收方把当前可用接收空间通告为 \(rwnd\)。应用没取走已收字节时，ACK 可以前进而通告窗口缩小。发送区间可写为 \([A,A+rwnd)\)。一个从 \(S\) 开始、长度 \(L\) 的段若完整放入，就要求 \(S+L\le A+rwnd\)，等价于最后一个字节 \(S+L-1<A+rwnd\)。用半开区间能避免端点混淆。结合拥塞窗口后，常用的有效在途上限是 \(\min(rwnd,cwnd)\)，新发额度还要减去已在途且未确认的数据。
+\par
+ACK clocking（ACK 时钟）是指 ACK 回来的节奏释放发送机会。瓶颈链路将包间隔拉开，接收方发回的 ACK 可携带这个节奏，让新包较平滑地注入网络。ACK 聚集、延迟或丢失会让这种节奏改变。
+\par
+RTO（重传超时）太短会误重传，太长会延迟恢复。令新 RTT 样本为 \(r\)，课件第 52 页先算新的 \(s\)，再用新值更新偏差 \(v\)：
+\[
+s'=(1-\alpha)s+\alpha r,\qquad
+v'=(1-\beta)v+\beta|r-s'|,\qquad
+RTO'=s'+4v'.
+\]
+本章算例用课件的 \(\alpha=1/8,\ \beta=1/4\)。若题目给的是另一套公式，按题设取旧或新的平滑 RTT。\(v\) 在此是平滑绝对偏差估计，单位仍是时间。
+
+\notesection{画接收缓存，再算通告窗口}
+
+\loc{29--45} TCP 首部携带源/目的端口、SEQ、ACK、通告窗口、标志及校验和。先把接收缓冲分成“已经收且还没读走”“已经读走”“尚可接收”。ACK 告诉发送端收到哪里；应用调用 \texttt{recv()} 搬走字节，才会释放缓冲。表中暂设缓冲总共 4000 B，起始下一个期待字节像课件示意那样从 0 起算：
+\begin{studytable}{接收 2000 B、再收 2000 B 而应用暂未读取}{p{.27\linewidth}p{.16\linewidth}p{.17\linewidth}Y}
+\thd{事件 & 累计 ACK & 空闲空间 & 发送者看见的右边界}
+初始空缓冲 & 0 & 4000 B & 4000。\\
+收前 2000 B & 2000 & 2000 B & 4000，ACK 前进但边界不变。\\
+又收 2000 B & 4000 & 0 B & 4000，接收方已满。\\
+应用取走 1000 B & 4000 & 1000 B & 更新后变成 5000，又能前进。\\
+\end{studytable}
+ACK 时钟可理解成“旧包离开网络，确认给新包腾出位置”。第 31--35 页瓶颈图中，发送端的紧密包对经慢链路被拉开。接收端按到达节奏产生确认，确认再影响发送节奏。它在稳定路径上形成反馈，但累计确认、反向路径排队都可能让若干发送机会一次到来。第 47--55 页的 RTO 图则比较不同路径和随时间变化的 RTT：延迟波动突然变大时，只有一个均值会过于乐观，加偏差项让定时器有余量。
+
+\problem{接收窗口与可发额度}
+收到 ACK 2000、\(rwnd=1500\) B，\(cwnd=2400\) B，发送方目前已发到 2599（最后一个字节）。求可再发的字节数与最后允许的序号。
+\answer 发送窗口是 \([2000,3500)\)。600 B 已经在途，所以能再发 \(1500-600=900\) B，从 2600 到 3499。ACK 2000 表示 1999 及以前已按顺序收到。
+
+\problem{按课件更新 RTO}
+旧 \(s=100\) ms、\(v=20\) ms，新样本 \(r=140\) ms。求新 RTO。
+\answer \(s'=105\) ms，样本偏差 \(35\) ms，\(v'=0.75(20)+0.25(35)=23.75\) ms。\(RTO'=105+4(23.75)=200\) ms。
+
+\notesection{易混点速查}
+
+\begin{studytable}{本章三个容易读错的地方}{p{.31\linewidth}Y}
+
+\thd{容易混淆 & 怎样区分}
+
+GBN / SR & GBN 丢弃超前包并回退重发；SR 缓存并逐包确认，缺谁补谁。\\
+
+ACK 前进 / 缓冲释放 & 按序收齐就能推动 ACK；应用读走字节后才会释放空间。\\
+
+RTT / RTO & RTT 是往返测量；RTO 是用样本和偏差算出的等待门槛。\\
+
+\end{studytable}
+
+\notesection{复习清单与英文表达}
+
+\begin{itemize}[label={\(\square\)},leftmargin=2em]
+
+\item 我能从一组丢包推演停等、GBN 和 SR。
+
+\item 我能由序号空间判断允许的窗口大小。
+
+\item 我能计算接收窗口和重传超时。
+
+\end{itemize}
+
+\smallskip\textbf{英文简答可以这样写}
+
+\englishline{Selective Repeat buffers out-of-order packets and retransmits only unacknowledged packets.}{选择重传缓存乱序包，只重发未确认的包。}
+
+\englishline{The advertised window limits how much data the receiver can accept.}{通告窗口限制接收端还能容纳的数据量。}
+
+\notesection{来源与整理记录}
+
+教师课件为 \texttt{04-flow\_control.pdf}（PDF 第 3--55 页）。每节开头列出对应位置。图表和练习按本章学习目标重排。
+
+\chapter[拥塞控制与带宽公平]{拥塞控制与带宽公平 · 中文学习笔记}
+
+{\small\color{muted} CSC5036 · 课件 05 · 05-congestion\par}
+
+\notesection{阅读说明与学习目标}
+
+本章对应 \texttt{05-congestion.pdf} 第 3--56 页。读完后，应能用链路容量算最大最小公平；解释 AIMD 的增减规则；区分 Tahoe 与 Reno 的两种丢失响应。
+
+\notesection{贯穿例子 · 多条流挤在同一条出链路}
+
+\textbf{情境}\quad 设两条流共享瓶颈。先假定同轮得到拥塞反馈，各自试探可用容量；再让其中一条流的后续段先到，产生重复 ACK。
+
+\textbf{沿着例子读}\quad 先从路由器视角看排队，从两条流的视角看速率分配，最后只观察其中一条 TCP 的窗口如何变化。
+
+一条外卖小路可以同时服务很多人，但到达的车流突然变大时，排队会比车走在路上的时间还长。网络里最麻烦的是：等不到回信的发送者还可能重发，于是越堵越忙。本章按“怎么形成瓶颈、怎样公平分、TCP 怎样试探容量”来讲。
+\begin{diagram}{两种窗口分别约束发送，实际要同时满足}
+\begin{tikzpicture}
+\node[box] (s) at (0,0) {发送方\\TCP};
+\node[box] (p) at (5.5,0) {共享路径\\路由队列};
+\node[box] (r) at (11,0) {接收方\\应用缓冲};
+\draw[arrow] (s)--(p);\draw[arrow] (p)--(r);
+\node[hint] (h1) at (3,-1.4) {\(cwnd\)\\根据网络反馈估计};
+\node[hint] (h2) at (8,-1.4) {\(rwnd\)\\接收方通告的空间};
+\draw[arrow] (p.south) -- (h1.north);
+\draw[arrow] (r.south) -- (h2.north);
+\draw[arrow] (h2.west) -- node[below,detail]{共同决定有效窗口} (h1.east);
+\end{tikzpicture}
+\end{diagram}
+
+\groupsection{输入太多发生什么？带宽如何分？}{3--24，27--40}
+
+拥塞发生在多个发送端在同一资源上施加过多负载时。接近瓶颈容量时排队与时延增加。网络已经消耗多跳资源的包若在后面掉了，之前的传输成本无法收回。过早重传又让链路运了重复数据，严重时增加输入却使有效吞吐量下降，称拥塞崩溃。接收窗口保护接收缓冲区，拥塞窗口保护共享路径，发送应用可能同时受两者限制。若持续有待发数据、窗口是主要限制因素，发送速率近似 \(\min(cwnd,rwnd)/\mathrm{RTT}\)。
+\par
+效率强调尽量用足资源，公平必须先说按谁分（例如按连接、按用户或按权重）。最大最小公平的判据是：要提高任一流的速率，就必须压缩某个速率不大于它的流。做题可用逐步增量法。对每条链路写容量约束，让未冻结流一起等速增长，先饱和的链路冻结经它的所有未冻结流，重新计算每条链路的剩余容量，继续增长，直到全部冻结。\loc{12--24}
+
+\notesection{用输入量、总吞吐和有效吞吐读拥塞图}
+
+\loc{3--10} 当输入很小时，新增的流量几乎都能顺利通过，吞吐近似跟输入一起涨。接近瓶颈时，队列变长，先增加的是等待时间。持续超载时，缓存满导致丢包。若包在最后一跳丢了，它之前经过的链路已经花费容量。若发送者又因超时过早重发，可能两份都到，消耗更多带宽。于是输入负载、链路实际发送量与有用数据交付速率可以走向不同方向。课件用这种差异说明拥塞崩溃。延迟与丢包也有先后：队列不满时首先观察到时延上涨，入队速度长期超过出队速度才会把有限队列撑满。
+\begin{studytable}{经典拥塞反馈及解释口径 \loc{27--40}}{p{.19\linewidth}YY}
+\thd{反馈 & 它能告诉发送端什么 & 需要留意什么}
+丢失或超时 & 可能有缓冲溢出，需减发送压力。 & 链路错误或严重乱序也可能引起丢失；超时是较迟信号。\\
+延迟增加 & 可能开始排队，能更早感知。 & RTT 变化也可能来自路径或反向流量。\\
+显式标记 & 得到网络设备主动发出的拥塞提示。 & 需要网络与端点支持。\\
+\end{studytable}
+
+\notesection{从链路约束推最大最小公平}
+
+\loc{12--24} 课件四流例中，上方瓶颈链路承载 A、B，下方承载 B、C、D，容量各为 1。把带宽当水位，未冻结的流都用相同步长加。步长由每条链路的“余量除以仍增长的流数”决定，最小步长的链路最先饱和。第一轮，下方三流 \(3x\le1\) 比上方两流 \(2x\le1\) 更紧，先到 \(1/3\)。冻结 B、C、D。第二轮，上方仍余 \(1-2/3=1/3\)，只让 A 增加，于是 A 到 \(2/3\)。如果用“所有流一人 \(1/3\)”就停止，上方还闲置了一段，有人可增又无需抢别人。
+
+\problem{逐轮分配最大最小公平速率}
+流 A、B 使用链路 X，容量 12。流 B、C、D 使用链路 Y，容量 9。无其他瓶颈。
+\answer 所有流先长到 3，此时 Y 用满，B、C、D 冻结在 3。X 留给 A 的上限是 \(12-3=9\)，故 \((A,B,C,D)=(9,3,3,3)\)。若写每人同样 3，X 还可以在不压低其他流的情况下增大 A。
+
+\groupsection{AIMD 每轮加多少、乘多少？}{25--40}
+
+加性增加是每轮加常数。两条流同步加相同的量时，差值保持。乘性减少是各乘同一个小于 1 的因子；绝对差随之缩短。对两条共享瓶颈且得到同步拥塞反馈的理想流，两个动作使运行点反复接近容量边界和公平线。窗口曲线呈锯齿。实际公平受 RTT、反馈是否同步等影响。反馈可以来自丢失、显式标记或延迟变化。课件重点是经典 TCP 用超时和重复 ACK 推断丢失。\loc{27--40}
+
+\problem{用数字解释 AIMD}
+两条流速率为 8 和 4，每轮一起加 1，检测到拥塞时同时减半。哪个操作会缩小两条流的绝对速率差？
+\answer 加 1 得 \((9,5)\)，差仍为 4；减半得 \((4.5,2.5)\)，差成为 2。加性增加把总负载推向容量，乘性减少缩小不均衡。
+
+\groupsection{收到重复 ACK 或超时，TCP 分别怎么办？}{40--56}
+
+\begin{description}
+\item[慢启动] 初始 \(cwnd\) 较小。简化模型按每个新 ACK 增加约 1 MSS，每轮 ACK 足量时窗口每 RTT 约翻倍。到了题设阈值 \(ssthresh\) 附近，改用拥塞避免。写表前确认题目如何处理等于阈值与跨阈值的轮次。
+\item[拥塞避免] 窗口以 MSS 为单位时每个新 ACK 约加 \(1/cwnd\)，一轮约加 1 MSS。慢启动名字里的“慢”指小窗口起步。
+\item[快速重传] 后续段到达但前面有缺口时，接收方反复报同一累计 ACK。收到三次\emph{重复} ACK，可在定时器到期前重传缺口。最初报出此 ACK 的报文不算重复。
+\item[经典 Tahoe] 发生课件模型中的丢失时将 \(ssthresh\) 设为当时窗口的一半（简化），快速重传也会把 \(cwnd\) 降到初始小窗口并重新慢启动。
+\item[经典 Reno] 超时仍重回小窗口。三重重复 ACK 则先快速重传并降低阈值，进入快速恢复。重复 ACK 意味着后续若干段已经离开网络，可以在恢复中保留 ACK 时钟。按常见的 MSS 计数展开时，入口临时设 \(cwnd=ssthresh+3\) MSS，每个后续重复 ACK 再增 1 MSS，完整新 ACK 确认缺口后降回 \(ssthresh\) 并进入拥塞避免。课件示意图画的是乘减后的基础值。
+\end{description}
+
+\notesection{把窗口轨迹拆成增、减两种动作}
+
+\begin{diagram}{简化窗口曲线，慢启动先翻倍，拥塞避免逐步增，拥塞信号后降}
+\begin{tikzpicture}[x=.86cm,y=.35cm]
+\draw[arrow] (0,0)--(11.9,0) node[right,detail]{RTT};
+\draw[arrow] (0,0)--(0,10.9) node[above,detail]{\(cwnd\)};
+\draw[dashed,muted] (0,6)--(5,6) node[right,detail]{阈值示意};
+\draw[accent,line width=1.1pt] (0,1)--(1,2)--(2,4)--(3,6)--(4,7)--(5,8)--(6,9)--(6.35,4.5)--(7.35,5.5)--(8.35,6.5)--(9.35,7.5)--(10.35,8.5)--(10.7,4.25);
+\node[detail] at (1.55,7.4) {慢启动};
+\node[detail] at (4.7,10) {拥塞避免};
+\node[detail,align=center] at (8.4,3) {Reno 三重重复 ACK 后\\恢复到较小窗口继续探测};
+\end{tikzpicture}
+\end{diagram}
+假设一轮开始时窗口 4 MSS。慢启动中，每收到一个新 ACK 就允许窗口约多 1 MSS，四次后大约 8 MSS。拥塞避免中，用一轮约加 1 MSS 来记；按 ACK 写则每次约加 \(1/cwnd\) MSS。第 49--55 页的关键是两种证据的强弱不同：若收到很多重复 ACK，后续包还在抵达；若长时间什么有用反馈也没有并触发超时，则经典 Tahoe/Reno 的动作更保守。
+\begin{studytable}{只画经典教学模型的损失分支}{p{.23\linewidth}YY}
+\thd{事件 & Tahoe & Reno}
+通常丢包超时 & 设置较小阈值，\(cwnd\) 从小值重新开始。 & 设置较小阈值，\(cwnd\) 从小值重新开始。\\
+三次重复 ACK & 快速重传，回到小窗口进入慢启动。 & 快速重传并进入快速恢复，完整新 ACK 后将窗设回阈值附近。\\
+新确认正常回来 & 未到阈值时快增，其他时候加性增加。 & 正常阶段同左；处在快速恢复时，需区分新 ACK 与重复 ACK。\\
+\end{studytable}
+\checkpoint{同一瓶颈上，两流因 RTT 不同而每秒能走不同的反馈轮数。AIMD 的“每轮加一样”是否保证每秒加一样？}{不保证。短 RTT 流可能更快收到 ACK，单位时间内增加更多，所以课件中的公平几何图需要同步反馈等简化假设。}
+
+\notesection{把一串重复 ACK 还原成缺失的段}
+
+\loc{48--55} 以段编号 10--15 为例，采用“ACK 给下一个期待段”这套记号。10、11 到后，ACK 依次变成 11、12。12 没到，13、14、15 先到，三次分别回同样值 12。此时第一份 ACK 12 已确认 11，随后三份才是重复确认。发送方重发 12；若接收方缓存了 13--15，12 到后可以把 ACK 一下前移到 16。
+\begin{studytable}{逐个到达的 ACK 给发送端什么证据}{p{.25\linewidth}p{.23\linewidth}Y}
+\thd{接收方事件 & 发出的 ACK & 发送端可以怎样解释}
+收到 11 & ACK 12（第一次） & 11 及以前已经连续到达。\\
+收到 13、14 & 第 1、2 次重复 ACK 12 & 有后续段到达，缺口可能只是乱序。\\
+收到 15 & 第 3 次重复 ACK 12 & 经典教学模型快速重传 12；Reno 进入快速恢复。\\
+重传的 12 到达 & 新 ACK 16（假定已缓存 13--15） & 连续前缀已越过缺口，Reno 退出快速恢复。\\
+\end{studytable}
+用课件图解题时先看 ACK 标签。有些图的 ACK \(k\) 指“确认到 \(k\)”，那么图中 ACK 11 表示仍期待 12；TCP 字节题则使用“下一个期待字节”。这两种记号描述的是同一个缺口。
+
+\problem{区分超时和三重重复 ACK}
+窗口 16 MSS，题设减半阈值、初始窗口 1 MSS。分别推断 Tahoe 和 Reno 收到三次重复 ACK 后的恢复，以及 Reno 等到超时会怎样。
+\answer 阈值都取 8 MSS。Tahoe 快速重传后回 1 并慢启动。Reno 三重重复 ACK 时快速重传，若题目要列恢复中的临时窗口，入口是 \(8+3=11\) MSS；收到完整新 ACK 后窗口回 8。Reno 超时则回 1 并慢启动。慢启动的理想整数轮次为 \(1,2,4,8\)，之后每轮约加 1。
+
+\notesection{易混点速查}
+
+\begin{studytable}{本章三个容易读错的地方}{p{.31\linewidth}Y}
+
+\thd{容易混淆 & 怎样区分}
+
+rwnd / cwnd & 接收方可用空间由 rwnd 通告，发送方对路径负载的估计由 cwnd 表示。\\
+
+Slow start / congestion avoidance & 理想慢启动约每 RTT 翻倍，拥塞避免约每 RTT 加 1 MSS。\\
+
+三重重复 ACK / 超时 & 前者表明仍有后来段抵达；经典 Reno 遇到超时重回小窗口。\\
+
+\end{studytable}
+
+\notesection{复习清单与英文表达}
+
+\begin{itemize}[label={\(\square\)},leftmargin=2em]
+
+\item 我能用链路容量算最大最小公平。
+
+\item 我能解释 AIMD 的增减规则。
+
+\item 我能区分 Tahoe 与 Reno 的两种丢失响应。
+
+\end{itemize}
+
+\smallskip\textbf{英文简答可以这样写}
+
+\englishline{The congestion window controls the amount of data in flight.}{拥塞窗口限制在途数据量。}
+
+\englishline{Three duplicate ACKs trigger fast retransmission in the classic model.}{经典教学模型用三次重复 ACK 触发快速重传。}
+
+\notesection{来源与整理记录}
+
+教师课件为 \texttt{05-congestion.pdf}（PDF 第 3--56 页）。每节开头列出对应位置。图表和练习按本章学习目标重排。
+
+\chapter[Socket 编程、消息边界与并发]{Socket 编程、消息边界与并发 · 中文学习笔记}
+
+{\small\color{muted} CSC5036 · 课件 06 · 06-socket\par}
+
+\notesection{阅读说明与学习目标}
+
+本章对应 \texttt{06-socket.pdf} 第 3--33 页。读完后，应能按顺序写出 TCP 客户端和服务器调用；处理短读、短写和 EOF；解释 poll 的三类常见分支。
+
+\notesection{贯穿例子 · 一个监听端口接两个客户}
+
+\textbf{情境}\quad 监听 fd 为 3，接到 A、B 后分别得到 fd 4、5。A 的第一条消息只读到一半时，B 已经有数据可读。
+
+\textbf{沿着例子读}\quad 首先决定每个动作在哪个 fd 上做；其次记录 A 的半帧；最后用事件循环继续推进 B。
+
+写网络程序最容易混在一起的是“怎样接入一位新客户”和“怎样给已接入的客户读写”。可以把监听 socket 当门口登记处，每次登记后拿到一张新桌号。以后读写用这张桌号，不回到总登记处找数据。
+\begin{diagram}{同一个监听端点接收多个 TCP 连接}
+\begin{tikzpicture}
+\node[box] (l) at (6,0) {服务器监听 fd 3\\同一个本地端口};
+\node[box] (c1) at (2,-1.55) {连接 fd 4\\读写客户端 A};
+\node[box] (c2) at (10,-1.55) {连接 fd 5\\读写客户端 B};
+\draw[arrow] (l.south)--node[above left,detail]{accept A}(c1.north);
+\draw[arrow] (l.south)--node[above right,detail]{accept B}(c2.north);
+\end{tikzpicture}
+\end{diagram}
+
+\groupsection{从 socket 到 accept，谁创建什么？}{3--22，29--32}
+
+UNIX 文件描述符（fd）是进程访问内核对象的整数句柄。IPv4 TCP 常用下列系统调用创建 socket：
+\begin{Verbatim}[fontsize=\small]
+int fd = socket(AF_INET, SOCK_STREAM, 0);
+\end{Verbatim}
+服务器先 \verb|bind| 指定本地地址和端口，随后 \verb|listen| 把该 fd 用作监听。客户端调用 \verb|connect| 指定远端，内核通常会选择本地临时端口。服务端调用 \verb|accept| 从监听队列取出一个连接，得到新的已连接 fd。服务器继续在原 fd 接受其他连接，在已连接 fd 上读写、处理好后关闭这个 fd。简化流程如下：
+\begin{Verbatim}[fontsize=\small,breaklines=true]
+server: socket -> bind -> listen -> accept -> read/write -> close(conn)
+client: socket --------------------> connect -> write/read -> close(fd)
+\end{Verbatim}
+UDP 通常用 \verb|SOCK_DGRAM|。接收方可先绑定并通过 \verb|recvfrom| 得到发送端地址，发送方可用 \verb|sendto| 指定目的端点。
+\par
+地址结构中 \verb|sin_family = AF_INET|，端口用 \verb|htons(port)| 写入网络字节序，\verb|ntohs| 做反向转换，文字 IPv4 地址用 \verb|inet_pton| 转换。网络字节序为大端。监听到 \verb|INADDR_ANY| 表示接收通往本机合适 IPv4 接口的连接。监听 backlog 与等待接收的连接队列有关，已经 \verb|accept| 的连接由各自 fd 承载。
+
+\notesection{逐行理解地址结构和 C API}
+
+\loc{5--22} \texttt{socket} 只申请内核的通信端点。域（domain）决定地址结构，例如 IPv4 对应 \texttt{AF\_INET}。类型决定数据语义，例如 \texttt{SOCK\_STREAM} 或 \texttt{SOCK\_DGRAM}。\texttt{sockaddr\_in} 放 IPv4 地址和端口，转成通用的 \texttt{sockaddr*} 传给 API，同时给正确结构长度。这样同一个 API 能接受不同地址族。填本地任意地址时可用 \texttt{htonl(INADDR\_ANY)}，远端的点分十进制用 \texttt{inet\_pton}。例如端口 8080 是十六进制 \texttt{1F90}，网络上按高字节 \texttt{1F} 再低字节 \texttt{90} 表示，转换函数处理主机字节序差异。
+\begin{studytable}{服务器和客户端各自维护什么}{p{.20\linewidth}YY}
+\thd{调用 & 给什么 & 得到或改变什么}
+socket & 地址族、类型、协议 & 一个 fd；失败返回错误。\\
+bind & fd、本地地址结构 & 内核为端点设本地地址和端口。\\
+listen & 监听用途的 TCP fd、backlog & 端点进入监听，可排队等待接入。\\
+accept & 监听 fd，可选的地址输出 & 新的已连接 fd；监听 fd 仍可继续使用。\\
+connect & 客户端 fd、远端地址 & 成功后该 fd 可用于业务 I/O。\\
+read / write & 已连接 fd、缓冲、期望长度 & 本次实际调用进展；可能比期望少。\\
+\end{studytable}
+
+\notesection{把一条 TCP 连接接起来：C 阅读示意}
+
+\loc{8--19，29--32} 下面只展示要读懂的 API 次序。实际程序中要检查每个系统调用，处理 \texttt{EINTR}、连接提前终止、部分写，并回收不再使用的 fd。设置监听地址、网络序端口和 backlog 是三个不同输入。
+\begin{Verbatim}[fontsize=\small,breaklines=true]
+int lfd = socket(AF_INET, SOCK_STREAM, 0);
+struct sockaddr_in local = {0};
+local.sin_family = AF_INET;
+local.sin_addr.s_addr = htonl(INADDR_ANY);
+local.sin_port = htons(8080);
+bind(lfd, (const struct sockaddr *)&local, sizeof(local));
+listen(lfd, 16);
+int cfd = accept(lfd, NULL, NULL);  // Separate endpoint for one client
+// Read or write cfd. Keep lfd available for more connections.
+\end{Verbatim}
+\begin{studytable}{读代码时，判断进展用哪一个返回值}{p{.25\linewidth}YY}
+\thd{观察 & 意义 & 下一步}
+\texttt{accept} 成功 & 获取一个新连接的 fd。 & 把它登记到事件循环或交给处理线程。\\
+\texttt{poll} 返回正数 & 有若干条目报告事件。 & 遍历 \texttt{revents}；也检查错误和挂断。\\
+\texttt{read} 返回 \(k>0\) & 输入推进 \(k\) 字节。 & 追加到该连接的缓冲，尝试拆帧。\\
+\texttt{write} 返回 \(k>0\) & 本次写入 \(k\) 字节。 & 将该连接发送偏移加 \(k\)，剩余部分稍后继续。\\
+\end{studytable}
+
+\problem{描述符分工}
+监听 fd 为 3。两次 \verb|accept(3,...)| 分别得到 4 和 5。第一个客户端退出时应关闭什么？另一个能否继续？
+\answer 完成第一个连接的清理后关闭 4。3 继续负责接入，5 可以继续读写。对 fd 3 做业务读取找不到对应的客户连接。
+
+\groupsection{一次 read 为什么可能只交给你半条消息？}{19--22}
+
+在请求读取正数个字节时，\verb|read/recv| 返回正数表示本次拿到的字节数，返回 0 表示对端发送方向有序关闭且已经读完，负数需根据 \verb|errno| 处理，例如 \verb|EINTR| 可重试，非阻塞无数据时等待就绪。读取区可能只包含部分消息或多条消息。写也有部分成功；循环从已写偏移继续，按返回值推进。写成功表示内核接受了这些字节，应用级确认要单独设计。使用长度前缀时，先读满固定长度头、解码并校验大小，再读满负载，保留多读的下一帧数据。若中途 EOF，半条帧按截断处理。
+
+\problem{部分读取与中途关闭}
+应用帧用 4 B 大端长度头和负载。连续三次读取分别返回 2、5、0 B。头解码得长度 5。说明解析过程。
+\answer 首次只有 2 B 头，先缓存。第二次前 2 B 补全头，余下 3 B 是负载，还少 2 B。第三次为 EOF，此帧截断，应丢弃或报协议错误，不能把 3 B 当成完整消息。
+
+\groupsection{慢客户怎样不挡住别的连接？}{23--33}
+
+迭代服务器串行处理连接，一个慢客户端会拖住其他客户端。每连接一个线程或进程自然保留独立状态，但有调度、内存和共享资源同步开销。事件循环用 \verb|poll| 等待多个 fd 的事件，\verb|events| 是想观察的事件，\verb|revents| 是内核报告的结果。监听 fd 可读时执行 \verb|accept|。已连接 fd 可读时尝试读，更新该连接的接收缓冲和解析状态；可写时继续发送待写数据。还应处理错误、挂断及连接结束。只有待写时按需观察可写事件，避免事件循环空转。
+\par
+\verb|poll| 告诉你操作有机会前进。若用阻塞 fd 在某一个连接上读满消息，仍可能卡住事件循环。读写都需要保存部分进度，非阻塞模式下遇到暂时无进展就回到事件循环。就绪后的工作若本身很耗 CPU，也会阻塞处理其他 fd。
+
+\notesection{分帧和 I/O 状态怎么写进程序}
+
+一条“长度 5 + HELLO”的消息，即使一次写进发送缓冲，接收也可能读成“头两字节”“其余头字节和 HE”“LLO”。每个连接保存独立的输入缓冲和解析进度。若一次多读了两条半消息，就循环取出前两条完整帧，剩下半条留到下次。发送端也保存未发完的队列和当前位置。下面是阅读 C 代码前可先理解的伪代码。
+\begin{Verbatim}[fontsize=\small,breaklines=true]
+on_readable(conn):
+    append whatever bytes are now available to conn.input
+    while conn.input has a complete header:
+        n = decode_and_check_length(header)
+        if payload has fewer than n bytes:
+            break
+        consume one whole frame and dispatch it
+    if EOF and conn.input still has data:
+        report truncated frame
+\end{Verbatim}
+\begin{diagram}{事件循环的处理分支 \loc{23--33}}
+\begin{tikzpicture}
+\node[box] (p) at (5.5,0) {poll 等待就绪\\返回 revents};
+\node[box] (a) at (0,-1.7) {监听 fd 可读\\accept};
+\node[box] (r) at (5.5,-1.7) {连接 fd 可读\\读一段，推进解析};
+\node[box] (w) at (11,-1.7) {连接 fd 可写\\续发待发字节};
+\draw[arrow] (p.south)--(a.north);\draw[arrow] (p.south)--(r.north);\draw[arrow] (p.south)--(w.north);
+\draw[accent,dashed] (a.south)--(0,-2.75)--(11,-2.75)--(w.south);
+\draw[accent,dashed] (r.south)--(5.5,-2.75);
+\node[detail,below=1mm] at (5.5,-2.75) {保留每个连接进度，处理完本轮再等待};
+\end{tikzpicture}
+\end{diagram}
+\begin{studytable}{三种并发方案的代价}{p{.23\linewidth}YY}
+\thd{方式 & 优点 & 需要处理}
+迭代服务器 & 实现简单，便于写第一个版本。 & 慢连接会挡住随后客户。\\
+每连接进程或线程 & 一个连接可用顺序逻辑解释。 & 调度和栈内存开销，共享状态要同步。\\
+事件循环 & 一个循环监控多连接，等待更集中。 & 读写要能暂停续接，重任务不能卡住循环。\\
+\end{studytable}
+\checkpoint{\texttt{poll} 返回 0 与 TCP \texttt{read} 返回 0 分别意味着什么？}{前者表示此次等待超时且没有需要报告的就绪事件。后者在请求读正数长度时表示有序 EOF。两个 0 来自完全不同的接口。}
+
+\problem{事件循环如何分流}
+\verb|poll| 同时报告监听 fd 有 \verb|POLLIN|，连接 A 可读，连接 B 有待发缓冲且可写。说明分别做什么。
+\answer 在监听 fd 接收新连接并登记，在 A 上非阻塞读取并推进其解析状态，在 B 上继续写并更新偏移。A 只收到半帧时先记录进度，下一次可读再继续。
+
+\notesection{易混点速查}
+
+\begin{studytable}{本章三个容易读错的地方}{p{.31\linewidth}Y}
+
+\thd{容易混淆 & 怎样区分}
+
+监听 fd / 已连接 fd & 监听 fd 接新连接；已连接 fd 传某个客户的业务字节。\\
+
+poll 返回 0 / read 返回 0 & 等待超时无就绪项；读取正长度时遇到有序 EOF。\\
+
+readiness / completion & 报告可尝试操作；仍要从实际返回值记录完成量。\\
+
+\end{studytable}
+
+\notesection{复习清单与英文表达}
+
+\begin{itemize}[label={\(\square\)},leftmargin=2em]
+
+\item 我能按顺序写出 TCP 客户端和服务器调用。
+
+\item 我能处理短读、短写和 EOF。
+
+\item 我能解释 poll 的三类常见分支。
+
+\end{itemize}
+
+\smallskip\textbf{英文简答可以这样写}
+
+\englishline{The listening socket accepts connections; each accepted socket handles one client connection.}{监听 socket 负责接入；每个已接入 socket 对应一条客户连接。}
+
+\englishline{A partial read must be buffered until the application frame is complete.}{短读后需保存已收字节，直至应用帧完整。}
+
+\notesection{来源与整理记录}
+
+教师课件为 \texttt{06-socket.pdf}（PDF 第 3--33 页）。每节开头列出对应位置。图表和练习按本章学习目标重排。
+
+\chapter[IP、地址配置与最长前缀匹配]{IP、地址配置与最长前缀匹配 · 中文学习笔记}
+
+{\small\color{muted} CSC5036 · 课件 07 · 07-IP\par}
+
+\notesection{阅读说明与学习目标}
+
+本章对应 \texttt{07-IP.pdf} 第 3--86 页。读完后，应能从 IP 头判断长度、TTL 和分片偏移；手算掩码、子网和最长前缀匹配；沿新主机出网流程解释 DHCP、ARP、ICMP 与 NAT。
+
+\notesection{贯穿例子 · 新设备从本地网段发往另一个子网}
+
+\textbf{情境}\quad 主机地址是 \texttt{10.0.1.8/24}，网关 \texttt{10.0.1.1}，远端 \texttt{10.0.2.9}。
+
+\textbf{沿着例子读}\quad 分清谁给主机配置、谁提供第一跳 MAC。然后让 IP 包走过路由器，检查目的地址、TTL 和遇到较小 MTU 时的变化。
+
+把送包想成寄信。信封写最终地点，但快递员每次只把信交给下一站。IP 负责最终目的地址和选下一跳，链路层负责“这一小段该交给谁”。新主机还要先拿到自己的地址、网关和 DNS。下面分别来看这些信息在哪里出现。
+\begin{diagram}{从同网段主机跨网段发包}
+\begin{tikzpicture}
+\node[box] (a) at (0,0) {主机 A\\源 IP 与源 MAC};
+\node[box] (r) at (5.6,0) {路由器\\入、出接口};
+\node[box] (b) at (11.2,0) {主机 B\\目的 IP 与 MAC};
+\draw[arrow] (a)--node[above,detail]{第 1 跳帧}(r);
+\draw[arrow] (r)--node[above,detail]{第 2 跳帧}(b);
+\node[detail,align=center] at (2.8,-1.2) {帧的目的：网关 MAC\\包的目的：B 的 IP};
+\node[detail,align=center] at (8.4,-1.2) {帧的目的：B 的 MAC\\包的目的：B 的 IP};
+\end{tikzpicture}
+\end{diagram}
+
+\groupsection{路由器读 IP 首部的哪些字段？}{3--17，22--24}
+
+网络层跨异构链路向远端送包。虚电路模型先建立路径状态，之后使用连接标识转发。互联网 IP 选择数据报模型，各包携带目的地址，独立查转发表，因此可出现丢失、乱序和路径变化。IP 提供跨链路共同的包语义，各链路可使用不同帧格式和 MTU。
+\par
+IPv4 首部的 IHL 以 4 B 为单位，常见无选项值 5 即 20 B。Total Length 包含 IP 首部和负载。Protocol 指明上层，例如 TCP、UDP 或 ICMP。IPv4 首部校验和只保护首部。TTL 逐路由跳递减，到 0 会丢包，通常可用 ICMP Time Exceeded 报告。Identification、偏移和标志关联分片。普通转发中源和目的 IP 保持，链路层源与目的地址每跳改变。
+
+\notesection{按字段读 IPv4 包及路由器行为}
+
+\loc{3--26} 数据报等同一封独立信件，携带与其它包无关的目的地址。虚电路更像先开通路线：中间设备维护状态，数据阶段用短标识转发。IP 沿各种链路工作，提供公共的寻址与转发格式。端系统消费或产生 IP 包，路由器主要决定如何把包送往另一条链路。读首部示意图时通常一行代表 32 bit。下表先把字段按功能归类，再看哪些会在路由器上改变。
+\begin{studytable}{IPv4 首部字段分组与用途}{p{.27\linewidth}YY}
+\thd{字段 & 用法 & 容易看错的点}
+Version、IHL & 表示版本和首部长；IHL 单位 4 B。 & IHL 为 5 对应 20 B，选项可使首部变长。\\
+Total Length、Protocol & 包总长；解复用给 TCP、UDP、ICMP 等。 & IP 总长包含 IP 首部，Protocol 和端口职责不同。\\
+ID、MF、DF、Offset & 标定同一个原数据报及片位置。 & 同 ID；非末片负载为 8 B 整倍数；偏移不是字节值。\\
+TTL、Header Checksum & 限制转发跳数，检测首部出错。 & 每跳减 TTL，IPv4 路由器相应重算首部校验和。\\
+Source、Destination & 端到端地址，分别各 32 bit。 & 普通转发时与逐跳变化的 MAC 地址分开看。\\
+DS（差分服务） & 可携带转发服务的分类信息。 & 地址和 TTL 等字段仍各有职责。\\
+\end{studytable}
+
+\groupsection{怎样从掩码找网段、查转发表？}{18--24，63--86}
+
+\verb|a.b.c.d/k| 表示最高 \(k\) 位固定，低 \(32-k\) 位可变，范围大小 \(2^{32-k}\)。计算网段可把地址与掩码按位与。题目问地址数量时用总量，问常规广播子网可给主机的数量时需考虑网络地址和广播地址，遇到 \verb|/31| 等特殊用途按题设。路由（routing）计算或学习路径，转发（forwarding）对单个包执行查表动作。最长前缀匹配取所有命中项中前缀长度最长的项，默认路由是 \verb|0.0.0.0/0|。
+\par
+将一个大网段向内部切成小块是子网划分。向外用一个大前缀代替若干小前缀是聚合，可缩小路由表。准确聚合要求地址连续、大小合计为 2 的幂且起点按该块大小对齐。把不该同向发送的范围盖进大前缀会改变转发行为。分层允许一个组织内部保留细路由，外部用聚合条目。
+
+\notesection{从掩码的二进制做地址题}
+
+\loc{18--24，63--86} 例如 \texttt{172.16.37.91/20}：前两字节 16 位全保留，第三字节保留前四位。所以掩码是 \texttt{255.255.240.0}。第三字节 37 的上四位对应区间 32--47，网段从 \texttt{172.16.32.0} 到 \texttt{172.16.47.255}，共 \(2^{12}=4096\) 地址。可画出第三字节的块大小为 \(256-240=16\)，再找 37 掉在哪个块。工程上的聚合可让外部只知道一个大前缀；内部细分后再做更长前缀匹配。课件后段的层次式路由，用区域缩小外部设备所需维护的细节，代价是外部看到的位置被抽象了。
+\begin{studytable}{三张表各负责哪层问题}{p{.24\linewidth}YY}
+\thd{信息 & 查什么 & 输出什么}
+转发表（FIB） & 给定目的 IP，按最长前缀匹配。 & 出口及下一跳。\\
+ARP 缓存 & 给定本链路下一跳 IPv4 地址。 & 生成链路帧所需的 MAC。\\
+NAT 映射表 & 给定跨边界的数据流或映射端口。 & 需要改写的地址与端口。\\
+\end{studytable}
+
+\problem{按 /27 划分与检查边界}
+用 \texttt{10.24.8.0/24} 切大小相同的 /27。一个子网多少地址？列出含 \texttt{10.24.8.96} 的子网范围，若题设为常规 IPv4 广播网段，可给主机的范围？
+\answer 借三位得到 8 个网段，剩五位 \(2^5=32\) 地址。末字节边界为 0、32、64、96、128 等。包含 96 的段为 \texttt{10.24.8.96/27}，范围 96--127，传统保留 96 为网段、127 为广播，主机 97--126。
+
+\problem{最长前缀与边界}
+表项 \verb|0.0.0.0/0| 到 A，\verb|192.24.0.0/19| 到 B，\verb|192.24.12.0/22| 到 C。
+
+分别查询 \texttt{192.24.15.255}、\texttt{192.24.16.0}、\texttt{192.24.32.1}。
+\answer /19 的第三字节范围为 0--31，/22 的范围为 12--15。三次分别选 C、B、A。长度更长的前缀只有命中时才有优先权。
+
+\problem{能不能聚合}
+\verb|10.10.4.0/24|、\verb|10.10.5.0/24|、\verb|10.10.6.0/24|、\verb|10.10.7.0/24| 指向同一组织。怎样准确表示？
+\answer 第三字节 4--7 是大小 4 且从 4 对齐的块，可合成 \verb|10.10.4.0/22|。如果只有 5--8，虽然连续且有四个 /24，却跨过两个 /22 的边界。
+
+\groupsection{一个大包怎样变成多片？}{25--26}
+
+本课例题把链路可承载的最大 IP 包长度当作 MTU。允许分片时，每片要加独立 IP 首部，除最后一片外负载取 8 B 的整数倍，\(\lfloor(\mathrm{MTU}-H)/8\rfloor\cdot8\) 可作为满片负载。偏移以原始 IP 负载的 8 B 块为单位。各片使用相同的 Identification，只有最后片的 MF 为 0。目的主机重组，任一关键分片缺失会使整份原数据报无法完整交付。DF 表示禁止分片，过大且无法适配时按相应 ICMP 机制处理。
+\begin{diagram}{分片偏移从原 IP 负载开头算，和每片自己的首部分开}
+\begin{tikzpicture}[font=\small]
+\node[seg,fill=blue!12,minimum width=2.2cm] (h) {原 IP 首部};
+\node[seg,fill=orange!15,minimum width=8.4cm,right=0mm of h] (orig) {原始负载，字节位置从 0 起};
+\foreach \y/\offset/\payloadtext in {1.0/0/首片，数据 1480 B,1.84/185/第二片，数据 1480 B,2.68/370/末片，数据 1020 B}{
+  \node[seg,fill=blue!12,minimum width=2.2cm] (sub) at (0,-\y) {各自 IP 首部};
+  \node[seg,fill=orange!15,minimum width=4.2cm,right=0mm of sub] (payload) {\payloadtext};
+  \node[detail,right=2mm of payload] {offset \(=\offset\)};
+}
+\end{tikzpicture}
+\end{diagram}
+
+\problem{IPv4 分片}
+原数据报 4000 B（包含 20 B 首部），出链路 MTU 1500 B，允许分片。列出总长、偏移、MF。
+\answer 有效数据 3980 B。每个满片数据 1480 B，所以三片数据为 1480、1480、1020 B。总长为 1500、1500、1040 B，偏移为 0、185、370，MF 为 1、1、0。07 第 26 页图末片写为 1060 B，与该页给出的原总长不一致。计算验算为 \(1480+1480+1020=3980\)。若题设的 4000 B 指纯负载，末片总长才是 1060 B。
+
+\groupsection{DHCP、ARP、ICMP、NAT 分别在哪里起作用？}{27--62}
+
+\begin{description}
+\item[DHCP] 主机启动时可通过 Discover、Offer、Request、ACK 获得租约以及掩码、默认网关、DNS 等参数。典型首次 Discover 用本地广播。UDP 服务端端口 67，客户端 68。
+\item[ARP] 先由 IP 转发决定下一跳，再把当前链路上下一跳的 IPv4 地址解析成 MAC。目标在本子网时询问目标，目标跨网段时询问网关。请求典型为广播，回复通常单播，可缓存。
+\item[ICMP] 反馈网络差错及诊断信息。Ping 常用 Echo Request/Reply 测可达与往返时间。Traceroute 将探测包 TTL 从 1 开始递增，利用中间节点的 Time Exceeded 找路径，终点响应视探测方法而定。没有回复也可能是过滤或丢失。
+\item[NAT] 家用共享公网地址常靠地址和端口映射。出站时记住私网地址及端口对应的公网端口，回包按映射改回来，并更新受影响校验和。此状态减少公网地址需求，也使主动入站和地址感知协议更复杂。
+\item[IPv6 与隧道] IPv6 地址宽 128 bit，通常写成八组十六进制数。每组前导零可省，连续全零组可用一次双冒号压缩。过渡方式可包括双协议栈、协议转换与隧道。隧道入口把内层包包在外层包里穿过不理解内层协议的网络，出口去掉外层首部。外层封装会占用 MTU 预算。
+\end{description}
+
+\notesection{主机从开机到发出首个本地帧}
+
+\loc{27--62} 首次联网时，客户端还不知道可用地址。DHCP Discover 是寻找提供配置的服务器。Offer 告诉客户端可给什么，Request 表示它选择了某个提供者，ACK 使租约生效。地址之外通常还得到掩码、网关和 DNS。若向外发，先比掩码确定是否同网段，再按必要时 ARP 请求、回复并缓存。不同链路不能直接对任意远端 IP 做本地 ARP，路由器会在每个下一跳重新解决自己的链路地址。
+\begin{diagram}{把常见控制协议按问题分开}
+\chainfour{DHCP\\我的配置是什么}{转发查表\\下一跳是哪台}{ARP\\下一跳的 MAC}{ICMP\\转发出错或探测}
+\end{diagram}
+Traceroute 的探测可用不断增加的 TTL。TTL 为 1 的报文在第一台转发路由器处到期，收到的 ICMP 消息可以表明该路由器。TTL 为 2 的报文继续到下一台，重复到终点。某一跳没回信可记为未知。NAPT 常把地址和端口一起转换，既节约 IPv4 地址，也引入边界映射状态。IPv6 过渡里的隧道则保留一个完整的内层 IP 包，用另一层首部让它跨过现有网络。
+
+\problem{异网段 ARP}
+主机 \verb|10.0.1.8/24| 将包发向 \verb|10.0.2.9|，默认网关 \verb|10.0.1.1|。ARP 找谁？包与帧的目的分别是什么？
+\answer ARP 找 \(10.0.1.1\) 的 MAC。IP 包目的仍为 \(10.0.2.9\)，第一跳以太帧目的为网关 MAC。到下一跳后由路由器重新做本地封装。
+
+\problem{回包怎样找到正确的内网主机}
+内网主机 A、B 同时从自己的源端口 5000 访问同一外网服务。NAT 只有一个公网地址，并给 A、B 分配公网端口 40001、40002。目标为公网端口 40002 的回包怎么处理？
+\answer 查该流对应的转换表，将目的公网 IP 和 40002 改成 B 的内网 IP 和 5000。外网服务器看到的是两个不同的公网源端口。若没有有效映射，NAT 无法仅凭该公网地址知道应该交给哪台内网主机。
+
+\notesection{易混点速查}
+
+\begin{studytable}{本章三个容易读错的地方}{p{.31\linewidth}Y}
+
+\thd{容易混淆 & 怎样区分}
+
+最终目的 IP / 本跳目的 MAC & IP 指远端；本跳帧的目的 MAC 可以是网关。\\
+
+前缀地址数量 / 可分配主机数 & 前者计整块，后者还要看广播子网的地址保留规则。\\
+
+分片偏移 / 分片总长 & 偏移用 8 B 单位数原负载位置；总长用字节并含当前片首部。\\
+
+\end{studytable}
+
+\notesection{复习清单与英文表达}
+
+\begin{itemize}[label={\(\square\)},leftmargin=2em]
+
+\item 我能从 IP 头判断长度、TTL 和分片偏移。
+
+\item 我能手算掩码、子网和最长前缀匹配。
+
+\item 我能沿新主机出网流程解释 DHCP、ARP、ICMP 与 NAT。
+
+\end{itemize}
+
+\smallskip\textbf{英文简答可以这样写}
+
+\englishline{The router chooses the longest matching prefix for the destination address.}{路由器为目的 IP 选择最长的匹配前缀。}
+
+\englishline{ARP resolves the next-hop IPv4 address to a link-layer address.}{ARP 把当前下一跳 IPv4 地址映射为链路地址。}
+
+\notesection{来源与整理记录}
+
+教师课件为 \texttt{07-IP.pdf}（PDF 第 3--86 页）。每节开头列出对应位置。图表和练习按本章学习目标重排。
+
+\chapter[路由算法：距离向量与链路状态]{路由算法：距离向量与链路状态 · 中文学习笔记}
+
+{\small\color{muted} CSC5036 · 课件 08 · 08-routing\par}
+
+\notesection{阅读说明与学习目标}
+
+本章对应 \texttt{08-routing.pdf} 第 2--50 页。读完后，应能区分学习路由和实际查表转发；写出 DV 的候选距离与下一跳；从 Dijkstra 的前驱回读转发表。
+
+\notesection{贯穿例子 · 在 A、B、C、D 四点之间找路}
+
+\textbf{情境}\quad 使用本章带权图。A 到 D 可以经 B，也可以从 A 直去 C 再接 D。
+
+\textbf{沿着例子读}\quad 先用链路状态图跑 Dijkstra 并选第一跳；随后把同一图视为各节点只跟邻居说话，观察新距离要几轮才能传播。
+
+地图导航要考虑从哪里开始、给道路什么权重、道路关闭后多久能更新。网络里的最短路径题一样。从一张图算正确路径只是第一步，还要搞清所有路由器是如何得到信息的，这正是距离向量与链路状态的分水岭。
+\begin{studytable}{DV 与 LS 获取网络信息的方式 \loc{10--33}}{p{.20\linewidth}YY}
+\thd{比较 & 距离向量 DV & 链路状态 LS}
+发出什么 & 本地到各目的的估计距离。 & 直接相邻链路的状态和代价。\\
+怎样传播 & 邻居间交换，估计逐跳修正。 & 将 LSP 洪泛到整个域。\\
+怎样计算 & 对邻居报价加本地链路代价，再取最小。 & 每台路由器拿拓扑，独立跑最短路。\\
+失败后的难点 & 旧距离会导致错误互相借道。 & 旧拓扑、序号回绕、收敛期间不同步。\\
+\end{studytable}
+
+\groupsection{拿到全网图后，怎样一步步找最短路？}{3--9，23--46}
+
+将路由器记作顶点，链路成本记作边权。成本可以抽象成跳数、时延或管理权重。路径成本逐边相加。若允许多条最短路，题目给定平手规则时跟它，未给时写明选择。固定一个源做 Dijkstra 得到以该源为根的最短路径树；固定一个目的，将其他节点的最短下一跳指向它，便可画出汇聚树（sink tree，选用一致的下一跳时）。转发表记的是\key{第一跳}，沿最短路得到的前驱则通常是\key{目标的倒数第二跳}。
+
+\notesection{链路状态（LS）}
+
+每台路由器公布自己相邻链路的状态和代价，用洪泛把信息扩散出去。接收者用源标识、序号等识别新旧 LSP，并借助 age 过期旧状态。掌握同一拓扑后，各路由器以自己为源运行 Dijkstra。每轮选一个当前暂定距离最小的未定点，把它定下来，再用它松弛邻边。该算法要求非负权重。拓扑变化时洪泛新状态、重新计算；各设备更新有先后，收敛中可能暂时不一致。DV 主要交换“我离目的多远”，LS 交换“我周围的链路是什么”。\loc{23--50}
+
+\notesection{读最短路图与汇聚树}
+
+\loc{3--9，33--46} 先说清题目边权是跳数、传播时间还是管理员赋值。若题目是有向边，就按箭头走，反方向不能自动复制。最短路径的一个关键性质是：如果从 A 到 D 的最短路经过 C，那么 A 到 C 的这一段也是某条最短路，否则可以用更短的前段替换。选定一个目的地后，可将每个节点的下一跳画向终点，得到汇聚树；每个位置只需维护从自己出发的第一个动作。
+\begin{diagram}{用于手算的带权图，边均可双向通过}
+\begin{tikzpicture}
+\node[vertex] (a) at (0,0) {A};\node[vertex] (b) at (3,1.15) {B};
+\node[vertex] (c) at (6,.15) {C};\node[vertex] (d) at (9,1.15) {D};
+\draw[edge] (a)--node[above,detail]{2}(b);
+\draw[edge] (b)--node[above,detail]{1}(c);
+\draw[edge] (c)--node[below,detail]{2}(d);
+\draw[edge] (a)--node[below,detail]{5}(c);
+\draw[edge] (b)--node[above,detail]{5}(d);
+\end{tikzpicture}
+\end{diagram}
+\begin{studytable}{从 A 开始，每轮把暂定值和前驱写在一起}{p{.24\linewidth}YYY}
+\thd{刚确定的点 & B 的距离/前驱 & C 的距离/前驱 & D 的距离/前驱}
+A & \(2/A\) & \(5/A\) & \(\infty/-\)\\
+B（当前最小为 2） & 已定 & \(3/B\) & \(7/B\)\\
+C（当前最小为 3） & 已定 & 已定 & \(5/C\)\\
+D（当前最小为 5） & 已定 & 已定 & 已定\\
+\end{studytable}
+读表时，已有的距离 \(d(D)=7\) 可以被 \(d(C)+c(C,D)=3+2=5\) 改善，这叫松弛。遇到没有相邻边就跳过。最后沿前驱向回读出 D、C、B、A，反过来就是路线，从 A 的转发表写到 D 的下一跳 B。
+
+\problem{按表跑 Dijkstra}
+无向边 \(AB=2, AC=5, BC=1, BD=5, CD=2\)。以 A 为源，求选点顺序及到 D 的下一跳。
+\answer 初始 \(B=2,C=5,D=\infty\)。定 B 后 \(C=3,D=7\)，定 C 后 \(D=5\)，最终定 D。顺序 A、B、C、D。路径 A--B--C--D，总成本 5，D 的前驱是 C，A 的下一跳是 B。
+
+\groupsection{只有邻居的报价，怎样更新本地表？}{10--22，27--32，47--50}
+
+节点 \(x\) 向邻居发送自己到各目的的距离估计。对目的 \(y\)，与邻居 \(v\) 的链路成本为 \(c(x,v)\)，本地更新式为
+\[
+D_x(y)=\min_{v\in N(x)}\bigl(c(x,v)+D_v(y)\bigr).
+\]
+取到最小值的邻居就是下一跳，自己到自己为 0。按轮次做题时，一整轮都使用上一轮的邻居表，除非题设要求异步更新。好消息可逐跳传播，坏消息可能使邻居互相借道、距离不断变大，称 count to infinity。Split horizon 不在学到路由的接口上向回通告该路由；poison reverse 在该方向通告不可达，避免简单的两节点互相依赖。RIP 用跳数作成本，将 16 作为不可达。\loc{10--22}
+
+\notesection{收敛过程为什么不只是一轮}
+
+\loc{11--22，27--32，47--50} DV 节点启动时只肯定“自己到自己 0”，邻居的直连边便可提供最初候选。知道较短新路线的消息，每次交换最多推过一条逻辑邻边。故障时邻居有可能还保留旧报价。假设 \(A-X=1\)、\(A-B=1\)，故障前 B 报到 X 为 2。A 失去直连，却从 B 的旧报价得出 3；B 下一轮把 3 加上 1 得 4，如此分别增加。若 B 对 A 实施 poisoned reverse，仅在这条通告方向将依赖 A 的路径记为不可达，可避免简单的双节点环。
+\par
+链路状态的洪泛可区别“同一个来源的相同编号”与“同源更新版本”。路由器收到较新 LSP 后缓存并向适当邻居继续发，重复 LSP 则不需要再从头扩散。年龄过期能处理没收到刷新、重启或网络分区后的陈旧状态。每台路由器各自构造以自己为根的树，同一目的在不同节点的下一跳可不同。链路新增、断开或成本变化后再次洪泛；不同设备收敛速度受实际消息传播影响。课件除直观过程外，还提到使用二叉堆的 Dijkstra 成本可写作 \(O((|E|+|V|)\log |V|)\)。
+
+\problem{距离向量的逐轮传播}
+线形 A--B--C--D 的边权都为 1。第 0 轮只知道自己到自己为 0，每轮同步交换一次。列出 A、B、C 到 D 首次出现有限值的轮次。
+\answer 第 1 轮 C 从 D 的 0 得到 1；第 2 轮 B 用 C 的 1 得到 2；第 3 轮 A 用 B 的 2 得到 3。一轮里的新值到下一轮才被别的节点使用。
+
+\problem{跑一轮距离向量}
+X 的两个邻居 A、B，链路分别花 2 和 5。上一轮 A 到 T 报 7，B 到 T 报 2，X 会如何选？若下轮 B 报 5 呢？
+\answer 第一轮候选 \(2+7=9\)、\(5+2=7\)，选 B，距离 7。若只有 B 的报价变成 5，候选为 9、10，选 A，距离 9。邻居报价小还要加上到邻居的成本。
+
+\problem{解释坏消息慢}
+A 原来与目的 X 直接相连，B 经 A 到 X。A--X 断开时为什么 A 有可能错误选 B？
+\answer B 手里的旧估计仍依赖 A，但普通 DV 报价只给成本。A 接受 B 的旧报价后，B 又接收 A 的新报价，两个节点可能互为下一跳，距离一轮轮抬高。若 B 向 A 毒性反转通告这条路不可达，A 不会用 B 来替代原直连路径。
+
+\notesection{易混点速查}
+
+\begin{studytable}{本章三个容易读错的地方}{p{.31\linewidth}Y}
+
+\thd{容易混淆 & 怎样区分}
+
+Routing / forwarding & 路由选择负责计算或学习；转发把到来的包交给下一跳。\\
+
+前驱 / 下一跳 & 前驱是回读路径时目标的前一站；下一跳是从当前源首先去的站。\\
+
+DV 报价 / LS 更新 & 前者是邻居通告的距离估计；后者泛洪邻接链路状态。\\
+
+\end{studytable}
+
+\notesection{复习清单与英文表达}
+
+\begin{itemize}[label={\(\square\)},leftmargin=2em]
+
+\item 我能区分学习路由和实际查表转发。
+
+\item 我能写出 DV 的候选距离与下一跳。
+
+\item 我能从 Dijkstra 的前驱回读转发表。
+
+\end{itemize}
+
+\smallskip\textbf{英文简答可以这样写}
+
+\englishline{A distance-vector router adds the cost to each neighbor to the distance advertised by that neighbor.}{距离向量路由器将到邻居的成本加上邻居通告的距离。}
+
+\englishline{Dijkstra’s algorithm settles the smallest tentative distance and then relaxes its outgoing edges.}{Dijkstra 确定最小暂定距离，再尝试用它松弛出边。}
+
+\notesection{来源与整理记录}
+
+教师课件为 \texttt{08-routing.pdf}（PDF 第 2--50 页）。每节开头列出对应位置。图表和练习按本章学习目标重排。
+
+\chapter[P2P、DHT 与 Chord]{P2P、DHT 与 Chord · 中文学习笔记}
+
+{\small\color{muted} CSC5036 · 课件 09 · 09-p2p\par}
+
+\notesection{阅读说明与学习目标}
+
+本章对应 \texttt{09-p2p.pdf} 第 2--39 页。读完后，应能区分 P2P 中的找人和传文件；在哈希环上计算键归属与指针；判断节点加入后哪些键需要迁移。
+
+\notesection{贯穿例子 · 在编号环上查两本资料}
+
+\textbf{情境}\quad ID 空间 0--15，节点 1、4、8、13 在线，目标键为 11 与 15。
+
+\textbf{沿着例子读}\quad 先找到两个键的负责人，再列节点 4 的指针表，从 4 开始找 11。最后试想在 8 和 13 之间加节点，哪一段需要移动。
+
+想从同学手里借教材，先得知道谁有书，再联系持有者拿书。这两个动作可以用不同路线完成。集中索引像班群里的登记表，洪泛像挨个转问，一致性哈希则给每本书的编号分配一个负责位置。
+\begin{studytable}{四个系统对“找到数据”给出的不同答案}{p{.19\linewidth}YY}
+\thd{系统 & 怎样定位 & 数据怎样走}
+Napster & 向中央索引查文件名及持有者。 & 查到后 peer 到 peer 传文件。\\
+Gnutella & 查询转给邻居继续扩散，有范围限制。 & 找到持有者后再取内容。\\
+BitTorrent & Tracker 等机制发现同一 swarm 的 peer。 & 多个 peer 并行下载／上传不同分块。\\
+Chord & 按键 ID 和指针表逐步跳到负责节点。 & 负责节点提供键值或告诉查询方内容位置。\\
+\end{studytable}
+
+\groupsection{文件在哪儿，找到后又由谁上传？}{2--26}
+
+在 P2P（对等网络）中，节点既能请求也能提供资源。需区分\key{如何定位文件}和\key{从哪里取文件}。Napster 用集中索引登记持有者，查到后节点直接传内容，索引本身仍是中心。Gnutella 将查询洪泛到邻居，可用跳数上限限制扩散，代价是重复消息、查询覆盖和开销之间的取舍。BitTorrent 面向大文件分块传播。Tracker 可帮助发现同一 swarm 的节点，各 peer 可一边下载一边上传已拥有分块。Rarest first 优先取较少见的块以增加副本可用性，tit-for-tat 倾向回报能提供好上传的 peer，optimistic unchoke 偶尔允许新节点试传，以发现更好的互惠对象并帮助启动。
+
+\notesection{从中心服务到可共同分担的负载}
+
+\loc{2--26} 如果每位用户都向唯一源下载，源端上传带宽很快成为瓶颈。P2P 让新增用户也带来上传、存储或处理能力，但不保证参与者永远在线。在 Napster 流程里，节点先向中央上报持有文件，查询结果是地址，再向该地址请求文件；所以中心索引故障和已有内容传输故障是不同问题。Gnutella 的查询可从多个支路找到相同结果，限制扩散范围会降低开销，也可能查不到更远的文件。
+\par
+BitTorrent 中 torrent 元信息描述内容及分块。完整供种的节点能提供全部块，尚未完成的节点也能上传已验证的块。优先下载稀有块，解决“有人手里只有大家都有的块，却没人拥有最后一块”的情况；乐观放行让新 peer 有机会贡献并改善邻居选择。把文件分成块既允许多源交换，也允许按块检查完整性。课件在后面转向 DHT：它保证的是给定确切键能沿结构走向负责人，覆盖网络形状并不一定和底层 IP 路径重合。
+
+\problem{选查找结构}
+一个题目提供唯一对象 ID，希望少量跳数定位。另一个题目只提供文件名的一部分。两题适不适合同一套原始 Chord 查找？
+\answer 第一个适合，能哈希已知 ID 再准确查找。第二个没有唯一键，常需要全文或倒排索引等补充结构。直接按片段哈希，只会查询片段本身对应的键。
+
+\groupsection{怎样从哈希值走到 Chord 节点？}{27--39}
+
+DHT 提供分布式键查找；Chord 将键和节点标识映射到 \(0,\ldots,2^m-1\) 的环。键归顺时针第一个 ID 大于等于它的节点，末端回到最小 ID。节点 \(n\) 负责 \((\mathrm{pred}(n),n]\)。若只沿后继逐跳，最坏可访问许多节点。第 \(i\) 个 finger 的起点为 \((n+2^i)\bmod 2^m\)，课件从 \(i=0\) 计数，表项是\emph{该起点的后继}，可和另一个表项相同。查找时若目标在当前节点和直接后继之间（含后继）就由后继负责；否则找顺时针位于当前位置与目标之间、最接近目标的已知 finger，推进查找。判断前后用环上的顺序。常见分析中，稳定且标识均匀的环可在 \(O(\log N)\) 量级跳数完成查询。精确键查找好用，模糊匹配、范围查询或空泛搜索需要另外组织索引。
+\par
+新节点插入在 \(a\)、\(b\) 之间，只接手过去由 \(b\) 管的 \((a,\text{新节点}]\) 主键范围。离开时该区间交给其后继。成员关系变化后还需要逐步修正邻接和指针才能继续高效路由。均匀哈希带来统计上的负载分散，热点键仍可能过载。
+
+\notesection{亲手沿一致性哈希环走一圈}
+
+\loc{27--39} 以 \(m=4\)、节点 1、4、8、13 为例。右图编号顺时针增加，越过 15 回到 0。圆上的空位本身不存数据；把键编号作为起点，沿环上第一个现存节点就是负责人。例如 11 顺时针先遇 13，15 回绕后先遇 1。落在某个节点 ID 上的键由该节点自己负责。
+\begin{diagram}{键 11、15 如何在哈希环上进入负责区间}
+\begin{tikzpicture}[scale=.9]
+\draw[accent!45,line width=1.2pt] (0,0) circle (2.03);
+\foreach \i in {0,...,15}{
+  \coordinate (slot\i) at ({90-22.5*\i}:2.03);
+  \fill[accent!35] (slot\i) circle (1.1pt);
+  \node[detail,text=muted] at ({90-22.5*\i}:2.49) {\i};}
+\foreach \i in {1,4,8,13}{\node[vertex,minimum size=6.4mm,font=\footnotesize] at (slot\i) {\i};}
+\draw[arrow,line width=1.2pt,orange!77!black] ({90-22.5*11}:1.76) arc ({90-22.5*11}:{90-22.5*13}:1.76);
+\draw[arrow,line width=1.2pt,orange!77!black] ({90-22.5*15}:1.76) arc ({90-22.5*15}:{90-22.5*17}:1.76);
+\node[detail,align=center] at (0,0) {顺时针找后继\\\(11\mapsto13\)\\\(15\mapsto1\)};
+\end{tikzpicture}
+\end{diagram}
+\begin{studytable}{先列起点，再从环上读节点 4 的 finger}{p{.12\linewidth}p{.28\linewidth}p{.24\linewidth}Y}
+\thd{\(i\) & 起点表达式 & 起点 & 后继}
+0 & \((4+2^0)\bmod 16\) & 5 & 8\\
+1 & \((4+2^1)\bmod 16\) & 6 & 8\\
+2 & \((4+2^2)\bmod 16\) & 8 & 8\\
+3 & \((4+2^3)\bmod 16\) & 12 & 13\\
+\end{studytable}
+查找键 11 时，在节点 4 有指针指向 13，却不直接把它当作“最接近的前驱”，因为 13 在目标之后。先跳到 8，发现 11 在 \( (8,13] \)，便确定后继 13。插入节点后，至少要处理主键归属和指针修复两件事。P2P 的分布式优点来自共同提供能力，其代价来自节点变动和状态同步，若题目强调严格一致与可预测尾时延，应分析额外协调成本。
+
+\problem{从课件的 3 位环上找键}
+节点为 0、1、2、6，ID 空间 0--7。从 1 找键 7，列出 1 的 finger 以及一个合法跳法。
+\answer 起点是 2、3、5，后继为 2、6、6。目标 7 在 1 的直接后继 2 之后，按最接近前驱跳到 6，再发现 7 落在沿环的 \((6,0]\)，最后由 0 负责。
+
+\problem{算 finger、归属与查找}
+\(m=4\)，环上节点 \(1,4,8,13\)。算节点 4 的四个 finger，判断键 11、15 归谁。
+\answer 起点为 5、6、8、12，后继分别为 8、8、8、13。键 11 由 13 负责。键 15 越过 15 回绕到节点 1。由 4 查 11 时可先跳到 8，再由其后继 13 负责。
+
+\problem{插入节点影响哪些键}
+原节点为 \(2,6,12\)，插入 9。假设只考虑主归属，迁移哪部分？
+\answer 新节点的前驱为 6，负责 \((6,9]\)，即整数键 7、8、9，从旧后继 12 迁来。键 10、11、12 仍归 12。
+
+\notesection{易混点速查}
+
+\begin{studytable}{本章三个容易读错的地方}{p{.31\linewidth}Y}
+
+\thd{容易混淆 & 怎样区分}
+
+Tracker / 文件服务器 & Tracker 帮忙发现对等节点，内容可由多个对等节点分块提供。\\
+
+Finger 起点 / 表项 & 起点是算出的 ID，表项是该起点顺时针的后继。\\
+
+Successor / closest preceding finger & 后继负责键；前驱方向的 finger 是查找过程可用的跳跃点。\\
+
+\end{studytable}
+
+\notesection{复习清单与英文表达}
+
+\begin{itemize}[label={\(\square\)},leftmargin=2em]
+
+\item 我能区分 P2P 中的找人和传文件。
+
+\item 我能在哈希环上计算键归属与指针。
+
+\item 我能判断节点加入后哪些键需要迁移。
+
+\end{itemize}
+
+\smallskip\textbf{英文简答可以这样写}
+
+\englishline{A key belongs to the first live node encountered clockwise from its identifier.}{键归其顺时针遇到的第一个现存节点。}
+
+\englishline{A finger table accelerates lookup by allowing a node to skip intermediate peers.}{指针表通过跳过中间节点加速查找。}
+
+\notesection{来源与整理记录}
+
+教师课件为 \texttt{09-p2p.pdf}（PDF 第 2--39 页）。每节开头列出对应位置。图表和练习按本章学习目标重排。
+
+\chapter[Dynamo：分区、复制与版本]{Dynamo：分区、复制与版本 · 中文学习笔记}
+
+{\small\color{muted} CSC5036 · 课件 10 · 10-dynamo\par}
+
+\notesection{阅读说明与学习目标}
+
+本章对应 \texttt{10-dynamo.pdf} 第 3--57 页。读完后，应能看懂 token、虚拟节点和协调者的角色；判断固定副本集的读写交集；解释旧读、版本冲突与最终一致。
+
+\notesection{贯穿例子 · 三份购物车里有一份还没更新}
+
+\textbf{情境}\quad A、B、C 原本都存值 0。协调者写入 1，先收到 A、B 的确认，C 暂时没有更新。
+
+\textbf{沿着例子读}\quad 先算何时写成功，再分别问一份和任意两份。最后考虑另一用户同时改购物车，是否能靠最后回信判断新旧。
+
+想象一个购物车服务。把所有人的购物车放一台机器，机器变慢或挂了会一起受影响。把不同用户分到不同机器能分担负载，给同一购物车多存几份则能在某些机器暂时不可用时继续服务。分区、复制和版本选择先分开理解，再把它们接到同一个请求上。
+\begin{diagram}{一个写请求经过的数据定位与成功门槛}
+\begin{tikzpicture}
+\node[box] (c) at (0,0) {客户端};
+\node[box] (o) at (4.3,0) {协调者\\查 token map};
+\node[box] (a) at (10,1.25) {副本 A};
+\node[box] (b) at (10,0) {副本 B};
+\node[box] (d) at (10,-1.25) {副本 C};
+\draw[twoway] (c)--node[above,detail]{调用与响应}(o);
+\draw[twoway] (o)--(a);\draw[twoway] (o)--(b);\draw[twoway,dashed] (o)--(d);
+\node[detail,align=center] at (4.3,-1.4) {例如 \(W=2\)，先拿到两份成功\\即可响应；第三份仍可继续};
+\end{tikzpicture}
+\end{diagram}
+
+\groupsection{一个键怎样找到它的物理副本？}{3--36}
+
+分区决定数据主要放在哪，复制决定额外存几份。简单 \(h(k)\bmod N\) 的 \(N\) 一变，许多键会重新映射。一致性哈希用 token 给区间划界，加入节点主要影响新增 token 接手的区间及相关副本。虚拟节点让一台物理机拥有多个 token，使区间更细、负载更均匀，可给能力强的机器配置更多 token。复制时应尽量挑不同物理机，不能把同机的两个虚拟节点算成独立故障域。
+\par
+课件中各节点持一份 token map，通过 gossip 随机与部分节点交换成员和状态，信息逐渐扩散。视图尚未收敛时各节点可能暂时认识不同的成员。客户端可先联系任一节点，此次请求由协调者（coordinator）定位目标副本、发请求并判断何时达到成功门槛。
+
+\notesection{沿 token map 从查找走到复制}
+
+\loc{3--36} 使用取模分区时，机器数改变会影响许多键的余数。Token 环把键的哈希放到一个稳定数轴上，新增 token 只把相邻区间切窄。举例，旧边界 20、50、90，键哈希 32 原本归 50。若新增 40，\((20,40]\) 的主归属改变，键 41 仍归 50，复制放置可能连带变化。虚拟节点可让一台强机器负责更多小区间，也能使新增容量分摊到多个旧机器上。它并不能让单个特别热门的键自动消失。
+\par
+如果只把 token map 放在一个中心节点，协调查询时这个节点容易集中承压，甚至影响所有请求。课件方案每个节点持一份映射，用 gossip 逐步把成员变化扩散。Gossip 的传播可理解成每轮一部分成员交换消息，信息最后传到多数或全部可达成员；一轮后不要求所有视图立即一致。随后任一个接入节点都可按目前映射协调读或写。
+
+\groupsection{读几份、写几份才能保证碰到？}{37--48}
+
+令 \(N=\mathrm{RF}\) 为每键的固定副本数，\(W\) 为成功写需要的确认数，\(R\) 为成功读需要的响应数。写可发送给所有 \(N\) 个副本，只等 \(W\) 个成功；读可并行查询，只等 \(R\) 个响应。令成功集合为 \(\mathcal W,\mathcal R\)，因为并集最多 \(N\)，
+\[
+|\mathcal W\cap\mathcal R|=R+W-|\mathcal W\cup\mathcal R|\ge R+W-N.
+\]
+所以在\key{同一固定副本集}中，\(R+W>N\) 保证有交集。题目给定先完成的写、合适的版本选择、没有并发或后续故障移走状态等条件时，交集能让这次读看到该写或更新版本。现实变体若使用替代副本，固定集合假设就需重新检查。交集是集合性质，不能单独推出线性一致性。门槛提高往往要等更慢的响应，能够忍受的无响应副本个数在读、写分别为 \(N-R,N-W\)。
+
+\notesection{用三个圆点推演陈旧读与交集}
+
+\loc{37--48} 假设副本 A、B、C 初始值均为 0，把值写成 1。写入先收到 A 和 B 的确认，C 还卡在旧值，协调者如果要求 \(W=2\) 已能回应。此时只读 C 得 0；如果读任意两份，至少会遇 A 或 B 中的一份，协调者还要按正确的版本信息挑新版。在 \(R+W\le N\) 时，可显式画出一组互不重叠的读写副本作为反例。若声称写写集合也必相交，另算 \(2W>N\)；即使相交，两次并发写的先后也仍取决于协议。
+\begin{studytable}{同样用三副本，R、W 选择影响等待和故障承受}{p{.17\linewidth}p{.26\linewidth}Y}
+\thd{配置 \((R,W)\) & 读／写可缺响应数 & 怎么理解}
+\((1,1)\) & 2／2 & 等一个响应很快，容易从未更新的副本读旧值。\\
+\((2,2)\) & 1／1 & 两集合在固定三副本下有交集，读写等待相对均衡。\\
+\((3,1)\) & 0／2 & 写门槛低；读必须全到。若仅确认一份且永久丢失，要分析状态是否扩散。\\
+\((1,3)\) & 2／0 & 读门槛低；写必须等齐，单副本失联可阻止写成功。\\
+\end{studytable}
+\begin{diagram}{用集合看固定三副本里的读写交集}
+\begin{tikzpicture}
+\fill[blue!12] (0,0) ellipse (2.3cm and 1.13cm);
+\fill[orange!19,opacity=.82] (2.8,0) ellipse (2.3cm and 1.13cm);
+\draw[accent,thick] (0,0) ellipse (2.3cm and 1.13cm);
+\draw[orange!65!black,thick] (2.8,0) ellipse (2.3cm and 1.13cm);
+\node[vertex] at (-.7,0) {A};
+\node[vertex] at (1.4,0) {B};
+\node[vertex] at (3.5,0) {C};
+\node[detail] at (-.8,.62) {写确认 \(W=2\)};
+\node[detail] at (3.6,.62) {读响应 \(R=2\)};
+\node[detail] at (1.4,-1.46) {交集有 B；协调者还要比较读到的版本};
+\end{tikzpicture}
+\end{diagram}
+
+\problem{根据响应到达次序找读延迟}
+协调者并行问三个副本，响应时间分别为 4、13、20 ms。忽略客户端到协调者的额外通信时间，\(R=1,2,3\) 各可在何时达到门槛？若最快那份是旧值会怎样？
+\answer 门槛到达时间是第 \(R\) 快的响应，分别 4、13、20 ms。\(R=1\) 可能直接读到最快的旧值。更大 \(R\) 扩大可比较的副本集合，最终还要看读写是否相交与版本规则。
+
+\problem{选择读写门槛}
+\(N=5\)，要容忍任意两副本无响应时还能读写，并要求读写集合一定相交。给出可行整数。
+\answer 容忍两副本失联要求 \(R\le3,W\le3\)，交集要求 \(R+W>5\)，只剩 \(R=W=3\)。最少相交一个。若改成 \(R=2,W=3\)，可读 \(\{4,5\}\) 且写只在 \(\{1,2,3\}\) 确认，交集为空。
+
+\problem{解释两种写配置}
+\(N=3\) 下比较 \((R,W)=(3,1)\) 与 \((1,3)\)。读、写分别能容忍几个副本不回？
+\answer 前者读可容忍 0，写可容忍 2，写在仅一份确认后即可返回，因此若尚未扩散且该机器永久失效，会丢已确认值。后者读可容忍 2，写可容忍 0。两种在固定副本集下均满足 \(R+W>3\)。
+
+\groupsection{读出两个版本时，是否必须选掉一个？}{49--57}
+
+多个副本可能各持新版本的一部分。若一个版本已知继承另一个，可丢弃被支配版本；并发版本需要合并、按应用规则解决，或按时间戳策略选一个。Last-write-wins（LWW）通过时间戳或其他决胜规则选择值，可能把有效并发改动丢掉，物理时钟有偏差时，“更大时间戳”和真实发生时间也可能不同。课件 API 的 \texttt{get(key)} 返回值与 context，必要时给出多个冲突值。\texttt{put(key, context, value)} 用 context 表明这次写覆盖或合并了哪些版本。最终一致性的学习口径是停止更新且通信和修复持续工作时，副本最终收敛；收敛前读可见旧值或不同版本。
+
+\notesection{读到多个版本，要怎么解释它们}
+
+\loc{49--57} 想象两个用户同时在不同设备上改购物车。两个请求可基于同一个老版本，发到不同可达副本。之后同一次读返回两个值，不能只凭“两个返回到达的先后”确定哪个含有另一个的修改。版本 context 记录“我基于哪些版本发起这次写”。如果修改来自互不知情的分支，可把两份都交给应用，例如合并独立新增的购物项。LWW 简单，但对并发更新是确定性选择，不等于保留两个用户的操作。第 14 章会用向量时钟解释“继承”和“并发”可以怎样判别。
+
+\problem{识别可合并冲突}
+两份购物清单从同一旧值出发，一份新增牛奶，另一份新增面包。只读到两份不同版本，如何处理？
+\answer 若题设操作都是添加，可将两次添加合并，同时保留新值，并带两个版本的 context 写回。按 LWW 只留一个版本可能遗漏另一项。若允许删除，简单取并集可能复活被删项，合并需要了解操作语义和元数据。
+
+\notesection{易混点速查}
+
+\begin{studytable}{本章三个容易读错的地方}{p{.31\linewidth}Y}
+
+\thd{容易混淆 & 怎样区分}
+
+RF / R / W & RF 是副本数，R、W 分别是读、写成功所需响应数。\\
+
+集合有交集 / 线性一致 & 交集表示至少有共同副本，版本选择、失败与并发还要另看。\\
+
+LWW / 版本合并 & LWW 按规则选出一个，合并尝试保留兼容的并发修改。\\
+
+\end{studytable}
+
+\notesection{复习清单与英文表达}
+
+\begin{itemize}[label={\(\square\)},leftmargin=2em]
+
+\item 我能看懂 token、虚拟节点和协调者的角色。
+
+\item 我能判断固定副本集的读写交集。
+
+\item 我能解释旧读、版本冲突与最终一致。
+
+\end{itemize}
+
+\smallskip\textbf{英文简答可以这样写}
+
+\englishline{A read quorum and a write quorum overlap when R plus W exceeds the replica count.}{固定副本集下，R 加 W 超过副本数时读写集合相交。}
+
+\englishline{Concurrent updates may produce conflicting versions that require reconciliation.}{并发更新可能产生需要协调的冲突版本。}
+
+\notesection{来源与整理记录}
+
+教师课件为 \texttt{10-dynamo.pdf}（PDF 第 3--57 页）。每节开头列出对应位置。图表和练习按本章学习目标重排。
+
+\chapter[应用层：HTTP、DNS 与 CDN]{应用层：HTTP、DNS 与 CDN · 中文学习笔记}
+
+{\small\color{muted} CSC5036 · 课件 11 · 11-application\par}
+
+\notesection{阅读说明与学习目标}
+
+本章对应 \texttt{11-application.pdf} 第 4--59 页。读完后，应能从请求和响应识别 HTTP 方法、状态和缓存；分别计算非持久、持久和流水线的 RTT；追踪递归 DNS 和边缘缓存。
+
+\notesection{贯穿例子 · 浏览器取一页 HTML 和三个小对象}
+
+\textbf{情境}\quad 用户第一次访问某域名。HTML 里才列出三个小对象的路径，重复访问时浏览器已缓存其中一个正文。
+
+\textbf{沿着例子读}\quad 先问 DNS 得到连接地址，再画请求依赖；第二次访问，把 DNS 命中、HTTP 重验证和 CDN 命中分别检查。
+
+当你打开网页，浏览器先要把网址换成可联系的地址，再建连接并发 HTTP 请求，有时拿到的地址还会指向附近缓存。DNS 省找地址的时间，HTTP 的连接机制省反复往返，CDN 省远距离搬内容，三种机制可在同一个页面同时出现。
+\begin{diagram}{一次访问可拆成解地址、建立连接、取资源}
+\chainfour{浏览器\\输入域名}{DNS 解析器\\寻找当前记录}{源站或 CDN 边缘\\建连接并发 HTTP}{本地与边缘缓存\\命中、验证或回源}
+\end{diagram}
+
+\groupsection{域名怎样变成可连接的地址？}{27--49}
+
+DNS 命名空间是层级树，管理可按 zone 委派。主机一般问递归解析器。未缓存时，解析器从根得到顶级域服务器线索，再从顶级域得到权威区服务器线索，最后向权威服务器问记录。A 对 IPv4，AAAA 对 IPv6，CNAME 是别名，NS 指向权威服务，常见 DNS 查询用 UDP 53，也有使用 TCP 的情形。缓存可记住委派和最终记录，TTL 到期后再查询。课件 DNS 安全部分关注伪造应答导致缓存错误；DNSSEC 用签名和信任链验证记录来源与完整性。它本身不负责隐藏查询内容。\loc{27--49}
+
+\notesection{从根走到权威 DNS，顺便看缓存}
+
+\loc{27--49} 域名树顶端是根“.”。顶级域（例如 \texttt{com}）以下可以分配更细名字。Zone 是管理单位，某个域名树分支可转交另一权威服务。客户端通常只问递归解析器；缓存缺失时，递归解析器沿根、顶级域、权威服务器依次取线索，最后将结果回客户端。它可以缓存中间 NS 委派与最终 A/AAAA 结果。假设 A 记录剩余 TTL 60 秒，20 秒后再次向同一有缓存的解析器查询，就还有约 40 秒有效；如果只剩权威服务器地址的缓存，则可直接向该权威服务器问。
+\begin{diagram}{递归解析器逐个询问，后两个箭头表示下一步线索}
+\begin{tikzpicture}
+\node[box] (r) at (0,0) {本地客户端};
+\node[box] (p) at (4.5,0) {递归解析器\\缓存与代理查询};
+\node[box] (x) at (10.5,1.4) {根服务器};
+\node[box] (y) at (10.5,0) {顶级域服务器};
+\node[box] (z) at (10.5,-1.4) {权威服务器};
+\draw[twoway] (r)--(p);\draw[twoway] (p)--node[above,detail]{1. 问根，得 TLD}(x);
+\draw[twoway] (p)--node[above,detail]{2. 问 TLD，得权威区}(y);
+\draw[twoway] (p)--node[below,detail]{3. 问权威区，得记录}(z);
+\end{tikzpicture}
+\end{diagram}
+DNS 缓存把原本跨网络的查找变为本地命中，也意味着配置变化不会立刻出现在所有缓存。课件以 DNSSEC 说明保护：验证过程可用 RRSIG 检查记录签名，用 DNSKEY/DS 把信任与父区委派接起来。
+
+\groupsection{哪里需要网络往返，哪里可以用缓存？}{4--26}
+
+HTTP 请求包括方法、目标、首部和可选内容，响应包括状态、首部和可选内容。GET 获取资源，HEAD 获取对应响应首部，POST 常提交内容，PUT 常在目标位置存放表示。状态码 2xx 是成功（例如 200），3xx 为重定向相关语义（也包括用于缓存验证的 304），4xx 如 404 是客户端错误，5xx 如 503 是服务端错误。动态页面可在请求到来时生成，静态内容可直接取现成表示。一个页面可能含 HTML、图像、脚本等多个对象，页面加载时间（PLT）含网络往返和处理。课件以早期基于 TCP 的 HTTP 作模型。每对象重建连接会为握手反复花 RTT；并行连接能压缩等待却带来并发竞争；持久连接复用一次握手；流水线可在先前响应未返回时就发后续请求。若要等 HTML 才知道其他 URL，后续请求仍有依赖。
+\par
+缓存先看新鲜度，未过期可从本地直接取。过期可以重验证，典型条件请求用 \verb|If-None-Match|（对照 \verb|ETag|）或 \verb|If-Modified-Since|（对照 \verb|Last-Modified|）。若未变化，304 响应允许继续使用已有内容，节约传输但仍付网络往返，内容改变则返回新表示。代理可代表客户端向上游取资源，缓存代理可以让多个客户端共享命中。
+
+\notesection{读一段 HTTP 请求和响应}
+
+\loc{4--10} URL 可拆出协议、主机和资源路径。以 HTTP/1.1 教学流程为例，浏览器连接到解析出的地址，发请求行和首部。服务器读出方法和路径，按静态文件或动态计算取得响应。空行结束头部，响应正文长度另遵循该连接的分帧规则。下面把报文并排记忆，字段只展示最小示意。
+\begin{Verbatim}[fontsize=\small]
+GET /notes.html HTTP/1.1            HTTP/1.1 200 OK
+Host: example.test                  Content-Type: text/plain
+                                    Content-Length: 5
+           (empty line)
+                                              Hello
+\end{Verbatim}
+\begin{studytable}{课件列举的方法和状态，读题时按语义识别}{p{.25\linewidth}YY}
+\thd{类型 & 例子 & 判断依据}
+读取 & GET / HEAD & GET 请求资源表示，HEAD 只要对应首部。\\
+提交或写入 & POST / PUT / DELETE & POST 常交给资源处理；PUT 可创建或替换目标表示；DELETE 请求移除。\\
+返回成功或新位置 & 200 / 204 / 301 & 成功并可有正文、成功无正文、长期移动。\\
+缓存验证和故障 & 304 / 403 / 404 / 503 & 旧版本仍有效、禁止访问、资源不可见或不存在、服务暂不可用。\\
+\end{studytable}
+
+\notesection{拿 HTML 之前与之后，用不同时间线}
+
+\loc{11--26} 链路速率很高不一定消除页面等待，因为对象很小时，来回信比发数据本身更花时间。非持久连接可能反复准备每个请求的连接。持久连接用一次握手承载多个对象；若仍串行等待，每次请求仍付一轮 RTT。可以等 HTML 得到所有子对象的 URL 后并行建立多个连接，或在一条持久连接中流水发请求。并行减短等待，但竞争带宽；流水线的理想 RTT 数还受服务端排队、响应顺序和对象大小影响。
+\begin{studytable}{缓存里有一个对象时的三种路径}{p{.26\linewidth}YY}
+\thd{缓存状态 & 做法 & 成本}
+缓存仍新鲜 & 直接用已有内容。 & 省往返与正文传输。\\
+过期，但服务端版本相同 & 条件请求得到 304。 & 仍付往返，沿用已经缓存的正文。\\
+无缓存或内容已变 & 从服务器取得新响应。 & 往返并传正文，可能更新缓存。\\
+\end{studytable}
+
+\problem{先发现对象再并行取回}
+RTT 50 ms。浏览器用一个非持久 TCP 连接取 HTML，再同时用四个新非持久连接取四个很小的子对象。忽略传输、TLS、DNS 和竞争，每建连和请求各 1 RTT，PLT 是多少？
+\answer 第一阶段串行走 \(2\times50=100\) ms，第二阶段四条同时各花 100 ms，只等最长一条，所以总计 200 ms。若串行建五次并请求，则花 500 ms。
+
+\problem{用 RTT 算页面请求}
+所有对象同一主机。1 个 HTML 带 3 个小对象，必须先拿 HTML 才知道这 3 个。假定 TCP 建连 1 RTT、每请求 1 RTT，忽略 DNS、TLS 与传输时间。比较串行非持久、串行持久、持久加流水线。
+\answer 串行非持久为 \(4\times2=8\) RTT。串行持久为 \(1+4=5\) RTT。持久加流水线先用 1 RTT 建连和 1 RTT 取 HTML，接着把 3 个对象的请求并发在途，简化为再用 1 RTT，共 3 RTT。
+
+\problem{区分缓存命中与重验证}
+对象过期且配有 ETag，条件 GET 返回 304。页面体从哪里来？为何仍有延迟？
+\answer 正文用缓存版本，服务器只传回确认它未变的响应。发往服务器并收到确认仍有网络等待，所以可节约正文带宽但不能省掉该往返。
+
+\groupsection{一个边缘副本能省多少远程传输？}{35--59}
+
+内容分发网络让热门内容位于靠近用户的边缘副本，命中时用户到近端取，减少源站与骨干链路重复工作。缺失时仍要回源或向上级缓存取。可借 DNS 或其他调度机制选择边缘节点，选择受地理位置、网络路径、负载及缓存状态影响。如果所有请求都要查源站生成专属结果，简单复用同一份内容的收益会下降。
+
+\notesection{副本就近服务怎样节省链路传送}
+
+CDN 可以通过不同 DNS 结果给不同地区用户选择边缘，并用边缘副本减少同一内容反复跨骨干传输。课件图中，如果从源站向 4 用户各走 3 跳，相同内容走 \(4\times3=12\) 次链路传送；预先一次运到近端副本走 2 跳，再从副本给 4 人各走 1 跳，共 \(2+4=6\) 次。这是具体场景的链路计数，冷门内容不一定值预分发。
+
+\problem{复盘 DNS 与 CDN}
+第一次解析某内容域名时，递归解析器只有顶级域的委派记录，DNS 返回近端边缘地址。之后同一解析器接到相同名字且 A 记录仍有效，可省什么？
+\answer 第一次已可跳过访问根，从缓存的顶级域委派继续查询；第二次可直接用仍有效的 A 记录，省掉上游解析查询。后续 HTTP 内容是否命中 CDN 边缘缓存是另一个问题。
+
+\notesection{易混点速查}
+
+\begin{studytable}{本章三个容易读错的地方}{p{.31\linewidth}Y}
+
+\thd{容易混淆 & 怎样区分}
+
+DNS TTL / IP TTL & DNS TTL 给缓存有效时间；IP TTL 限制可经过的路由跳数。\\
+
+持久连接 / 流水线 & 持久指复用连接；流水线允许上一响应没回就发下一请求。\\
+
+304 / 本地新鲜命中 & 304 经过服务器验证；本地新鲜命中连验证往返也能省。\\
+
+\end{studytable}
+
+\clearpage
+\notesection{复习清单与英文表达}
+
+\begin{itemize}[label={\(\square\)},leftmargin=2em]
+
+\item 我能从请求和响应识别 HTTP 方法、状态和缓存。
+
+\item 我能分别计算非持久、持久和流水线的 RTT。
+
+\item 我能追踪递归 DNS 和边缘缓存。
+
+\end{itemize}
+
+\smallskip\textbf{英文简答可以这样写}
+
+\englishline{A recursive resolver follows referrals until it obtains an authoritative answer.}{递归解析器跟随委派找到权威应答。}
+
+\englishline{A conditional request can avoid retransmitting the response body.}{条件请求有时只需确认，省掉重新发送正文。}
+
+\notesection{来源与整理记录}
+
+教师课件为 \texttt{11-application.pdf}（PDF 第 4--59 页）。每节开头列出对应位置。图表和练习按本章学习目标重排。
+
+\chapter[RPC：调用抽象与失败语义]{RPC：调用抽象与失败语义 · 中文学习笔记}
+
+{\small\color{muted} CSC5036 · 课件 12 · 12-rpc\par}
+
+\notesection{阅读说明与学习目标}
+
+本章对应 \texttt{12-rpc.pdf} 第 2--38 页。读完后，应能顺着调用画出客户端桩与服务端桩；解释超时为什么无法确定执行次数；用 XID 和原子提交分析重复副作用。
+
+\notesection{贯穿例子 · 转账执行成功，回复丢了}
+
+\textbf{情境}\quad 客户端发起一次转账，服务端已记账，但响应没有到达，于是客户端尝试重发。
+
+\textbf{沿着例子读}\quad 先找 XID 放在哪条消息，再在服务端区分没见过、处理中、已完成。最后让服务器重启，检查哪些信息要持久保存。
+
+本地调用 \texttt{add(5)} 时，参数已经在本机内存里。远程调用要先把“叫哪个函数、参数是什么”变成对方看得懂的字节，再跨网络传送。对方可能收到并处理了，只是回信没到。看懂 RPC 的难点，就要盯住“调用、执行、回复”这三个时刻。
+\begin{diagram}{两侧的桩把业务调用变成消息来回}
+\chainfour{客户端应用\\调用远程方法}{客户端桩\\编码、编号、发送}{服务端桩\\解码、分派、去重}{服务端函数\\执行并返回}
+\end{diagram}
+
+\groupsection{一次本地式调用怎样变成网络消息？}{2--21}
+
+RPC 让应用像调用过程一样发远程请求。客户端桩接收调用和参数，按约定编码（marshal）函数标识、参数和请求标识，通过连接发出。服务端桩解码（unmarshal）、分派处理函数，再编码返回值或错误。接口定义语言（IDL）声明方法、类型和接口，可据此生成不同语言的 stub。序列化约定解决字段、类型、大小端等差异；若底层是 TCP，还要定义消息分帧。远端服务会延迟、丢失应答或独立崩溃，应用需要考虑失败语义。
+
+\notesection{跨语言调用时到底交换什么}
+
+\loc{2--21} Socket 让程序读写字节。RPC 的目标是把通用的组包、发送、还原和分派收进框架，程序作者主要写接口和业务逻辑。接口定义会说方法名、参数和返回值类型。编组约定要防止两边对整数宽度、端序、字段缺失或字节对齐的理解不同。以远程 \texttt{add(5)} 为例，消息至少能让服务器找到方法，读出编号和参数；响应能对应原请求，传回结果或错误。若复用一条连接做多个并发请求，回复可以用请求标识匹配，接收时还需按协议正确划分消息。
+
+\groupsection{超时之后怎样避免重复执行？}{22--38}
+
+至少一次方案超时后重发。若最后取得成功响应，操作执行过，重试可能让它执行多次；有限重试后报错时，客户端仍可能不知道它实际执行了几次。只读操作或幂等操作通常更容易重试。幂等性描述重复施加后的效果，例如同一请求把值设为固定数；若其间夹杂其他写入或副作用，仍需分析实际语义。
+\par
+至多一次方案给每个逻辑调用独立 XID，重传沿用同一个 XID。服务端缓存已经处理的 XID 和旧回复。重复已完成请求复用旧响应。若首请求正在执行，要原子登记 pending 并协调等待或丢弃重复请求，防止并发处理两次。完成表若只在内存，重启后会忘记旧请求。清理时可用客户端实例 ID 和递增序号，客户端通告已收到所有 \(\le x\) 的响应。实现需记住退役边界或限制旧请求生命周期，避免迟来的副本重新触发执行。
+\par
+恰好一次需要把持续重试与稳定去重结合起来。客户端崩溃恢复要能找回未完成请求与原 XID。服务器侧若业务更新与记录结果能放在同一个原子持久事务里，重启后可以让同一 XID 的可见效果只提交一次。若涉及不可事务化的外部动作，可能在动作发生后、日志落盘前崩溃。恢复时单凭日志无法分辨动作是否已经发生。
+
+\notesection{把看不见的失败用表列出来}
+
+\loc{22--38} 客户端只看到“等待后没有回复”，这个现象对应几条不同时间线。请求丢失肯定不会在此服务器执行；请求被处理而响应丢失则已经产生副作用。只要客户端不知道是哪一种，就不能用超时推出“没有扣钱”。
+\begin{studytable}{同一个客户端超时，服务端可能处于不同状态}{p{.30\linewidth}YY}
+\thd{服务器与网络发生了什么 & 首次操作效果 & 按同一 XID 再发的意义}
+请求没到服务器 & 未执行。 & 为第一次成功执行提供机会。\\
+服务器正在执行 & 尚未返回，效果可能仍未提交。 & 同 XID 标成 pending，不能让新副本并发执行。\\
+执行成功，回复丢了 & 效果已发生。 & 使用已记录的结果回复，避免重复副作用。\\
+服务器执行期间重启 & 取决于提交是否完成和记录是否持久。 & 事务化存储可让重试推断未执行或重放旧结果。\\
+\end{studytable}
+\begin{diagram}{服务器收到请求时，按 XID 查处理状态}
+\begin{tikzpicture}
+\node[box] (q) at (5.4,0) {收到 XID\\检查请求状态};
+\node[box] (a) at (0,-1.55) {没见过\\原子登记并执行};
+\node[box] (p) at (5.4,-1.55) {执行中\\等待或忽略重复};
+\node[box] (d) at (10.8,-1.55) {已完成\\返回缓存结果};
+\draw[arrow] (q.south)--(a.north);\draw[arrow] (q.south)--(p.north);\draw[arrow] (q.south)--(d.north);
+\end{tikzpicture}
+\end{diagram}
+幂等性例子可以对比 \texttt{set(balance,100)} 和 \texttt{add(balance,100)}。在没有其他更新且只看最终余额的简化场景里，前者重复应用后余额仍为 100，后者每执行一次都多 100。即便一项更新对余额幂等，发送通知、扣外部费用或写审计记录仍可能有独立副作用。如果客户端报错但对方其实提交了，用户手动发起的新请求也应该明确定义它是“再试同一笔”还是“新发一笔”。
+
+\problem{哪种动作可以安全重试}
+同一逻辑调用有“设置邮件地址”和“给新地址发一封通知”两步。设置重复后的最终地址不变。能否直接用至少一次重试整个调用？
+\answer 若还要求用户最多收到一封通知，仅看地址的幂等性不够。通知要通过本身支持的幂等请求标识、可查询执行状态或业务允许重复等语义处理。先验证是否有外部副作用，再讨论整体重试。
+
+\problem{超时后余额被改几次}
+转账 RPC 第一次到达服务器并完成，回复丢失，客户端超时重试。至少一次和带持久去重的至多一次会怎样？
+\answer 至少一次方案可能再次转账。至多一次方案用相同 XID 找到已完成记录，返回旧响应，余额只改一次（假设转账与记录能够原子保存）。如果服务端第一次实际上未执行，至多一次也允许执行零次。
+
+\problem{两个参数都相同}
+客户端有意调用两次 \texttt{add(5)}，第一次网络还重复传一份。设计 XID 并说明各份待遇。
+\answer 有意的两次分别用 XID 101、102，重发第一条继续用 101。服务器执行逻辑调用 101 一次与 102 一次；重复的 101 等待或复用原响应。仅按函数名和参数去重会错误吞掉第二次逻辑调用。
+
+\problem{崩溃窗口}
+服务器先发送外部设备指令，再写“已完成”日志。问重启后重试有何风险；如果先写日志呢？
+\answer 先动作时，若在动作之后、写日志之前停机，重试可能重复动作。先记完成时，若在日志之后、动作之前停机，重试看到完成记录可能跳过动作。需要让动作与去重状态有共同的原子性，或让外部系统提供幂等键或可核对的执行状态。
+
+\groupsection{服务端何时能清掉旧结果？}{29--38}
+
+课件用客户端实例和递增序号构造 XID。客户端可告诉服务器“我已经收到编号不大于 \(x\) 的全部回包”，于是可压缩旧回复缓存。如果编号 101、103 已收到但 102 未收到，就只能确认连续前缀到 101。服务器仍应防止特别晚到的旧请求触发新执行，例如保留客户端的已退役边界。若每个请求都用随机 XID，做连续范围回收就没有这样自然。跨重启时，客户端仍要记得哪些逻辑请求未完成，才能续用原 XID。
+
+\notesection{易混点速查}
+
+\begin{studytable}{本章三个容易读错的地方}{p{.31\linewidth}Y}
+
+\thd{容易混淆 & 怎样区分}
+
+Timeout / 未执行 & 超时说明客户端没及时收到回复，服务端也可能早已提交。\\
+
+同参数 / 同一次逻辑调用 & 两次有意调用可有相同参数；只有同一逻辑调用的重发沿用 XID。\\
+
+幂等效果 / 去重处理 & 幂等操作允许重复执行仍保留目标效果；去重在执行前识别重复请求。\\
+
+\end{studytable}
+
+\notesection{复习清单与英文表达}
+
+\begin{itemize}[label={\(\square\)},leftmargin=2em]
+
+\item 我能顺着调用画出客户端桩与服务端桩。
+
+\item 我能解释超时为什么无法确定执行次数。
+
+\item 我能用 XID 和原子提交分析重复副作用。
+
+\end{itemize}
+
+\smallskip\textbf{英文简答可以这样写}
+
+\englishline{A timeout leaves the client uncertain whether the operation has already executed.}{超时后客户端仍不确定操作是否已执行。}
+
+\englishline{A retry reuses the same request identifier so the server can detect duplicates.}{重试沿用原请求标识，方便服务器去重。}
+
+\notesection{来源与整理记录}
+
+教师课件为 \texttt{12-rpc.pdf}（PDF 第 2--38 页）。每节开头列出对应位置。图表和练习按本章学习目标重排。
+
+\chapter[GFS：大文件、元数据与副本]{GFS：大文件、元数据与副本 · 中文学习笔记}
+
+{\small\color{muted} CSC5036 · 课件 13 · 13-gfs\par}
+
+\notesection{阅读说明与学习目标}
+
+本章对应 \texttt{13-gfs.pdf} 第 2--69 页。读完后，应能解释大块与数据路径分离的作用；按文件偏移拆读写请求；说明租约、心跳、校验和与再复制。
+
+\notesection{贯穿例子 · 从 64 MiB 块的尾端开始读}
+
+\textbf{情境}\quad 块长 64 MiB，从文件偏移 62 MiB 处读 5 MiB。读完后假设还要在同一个文件块上处理两个并发写。
+
+\textbf{沿着例子读}\quad 先算跨块边界并画出客户端问 master 的动作，再画数据从哪个副本流出。切到写入场景时，找负责排顺序的 primary。
+
+要读取一个很大的文件，第一步其实是查“这一段在哪几台机器上”。得到位置后，数据可以直接从块服务器拿。这样，管理文件名的机器不用同时搬运所有文件内容。本章跟着一次读、一次写和一次故障，看看 GFS 怎样分开这些工作。
+\begin{diagram}{控制信息走 master，文件内容走 chunkserver}
+\begin{tikzpicture}
+\node[box] (client) at (0,0) {应用与 GFS 客户端};
+\node[box] (master) at (9.7,1.2) {Master\\命名、位置、租约};
+\node[box] (chunks) at (9.7,-1.2) {Chunkservers\\实际文件字节};
+\draw[twoway,dashed] (client)--node[above,detail]{文件名、块索引；返回块句柄、位置}(master);
+\draw[twoway,line width=1.15pt] (client)--node[below,detail]{读写数据；请求带块句柄和范围}(chunks);
+\draw[twoway,dashed] (master)--node[right,detail]{心跳、报告、指令}(chunks);
+\end{tikzpicture}
+\end{diagram}
+
+\groupsection{为什么大文件系统要横向扩展？}{2--42}
+
+纵向扩展（scale up）是升级单机，横向扩展（scale out）是增加机器和盘，让数据与 I/O 并行。机器越多，单机故障越是日常现象。GFS 针对大文件、追加与多次读取、大批量顺序处理。大块（课件用 64 MB）能减少查元数据次数、磁盘寻道及连接切换，也使小而热门的文件可能聚集于少数 chunkserver。未写满的块不必占满整个物理块大小。
+
+\notesection{为什么搜索引擎的存储不能只扩一台机器}
+
+\loc{2--25} 搜索系统要保留抓取网页并批量处理，文件系统承担持续的大数据读写。单机增加更大的盘确实能存更多，却仍受机器 I/O、故障和预算约束。横向扩展添加更多机器和盘，多个块可并行处理。比如每台盘的故障率不变，机器数量上升后，“至少有一台出故障”的机会会增加。于是软件设计必须把硬件故障作为常态来处理。大文件和流式读取重视吞吐，适合较大的块；如果工作负载是大量小型、频繁随机更新的记录，则需要重新比较块大小、元数据和热点代价。
+\begin{studytable}{GFS 中三类元数据如何恢复 \loc{26--42}}{p{.29\linewidth}YY}
+\thd{元数据 & 回答的问题 & 恢复思路}
+命名空间 & 文件路径、目录与名字是什么？ & 由 master 管，持久操作日志支持恢复。\\
+文件到块映射 & 一个文件有哪些块，它的第几块叫什么？ & 同样由 master 的持久状态恢复。\\
+每块副本位置 & 哪些 chunkserver 现在持有这个块？ & 由 chunkserver 报告实际持有情况。\\
+\end{studytable}
+
+\groupsection{文件的字节从哪里读，怎样按顺序写入？}{30--56}
+
+Master 管文件与块的命名空间、文件到块的映射、块副本位置。课件将前两类借操作日志持久化，副本位置可由 chunkserver 上报重建。Master 在内存处理元数据，执行租约、创建块、再复制及重平衡，并借助心跳探测故障。Client 询问 master 得到 chunk handle 和副本位置，再直接向 chunkserver 按偏移读。邻近副本可少跨交换机和机架，降低占用共享链路的机会。Chunkserver 在本地盘存块、版本号及校验信息。单 master 便于全局管理，数据绕开 master 与客户端缓存元数据都能减轻瓶颈。
+\par
+写时先询问 master 获取主副本和其他副本位置，客户端把数据推给所有副本，暂存在缓冲区。之后客户端给 primary 发写命令。Primary 按租约决定 mutation 的全局应用顺序，自己应用并告诉 secondaries 同样顺序。它收集 secondary 响应，再答复客户端。分开传数据与决定顺序有利于充分利用链路，同时让不同副本对并发更新采用同一顺序。
+
+\notesection{以文件偏移找块，画出读写的每一步}
+
+\loc{43--56} 如果题设块长为 64 MiB，偏移为 150 MiB，用整数除法 \(150=2\times64+22\)。以 0 开始编号，从块 2 内偏移 22 MiB 处读。客户端问 master 得到句柄和位置后，选一个适当副本，发送“块句柄、块内起点、长度”。如果一次读跨过块边缘，需要向下一块另发读请求。客户端可缓存元数据，靠近客户端的副本通常能少占用上行链路。课件第 49 页的树形距离示意中，同机架、跨机架和跨更上层网络的路径依次更长。
+\begin{studytable}{同一个写请求，把搬数据和决定顺序分开}{p{.17\linewidth}p{.30\linewidth}Y}
+\thd{阶段 & 谁找谁 & 这一步的目的}
+定位 & 客户端问 master & 获取句柄、持有租约的 primary 和其余副本。\\
+传数据 & 客户端发给副本流水链 & 将数据交到各块服务器的临时缓冲，便于利用网络。\\
+排顺序 & 客户端向 primary 发命令 & Primary 决定这批写和其他并发修改的先后。\\
+执行 & Primary 通知 secondaries & 让各副本按相同顺序写本地块。\\
+回执 & Secondaries 回 primary，primary 回客户端 & 汇报写入结果；失败时可能只有部分副本完成。\\
+\end{studytable}
+
+\problem{将跨块读取拆成两条请求}
+块长 64 MiB，从文件第 62 MiB 字节偏移起读取 5 MiB，两个子请求怎么发？
+\answer 以 0 开始编号。先向块 0 的一个副本读取偏移 62 MiB 起的 2 MiB，再向块 1 的一个副本从块内 0 读 3 MiB。先求当前块剩余长度，再决定下一块还需要读多少。
+
+\problem{读写各计多少数据}
+三副本文件成功写入 4 MiB，随后从该文件正常读 2 MiB。忽略元数据、重试、对齐、预读与校验开销，问所有盘合计写和读多少。
+\answer 写共 \(3\times4=12\) MiB，每份都写一遍；读只从一个正常副本取，合计 2 MiB。网络传输量要按每段路径另数，题目这里问盘 I/O。
+
+\problem{追踪并发写的角色}
+客户端 C1 与 C2 并发修改同一块。在收到两个客户端的数据后，谁决定副本的应用顺序？为什么已有所有数据还不能各自开始写？
+\answer Master 授权持有租约的 primary 确定顺序，它通知 secondaries 按同一顺序应用。若各副本自行根据到达次序写，交叉网络时序可能使覆盖结果分歧。块的数据仍由客户端与 chunkserver 直接传。
+
+\groupsection{坏了一台机器，系统怎样找回副本？}{57--69}
+
+失败写可能只影响部分副本，客户侧重试与弱一致性需要结合题设解释。校验和用于识别损坏，副本用于恢复。Master 心跳发现节点故障后，将缺副本块从可用副本复制出去。跨机架放置减少机架供电或交换机故障造成的共同损失。第 28 页讲 GFS 跨机架冗余，第 51 页另以 HDFS 放置策略为例，两页的摆放描述对应不同系统。Shadow master 帮助在主 master 不可用时提供读取，恢复仍需持久日志等保障。
+\par
+第 63--65 页展示历史测量，通常读可从一个副本取得，写要传播并应用到多份副本，写的网络与盘资源成本更高。GFS/HDFS 提供大文件和顺序 I/O，重吞吐；Dynamo 提供小对象的键值操作，强调分区后仍可操作以及低延迟。两者都使用复制，定位方式与协调写入的目标各异。
+
+\notesection{健康检查、校验和与副本修复各做一件事}
+
+\loc{57--69} Heartbeat 用来发现节点没有响应，不验证该块内容正确。校验和按更细的区间记录，能在读到内容时识别损坏；课件给出每 64 KB 分块校验的例子。复制为找回正确数据提供候选副本。当服务器失联，master 更新副本计数，优先为缺副本块安排再复制。单个机架内互传很快，但放置要防相关故障。原课件第 63--65 页的历史基准图比较多客户端读、写与恢复。读是一对一取副本，写在多处落盘并传播，所以不能直接将读取吞吐当写入吞吐。曲线的具体数值依赖当时集群和负载。
+\begin{studytable}{看题目在说文件系统还是键值存储}{p{.18\linewidth}YY}
+\thd{角度 & GFS／HDFS & Dynamo}
+请求单位 & 文件路径、偏移、字节范围。 & 键和版本上下文。\\
+数据定位 & 通过文件至块映射与副本位置。 & 通过键哈希、token map 与副本规则。\\
+顺序和冲突 & GFS primary 排块修改顺序，失败写仍需解释。 & 协调者收够读写响应，发现并发版本再解决。\\
+擅长场景 & 大文件和批量顺序读写。 & 小对象读写、服务可用性和低延迟需求。\\
+\end{studytable}
+
+\problem{故障域与再复制}
+某块的三个副本都在同一台机架交换机下。坏一台服务器后还剩两份，问题出在哪？
+\answer 暂时仍能从其他服务器读，master 可安排重建第三份。但同一机架交换机或电源坏了会同时影响这些副本。考虑跨机架放置刻意分散这种相关故障，并权衡写入跨机架的流量。
+
+\notesection{易混点速查}
+
+\begin{studytable}{本章三个容易读错的地方}{p{.31\linewidth}Y}
+
+\thd{容易混淆 & 怎样区分}
+
+Master / chunkserver & Master 负责命名、映射和协调；块服务器保存、发送实际字节。\\
+
+Checksum / replication & 校验和发现错误；复制提供可重读或重建的数据来源。\\
+
+Primary / secondary & Primary 为块内修改排顺序，其他副本按指定顺序应用。\\
+
+\end{studytable}
+
+\notesection{复习清单与英文表达}
+
+\begin{itemize}[label={\(\square\)},leftmargin=2em]
+
+\item 我能解释大块与数据路径分离的作用。
+
+\item 我能按文件偏移拆读写请求。
+
+\item 我能说明租约、心跳、校验和与再复制。
+
+\end{itemize}
+
+\smallskip\textbf{英文简答可以这样写}
+
+\englishline{Clients get metadata from the master and exchange file data with chunkservers.}{客户端向 master 查元数据，与 chunkserver 直接传文件内容。}
+
+\englishline{The primary orders mutations so that replicas apply them in the same order.}{主副本给修改排序，使多个副本用同样次序处理。}
+
+\notesection{来源与整理记录}
+
+教师课件为 \texttt{13-gfs.pdf}（PDF 第 2--69 页）。每节开头列出对应位置。图表和练习按本章学习目标重排。
+
+\chapter[物理时钟、逻辑时钟与因果]{物理时钟、逻辑时钟与因果 · 中文学习笔记}
+
+{\small\color{muted} CSC5036 · 课件 14 · 14-time\par}
+
+\notesection{阅读说明与学习目标}
+
+本章对应 \texttt{14-time.pdf} 第 2--50 页。读完后，应能用四个时间戳估计偏移；沿消息箭头计算 Lamport 和向量时钟；说明全序组播怎样避免副本应用顺序不同。
+
+\notesection{贯穿例子 · 两台机器同时更新账户}
+
+\textbf{情境}\quad P1 先做一次本地更新再给 P2 发消息，P2 在收到之前也产生独立更新。
+
+\textbf{沿着例子读}\quad 先只画真实能传播信息的箭头，再逐项标出两种逻辑时钟。在两个副本都要交付更新时，加上统一排序和确认条件。
+
+A 在电脑上改了代码，B 在另一台机器上编译。若 B 的时钟比 A 快或慢，单看文件时间戳可能误判哪个版本更新。我们先看怎样估计真实时间，再看仅凭“谁发消息给谁”能确定什么因果关系。
+\begin{studytable}{三个“时间”问题的可用工具}{p{.24\linewidth}YY}
+\thd{想知道什么 & 工具 & 能推断什么}
+两台机器的钟差多少？ & 四时间戳校时。 & 在传播近似对称时估计偏移。\\
+怎样得到与因果相容的编号？ & Lamport 标量时钟。 & 因果先发生者编号必小，还可按进程号决胜。\\
+两事件是否存在因果关系？ & 向量时钟。 & 按分量判断因果或并发。\\
+\end{studytable}
+
+\groupsection{怎样从往返时间估计两台机器的钟差？}{2--9}
+
+墙上时钟受偏移、漂移与网络延迟影响。课件的四时间戳校时令 \(T_1,T_4\) 为客户端发送与接收时间，\(T_2,T_3\) 为服务器收到与发出时间。先去掉服务器处理耗时：
+\[
+\delta=(T_4-T_1)-(T_3-T_2).
+\]
+若往返传播近似对称，客户端收到回复时估计服务器当下为 \(T_3+\delta/2\)，与客户端时间 \(T_4\) 的差为校正偏移。返程若更慢，估计服务器时间会偏低；误差的量级受路径不对称制约。
+
+\notesection{画 T1 到 T4：为什么不能直接把收到的时间设成 T3}
+
+\loc{2--9} 客户端与服务器各用自己的钟测量，绝对值可能有偏移。同一端内部做差可以抵消固定偏差，所以 \(T_4-T_1\) 是用客户端钟看请求到回复全程，\(T_3-T_2\) 是用服务器钟测到的处理段。假定这段很短、两表速率差可以忽略，前者减后者留下两程网络时间。返回途中服务器的钟还在走，到客户端时加上估计的返程时间。传播不对称时，仅凭四个时间戳无法分别确定两个方向的延迟。
+\begin{diagram}{四个时间戳分属两个时钟，斜箭头是网络传输}
+\begin{tikzpicture}
+\node[box] at (0,0) {客户端时钟};
+\node[box] at (9,0) {服务器时钟};
+\draw[lifeline] (0,-.38)--(0,-3.95);
+\draw[lifeline] (9,-.38)--(9,-3.95);
+\draw[arrow] (0,-.75) node[left]{\(T_1\)}--node[above,detail,sloped]{请求}(9,-1.35) node[right]{\(T_2\)};
+\draw[accent,line width=1.45pt] (9,-1.35)--node[left,detail]{服务器处理}(9,-2.55);
+\draw[arrow] (9,-2.55) node[right]{\(T_3\)}--node[above,detail,sloped]{回复带 \(T_2,T_3\)}(0,-3.15) node[left]{\(T_4\)};
+\end{tikzpicture}
+\end{diagram}
+
+\problem{算链路不对称的校时误差}
+客户端请求 A 到服务器用 8 ms，服务器回复用 22 ms，处理用 10 ms。若仍应用对称假设，收到回复时估计的服务器时间比真实值高还是低？差多少？
+\answer 扣掉处理后总网络时间 \(8+22=30\) ms，估计返程 15 ms，真实返程 22 ms，因此估计低 7 ms。只加 15 ms 相当于忽略了返程多走的 7 ms。
+
+\problem{求校时偏移}
+\(T_1=100,T_2=160,T_3=170,T_4=140\) ms。估计单程网络时延和客户端校正量。
+\answer 网络往返 \((140-100)-(170-160)=30\) ms，假设对称每程 15 ms。客户端接收时服务器估计 \(170+15=185\) ms，客户端当前显示 140 ms，建议校正 \(+45\) ms。
+
+\groupsection{哪些事件有因果，哪些可以并发？}{10--31，41--50}
+
+用 \(a\to b\) 表示事件 \(a\) 发生在 \(b\) 之前（因果意义）。同进程的先后是边，发送到对应接收是边，边的传递闭包仍是因果。若两方向都没有链，两事件并发，哪怕墙上时间明显不同。Lamport 时钟初始为 0，本地与发送事件先加 1，随消息带发送时钟，接收取 \(\max(C_{\text{local}},C_{\text{msg}})+1\)。若 \(a\to b\)，必有 \(C(a)<C(b)\)；标量较小仅符合某种次序，无法反推出因果。可用 \((C,i)\) 按时钟、进程编号打破平手，赋予所有事件一个全序。
+\par
+全序组播希望每个副本以同一顺序执行更新。例如存钱与计息顺序会改变计算结果。课件算法用全序时间戳排序本地队列，并要求队首更新收到全部副本的 ACK 才应用。若一收到某更新就 ACK，在尚未看到更小更新的副本上，较大的更新可能过早交付；课件改为只对本地队首发送 ACK，并假定 FIFO、可靠通信且副本存活。收到全员对某队首的 ACK 时，每个参与方都曾把它视为队首，配合 FIFO 可排除仍在路上的更小更新造成分歧。等全部副本会限制伸缩和容错。
+
+\notesection{向量时钟}
+
+\(n\) 个进程各维护一个长为 \(n\) 的向量。进程 \(i\) 的本地或发送事件只把第 \(i\) 项加一。接收先和消息向量逐项取最大，再将接收者自己的项加一。这样既记录自己发生多少事，也保留从消息得知的他方进度。若 \(V(a)\) 各项都不大于 \(V(b)\) 且至少一项严格小，则 \(a\to b\)。若一项较大、一项较小，两者不可比，因此并发。向量可以用来辨别并发版本；代价是每条记录可能带每个进程一个计数。
+
+\notesection{从消息箭头标出因果，再计算时钟}
+
+\loc{10--31，41--50} 每条进程线上的事件按从上到下发生；消息箭头规定发送先于接收。先沿这些边走，能从 \(a\) 走到 \(b\) 才有 \(a\to b\)。例如图中 \(b\to d\to e\)，\(c\) 和 \(b\) 没有相互到达的箭头，哪怕 \(c\) 在纸上画得较低，也不能由画的位置推断因果。
+\begin{diagram}{两进程的 Lamport 值与向量值，以全零起步}
+\begin{tikzpicture}
+\node[box] at (0,0) {P1};
+\node[box] at (8,0) {P2};
+\draw[lifeline] (0,-.36)--(0,-3.8);
+\draw[lifeline] (8,-.36)--(8,-3.8);
+\foreach \x/\y in {0/-0.85,0/-1.7,8/-1.13,8/-2.45,8/-3.23}{\fill[accent] (\x,\y) circle (2pt);}
+\node[left,detail] at (0,-.85) {\(a:\ 1,\,[1,0]\)};
+\node[left,detail] at (0,-1.7) {\(b:\ 2,\,[2,0]\)};
+\node[right,detail] at (8,-1.13) {\(c:\ 1,\,[0,1]\)};
+\node[right,detail] at (8,-2.45) {\(d:\ 3,\,[2,2]\)};
+\node[right,detail] at (8,-3.23) {\(e:\ 4,\,[2,3]\)};
+\draw[arrow] (0,-1.7)--node[above,detail,sloped]{发送时携带当前时钟}(8,-2.45);
+\end{tikzpicture}
+\end{diagram}
+计算接收 \(d\) 时，P2 原来是 1、消息带 2，所以 Lamport 新值是 \(\max(1,2)+1=3\)。向量原是 \([0,1]\)，消息带 \([2,0]\)，逐项最大得 \([2,1]\)，再在本地 P2 那项加一得 \([2,2]\)。比较 \(b,c\) 时，一个 P1 分量较高，一个 P2 分量较高，说明两事件并发。若只看 Lamport，能看见 \(C(c)<C(b)\)，却不能推出因果。用 \((C,\mathrm{pid})\) 可以人为规定并发事件的共同排序，排序的目的由应用决定。
+
+\problem{同时算两种逻辑时钟}
+初始都为 0。P1 先本地事件 \(a\)，再发送 \(b\)。P2 独立做本地事件 \(c\)，再在 \(d\) 收到 \(b\)。列时钟并判断 \(a,c\) 与 \(b,d\)。
+\answer Lamport 为 \(a=1,b=2,c=1,d=3\)。向量依序 \(a=(1,0),b=(2,0),c=(0,1),d=(2,2)\)。\(a,c\) 向量不可比，故并发；\(V(b)<V(d)\)，故 \(b\to d\)。若以进程号破平手，可排 \(a,c,b,d\)，其中 \(a,c\) 的先后由决胜规则决定。
+
+\problem{逻辑时钟读题}
+给定 \(C(x)=3,C(y)=7\)，能断定 \(x\to y\) 吗？若 \(V(x)=(3,2,0),V(y)=(4,2,1)\) 呢？
+\answer 只给 Lamport 值不能断定。向量逐项比较时 \(V(x)\) 无一项更大且有严格小项，因此能断定 \(x\to y\)。
+
+\groupsection{看到更新的顺序不同，怎样保证应用顺序相同？}{32--40}
+
+\loc{32--40} 假设原余额 100，一条消息“存 100”，另一条消息“乘 1.1 计息”。先存再算得到 220，反过来得到 210。如果不同副本按到达先后处理，会因为链路时间差得出两个值。课件的全序组播要求按照由时间戳及进程号构成的顺序排队。对于队首更新，等全员确认再应用。原来“一收到就确认”的版本有漏洞：有副本能确认较大的更新，而另一个尚未收到更早的更新，可能提前应用。改为收到或处理更新时只给当时队首发 ACK，在可靠 FIFO 以及没有节点失败的假设下，防止较大项抢先。全员等待意味着有节点失联或拖慢会显著阻碍进展。
+
+\notesection{易混点速查}
+
+\begin{studytable}{本章三个容易读错的地方}{p{.31\linewidth}Y}
+
+\thd{容易混淆 & 怎样区分}
+
+Clock offset / drift & 偏移是当前钟差；漂移是时钟走快或走慢导致钟差变化。\\
+
+Lamport 较小 / 因果先发生 & 因果能推出 Lamport 值变大；数值较小还可能只是并发的排序结果。\\
+
+向量分量总和 / 逐项比较 & 比较因果要逐分量判断，大小交叉时不可比。\\
+
+\end{studytable}
+
+\notesection{复习清单与英文表达}
+
+\begin{itemize}[label={\(\square\)},leftmargin=2em]
+
+\item 我能用四个时间戳估计偏移。
+
+\item 我能沿消息箭头计算 Lamport 和向量时钟。
+
+\item 我能说明全序组播怎样避免副本应用顺序不同。
+
+\end{itemize}
+
+\smallskip\textbf{英文简答可以这样写}
+
+\englishline{If event a happens before event b, its Lamport timestamp is smaller.}{若 a 因果先于 b，a 的 Lamport 时间戳较小。}
+
+\englishline{Incomparable vector timestamps indicate concurrent events.}{向量时间戳不可比较表示事件并发。}
+
+\notesection{来源与整理记录}
+
+教师课件为 \texttt{14-time.pdf}（PDF 第 2--50 页）。每节开头列出对应位置。图表和练习按本章学习目标重排。
+
+\chapter[并行计算与七种集合通信原语]{并行计算与七种集合通信原语 · 中文学习笔记}
+
+{\small\color{muted} CSC5036 · 课件 15 · 15-collective\par}
+
+\notesection{阅读说明与学习目标}
+
+本章对应 \texttt{15-collective.pdf} 第 4--39 页。读完后，应能从 DAG 算关键路径、加速和效率；由输入输出选择七种集合通信原语；用数字跑一遍切分、拼接与归约。
+
+\notesection{贯穿例子 · 两张卡要合并结果}
+
+\textbf{情境}\quad 只让一张卡拿到向量 [1,2] 时，可以把它复制给两卡或各分一半。若两卡各有 [1,2]、[10,20]，也可以拼接或逐项求和。
+
+\textbf{沿着例子读}\quad 每次都标出 rank 0、rank 1 原来有什么、最后各要什么，再选原语。根节点只在有单一源或单一目的的原语中标出。
+
+把长向量求和的活分给四个人：先切开输入，每人处理自己的那一段，最后把结果按顺序拼回去。如果改成四个人各有一份长度相同的投票表，就要把同一列相加。两件事都用多台机器，前者是切分和拼接，后者是归约。这一章先学看图识别数据布局，再计算并行能省多少时间。
+\begin{diagram}{一种简单的并行数据流：分发输入、并行计算、汇集结果}
+\begin{tikzpicture}
+\node[box] (x) at (0,0) {整组输入};
+\node[box] (a) at (5.4,1) {处理第 0 块};
+\node[box] (b) at (5.4,-1) {处理第 1 块};
+\node[box] (y) at (10.8,0) {完整结果};
+\draw[arrow] (x)--node[above,detail]{Scatter}(a);
+\draw[arrow] (x)--(b);
+\draw[arrow] (a)--node[above,detail]{Gather}(y);
+\draw[arrow] (b)--(y);
+\end{tikzpicture}
+\end{diagram}
+
+\groupsection{图上的依赖怎样限制加速比？}{4--18}
+
+数据流图的节点是工作，边表示数据或依赖。任务并行让不同工作重叠；同一操作对许多独立数据分片执行，则常用数据并行。课件用长向量求和举例：先把输入向量对应分片送往各 worker，各自相加，最后按分片位置聚集。从有向无环图（DAG）找能并行执行的分支；任何必须按顺序做的最长依赖链是关键路径。令总计算工作 \(W\)，关键路径时间 \(D\)，在 \(p\) 台同速 worker 上，理想完成时间下界 \(\max(W/p,D)\)。调度和通信可能拉长，总作业完成时间（makespan）取最后一个必要任务结束点。强扩展固定总规模增加 worker，速度提升 \(S=T_1/T_p\)，效率 \(S/p\)。弱扩展随 worker 一起增大总规模，保持人均负载，观察运行时间能否近似不变。
+
+\notesection{在图上画出不能同时做的任务}
+
+\loc{5--18} 数据流图的箭头表示下游需要上游结果。比如先计算 \(D=2A\) 和 \(E=B+1\)，再用 \(F=D+E\)。两条输入支路可同时进行，F 要等两条结束。把节点耗时写在图里，从每个汇合点向父节点回看，完成时刻取这些父节点最晚结束时刻再加自身耗时。课件第 17 页的 DAG 可读成两条到最后的支路：T1--T4--T6 长 \(10+5+10=25\)，T2--T5--T6 长 \(5+20+10=35\)，旁支 T3 为 15。单 worker 的总工作为 \(65\)；三 worker 足以按两条支路及 T3 安排，完成时间 35，加速 \(65/35\approx1.86\)。这也解释为什么图上有 3 台 worker 却不会恰好快 3 倍。
+\begin{studytable}{强扩展、弱扩展和并行效率分别问什么}{p{.24\linewidth}YY}
+\thd{方式 & 保持什么不变 & 怎样读结果}
+强扩展 & 数据总量与任务本身。 & \(T_1/T_p\) 越接近 \(p\)，实际越接近理想。\\
+弱扩展 & 每台处理的数据量。 & 总数据量随 \(p\) 增，理想条件下完成时间近似不变。\\
+效率 & 明确比较所用的规模与基准。 & 固定规模时 \(E=S/p\)；分支不平衡或通信会降低它。\\
+\end{studytable}
+
+\problem{判断扫描数据的强、弱扩展}
+一台机器扫 100 GB 花 20 秒。四台扫同样总量花 8 秒；四台扫 400 GB 花 24 秒。分别用这两项结果评价哪种扩展？
+\answer 100 GB 固定，强扩展加速 \(20/8=2.5\)，四机效率 \(2.5/4=62.5\%\)。400 GB 保持每台平均 100 GB，是弱扩展；四台花 24 秒，较一台基准慢 20\%，按基准时间除并行时间是 \(20/24\approx83.3\%\)。
+
+\problem{算 DAG 时间}
+独立任务 A、B、C 分别用 6、4、7 个时间单位。A 后做 D（3），B 后做 E（8），D 和 E 后做 F（2），C 必须完成但 F 不依赖它。无通信，三 worker。
+\answer 单 worker 共 \(6+4+7+3+8+2=30\)。三 worker 同时起 A、B、C，D 在 6--9，E 在 4--12，F 在 12--14，C 在 7 前结束。关键路径 B--E--F 长 14，调度达到下界，加速 \(30/14\approx2.14\)。
+
+\groupsection{同一组数字做七种通信，输出有何不同？}{19--39}
+
+进程常用 rank 编号。根节点（root）只在需要单个源或汇的原语中指定。假设等宽切块、按 rank 的顺序拼接，\(\oplus\) 为逐坐标结合且可交换的运算（例如 sum 或 max）。
+\begin{center}
+\begin{tabularx}{\textwidth}{@{}lYY@{}}
+\toprule
+原语 & 初始数据 & 完成后 \\
+\midrule
+Broadcast & 根有 \(x\) & 所有 rank 都得同一份 \(x\) \\
+Reduce & 每个 rank 有 \(x_i\) & 根得 \(\bigoplus_i x_i\) \\
+Scatter & 根有 \((b_0,\ldots,b_{p-1})\) & rank \(i\) 得 \(b_i\) \\
+Gather & rank \(i\) 有 \(b_i\) & 根得按序拼接的全部块 \\
+Allgather & rank \(i\) 有 \(b_i\) & 所有 rank 都得按序拼接的全部块 \\
+Reduce-scatter & 每个 rank 有同形完整向量 & 先逐项归约，rank \(i\) 得结果块 \(i\) \\
+Allreduce & 每个 rank 有同形完整向量 & 所有 rank 都得完整归约结果 \\
+\bottomrule
+\end{tabularx}
+\end{center}
+Gather 是拼接，Reduce 是组合对应坐标。Broadcast 复制完整数据，Scatter 分发不同块。Allgather 可用 Gather 再 Broadcast；Allreduce 可用 Reduce 再 Broadcast，也可以先 Reduce-scatter 后 Allgather。一批梯度各 GPU 需要相同结果时属于 Allreduce。若只在一个节点计算后续结果，用 Reduce 即可满足数据需求。
+
+\notesection{用同一组数字把七个原语全部做一遍}
+
+\loc{19--39} 设两个 rank，根为 rank 0。用分布记号“左为 rank 0，右为 rank 1”。归约选逐坐标和，拼接按 rank 0 在前。输入有时只有根，读图时先找哪些格子一开始有内容。点到点只有一对端；集合通信里还要定义一组进程共同参与，根可以在组中指定。
+\begin{studytable}{每个原语的输入和最终布局，空格用“无”表示}{p{.22\linewidth}p{.33\linewidth}Y}
+\thd{原语 & 初始（rank 0；rank 1） & 最终（rank 0；rank 1）}
+Broadcast & \([1,2]\)；无 & \([1,2]\)；\([1,2]\)\\
+Scatter & \([1,2]\)；无 & \([1]\)；\([2]\)\\
+Gather & \([1]\)；\([2]\) & \([1,2]\)；无\\
+Allgather & \([1]\)；\([2]\) & \([1,2]\)；\([1,2]\)\\
+Reduce & \([1,2]\)；\([10,20]\) & \([11,22]\)；无\\
+Reduce-scatter & \([1,2]\)；\([10,20]\) & \([11]\)；\([22]\)\\
+Allreduce & \([1,2]\)；\([10,20]\) & \([11,22]\)；\([11,22]\)\\
+\end{studytable}
+\begin{diagram}{全归约也能由两个原语组成}
+\chainthree{各设备持本地向量\\形状相同}{Reduce-scatter\\每人有全局结果的一块}{Allgather\\每人拼回完整结果}
+\end{diagram}
+如果归约用最大值，输出中的每个坐标是所有 rank 该坐标的最大值。Allgather 则只把输入放在一起，没有跨 rank 的逐元素运算。数据并行训练的每个 worker 通常都需要全局梯度，单独 Reduce 只把答案交给根，后面还需再分发。如果优化器状态已经人工分片，可能只需各 GPU 获得相应全局梯度片。
+
+\problem{同一组向量，三种不同输出}
+rank 0、1 分别有 \([1,2],[10,20]\)。求求和 Reduce-scatter、求和 Allreduce 与 Allgather。
+\answer 逐项和是 \([11,22]\)，Reduce-scatter 给 rank 0 的是 \([11]\)、rank 1 的是 \([22]\)；Allreduce 两个 rank 都得 \([11,22]\)。Allgather 两个 rank 都拿到 \([1,2,10,20]\)，它只是拼接。
+
+\problem{给定输出选择原语}
+四台 GPU 各存模型的不同参数分块。每台下一步都需要完整参数。另一个操作中四台各算出同形梯度，只要各自负责更新那一块的全局和。
+\answer 第一步是 Allgather，拼接所有块让每台都拿到。第二步是 Reduce-scatter，逐项求和后把结果分回各所有者。
+
+\notesection{易混点速查}
+
+\begin{studytable}{本章三个容易读错的地方}{p{.31\linewidth}Y}
+
+\thd{容易混淆 & 怎样区分}
+
+Scatter / Broadcast & Scatter 按位置分不同块；Broadcast 给每个人完整相同的内容。\\
+
+Gather / Reduce & Gather 拼接各人的块；Reduce 逐坐标组合各人的贡献。\\
+
+Reduce-scatter / Allreduce & 前者每台只拿归约后的一片，后者每台拿完整归约结果。\\
+
+\end{studytable}
+
+\notesection{复习清单与英文表达}
+
+\begin{itemize}[label={\(\square\)},leftmargin=2em]
+
+\item 我能从 DAG 算关键路径、加速和效率。
+
+\item 我能由输入输出选择七种集合通信原语。
+
+\item 我能用数字跑一遍切分、拼接与归约。
+
+\end{itemize}
+
+\smallskip\textbf{英文简答可以这样写}
+
+\englishline{The critical path gives a lower bound on the completion time.}{关键路径给出完成时间下界。}
+
+\englishline{Reduce-scatter combines the inputs and gives each rank a different slice of the result.}{归约分发合并输入，每个 rank 得到结果的一片。}
+
+\notesection{来源与整理记录}
+
+教师课件为 \texttt{15-collective.pdf}（PDF 第 4--39 页）。每节开头列出对应位置。图表和练习按本章学习目标重排。
+
+\chapter[树与环：集合通信的代价]{树与环：集合通信的代价 · 中文学习笔记}
+
+{\small\color{muted} CSC5036 · 课件 16 · 16-collective\_algo\par}
+
+\notesection{阅读说明与学习目标}
+
+本章对应 \texttt{16-collective\_algo.pdf} 第 3--69 页。读完后，应能区分启动、传输和归约时间；画出树和环的通信轮次；用同一单位比较完成时间与全网流量。
+
+\notesection{贯穿例子 · 四台设备各有 16 MiB 梯度}
+
+\textbf{情境}\quad 在这四台上比较树 Reduce 加 Broadcast，与环 Reduce-scatter 加 Allgather。
+
+\textbf{沿着例子读}\quad 先画每轮消息去向，写下每条活跃边发多少。再分别数最长路径、单设备总发送量和全网发送量。
+
+现在已经知道 Broadcast、Allreduce 等操作要得到什么，这一章问的是怎样让它更快。可以把网络搬运看成发快递：每启动一次有固定准备时间，每搬一字节又有额外时间。小件时少发几次很重要，大件时则要让多条路同时搬不同的块。
+\begin{studytable}{做通信代价题时，先确认这五个量}{p{.16\linewidth}YY}
+\thd{量 & 意义 & 典型单位或题设}
+\(p\) & 参与者个数。 & Tree 二分例常设为 2 的幂。\\
+\(n\) & 完整向量或拼接后总大小。 & B、MiB 或元素，必须和 \(\beta,\gamma\) 的口径一致。\\
+\(\alpha\) & 每轮一次消息的固定启动时间。 & \(\mu\mathrm{s}\)。\\
+\(\beta\) & 每单位数据的发送时间。 & 如 \(\mu\mathrm{s}/\mathrm{B}\)，由有效带宽换算。\\
+\(\gamma\) & 每单位数据的本地归约时间。 & 归约要用；纯拼接只用搬运项。\\
+\end{studytable}
+
+\groupsection{一道通信题先设定哪些单位和条件？}{3--8，47--49}
+
+对长 \(n\) 的数据，单轮点到点发送耗时 \(\alpha+n\beta\)。\(\alpha\) 是消息启动固定时延，\(\beta=1/B\) 是每单位数据的传输时间，归约再设每单位计算时间 \(\gamma\)。如 \(M\) 条等长消息同时争用同一链路，简化传输项为 \(Mn\beta\)。模型允许同时发送与接收。下面用 \(p\) 个节点，树的等分公式假设 \(p\) 为 2 的幂，\(L=\log_2 p\)，\(q=(p-1)/p\)，各表均按关键路径并忽略其他同步、拓扑异质和协议开销。
+\par
+此处 \(n\) 是一次完整向量或拼接后的总量。Broadcast 的根原有 \(n\)，Reduce 与 Reduce-scatter 每节点原有 \(n\)；Scatter 的根原有 \(n\)，Gather/Allgather 每节点起初有 \(n/p\)。若题目说每节点本来就有 \(n\) 的块去做 Allgather，需要先换成总量 \(pn\)。
+
+\groupsection{树式通信为何只要对数轮？}{9--46}
+
+课件称这一族为 MST 算法，用逻辑二分树。Broadcast 每轮让持有完整消息的节点再复制给一个节点，\(L\) 轮，且每轮关键路径发完整 \(n\)。Reduce 反向走并对完整向量归约，故每轮要加 \(n\gamma\)。Scatter 每轮转发待分发数据的一半，关键路径每轮分别传 \(n/2,n/4,\dots,n/p\)，加起来 \(qn\)。Gather 反方向拼，关键路径同样是 \(qn\)。
+\begin{center}
+\begin{tabularx}{\textwidth}{@{}lYY@{}}
+\toprule
+原语 & 课件树式构造 & 成本 \\
+\midrule
+Broadcast & 递归倍增 & \(L(\alpha+n\beta)\) \\
+Reduce & 反向汇总 & \(L(\alpha+n\beta+n\gamma)\) \\
+Scatter / Gather & 二分块 / 反向拼块 & \(L\alpha+qn\beta\) \\
+Allgather & Gather + Broadcast & \(2L\alpha+(L+q)n\beta\) \\
+Reduce-scatter & Reduce + Scatter & \(2L\alpha+(L+q)n\beta+Ln\gamma\) \\
+Allreduce & Reduce + Broadcast & \(2L\alpha+2Ln\beta+Ln\gamma\) \\
+\bottomrule
+\end{tabularx}
+\end{center}
+这些是课件所列的具体构造，其他树式变体可能有不同表达式。题目问总通信量时要数各发起方发了多少，不能直接把本表的关键路径时间当全网字节数。
+
+\notesection{递归倍增的图怎样变成 \(L\) 轮}
+
+\loc{3--21} 设 8 个 rank，根为 0。第一轮根发给 4；第二轮 0、4 各负责本半边，分别发给 2、6；第三轮 0、2、4、6 各再发给紧邻的 rank。每轮持有副本的人数翻倍：1、2、4、8。因此耗时是三轮，而不是七条发送各自串行。树式 Broadcast 在每条活动边发送完整向量，若问总流量，七条边总共发 \(7n\)，若问关键路径则每轮只计并发操作中最长的那一条，一共 \(3(\alpha+n\beta)\)。
+\begin{diagram}{8 个 rank 的树式广播，结合各轮表读取}
+\begin{tikzpicture}
+\foreach \x/\i in {0/0,1.45/1,2.9/2,4.35/3,5.8/4,7.25/5,8.7/6,10.15/7}{\node[vertex] (r\i) at (\x,0) {\i};}
+\draw[arrow,line width=1.15pt] (r0) to[bend left=43] node[above,detail]{第 1 轮} (r4);
+\draw[arrow,orange!85!black] (r0) to[bend left=31] node[above,detail]{第 2 轮} (r2);
+\draw[arrow,orange!85!black] (r4) to[bend left=31] node[above,detail]{第 2 轮} (r6);
+\foreach \a/\b in {0/1,2/3,4/5,6/7}{\draw[arrow,muted] (r\a) to[bend right=30] node[below,detail]{3} (r\b);}
+\end{tikzpicture}
+\end{diagram}
+\begin{studytable}{同一棵逻辑树支持不同数据量变化}{p{.15\linewidth}p{.24\linewidth}YY}
+\thd{轮次 & 本轮成对通信数 & Broadcast 每条边发 & Scatter 每条活动边发}
+1 & 1 & \(n\) & \(n/2\)，把另一半交给 4。\\
+2 & 2 & \(n\) & \(n/4\)，两半同时再分。\\
+3 & 4 & \(n\) & \(n/8\)，各 rank 最后各有自己的片。\\
+\end{studytable}
+从题图判断是 Broadcast 还是 Scatter，要看发送的两半是否携带\emph{同样}的数据。Scatter 每轮给另一组的是最终该组的所有片，因此 \(n/2+n/4+n/8=7n/8\)。反向收集就是 Gather，发送的块从小变大。Reduce 反向沿树合并，但每个节点合的是同形向量，整向量仍为 \(n\)，每轮要计本地归约。所以 \(\log_2 p\) 同时乘启动、带宽和归约三个项。\loc{22--46}
+
+\problem{算 Scatter 的每轮负载}
+根有 64 MiB，8 个 worker，树 Scatter。根到各分组数据如何递减？最长路径计多少？
+\answer 三轮关键链路块长 32、16、8 MiB，带宽项计 56 MiB 等效传输，再加 \(3\alpha\)。整体目标是每节点保留 8 MiB。直接将 64 MiB 复制给所有 worker 的语义是 Broadcast。
+
+\groupsection{环怎样流水搬运分片？树和环怎么选？}{47--69}
+
+将向量切成 \(p\) 片，环上每节点每轮发给同向邻居并从另一侧接收。Allgather 转发自己刚得到的片，\(p-1\) 轮之后每个节点拿齐，成本 \((p-1)\alpha+qn\beta\)。Reduce-scatter 也按片移动，每轮把接收片与对应本地部分归约并继续转发，结束时每片聚齐所有 \(p\) 个参与方的贡献，归属对齐到目标 rank。成本为 \((p-1)\alpha+qn(\beta+\gamma)\)。可以安排索引或环方向来让归属正确。
+\begin{align*}
+T_{\mathrm{Broadcast,large}} &= (L+p-1)\alpha+2qn\beta
+  &&\text{（树 Scatter + 环 Allgather）},\\
+T_{\mathrm{Reduce,large}} &= (L+p-1)\alpha+2qn\beta+qn\gamma
+  &&\text{（环 Reduce-scatter + 树 Gather）},\\
+T_{\mathrm{Allreduce,ring}} &=2(p-1)\alpha+2qn\beta+qn\gamma
+  &&\text{（环 Reduce-scatter + 环 Allgather）}.
+\end{align*}
+小消息主要受 \(\alpha\) 影响，树轮数少。大消息主要受 \(\beta\)（以及归约计算）影响，环在理想链路上持续并行传小块。Scatter/Gather 本身已有 \(qn\beta\) 的树式项，改成环可能增加启动轮数。实际环若映射到拥塞物理链路，慢节点或慢链路会拖住同步阶段。课件第 69 页以 MPI、NCCL 和 UCX 为工具实例。
+
+\notesection{用颜色与轮次读环式传输}
+
+\loc{47--67} 环式 Allgather 中，四台各有一片，第一轮每台把自己的片发给下一台，第二轮转发刚收到的，直到一台拿齐其余 \(p-1\) 片。不要每轮把目前所有片重发一遍。Reduce-scatter 也一次只转发一片，但收到的片是部分和，还要加自己的对应片再继续传。走满 \(p-1\) 次链接后，一份片已汇集 \(p\) 份贡献。课件第 57 页用相反的环向展示归约以便将分片落在指定 rank；也可用合适的起始偏移实现同样归属。
+\begin{diagram}{环式通信中，四个节点可以同一轮各发各收}
+\begin{tikzpicture}
+\node[vertex] (a) at (0,2) {0};\node[vertex] (b) at (6.1,2) {1};
+\node[vertex] (c) at (6.1,0) {2};\node[vertex] (d) at (0,0) {3};
+\draw[arrow,line width=1pt] (a)--node[above,detail]{每轮只发送一片}(b);
+\draw[arrow,line width=1pt] (b)--(c);
+\draw[arrow,line width=1pt] (c)--(d);
+\draw[arrow,line width=1pt] (d)--(a);
+\node[hint] at (3.05,1) {每片为 \(n/p\)\\流水 \(p-1\) 轮};
+\end{tikzpicture}
+\end{diagram}
+\begin{studytable}{各 rank 的结果，按关键路径选组合}{p{.23\linewidth}YY}
+\thd{目标 & 少启动轮数的构造 & 偏大消息的构造}
+一台的数据复制给全员 & 树 Broadcast；每轮整向量。 & 树 Scatter 后接环 Allgather。\\
+每台数据求和，给根 & 树 Reduce；每轮整向量归约。 & 环 Reduce-scatter 后接树 Gather。\\
+每台数据求和，给全员 & 树 Reduce 加树 Broadcast。 & 环 Reduce-scatter 后接环 Allgather。\\
+\end{studytable}
+理想模型中，带宽项的优势来自一轮只发 \(n/p\)，且很多链路能同时传。若环的多条逻辑边挤同一物理链路，同轮会出现竞争，模型会将每条消息的带宽项放大。启动时间大的系统对许多小消息尤其敏感。同步通信也会等待最慢 rank 或最慢连线。课件最后举出 MPI、NCCL、UCX，理解它们是在实际设备和拓扑上实现/支持通信的工具或接口即可。
+
+\problem{四节点 Allgather 逐轮检查}
+环 \(0\to1\to2\to3\to0\)，初始 rank \(i\) 持 \(b_i\)。rank 0 每轮收到哪一块？若每块 5 MiB，它总发多少？
+\answer rank 0 从 3 收，依次获得 \(b_3,b_2,b_1\)。它向 1 依次发 \(b_0,b_3,b_2\)，合计 15 MiB。四个节点合计各发 15 MiB，共 60 MiB（不再把接收端重复计入）。
+
+\problem{追踪环 Reduce-scatter 的一个结果块}
+四个节点顺序为 \(0\to1\to2\to3\to0\)，都持有块 \(b_0\) 的局部贡献 \(4,7,2,10\)。最终块 \(b_0\) 必须归 rank 0。该块走哪些边？
+\answer 以 1 为该块的起点。第 1 轮 \(1\to2\)，rank 2 收 7 加 2 得 9。第 2 轮 \(2\to3\)，rank 3 加 10 得 19。第 3 轮 \(3\to0\)，rank 0 加 4 得 23，块 \(b_0\) 到达目标 rank。其他块从相应位置同时沿环传递，只需 \(p-1\) 轮。随后若做 Allgather，归约后的 23 会从 0 转发给其他节点。
+
+\problem{同一个 Allreduce，分别数时间、每卡流量、全网流量}
+4 卡，每卡 16 MiB 向量，链路有效速率 8 GiB/s，\(\alpha=50\ \mu\mathrm{s}\)，忽略归约开销。算环式 Allreduce 的理想总时间与每卡总发送量，再比较课件的树式 Reduce 加 Broadcast。
+\answer 环的每轮 4 MiB 即 \(4/8192\) 秒，约 \(488.28\ \mu\mathrm{s}\)。两个阶段共 6 轮，耗时约 \(6(50+488.28)=3229.7\ \mu\mathrm{s}\)。每卡发 \(6\times4=24\) MiB，全环发 96 MiB。树每阶段两轮，每轮关键边发 16 MiB，耗时 \(4(50+1953.125)=8012.5\ \mu\mathrm{s}\)，树的所有实际发送边合计同样发 96 MiB。相同总流量仍可有很不同的完成时间。
+
+\problem{算树/环 Allreduce 交点}
+\(p=8,\ \alpha=5~\mu\mathrm{s},\ \beta=0.01~\mu\mathrm{s}/\mathrm{B}\)，忽略 \(\gamma\)。何时环比课件的树构造快？
+\answer \(L=3,q=7/8\)。树为 \(30+0.06n\)，环为 \(70+0.0175n\)，单位均为微秒。解 \(70+0.0175n<30+0.06n\)，得 \(n>941.176\ldots\) B。按字节连续模型最小整数 942 B；若要求 8 等长字节块，取满足不等式的最小 8 的倍数 944 B。
+
+\notesection{易混点速查}
+
+\begin{studytable}{本章三个容易读错的地方}{p{.31\linewidth}Y}
+
+\thd{容易混淆 & 怎样区分}
+
+每片 \(n/p\) / 完整向量 \(n\) & 环中一条边一轮传的常是分片；课件记号里的 \(n\) 是完整量。\\
+
+关键路径时间 / 总流量 & 前者按每轮最慢并发行程累加；后者计全部发送边。\\
+
+带宽最优 / 小消息最快 & 足够大时带宽项更重要；小消息可能由启动轮数主导。\\
+
+\end{studytable}
+
+\notesection{复习清单与英文表达}
+
+\begin{itemize}[label={\(\square\)},leftmargin=2em]
+
+\item 我能区分启动、传输和归约时间。
+
+\item 我能画出树和环的通信轮次。
+
+\item 我能用同一单位比较完成时间与全网流量。
+
+\end{itemize}
+
+\smallskip\textbf{英文简答可以这样写}
+
+\englishline{A ring Allgather sends one slice per rank in each of p minus one rounds.}{环式 Allgather 有 \(p-1\) 轮，每轮每个 rank 发一片。}
+
+\englishline{The tree reduces the number of rounds, while the ring reduces the large-message bandwidth cost.}{这里树减少轮数，环减少大消息的带宽项。}
+
+\notesection{来源与整理记录}
+
+教师课件为 \texttt{16-collective\_algo.pdf}（PDF 第 3--69 页）。每节开头列出对应位置。图表和练习按本章学习目标重排。
+
+\chapter[分布式机器学习训练与推理]{分布式机器学习训练与推理 · 中文学习笔记}
+
+{\small\color{muted} CSC5036 · 课件 17 · 17-mlsys\par}
+
+\notesection{阅读说明与学习目标}
+
+本章对应 \texttt{17-mlsys.pdf} 第 3--43，45--81 页。读完后，应能按拆分维度区分数据、张量、流水线和专家并行；计算梯度、空闲比例、首 token 延迟与 KV 大小；判断推理分离或扩容时实际搬运的数据。
+
+\notesection{贯穿例子 · 同一模型先训练，再上线服务}
+
+\textbf{情境}\quad 训练时两卡各处理一部分样本并同步梯度。上线后一个长提示进入队列，先产生首 token，再持续生成。
+
+\textbf{沿着例子读}\quad 训练先看每卡拥有哪些权重与样本，推理先画 prefill、decode 和 KV 的流向。两处都可能受通信限制，但传输对象不同。
+
+训练像许多学生各做一部分题，再汇总共同修正答案。推理像在线答题，用户先等答复开头，再等剩余文字逐步输出。GPU 怎样拆分任务、什么时候需要交换数据，在这两种场景中是不同的问题。
+\begin{diagram}{训练一步与一次生成，各自沿不同流程推进}
+\begin{tikzpicture}
+\node[detail,anchor=east] at (-1.85,0) {训练};
+\node[flow] (a) at (0,0) {前向\\算预测和损失};\node[flow] (b) at (4.4,0) {反向\\求局部梯度};\node[flow] (c) at (8.8,0) {梯度同步\\更新参数};
+\draw[arrow] (a)--(b);\draw[arrow] (b)--(c);
+\node[detail,anchor=east] at (-1.85,-1.45) {推理};
+\node[flow] (d) at (0,-1.45) {收到提示\\排队与调度};\node[flow] (e) at (4.4,-1.45) {Prefill\\建 KV 并出首 token};\node[flow] (f) at (8.8,-1.45) {Decode\\依次续写};
+\draw[arrow] (d)--(e);\draw[arrow] (e)--(f);
+\end{tikzpicture}
+\end{diagram}
+
+\groupsection{多张卡算出的梯度怎样合为一次更新？}{3--26}
+
+每步训练先前向算预测与损失，反向按链式法则算参数梯度，再由优化器更新权重。数据并行（DP）把样本分到多台 GPU，每台存模型副本并算本地梯度，通信把梯度归约成大家所需的全局梯度，再进行一致更新。若每张卡样本数相等，局部均值可直接均值；不同时按样本数加权。
+\par
+参数服务器让 worker 发送梯度并取回聚合结果或更新参数，中央角色可能变成热点，也可以分片；Allreduce 在参与者间组织通信。课件用 \(N\) 个 worker，每个 \(M\) 个参数比较。朴素“每人全发给别人”合计 \(N(N-1)M\)。在理想环每阶段 \(N-1\) 轮，每人发 \(M/N\) 一片，两个阶段每人共 \(2(N-1)M/N\)，全环发送量为 \(2(N-1)M\)。简单树的两个阶段有 \(2(N-1)\) 次边传整向量，发送总量相同，但经过的关键路径、每条链路的载荷和每轮并发度不同。课件第 19--26 页用 \(N\) 和 \(2NM\) 作简化量级；需要精确步数时使用第 16 套的 \(p-1\)。第 17 套所说环的带宽优势对应大梯度和足够链路并行的情况；小消息加上启动时延后树也可能更快。
+
+\notesection{参数服务器、全发、树与环分别会把负载放在哪里}
+
+\loc{15--26} 假设 4 台 GPU 各算出 16 MiB 梯度。朴素全发时每台对其他三台各发 16 MiB，合计 192 MiB。单一参数服务器的简单设计让所有 worker 上行再下行，服务器的网卡要承受统一汇聚。树可以用少量轮次规整通信，每层沿活跃边处理完整梯度向量，靠近根的关键路径要串行经过多轮。环分块，参与者均匀分担发送，每轮传较小块，用更多轮次换大消息带宽效率。因此比“全网发送总量”时可能看不出树与环的完成时间差异。课件第 25--26 页对比用的是简化带宽模型，若题目给 \(\alpha\) 明确比较轮次的影响。
+
+\problem{训练：梯度怎么合并}
+两 GPU 分别处理 4、12 个样本，本地梯度均值是 \([2,4]\) 与 \([6,0]\)。求全局样本均值梯度。
+\answer 用加权平均 \((4[2,4]+12[6,0])/16=[5,1]\)。若通信直接对两个局部均值取平均会得到 \([4,2]\)。可 Allreduce 求每卡样本梯度之和，除以全局样本数。
+
+\groupsection{同一层切开和按层排流水有什么不同？}{27--43}
+
+张量并行（TP）拆同一层内部矩阵运算。例如 \(Y=XW\)，按 \(W=[W_1\ W_2]\) 列切，分别得到输出不同列 \(XW_1,XW_2\)，需要完整输出时拼接；按 \(X=[X_1\ X_2]\)、\(W\) 沿相应行切时，得到同形部分贡献，完整输出取 \(X_1W_1+X_2W_2\)。TP 能减轻每卡权重负担，也常在层内频繁交换激活或部分和。
+\par
+流水线并行（PP）将不同层放在连续 stage 上，相邻阶段传激活与反向梯度。把一个 mini-batch 切成 \(m\) 个 micro-batch，可让不同 stage 同时处理不同 micro-batch。仍会有填满与排空流水线的空闲气泡。按第 40 页的同质阶段、无额外通信模型，前向和反向每个 micro-batch 分别用 \(t_f,t_b\)。总时长为 \((m+p-1)(t_f+t_b)\)，空闲时间为 \((p-1)(t_f+t_b)\)。图上 \((p-1)/m\) 是\emph{空闲相对有效工作时间}；若题目要求\emph{空闲占总时间}，分母用 \(m+p-1\)。减小 stage 数或增加 micro-batch 数可减少相对气泡，仍需看 GPU 利用率与内存。全前向再反向要保存多个在途 micro-batch 的激活；1F1B 交替安排一次前向与一次反向，有助于控制激活占用。
+\par
+DP、TP、PP 可同时使用。课件 CNN 示例的卷积层有较重计算与大的中间激活，而一些全连接层包含较多参数；前者在示例中用数据并行，后者用张量并行。判断新题时先找瓶颈是样本吞吐、单卡放不下权重，还是同一层的计算分布。
+
+\notesection{从一层矩阵看训练数据如何分发}
+
+\loc{3--17，27--43} 课件用参数量增长和 GPU 显存的对照说明为什么要分布式训练。模型本身的权重需要内存，训练还要为梯度、优化器状态与反向所需激活留空间。一个模型即使勉强放得进一张卡，仍可能希望加设备缩短处理大批样本的时间。DP、TP、PP 分别优先解决不同问题。
+\begin{studytable}{看到“切分”先问切的是哪一维}{p{.18\linewidth}p{.25\linewidth}YY}
+\thd{方案 & 分到每台设备的内容 & 常传什么 & 主要代价}
+DP & 同样权重，不同批样本。 & 本地梯度的归约，或向参数服务器推拉。 & 完整模型副本占内存，梯度同步耗时。\\
+TP & 同一层的部分权重和运算。 & 该层的激活、输出分片或部分和。 & 逐层交换密集，依赖高速互连。\\
+PP & 连续的若干层或 stage。 & 相邻 stage 间的激活和反向信息。 & 空闲气泡和多微批次激活内存。\\
+\end{studytable}
+假设 \(X=[2,3]\)， \(W=\begin{bmatrix}1&4\\5&2\end{bmatrix}\)。按输出列切时，设备 0 计算 \(2\times1+3\times5=17\)，设备 1 计算 \(2\times4+3\times2=14\)，最后拼接为 \([17,14]\)。按同一组输入分量切时，设备 0 计算 \([2,8]\)，设备 1 计算 \([15,6]\)，合并需要逐元素相加。看到完整结果为相同的一行，不要因此认为两种切法交换的数据相同。卷积网络示例的卷积层计算多、全连接层参数多，是说明可在不同层选不同并行方式的例子。
+\begin{diagram}{三个阶段处理四个微批次的前向示意，每格一拍}
+\begin{tikzpicture}[x=1.17cm,y=.77cm]
+\foreach \r in {0,1,2}{
+  \node[detail,anchor=east] at (-.63,-\r) {阶段 \r};
+  \foreach \t in {0,...,5}{\node[seg,minimum width=1.17cm,minimum height=.77cm,fill=gray!7] at (\t,-\r) {}; }
+  \foreach \m in {0,...,3}{
+    \pgfmathtruncatemacro{\t}{\m+\r}
+    \pgfmathtruncatemacro{\idx}{\m+1}
+    \node[seg,minimum width=1.17cm,minimum height=.77cm,fill=blue!14] at (\t,-\r) {微批 \idx};
+  }
+}
+\foreach \t in {0,...,5}{\pgfmathtruncatemacro{\stepno}{\t+1}\node[detail] at (\t,.75) {\stepno};}
+\node[detail,anchor=east] at (-.63,.75) {时拍};
+\end{tikzpicture}
+\end{diagram}
+表中阶段 0 每拍可以启动一个新微批，阶段 2 要到第 3 拍才收到第一个。灰格是填充或排空时的空闲。把整个 mini-batch 切成不同数量的 micro-batch 会改变空闲比例，也改变每次算子的大小。整批前向完成才开始反向的安排需要保留更多激活；1F1B 稳态中交替执行前向与反向，以便更早消费激活。真实算法还要考虑流水深度、通信和阶段不均衡。
+
+\problem{流水线气泡的两个分母}
+\(p=4,m=8,t_f=2\) ms、\(t_b=3\) ms。求每个 stage 的有效时间、总时间与两个口径的气泡比例。
+\answer 有效工作 \(8(2+3)=40\) ms，空闲 \(3(2+3)=15\) ms，总 55 ms。按课件图的比例 \(15/40=37.5\%\)，按空闲占总时间 \(15/55\approx27.27\%\)。
+
+\groupsection{一个回答从排队到生成，延迟花在哪？}{44--62，68--76}
+
+推理服务常同时关心吞吐（如 requests/s）、尾延迟与资源成本。SLO 是要满足的目标，例如一定比例在某时限内完成。自回归模型先 prefill，处理完整提示并建立 KV cache，同时可产出首 token。之后每个 decode 步利用之前的 KV，计算并追加新 token 的 KV。Prefill 通常更偏计算密集，decode 经常更受内存带宽限制（依工作负载而变）。TTFT 是提交请求到首 token 的时间，含排队和 prefill 等；TPOT 是首 token 之后的平均输出间隔。若生成 \(K\) 个 token 且首 token 已计在 TTFT，则端到端近似
+\[
+T_{\text{total}}=\mathrm{TTFT}+(K-1)\mathrm{TPOT}.
+\]
+第 70 页示意式中的计数要按题目确认是所有 token 还是首 token 之后的 token。
+\par
+静态批次里，短请求早结束会空出槽位，新请求通常要等旧批次。连续批处理在迭代边界换入新请求，在其他行继续生成时补上已完成请求的位置，提升利用率。不同请求的 prefill 和 decode 争用同一设备时会产生干扰。若将两阶段分给不同实例，可分别调整资源和并行方式，但必须搬运 KV，端到端仍受传输带宽、调度与负载占比影响。\loc{44--58，68--76}
+\par
+KV 大小约为 \(2\)（K 与 V）\(\times\)层数\(\times\)KV 头数\(\times\)每头维度\(\times\)每元素字节数\(\times\)总 token 数，未计分块和对齐等额外开销。PagedAttention 用块表维护逻辑到物理 KV 块的映射，按需分配；RadixAttention 用基数树重用相同 token 前缀的缓存；分布式 KV cache 将存储与推理 worker 分开，决定在哪里运行时还要核算 KV 的位置和搬运成本。
+
+\notesection{跟着一个请求看 Prefill、Decode 与批处理}
+
+\loc{44--62，68--76} 推理服务在预测精度之外关注请求延迟和吞吐。固定批处理若把一批请求绑定到最后一个结束，短请求释放的槽位有空闲。连续批处理让槽位在每轮重新分配，并继续执行仍在解码的请求。课件第 53--58 页的步骤可以按小表读：
+\begin{studytable}{最大批 3，演示持续批处理如何补位}{p{.16\linewidth}p{.31\linewidth}Y}
+\thd{阶段 & 当前 GPU 执行 & 排队和释放}
+开始 & R1、R2 占两槽。 & R3 还没有到达。\\
+下一轮 & R1、R2 继续，R3 进入空槽。 & R4、R5 到达后排队；此轮结束 R2 完成。\\
+再下一轮 & R1、R3 继续，R4 替上 R2 的位置。 & R5 等下一空位。\\
+\end{studytable}
+上表解释槽位利用率，却没保证 TTFT 和 TPOT 都最好。长提示 prefill 要处理许多输入 token，可能挤占正在 decode 的批次，让输出间隔拉长。拆分两阶段分别调度能避免同机混合竞争；新的成本是 \(KV\) 状态迁移。如果一个阶段成为瓶颈，即使另一阶段闲着，整体仍只能按瓶颈速度推进。第 75 页的示意以延迟目标下的阶段服务能力比较同机和分离，可把每阶段达到 SLO 的吞吐都算出来，再取最小值作上界，比较时也要按 GPU 数归一。
+\begin{studytable}{三种 KV 优化各在节省什么}{p{.22\linewidth}YY}
+\thd{方法 & 如何工作 & 带来的额外问题}
+PagedAttention & 用块表管理不连续的物理块，按需添块。 & 块映射和回收；未充分使用的块仍占空间。\\
+RadixAttention & 通过基数树找到相同 token 前缀并直接用相应 KV。 & 缓存淘汰、命中条件与管理。\\
+分布式 KV & KV 放在共享存储层，计算可在不同 worker。 & 调度需权衡远端读取或传输、缓存位置和工作负载。\\
+\end{studytable}
+
+\problem{同时考吞吐与首字延迟}
+某服务固定把每个新请求等到凑满一批再做 prefill。GPU 每批更高效，但到达率降低时，为什么用户可能觉得变慢？
+\answer 较大的批可能提高 GPU 忙时吞吐，但凑批增加排队时间。TTFT 包含等待，低到达率时用户等首 token 会更久。分析时要同时看每秒服务量和请求延迟分布。
+
+\problem{首 token 与 KV 显存}
+TTFT 180 ms、TPOT 30 ms，生成 21 个 token 的时长约多少？另有 32 层、8 KV 头、头维度 128、BF16（2 B）、8192 tokens，单请求 KV 多大？
+\answer 首 token 后有 20 个间隔，总时长 \(180+20\times30=780\) ms。KV 共 \(2\times32\times8\times128\times2\times8192=2^{30}\) B，即 1 GiB。64 个同长度请求约 64 GiB，另需权重和临时空间。
+
+\problem{何时值得跨机迁移 KV}
+忽略固定启动开销，一个请求的 KV 状态为 512 MiB，两实例间可用速率为 8 GiB/s。传输完全落在关键路径时需要多久？若分离仅节省 40 ms 的推理调度等待，单看这项划算吗？
+\answer \(512\) MiB 为 \(0.5\) GiB，传输花 \(0.5/8=0.0625\) s，即 62.5 ms。串行瓶颈上多出 62.5 ms，只省 40 ms，净增加 22.5 ms。若可以和别的工作重叠，则应用实际未被掩盖的传输时间重新比较。
+
+\problem{拆分推理的吞吐瓶颈}
+有 2 台 prefill 实例，每台在目标 TTFT 内可服务 4 requests/s；1 台 decode 实例在目标 TPOT 内可服务 6 requests/s。忽略网络和负载不均，最大持续速率是多少？再加 1 台 prefill 呢？
+\answer 每请求经过两阶段，上限是 \(\min(2\times4,6)=6\) requests/s。再增加 prefill，瓶颈仍是 decode，吞吐上限不变。若 KV 搬运链路更慢，还要把它的容量加入取最小值。
+
+\groupsection{什么时候移动 token、KV 或模型权重？}{63--67，77--81}
+
+课件的序列并行（SP）沿 token 维切分数据和 KV，注意力跨分片仍需要通信。混合专家（MoE）由路由器选择每个 token 的 top-\(k\) 专家，计算稀疏但仍需保存众多专家权重。专家并行（EP）将不同专家分到设备。Token 按选择分发，专家算后返回结果，形成 All-to-all 通信；热门专家可成为负载热点。若只是把同一层内的稠密矩阵切开，那描述的是张量并行。
+\par
+课件的快速扩容案例 FaaScale 关注冷启动。并发从远端存储加载模型会争用带宽，闲置时保持模型常驻则占资源。课件设计图使用高速互连和 RDMA、二项式流水组播将权重分块分给节点，并让收到模型部分的机器协作完成执行，尽可能重叠加载与计算。模型扩容传的是\emph{权重}；预填充/解码分离通常要迁移\emph{某请求的 KV 状态}。两者的数据作用和关键路径不同。\loc{59--67，77--81}
+
+\notesection{MoE 路由与模型扩容，都是通信但目标不同}
+
+\loc{63--67，77--81} SP 按 token 或上下文段分 KV 和计算，跨设备仍需交换足够信息以完成全局注意力。TP 主要拆层内计算，PP 拆层间阶段。MoE 则由路由器决定每个 token 需要哪些专家。每台原本拿到的 token 可能要发给不同设备上的专家，专家计算后再送回，因此产生全互换式交换。专家参数固定在拥有者处，移动的主要是 token 相关数据。若许多 token 频繁选中同一专家，它的算力与流入链路会成为瓶颈。
+\begin{diagram}{专家并行的逻辑路径，权重由专家设备持有}
+\chainfour{本地 token\\每台来自不同输入}{路由器\\选 top-\(k\) 专家}{发往专家所在卡\\全互换式分派}{专家计算后返回\\按 token 合并}
+\end{diagram}
+快速扩容关注新设备何时开始服务。已有机器内存中的权重可通过高速互连组播分块，减小全部从远端对象存储重复读的压力。课件 FaaScale 的图将“传模型块”和“按已加载层开始协作推理”放在同一条流水线上，这样加载尚未结束时也可能有有用工作。迁移请求 KV 和分发模型参数在命名、生命周期与带宽压力上都不同。
+
+\notesection{易混点速查}
+
+\begin{studytable}{本章三个容易读错的地方}{p{.31\linewidth}Y}
+
+\thd{容易混淆 & 怎样区分}
+
+DP / TP / PP & 数据并行切样本，张量并行切层内运算，流水线并行切层。\\
+
+TTFT / TPOT & 前者是等首 token，后者是此后 token 间的输出时间。\\
+
+模型权重 / 推理 KV & 权重可以为许多请求共享；KV 来自给定请求或可共享前缀的历史。\\
+
+\end{studytable}
+
+\notesection{复习清单与英文表达}
+
+\begin{itemize}[label={\(\square\)},leftmargin=2em]
+
+\item 我能按拆分维度区分数据、张量、流水线和专家并行。
+
+\item 我能计算梯度、空闲比例、首 token 延迟与 KV 大小。
+
+\item 我能判断推理分离或扩容时实际搬运的数据。
+
+\end{itemize}
+
+\smallskip\textbf{英文简答可以这样写}
+
+\englishline{Data parallelism replicates model weights and aggregates gradients across workers.}{数据并行复制模型权重并在 worker 之间归约梯度。}
+
+\englishline{Separating prefill and decoding introduces a KV-cache transfer between stages.}{分离预填充和解码会引入阶段间 KV 缓存传输。}
+
+\notesection{来源与整理记录}
+
+教师课件为 \texttt{17-mlsys.pdf}（PDF 第 3--43，45--81 页）。每节开头列出对应位置。图表和练习按本章学习目标重排。
+\appendix
+
+\chapter{跨章串讲与公式索引}
+\section{一次页面请求经过哪些层}
+新设备通过 DHCP 配地址、默认网关与 DNS。访问域名需要解析，去远端前先通过 ARP 获得本地下一跳 MAC。每一跳按目的 IP 最长前缀匹配，中间链路可能排队。客户端建立 TCP，应用用 HTTP 取内容；TCP 的累计 ACK、接收窗口和拥塞窗口分别处理“收到哪里”“接收方还有多少空间”“路径允许多少在途数据”。若 CDN 命中，边缘直接返回；若回源需访问存储，后端还可能用 RPC 和副本门槛。沿这个顺序作答时，可以按题干只展开相关机制。
+\begin{diagram}{按路径串起协议与后台系统}
+\chainfour{入网配置\\DHCP、ARP}{找地址与送包\\DNS、IP}{端点收发\\TCP、Socket、HTTP}{服务器内部\\RPC、复制、并行}
+\end{diagram}
+\section{三个不同的确认}
+TCP ACK 确认字节流的连续接收位置。\ RPC 回复是业务过程返回值或错误，是否持久完成取决于其业务语义。\ Dynamo 的写 ACK 计入达成 \(W\) 的副本集合。遇到“收到确认后仍然失败”一类题，先写清谁发确认、确认什么和故障发生的时间点。
+\clearpage
+\section{计算题快速索引}
+\begin{longtable}{@{}p{.29\textwidth}p{.66\textwidth}@{}}
+\toprule
+题型 & 写在草稿纸上的第一步 \\
+\midrule
+\endfirsthead
+\toprule
+题型 & 写在草稿纸上的第一步 \\
+\midrule
+\endhead
+链路时间（第 2 章） & \(L/B\) 是传输，\(d/v\) 是传播，先把字节变 bit；再分单包、多包和等待 ACK。\\
+协议窗口（第 4、5 章） & 先写 ACK 用包还是字节。序号空间 \(K=2^k\)，GBN \(W\le K-1\)，SR \(W\le K/2\)。TCP 新发额度近似 \(\min(rwnd,cwnd)-\text{FlightSize}\)，下限取 0。\\
+IPv4 计算（第 7 章） & 前缀先判命中，选最长。分片先减原首部大小，再按 MTU 给每片扣自己的首部；偏移除以 8。\\
+路由（第 8、9 章） & DV 候选加邻接成本。Dijkstra 先定最近、再松弛。Chord 从目标 ID 顺时针找第一个节点。\\
+副本和时间（第 10、14 章） & 固定副本集读写交集最少 \(\max(0,R+W-N)\)。校时先去服务器处理时间。向量时钟逐项比偏序。\\
+集合通信（第 15、16 章） & 先定输入输出与 \(n\) 的口径。每轮写每条关键链路传多少，再乘轮数；需要全网流量就另求每节点发送和。\\
+训练及推理（第 17 章） & 流水线气泡先看分母。首 token 是否已计入 TTFT？算 KV 时分清层数、KV 头数与字节数。\\
+\bottomrule
+\end{longtable}
+
+\section{论述题怎么落到具体机制}
+\begin{itemize}
+\item \textbf{解释原因。} 把假设写在前面，再跟踪谁观察到什么。例：Reno 收到三次重复 ACK，说明有后来报文到达，因此缺口可快速重传、后续确认仍能驱动发送。
+\item \textbf{解释故障。} 写出故障发生前后各方有哪些状态。例：RPC 操作成功而回复丢失时，请求方只知道没有回复，服务器若有持久 XID 结果，就能返回旧值。
+\item \textbf{比较系统。} 对齐工作负载、关键路径与代价。例：GFS 读一个副本、写由主副本排顺序；Dynamo 的成功条件由读写门槛决定，并发版本还需协调。
+\item \textbf{选通信方式。} 从输出是谁需要什么开始。若每卡只要自己负责的梯度片，选择 Reduce-scatter。若所有卡都要完整聚合，再做 Allgather。判断树或环时，把消息启动次数与关键路径字节量分开算。
+\end{itemize}
+\end{document}
