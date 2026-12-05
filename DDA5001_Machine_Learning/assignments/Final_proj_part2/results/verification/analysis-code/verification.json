@@ -1,0 +1,46 @@
+{
+  "executor": "/root/verify_p2",
+  "python": "3.14.7 | packaged by Anaconda, Inc. | (main, Aug 14 2026, 10:21:40) [GCC 14.3.0]",
+  "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.43",
+  "supplied_files_compared": 22,
+  "changed_supplied_files": [
+    "analysis_exercises.py"
+  ],
+  "source_sha256": {
+    "AGENTS.md": "cbab65fc31bdc72e3b81febad42ea9b0cb43b44bd738a9aaa2b97f341c17c25a",
+    "README.md": "a3ecb8eba52c145be05dce9e500bf5d3e28e5892ed9c52b00a1d81c9fe6a9f54",
+    "analysis_exercises.py": "9b2a5e7d30dfd000c134b54dd31aa54dd5af9a458d5fb64e4b43f80686696764",
+    "analyze_results.py": "f0c69b247e8652ae2be09ef1d8a128edf54777c1ba561d5a481a5f3153f99bda",
+    "booking_report.py": "478125ca5a495b55b04d7137b1b5d0b5ffb10361daf19a35a680349c61e22540",
+    "check_analysis.py": "eafbd04929c7df032c4167eb9c0d9331a7dee34d27a55abb61e908b333ac0d9f",
+    "common.py": "d64a9b4e2ac58e76bfec7515cb6a83d577b0ebbd3662ee7e8d77d97eb5683fb0",
+    "data/LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "data/MATH-LICENSE": "8f6401fb0b1fbfcac17aac8d61e4e1b0d2de9aa190d8aa655fedc5fd783b2ace",
+    "data/math-panel.jsonl": "984f5e8ab2e03c60e192089334d8cb1b43638d5e34af75a5319a1f3709e614db",
+    "data/reference/original-ifeval.jsonl": "5d492a40e63b8399b34c1b0a3c60284d1ed850868aa167f86e7e49d7202f9c5f",
+    "data/reference/original-math.jsonl": "e10a23b7da66f11d67af57a06701f842ac78faca0e0bead8756c2aba87a79956",
+    "data/reference/teacher-ifeval.jsonl": "e3a25bb601e5a1f6b33f50f47432119410146b70f41834467e8ec09a5123e8a5",
+    "data/reference/teacher-math.jsonl": "10f8e9b8e6c6412150363a79164113f1b549fcc9f661398d44792a2e48517858",
+    "evaluate.py": "628fb61c468e5977be930dadc05776861726bb635f779a8d5e74a74febc4da60",
+    "export_analysis.py": "c981d5af0ef717fdf9b8f4c8ad9081db86ab487c20c50519c537429edec52ca1",
+    "inspect_trajectory.py": "52d3b8ff222b14b6d168a28ac8290b793a89b208df4d6f4cdd40bf4c5535796d",
+    "pass_rates.py": "06021080f0b21d3e3f80c9f672ec4d3cc34f4c306ab1a755439cf8432a154921",
+    "prepare.py": "0f911022669461aabb1585247ce00b6ea08bc01bba2bbd155925644d2df2e092",
+    "run.sh": "0d8cd9c75081ac8afe6769f7e693a8c4ee35fcf4c67b46797a9abb9e5a3021b4",
+    "schema_opd.py": "6a1ef62d7528646b3598682dfdf4568d3b65827665322c4c75ff0d0f7fb0956f",
+    "schema_sft.py": "b8412109bba67372164439523222cb697265f3a2b7b349bd6c5189861fac9de5"
+  },
+  "singleton_cases": 3125,
+  "aggregate_cases": 4,
+  "empty_case": true,
+  "input_mutation_checked": true,
+  "single_pass_iterators_checked": true,
+  "metric_abs_tolerance": 1e-15,
+  "supplied_check_command": [
+    "/home/scarramcci/miniconda3/bin/python3",
+    "-B",
+    "/home/scarramcci/Project/MCS_CUHK-SZ/DDA5001_Machine_Learning/assignments/Final_proj_part2/src/check_analysis.py"
+  ],
+  "supplied_check_exit": 0,
+  "scope": "analysis code only; synthetic fixtures are not measured results"
+}

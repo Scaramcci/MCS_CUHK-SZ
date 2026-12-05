@@ -1,0 +1,6 @@
+src/env/
+src/models/
+src/assets/
+src/booking-run/
+src/part2-analysis.zip
+*.jsonl
