@@ -1,0 +1,11 @@
+\begin{studyfigure}{横轴是模型容量。训练样本上的误差持续下降，留出误差在中等容量明显更好（示意）。}
+\draw[axisline] (0,0)--(9.0,0) node[right]{模型容量};
+\draw[axisline] (0,0)--(0,3.48) node[above]{误差};
+\draw[accent,thick,dashed] (.4,2.75) to[out=-48,in=175] (8,.32) node[right]{训练};
+\draw[warm,thick] (.4,3.08) to[out=-53,in=180] (4.4,1.31)
+ to[out=0,in=211] (8,2.77) node[right]{验证};
+\draw[dotted] (4.4,0)--(4.4,1.31);
+\node[below]at(1.3,0){欠拟合};
+\node[below]at(4.4,0){验证最优};
+\node[below]at(7.5,0){过拟合};
+\end{studyfigure}

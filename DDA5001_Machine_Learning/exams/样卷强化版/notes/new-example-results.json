@@ -1,0 +1,387 @@
+{
+  "executor": "/root/exam_verify",
+  "python": "3.15.2",
+  "checks": [
+    {
+      "name": "classification sigmoid(-1)",
+      "actual": 0.2689414213699951,
+      "expected": 0.2689,
+      "tolerance": 5e-05,
+      "pass": true
+    },
+    {
+      "name": "logistic gradient fd (0.0, 0.0) coordinate 0",
+      "actual": -0.2500000000349445,
+      "expected": -0.25,
+      "tolerance": 1e-07,
+      "pass": true
+    },
+    {
+      "name": "logistic gradient fd (0.0, 0.0) coordinate 1",
+      "actual": 0.4999999999588667,
+      "expected": 0.5,
+      "tolerance": 1e-07,
+      "pass": true
+    },
+    {
+      "name": "logistic gradient fd (0.3, -0.4) coordinate 0",
+      "actual": -0.15277874160224414,
+      "expected": -0.15277874159417051,
+      "tolerance": 1e-07,
+      "pass": true
+    },
+    {
+      "name": "logistic gradient fd (0.3, -0.4) coordinate 1",
+      "actual": 0.23002551885475953,
+      "expected": 0.23002551887238754,
+      "tolerance": 1e-07,
+      "pass": true
+    },
+    {
+      "name": "logistic zero grad 0",
+      "actual": -0.25,
+      "expected": -0.25,
+      "tolerance": 1e-08,
+      "pass": true
+    },
+    {
+      "name": "logistic zero grad 1",
+      "actual": 0.5,
+      "expected": 0.5,
+      "tolerance": 1e-08,
+      "pass": true
+    },
+    {
+      "name": "GD new theta0",
+      "actual": 0.1,
+      "expected": 0.1,
+      "tolerance": 1e-08,
+      "pass": true
+    },
+    {
+      "name": "GD new theta1",
+      "actual": -0.2,
+      "expected": -0.2,
+      "tolerance": 1e-08,
+      "pass": true
+    },
+    {
+      "name": "finite H=10",
+      "actual": 0.054733283051119734,
+      "expected": 0.05473,
+      "tolerance": 5e-06,
+      "pass": true
+    },
+    {
+      "name": "finite H=1000",
+      "actual": 0.07278954160144187,
+      "expected": 0.07279,
+      "tolerance": 5e-06,
+      "pass": true
+    },
+    {
+      "name": "bound ratio",
+      "actual": 1.3298954044736904,
+      "expected": 1.33,
+      "tolerance": 0.005,
+      "pass": true
+    },
+    {
+      "name": "AGD",
+      "actual": 2.25,
+      "expected": 2.25,
+      "tolerance": 1e-08,
+      "pass": true
+    },
+    {
+      "name": "momentum",
+      "actual": 2.3,
+      "expected": 2.3,
+      "tolerance": 1e-08,
+      "pass": true
+    },
+    {
+      "name": "AdamW coordinate0",
+      "actual": 0.88,
+      "expected": 0.88,
+      "tolerance": 1e-08,
+      "pass": true
+    },
+    {
+      "name": "AdamW coordinate1",
+      "actual": 2.06,
+      "expected": 2.06,
+      "tolerance": 1e-08,
+      "pass": true
+    },
+    {
+      "name": "preconditioned decay0",
+      "actual": 0.010000000000000002,
+      "expected": 0.01,
+      "tolerance": 1e-08,
+      "pass": true
+    },
+    {
+      "name": "preconditioned decay1",
+      "actual": 0.010000000000000002,
+      "expected": 0.01,
+      "tolerance": 1e-08,
+      "pass": true
+    },
+    {
+      "name": "Adam first moment correction 1",
+      "actual": 2.0000000000000004,
+      "expected": 2.0,
+      "tolerance": 1e-08,
+      "pass": true
+    },
+    {
+      "name": "Adam second moment correction 1",
+      "actual": 3.9999999999999964,
+      "expected": 4.0,
+      "tolerance": 1e-08,
+      "pass": true
+    },
+    {
+      "name": "Adam first moment correction 2",
+      "actual": 2.0000000000000004,
+      "expected": 2.0,
+      "tolerance": 1e-08,
+      "pass": true
+    },
+    {
+      "name": "Adam second moment correction 2",
+      "actual": 3.9999999999999942,
+      "expected": 4.0,
+      "tolerance": 1e-08,
+      "pass": true
+    },
+    {
+      "name": "Adam first moment correction 3",
+      "actual": 2.000000000000001,
+      "expected": 2.0,
+      "tolerance": 1e-08,
+      "pass": true
+    },
+    {
+      "name": "Adam second moment correction 3",
+      "actual": 4.000000000000003,
+      "expected": 4.0,
+      "tolerance": 1e-08,
+      "pass": true
+    },
+    {
+      "name": "PCA retained plus residual 0",
+      "actual": 10.0,
+      "expected": 10.0,
+      "tolerance": 1e-08,
+      "pass": true
+    },
+    {
+      "name": "PCA retained plus residual 0.3",
+      "actual": 10.0,
+      "expected": 10.0,
+      "tolerance": 1e-08,
+      "pass": true
+    },
+    {
+      "name": "PCA retained plus residual 1.0",
+      "actual": 10.0,
+      "expected": 10.0,
+      "tolerance": 1e-08,
+      "pass": true
+    },
+    {
+      "name": "PCA retained plus residual 1.5707963267948966",
+      "actual": 10.0,
+      "expected": 10.0,
+      "tolerance": 1e-08,
+      "pass": true
+    },
+    {
+      "name": "PCA x axis",
+      "actual": 9.0,
+      "expected": 9.0,
+      "tolerance": 1e-08,
+      "pass": true
+    },
+    {
+      "name": "PCA y axis",
+      "actual": 1.0,
+      "expected": 1.0,
+      "tolerance": 1e-08,
+      "pass": true
+    },
+    {
+      "name": "free kmeans coding",
+      "actual": 4.0,
+      "expected": 4.0,
+      "tolerance": 1e-08,
+      "pass": true
+    },
+    {
+      "name": "causal output 0",
+      "actual": 2.0,
+      "expected": 2,
+      "tolerance": 1e-08,
+      "pass": true
+    },
+    {
+      "name": "causal output 1",
+      "actual": 3.0,
+      "expected": 3,
+      "tolerance": 1e-08,
+      "pass": true
+    },
+    {
+      "name": "causal output 2",
+      "actual": 5.0,
+      "expected": 5,
+      "tolerance": 1e-08,
+      "pass": true
+    },
+    {
+      "name": "unmasked output",
+      "actual": 5.0,
+      "expected": 5.0,
+      "tolerance": 1e-08,
+      "pass": true
+    },
+    {
+      "name": "MHA concat width",
+      "actual": 768,
+      "expected": 768,
+      "tolerance": 1e-08,
+      "pass": true
+    },
+    {
+      "name": "sample head width",
+      "actual": 64.0,
+      "expected": 64,
+      "tolerance": 1e-08,
+      "pass": true
+    },
+    {
+      "name": "memory bytes",
+      "actual": 18,
+      "expected": 18,
+      "tolerance": 1e-08,
+      "pass": true
+    },
+    {
+      "name": "memory GB",
+      "actual": 54,
+      "expected": 54,
+      "tolerance": 1e-08,
+      "pass": true
+    },
+    {
+      "name": "SFT response loss",
+      "actual": 0.9241962407465937,
+      "expected": 0.9242,
+      "tolerance": 5e-06,
+      "pass": true
+    },
+    {
+      "name": "DPO sigmoid",
+      "actual": 0.6,
+      "expected": 0.6,
+      "tolerance": 1e-08,
+      "pass": true
+    },
+    {
+      "name": "DPO loss",
+      "actual": 0.5108256237659907,
+      "expected": 0.51083,
+      "tolerance": 5e-06,
+      "pass": true
+    },
+    {
+      "name": "GRPO mean",
+      "actual": 0.5,
+      "expected": 0.5,
+      "tolerance": 1e-08,
+      "pass": true
+    },
+    {
+      "name": "GRPO std",
+      "actual": 0.5,
+      "expected": 0.5,
+      "tolerance": 1e-08,
+      "pass": true
+    },
+    {
+      "name": "GRPO advantage 0",
+      "actual": 1.0,
+      "expected": 1,
+      "tolerance": 1e-08,
+      "pass": true
+    },
+    {
+      "name": "GRPO advantage 1",
+      "actual": -1.0,
+      "expected": -1,
+      "tolerance": 1e-08,
+      "pass": true
+    },
+    {
+      "name": "GRPO advantage 2",
+      "actual": 1.0,
+      "expected": 1,
+      "tolerance": 1e-08,
+      "pass": true
+    },
+    {
+      "name": "GRPO advantage 3",
+      "actual": -1.0,
+      "expected": -1,
+      "tolerance": 1e-08,
+      "pass": true
+    },
+    {
+      "name": "GRPO degenerate",
+      "actual": 0.0,
+      "expected": 0.0,
+      "tolerance": 1e-08,
+      "pass": true
+    },
+    {
+      "name": "pass@1",
+      "actual": 0.19999999999999996,
+      "expected": 0.2,
+      "tolerance": 1e-08,
+      "pass": true
+    },
+    {
+      "name": "pass@2",
+      "actual": 0.3599999999999999,
+      "expected": 0.36,
+      "tolerance": 1e-08,
+      "pass": true
+    },
+    {
+      "name": "pass@3",
+      "actual": 0.4879999999999999,
+      "expected": 0.488,
+      "tolerance": 1e-08,
+      "pass": true
+    }
+  ],
+  "source_sha256": {
+    "chapters/04-regression.tex": "4ed4168485edd1ade3164338f0a446ea5dd2ed766eaabd8a0c6c11ee39a5a52e",
+    "chapters/05-perceptron.tex": "82f6c9e995f8d799a9383d6aa1fc944363c5044da4b5d5b488ee122abaa14e87",
+    "chapters/08-logistic.tex": "88b3f1c8605efcc1861d8644528f64cd984dc8282827af802651c04d11acf482",
+    "chapters/09-generalization.tex": "59429d10e26ba547c4665b453f72c8c55d44989dcda6caa152f6cdbcf2c0485d",
+    "chapters/10-vc.tex": "62cebb4a7a0cf411306b4aa7d103d9c36cd04c28499b6dfebd1b93b680c30d7f",
+    "chapters/11-optimization.tex": "7d1a9788ca542f93aa6664b233e04e31d2746588de4f71097fe8f2216a51f749",
+    "chapters/12-validation.tex": "d0deb6663cb27aae50c26932520a43d797faabebb6caacb44fd08c4bea706058",
+    "chapters/13-regularization.tex": "92e16e2c71dbdbb642321303a6c40f68cbaf0a328271a74719bfe13f6a2b4c7f",
+    "chapters/14-pca.tex": "a0c2073ff266320d3a03034278196a2f79a603f1723164be0497832874bc2771",
+    "chapters/15-clustering.tex": "e9b35a5719e14a8a84d729ff78d3b59d7f8db6c7abacc4ce70394d3af19eaaa0",
+    "chapters/17-backprop.tex": "424055ab4bb712f510db88a9a4813b79fe6d15a95aff73df30e54728ab88832f",
+    "chapters/18-optimizers.tex": "16a4070930c93c4e6e5ed18685c78b0c91d84a2d4e4039f585ee005aedae0c89",
+    "chapters/20-attention.tex": "4a8fbe921cb3a02c8e23d2fc00bfa0f05ee57656cbecb2017edca6a756bf8737",
+    "chapters/21-transformer.tex": "1580a51b5e7c61142fe92310f2e3aae31d11f76508269309a24937d910ab42c2",
+    "chapters/22-supplement.tex": "d285e4dfafc771d0da23f197823ac92e1363ee2784667329232eca696e468c62"
+  }
+}

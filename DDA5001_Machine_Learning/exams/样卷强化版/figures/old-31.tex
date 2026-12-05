@@ -1,0 +1,10 @@
+\begin{studyfigure}{LayerNorm 与 RMSNorm 的处理顺序。两条路径均按每个 token 的特征轴计算。}
+\node[stepbox] (x) at (0,0){单个 token\\向量 $x$};
+\node[stepbox] (center) at (3.05,.8){中心化\\$x-\mu$};
+\node[stepbox] (sd) at (6.2,.8){按标准差缩放};
+\node[stepbox] (rms) at (6.2,-.8){按均方根缩放};
+\node[stepbox] (ln) at (9.55,.8){乘 $\gamma$ 加 $\beta$};
+\node[stepbox] (rn) at (9.55,-.8){乘 $\gamma$};
+\draw[flowline](x)--(center);\draw[flowline](center)--(sd);\draw[flowline](sd)--(ln);
+\draw[flowline](x.south east) to[out=-20,in=180] (rms.west);\draw[flowline](rms)--(rn);
+\end{studyfigure}

@@ -1,0 +1,120 @@
+\chapter{Transformer：从组件到语言模型}
+\src{Lecture 22；Tutorial 2 与 Part I 手册。}
+\section{注意力交换信息，FFN 加工每个位置的信息}
+注意力让不同 token 互相读取。Transformer 还包含逐位置前馈网络（FFN）：对每个 token 的 $d$ 维向量使用同一组权重，先扩大到 $d_{\rm ff}$，非线性处理，再缩回 $d$。对行向量形式，
+\[
+\operatorname{FFN}(X)=\phi(XW_1+b_1)W_2+b_2,
+\quad W_1\in\R^{d\times d_{\rm ff}},\ W_2\in\R^{d_{\rm ff}\times d}.
+\]
+FFN 不直接把不同位置混合，但它处理的每行表示已经通过注意力吸收上下文。所有 token 共享参数，不为每个位置另存一个网络。
+
+课件的 gated FFN 用两个扩展分支：
+\[
+U=XW_{\rm up},\quad G=\operatorname{SiLU}(XW_{\rm gate}),\quad
+\operatorname{FFN}(X)=(G\odot U)W_{\rm down}.
+\]
+$W_{\rm up},W_{\rm gate}$ 为 $d\times d_{\rm ff}$，$W_{\rm down}$ 为 $d_{\rm ff}\times d$；$\operatorname{SiLU}(a)=a\sigma(a)$。门分支不是二值开关，而是连续调节另一分支各坐标。这里 $\odot$ 为逐元素乘法，不能改成矩阵乘法。
+
+\ex{门控网络的一次标量计算}
+设一个位置的输入标量 $x=2$，$W_{\rm up}=3,W_{\rm gate}=1,W_{\rm down}=1$，则 $U=6$，$G=2\sigma(2)\approx1.761594$，输出约 $10.569565$。若误把门只写为 $\sigma(2)$，少了 SiLU 中的乘 $2$，输出会减半。
+
+\section{残差连接为什么要求形状一致}
+残差模块输出 $y=x+F(x)$。它保留输入，同时学习修正量。两条分支必须同形状，否则不能逐元素相加；维度改变时需显式投影。对损失的梯度，链式法则给
+\[
+\nabla_x L=\nabla_yL+J_F(x)\T\nabla_yL.
+\]
+第一项来自恒等路径，第二项来自变换路径。残差提供不必穿过所有变换的梯度通道，但不保证任何参数设置下都不会梯度爆炸或训练失败。
+
+\begin{studyfigure}{残差的前向是两路相加，反向也是两路贡献相加。}
+\node[stepbox](x){$x$};\node[stepbox,right=16mm of x](f){$F(x)$};\node[stepbox,right=16mm of f](s){$+$};\node[stepbox,right=8mm of s](y){$y$};\draw[flowline](x)--(f);\draw[flowline](f)--(s);\draw[flowline](s)--(y);\draw[flowline](x.north)--++(0,.8)-|(s.north);
+\end{studyfigure}
+\section{LayerNorm 在哪一个维度计算均值}
+对一个 token 的向量 $x\in\R^d$，
+\[
+\mu=\frac1d\sum_jx_j,\quad v=\frac1d\sum_j(x_j-\mu)^2,
+\quad \operatorname{LN}(x)_j=\gamma_j\frac{x_j-\mu}{\sqrt{v+\epsilon}}+\beta_j.
+\]
+均值和方差沿该 token 的特征维计算，不跨句子位置、不跨 batch 样本。$\gamma,\beta\in\R^d$ 是可学习参数，在不同 token 间共享；$\mu,v$ 是当前输入即时算出的量。$\epsilon>0$ 防止常量向量除零。仿射变换之后的输出不必仍零均值、单位方差。
+
+\ex{LayerNorm 与 RMSNorm 不同在哪里}
+$x=(1,3)$，忽略用于数值稳定的微小 $\epsilon$，取 $\gamma=1,\beta=0$。均值 $2$，方差 $1$，LayerNorm 输出 $(-1,1)$。
+一般公式为 $\operatorname{RMSNorm}(x)_j=\gamma_jx_j/\sqrt{d^{-1}\sum_ix_i^2+\epsilon}$，其中 $\gamma\in\R^d$ 为跨 token 共享的可训练尺度。RMSNorm 不减均值，用均方根 $\sqrt{(1^2+3^2)/2}=\sqrt5$ 缩放，输出 $(1/\sqrt5,3/\sqrt5)$。二者都调整尺度，但 RMSNorm 不会把均值变成零，通常也不含同样的偏移项；应按具体公式识别。
+
+\input{figures/old-31}
+LayerNorm 多了减均值一步，RMSNorm 直接按均方根缩放。两者均在一个 token 的特征坐标内计算。
+
+\section{Pre-norm 与 post-norm 的计算顺序}
+MHA 是 multi-head attention（多头注意力）的缩写，每个归一化子层有自己的可训练参数。一种 pre-norm Transformer 块写为
+\[
+U=X+\operatorname{MHA}(\operatorname{LN}(X)),\qquad
+Y=U+\operatorname{FFN}(\operatorname{LN}(U)).
+\]
+归一化先进入分支，恒等残差路径保持直接。Post-norm 则可写为
+$U=\operatorname{LN}(X+\operatorname{MHA}(X))$，
+$Y=\operatorname{LN}(U+\operatorname{FFN}(U))$。
+归一化位置不同，会改变前向数值与梯度路径；不能仅因模块名称相同就认为算法相同。
+
+\begin{studyfigure}{一个 pre-norm 块的完整信息流，两个残差加法都保留 $n\times d$ 形状。}
+\node[stepbox](x){$X$};\node[stepbox,right=5mm of x](n){LN};\node[stepbox,right=5mm of n](a){MHA};\node[stepbox,right=5mm of a](u){$+X\to U$};\node[stepbox,below=8mm of u](n2){LN};\node[stepbox,left=5mm of n2](f){FFN};\node[stepbox,left=5mm of f](y){$+U\to Y$};\draw[flowline](x)--(n);\draw[flowline](n)--(a);\draw[flowline](a)--(u);\draw[flowline](u)--(n2);\draw[flowline](n2)--(f);\draw[flowline](f)--(y);
+\end{studyfigure}
+\input{figures/old-30}
+沿两条绕行线分别检查相加的是哪个旧状态，避免把第二个残差误写成最初输入。
+
+\section{从序列表示到下一 token 的概率}
+经过若干块得到隐藏状态 $H\in\R^{n\times d}$。语言模型输出头 $W_{\rm vocab}\in\R^{d\times V}$ 将每个位置映射到词表 logits，逐行 Softmax 得下一个 token 的分布。整个路径是
+文本→token IDs→嵌入与位置→因果 Transformer 块→词表 logits→概率→损失。
+
+对序列 $t_1,\ldots,t_T$，概率链式分解为
+$P(t_1,\ldots,t_T)=\prod_{i=1}^TP(t_i\mid t_{<i})$，其中 $t_{<i}$ 表示前缀，首项可由起始符号条件化。负对数把乘积变为各位置交叉熵之和。
+训练时提供真实前缀，称 teacher forcing；生成时把模型刚生成的 token 接回输入，再预测下一 token，称自回归生成。训练前缀分布与生成前缀分布可能不同，后面的 on-policy 蒸馏正与此有关。
+
+\ex{输入与标签为什么错开一位}
+序列 ABCDE 的输入为 ABCD，目标为 BCDE。位置 A 的输出预测 B，位置 B 的输出预测 C。因果 mask 使位置 B 看 A、B，却不能看 C；否则答案已经在输入可见位置里。若四个正确目标概率为 $0.5,0.25,0.8,0.4$，总负对数似然
+$-\log(0.5\times0.25\times0.8\times0.4)=-\log0.04\approx3.218876$，平均 token 损失约 $0.804719$。
+
+Perplexity（困惑度）为 $\exp(\text{平均 token NLL})$，本例约 $2.236068$。比较困惑度需相同 tokenizer、评价语料和损失屏蔽约定，否则单位不同。不同长度序列汇总时，标准平均 token 损失是总 NLL 除以总有效目标 token 数，不是先每句平均再把句子等权平均。
+
+\input{figures/old-32}
+逐列对照上排输入与下排目标，可以看到每个输出预测的恰好是下一项，而不是重建当前位置本身。
+
+\section{序列长度为什么很贵，FlashAttention 改了什么}
+单头形成 $QK\T$ 与乘 $AV$，主要算术量为 $O(n^2d)$，注意力权重存储为 $O(n^2)$（固定头数下）。投影与 FFN 另有 $O(nd^2)$、$O(ndd_{\rm ff})$。不能把整层成本只写成注意力的二次项而忽略短序列时很大的 FFN。
+
+\ex{把上下文长度翻倍}
+保持宽度、头数不变，$n$ 从 512 变为 1024，注意力矩阵元素数由 $262144$ 变为 $1048576$，为四倍；逐 token FFN 的运算约为两倍。若只增加宽度，则各部分的变化又不同。
+
+FlashAttention 利用分块与在线 Softmax 组织计算，减少显存读写与完整 $n\times n$ 中间矩阵的存储，通常仍计算精确注意力（允许浮点差异）。就通常讨论的注意力中间激活而言，避免保存完整权重矩阵可把随序列长度二次增长的 $O(n^2)$ 存储降到约 $O(nd)$（固定头数，计入输入输出等线性规模表示）；这不是说整个模型权重和全部训练状态都只占 $O(nd)$。它没有把标准注意力所有配对的理论算术复杂度自动变成线性。内存占用、访存量、理论浮点运算量和实际运行时间是不同指标。
+
+\section{课程字符语言模型实验应怎样读}
+Tutorial 2 的 Part I 使用 65 字符词表，比较三个优化器与两个学习率，共六个设置。公正比较需固定模型、训练数据、token 预算、批次与评价方式，按要求比较 last checkpoint 而不是为每组任挑最佳测试点。训练曲线下降说明拟合进展；验证损失、生成文本及资源消耗提供不同证据。本教材解释设计与公式，没有把未运行的六组实验写成自己的实测结果。
+
+
+\exam{复杂度、LM head 与显存是三种不同的计算}{Q1(l)(m)(n)、Q4(d)(e)，题目第 3、7 页}
+复杂度问输入长度变大后计算怎样增长；参数形状问矩阵乘法能否成立；显存估算问每一份参数副本和状态占多少字节。把三者分开，才能解释为什么“模型参数没变，长文本却更占显存”。
+\ex{注意力长度翻倍会付出什么代价？（5 分）}
+单头核心 $Q,K,V\in\R^{n\times d}$。分别计算 $QK\T$、softmax 和 $AV$ 的时间量级，并说明长度从 $n$ 到 $2n$ 的变化。
+\sol $QK\T$ 有 $n^2$ 个点积，每个长度 $d$，故为 $O(n^2d)$；softmax 处理 $n^2$ 个元素，$O(n^2)$；$AV$ 的形状是 $(n\times n)(n\times d)$，又为 $O(n^2d)$。核心时间为 $O(n^2d)$，显式存分数／权重矩阵需要 $O(n^2)$ 空间；长度翻倍时这两项约变四倍。
+若问完整模块，$XW_Q,XW_K,XW_V$ 和输出投影还贡献 $O(nd^2)$，因此总时间写 $O(nd^2+n^2d)$；连同表示、参数的存储则需注明 $O(n^2+nd+d^2)$（固定头数的朴素实现）。样卷 Q4(d) 解答按核心给分，用 $O(n^2d)$、$O(n^2)$ 作答后可补一句统计口径。FlashAttention 改变是否显式存整张矩阵的方式，不代表精确注意力的所有成对交互计算消失。
+
+\ex{LM head 原来就是熟悉的分类器（3 分）}
+给 $Z\in\R^{9\times256}$，词表大小 10000。求 LM head 权重、logits、概率矩阵的形状；它属于哪类模型？
+\sol $W_{lm}\in\R^{256\times10000}$，$ZW_{lm}\in\R^{9\times10000}$，每一行经过 softmax 后仍是这个形状。每个位置把一个 256 维特征变成一万个候选 token 的概率，所以是学到的特征之上的多类逻辑回归。输入位置的表示来自深层非线性网络，不影响最后这个线性加 softmax 分类器的身份。这里用词表大小记号 $|\mathcal V|$ 可避免与注意力的 value 矩阵 $V$ 混淆。
+
+\section{补齐样卷概念：子词分词与归一化参数}
+字符级分词每个字符一个 token，词级分词给整个单词一个 token。Subword tokenization（子词分词）在两者之间，用可复用的片段表示常见词和罕见词；例如可把某个词拆成词根和后缀。这只是示意，实际切分由词表与算法决定。课程小型 char-GPT 使用字符级不等于现代 LLM 都采用字符级。样卷 Q1(m) 的三个描述都不是课程所指的常见子词方案，故选 none of the above；不能由此说所有模型绝无字符或字节级设计。
+
+标准 LayerNorm 有可训练的缩放 $\gamma$ 和平移 $\beta$，一般各为 $d$ 维。均值和方差按当前样本的特征计算，不是训练得到的参数。带可学习仿射参数的标准定义与关闭 affine 的实现选项要分清；样卷针对标准定义，所以“没有可训练参数”错误。
+
+\ex{按字节逐项算 AdamW 训练状态显存（3 分）}
+按照样卷指定设置，模型有 3 billion 个参数，保存 FP16 权重、FP32 主权重、FP32 梯度、FP32 一阶和二阶矩。不计激活，需多少 GB？若给 48 GB 显存，能否据此认定可全量微调？
+\sol 一参数的账本如下，不能只数前向权重。
+\begin{center}\begin{tabular}{lrr}\toprule 项目&每参数字节&3 billion 参数\\\midrule
+FP16 前向权重&2&6 GB\\FP32 主权重&4&12 GB\\FP32 梯度&4&12 GB\\FP32 一阶矩与二阶矩&8&24 GB\\\midrule 合计&18&54 GB\\\bottomrule\end{tabular}\end{center}
+因此仅这些状态就超过 48 GB，还没计激活、临时缓冲和框架开销。这里 billion 是 $10^9$，GB 按 $10^9$ 字节；换成 GiB 需除 $2^{30}$。一般 $M$ billion 参数是 $18M$ GB，这是样卷 Q1(n) 的特定配置答案。若某配置梯度是 FP16，或不保留 FP32 主副本，账本会变；不能把 18 字节说成所有混合精度训练的固定常数。
+
+\begin{studyfigure}{训练显存账本：仅保存推理权重远远不够。每格宽度按每参数字节数示意。}
+\foreach \a/\b/\t in {0/1/FP16,1/3/主权重,3/5/梯度,5/7/一阶矩,7/9/二阶矩}{\draw[fill=inkblue!8,draw=inkblue](\a,0)rectangle(\b,0.8);\node at({(\a+\b)/2},0.4){\t};}
+\node at(0.5,-0.35){2 B};\foreach \x in {2,4,6,8}{\node at(\x,-0.35){4 B};}
+\node at(4.5,-1){总计 18 B／参数；激活等另计};
+\end{studyfigure}
+

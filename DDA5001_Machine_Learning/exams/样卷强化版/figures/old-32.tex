@@ -1,0 +1,9 @@
+\begin{studyfigure}{自回归训练的输入与标签。第 $i$ 个位置的输出针对下一 token；因果掩码避免直接读到它。}
+\foreach \i/\a/\b in {0/A/B,1/B/C,2/C/D,3/D/E}{
+ \node[stepbox,minimum width=1.15cm] (x\i) at (1.7*\i,1.12){\a};
+ \node[stepbox,minimum width=1.15cm,fill=accent!10] (y\i) at (1.7*\i,-.12){\b};
+ \draw[flowline](x\i)--(y\i);
+}
+\node[left] at (-.8,1.12){输入};
+\node[left] at (-.8,-.12){标签};
+\end{studyfigure}

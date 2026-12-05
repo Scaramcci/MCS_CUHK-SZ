@@ -1,0 +1,68 @@
+\chapter{从训练误差到泛化保证}
+\src{Lecture 4--6；Lecture 5 的噪声、Hoeffding 与误差定义。}
+\section{先说清楚误差对谁求平均}
+训练集 $S=\{(x_i,y_i)\}_{i=1}^n$ 来自未知分布 $P$，一个固定分类器 $h$ 的训练错误率是
+$E_{\rm in}(h)=n^{-1}\sum_i\mathbf1\{h(x_i)\ne y_i\}$。
+指示函数 $\mathbf1$ 条件成立取 $1$，否则取 $0$。总体错误率是
+$E_{\rm out}(h)=\E_{(X,Y)\sim P}[\mathbf1\{h(X)\ne Y\}]$。
+前者平均有限训练数据，后者平均未来分布中的所有可能情况。
+
+测试错误率是另一批有限数据的平均，只是 $E_{\rm out}$ 的估计，不是总体误差本身。如果模型从未根据测试集选择，在 i.i.d. 条件下，固定模型的测试均值对总体误差无偏；有限样本仍有波动。若反复看测试结果挑模型，测试集便参与了选择，不能继续当作完全独立的最终证据。
+
+\begin{studyfigure}{模型选择使训练误差不再是一个预先固定模型的普通抽样均值。}
+\node[stepbox](p){同一总体 $P$};\node[stepbox,below left=4mm and 7mm of p](s){训练集 $S$};\node[stepbox,below right=4mm and 7mm of p](t){独立测试集};\node[stepbox,below=4mm of s](h){算法选择 $h_S$};\draw[flowline](p)--(s);\draw[flowline](p)--(t);\draw[flowline](s)--(h);\draw[flowline](h.east)-|(t.south);
+\end{studyfigure}
+\section{固定硬币：Hoeffding 在保证什么}
+对独立 $Z_i\in[0,1]$，Hoeffding 不等式为
+\[
+P\left(\left|\frac1n\sum_iZ_i-\frac1n\sum_i\E Z_i\right|>\epsilon\right)
+\leq2e^{-2n\epsilon^2}.
+\]
+同分布时期望平均就是一个总体均值。概率针对重复抽取整个样本集的随机性，不是说已经计算出的两个固定数字有某种概率会变化。右侧越小，均值偏离超过 $\epsilon$ 的坏事件越罕见。
+
+把 $Z_i$ 设为固定分类器的错误指示，得到
+$P(|E_{\rm in}(h)-E_{\rm out}(h)|>\epsilon)\leq2e^{-2n\epsilon^2}$。
+注意 $h$ 必须在这批抽样之前固定，或至少与这批评估数据独立。
+
+\ex{500 个样本允许多大的偏差概率}
+$n=500,\epsilon=0.1$，右侧为 $2e^{-10}\approx0.0000908$。这不是说实际错误率一定很低；一个总错误率 $0.9$ 的糟糕固定模型，其样本错误率也可以非常准确地接近 $0.9$。不等式控制估计差距，不负责模型本身优秀。
+
+\section{从指数矩看尾概率：为什么会出现平方与指数}
+课件还用 sub-Gaussian（次高斯）语言描述集中性。中心化变量 $U$ 若对所有实数 $t$ 满足
+$\E[e^{tU}]\leq e^{v^2t^2/2}$，称具有方差代理 $v^2$ 的次高斯变量。代理不是说实际分布一定高斯，也不一定恰等于方差。
+
+对 $t>0$，事件 $U\geq a$ 等价于 $e^{tU}\geq e^{ta}$。非负随机变量的 Markov 不等式 $P(V\geq c)\leq\E[V]/c$ 给
+$P(U\geq a)\leq\exp(v^2t^2/2-ta)$。
+右侧指数对 $t$ 求导，最小点为 $t=a/v^2$，代入得 $e^{-a^2/(2v^2)}$。下尾对 $-U$ 做同样推导，合并得到两侧因子 $2$。独立均值的方差代理缩为 $v^2/n$，所以尾界指数里出现 $n$。对区间长度为 $1$ 的有界变量，可用 Hoeffding 引理得到代理 $1/4$，从而出现 $2e^{-2n\epsilon^2}$。
+
+\section{为什么不能把训练后选中的模型直接塞进去}
+假设有很多不同硬币，我们每枚都抛几次，再专门挑正面比例最高的一枚。被选中者的观测比例往往偏高。同样，算法专门挑训练误差最低的模型，选择过程会利用样本波动。单模型界没有同时控制“哪个模型最后被选中”。
+
+若假设集合 $\mathcal H$ 有 $M$ 个预先确定的模型，令 $A_h$ 为模型 $h$ 的偏差超过 $\epsilon$ 的事件。并集界说
+$P(\bigcup_hA_h)\leq\sum_hP(A_h)$，不需要这些事件独立。因此
+\[
+P\left(\exists h\in\mathcal H:|E_{\rm in}(h)-E_{\rm out}(h)|>\epsilon\right)
+\leq2M e^{-2n\epsilon^2}.
+\]
+只要坏事件没有发生，所有模型同时满足界，于是根据训练集选择哪个都安全。令右侧不超过 $\delta$，解出
+\[
+\boxed{n\geq\frac{\log(2M/\delta)}{2\epsilon^2}},\qquad
+\epsilon\geq\sqrt{\frac{\log(2M/\delta)}{2n}}.
+\]
+注意是 $\log M$，不是 $M$；但模型越多，仍需更多样本。
+
+\ex{从固定模型到一百个候选模型}
+要求偏差不超过 $0.05$，失败概率最多 $0.05$。单模型需要 $n\geq\log40/0.005\approx737.78$，向上取整为 $738$。$M=100$ 时需要 $n\geq\log4000/0.005\approx1658.81$，取 $1659$。这是充分条件，不是必要的最少样本数。
+
+\section{噪声、模型表达能力与学习算法分别限制什么}
+总体目标可写为 $\E[\ell(h(X),Y)]$。即使知道整个分布，噪声仍可能造成不可约误差；即使没有噪声，限定在线性模型里可能无法表达弯曲规律；即使模型集合包含合适函数，有限训练样本和优化误差仍可能使我们没找到它。不要把所有错误都归为“训练不够久”。
+
+
+
+\exam{“随假设数增长”究竟增长多快}{Q1(c)，题目第 2 页}
+\ex{有限假设集变大后的界（3 分）}
+设 $n=1000,\delta=0.05$，使用
+$\epsilon=\sqrt{\log(2|\mathcal H|/\delta)/(2n)}$。当 $|\mathcal H|$ 从 10 变为 1000 时，界是否增大 100 倍？
+\sol 不是。原界 $\sqrt{\log400/2000}\approx0.05473$，新界 $\sqrt{\log40000/2000}\approx0.07279$，只约为原来的 1.33 倍。固定其他量时，对 $|\mathcal H|$ 的依赖是对数再开方。样卷选项用“logarithmically”并明确写 $\sqrt{\log|\mathcal H|}$，应以公式理解，不能简化成 $\log|\mathcal H|$。
+\warning{这是有界损失、独立同分布样本及相应 Hoeffding 设置下的上界，不是实际误差差距的精确预测。假设数增加可能使最优训练误差下降，但同时使统一保证更宽。}
+

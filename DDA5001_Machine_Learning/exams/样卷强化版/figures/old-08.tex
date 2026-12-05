@@ -1,0 +1,9 @@
+\begin{studyfigure}{左图为三点可打散中的一种标记。右边凸四边形的两类连线相交，展示某一种无法实现的标记。}
+\foreach \x/\y/\c in {0/0/accent,2/0/warm,1/1.8/warm,5/0/accent,7/0/warm,7/1.8/accent,5/1.8/warm}
+  \fill[\c] (\x,\y) circle(3pt);
+\draw[inkblue,thick] (.65,-.35)--(.25,.95);
+\draw[accent,thick,dashed] (5,0)--(7,1.8);
+\draw[warm,thick,dashed] (7,0)--(5,1.8);
+\node at (1,-.7){把单独的顶点切出来};
+\node at (6,-.7){凸包相交};
+\end{studyfigure}

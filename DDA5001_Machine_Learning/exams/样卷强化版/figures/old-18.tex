@@ -1,0 +1,14 @@
+\begin{studyfigure}{点云的第一主方向。空心点是实心点在主轴上的投影，虚线表示被丢弃的垂直残差。}
+\draw[axisline] (-.25,0)--(8.03,0) node[right]{$x_1$};
+\draw[axisline] (0,-.25)--(0,4.4) node[above]{$x_2$};
+\draw[inkblue,thick] (.48,.34)--(7.15,3.675) node[right]{主轴};
+\foreach \x/\r in {1.25/.3,2/-.45,2.75/.45,3.25/-.3,4.25/-.3,4.75/.45,5.5/-.45,6.25/.3}{
+ \coordinate (P) at (\x,{.5*\x+.10});
+ \coordinate (S) at ({\x-.5*\r},{.5*\x+.10+\r});
+ \draw[warm,dashed](P)--(S);
+ \filldraw[fill=white,draw=inkblue](P)circle(1.8pt);
+ \fill[accent](S)circle(2.4pt);
+}
+\draw[flowline,accent](3.75,1.975)--(5,2.6) node[midway,above]{$a$};
+\fill[warm](3.75,1.975)circle(2pt) node[below right]{$\bar x$};
+\end{studyfigure}

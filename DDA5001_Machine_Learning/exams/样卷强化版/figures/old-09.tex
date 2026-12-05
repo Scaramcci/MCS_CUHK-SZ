@@ -1,0 +1,13 @@
+\begin{studyfigure}{固定样本量时的典型权衡。示意图改绘自第 7 讲 PDF 第 22 页。}
+\begin{scope}[x=.92cm,y=.59cm]
+\draw[->,inkblue] (0,0)--(8.4,0) node[below right]{模型复杂度};
+\draw[->,inkblue] (0,0)--(0,4.15) node[above]{误差};
+\draw[thick,dashed,accent] (.45,3.3) to[out=-53,in=173] (7.9,.36);
+\draw[thick,inkblue] (.45,3.63) to[out=-48,in=180] (3.75,1.77)
+    to[out=0,in=204] (7.9,3.07);
+\draw[densely dotted,gray] (3.75,0)--(3.75,1.77);
+\node[accent,right] at (7.95,.4) {$E_{\rm in}$};
+\node[inkblue,right] at (7.95,3.07) {$E_{\rm out}$};
+\node[below] at (3.75,0){示意最优容量};
+\end{scope}
+\end{studyfigure}

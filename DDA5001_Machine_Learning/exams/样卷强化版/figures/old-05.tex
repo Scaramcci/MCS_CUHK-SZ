@@ -1,0 +1,12 @@
+\begin{studyfigure}{观测 H、T、H 的似然随 $p$ 的变化。两个端点都无法产生这一记录，最大点位于 $2/3$。}
+\begin{scope}[x=8cm,y=15cm]
+\draw[axisline] (0,0)--(1.09,0) node[right]{$p$};
+\draw[axisline] (0,0)--(0,.18) node[above]{似然};
+\draw[accent,very thick,domain=0:1,samples=75] plot (\x,{\x*\x*(1-\x)});
+\draw[dashed] (0.66667,0)--(0.66667,.148148);
+\fill[accent] (.66667,.148148) circle(2pt) node[above right]{$\mathcal L(2/3)=4/27$};
+\node[below] at (0,0){0};
+\node[below] at (.66667,0){$2/3$};
+\node[below] at (1,0){1};
+\end{scope}
+\end{studyfigure}

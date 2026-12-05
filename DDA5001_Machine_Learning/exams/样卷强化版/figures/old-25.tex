@@ -1,0 +1,12 @@
+\begin{studyfigure}{Adam 的数据流。两个状态都用同一小批量梯度，计算修正值后才组成更新方向。}
+\node[stepbox] (g) at (0,0){当前 $g_t$};
+\node[stepbox] (m) at (3,.72){一阶 EMA $m_t$};
+\node[stepbox] (v) at (3,-.72){平方的 EMA $v_t$};
+\node[stepbox] (b) at (6.35,0){偏差修正\\$\hat m_t,\hat v_t$};
+\node[stepbox] (u) at (10.02,0){更新方向\\$\hat m_t/(\sqrt{\hat v_t}+\epsilon)$};
+\draw[flowline](g)--(m);
+\draw[flowline](g)--(v);
+\draw[flowline](m)--(b);
+\draw[flowline](v)--(b);
+\draw[flowline](b)--(u);
+\end{studyfigure}
