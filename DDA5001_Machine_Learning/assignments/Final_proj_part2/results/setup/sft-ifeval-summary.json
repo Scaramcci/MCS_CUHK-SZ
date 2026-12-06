@@ -1,0 +1,18 @@
+{
+  "variant": "sft",
+  "benchmark": "ifeval",
+  "sha256": "1720f2ca0b0ac30a33d444647d05d3e08b7711afde2dc492c373ac4c411ed3bc",
+  "remote_hash_match": true,
+  "questions": 541,
+  "n": 4,
+  "correct_draw_histogram": {
+    "0": 123,
+    "1": 33,
+    "2": 29,
+    "3": 45,
+    "4": 311
+  },
+  "pass@1": 0.6792975970425139,
+  "pass@2": 0.7332101047443007,
+  "pass@4": 0.7726432532347505
+}

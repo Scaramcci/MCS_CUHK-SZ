@@ -15,7 +15,7 @@ def main():
         if not Path(f).is_file():raise FileNotFoundError(f)
     if 'Formal results pending' in Path('report/report.tex').read_text():raise ValueError('Report still pending')
     summary=json.loads(Path('results/summary/summary.json').read_text())
-    assert len(summary['methods'])==6 and all(len(m['runs'])==2 for m in summary['methods'])
+    assert len(summary['methods'])==6 and all(len(m['runs'])==len(summary.get('seeds',[42,2026])) for m in summary['methods'])
     out=Path('submission')/a.version;out.mkdir(parents=True,exist_ok=False)
     files={
         'report/report.pdf':'B9-report.pdf',
@@ -33,16 +33,21 @@ def main():
     shutil.copytree('results/summary',code/'results/summary')
     # Retain auditable run evidence without datasets, predictions or weights.
     evidence = []
-    for method in ('L-U','L-A','L-M','L-L','Q-U','A-B'):
-        for seed in (42,2026):
-            run = Path('results')/f'formal-v1-{method}-s{seed}'
+    prefixes=set()
+    for method in summary['methods']:
+        for record in method['runs']:
+            run=Path('results')/record['run']
+            prefixes.add(record['run'].removesuffix(f"-{method['method']}-s{record['seed']}"))
             evidence.extend(run/name for name in ('metrics.json','budget.json','train.jsonl',
                 'order-epoch0.json','order-epoch1.json','checkpoint-hashes.json'))
             evidence.extend(Path(str(run)+'-eval')/name for name in ('metrics.json','budget.json'))
-    for method in ('BASE','BASE-Q'):
-        evidence.extend(Path('results')/f'formal-v1-{method}-s42-eval'/name
-                        for name in ('metrics.json','budget.json'))
-    evidence.extend(Path('results/formal-v1-queue')/name for name in ('plan.json','events.jsonl'))
+    for control in summary['base']:
+        run=control.get('run',f"formal-v1-{control['method']}-s42-eval")
+        evidence.extend(Path('results')/run/name for name in ('metrics.json','budget.json'))
+    for prefix in prefixes:
+        evidence.extend(Path('results')/(prefix+'-queue')/name for name in ('plan.json','events.jsonl'))
+    environment=Path('results/seed-extension-preflight/requirements-metadata.txt')
+    if environment.exists(): evidence.append(environment)
     for f in evidence:
         (code/f.parent).mkdir(parents=True,exist_ok=True)
         shutil.copy2(f,code/f)

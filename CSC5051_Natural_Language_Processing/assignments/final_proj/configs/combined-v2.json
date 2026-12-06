@@ -1,0 +1,118 @@
+{
+  "seeds": [
+    42,
+    2026,
+    3407
+  ],
+  "base_prefix": "formal-v1",
+  "runs": [
+    {
+      "method": "L-U",
+      "seed": 42,
+      "prefix": "formal-v1",
+      "config": "configs/experiment.json"
+    },
+    {
+      "method": "L-U",
+      "seed": 2026,
+      "prefix": "formal-v1",
+      "config": "configs/experiment.json"
+    },
+    {
+      "method": "L-U",
+      "seed": 3407,
+      "prefix": "seed-extension-v1",
+      "config": "configs/seed-extension.json"
+    },
+    {
+      "method": "L-A",
+      "seed": 42,
+      "prefix": "formal-v1",
+      "config": "configs/experiment.json"
+    },
+    {
+      "method": "L-A",
+      "seed": 2026,
+      "prefix": "formal-v1",
+      "config": "configs/experiment.json"
+    },
+    {
+      "method": "L-A",
+      "seed": 3407,
+      "prefix": "seed-extension-v1",
+      "config": "configs/seed-extension.json"
+    },
+    {
+      "method": "L-M",
+      "seed": 42,
+      "prefix": "formal-v1",
+      "config": "configs/experiment.json"
+    },
+    {
+      "method": "L-M",
+      "seed": 2026,
+      "prefix": "formal-v1",
+      "config": "configs/experiment.json"
+    },
+    {
+      "method": "L-M",
+      "seed": 3407,
+      "prefix": "seed-extension-v1",
+      "config": "configs/seed-extension.json"
+    },
+    {
+      "method": "L-L",
+      "seed": 42,
+      "prefix": "formal-v1",
+      "config": "configs/experiment.json"
+    },
+    {
+      "method": "L-L",
+      "seed": 2026,
+      "prefix": "formal-v1",
+      "config": "configs/experiment.json"
+    },
+    {
+      "method": "L-L",
+      "seed": 3407,
+      "prefix": "seed-extension-v1",
+      "config": "configs/seed-extension.json"
+    },
+    {
+      "method": "Q-U",
+      "seed": 42,
+      "prefix": "formal-v1",
+      "config": "configs/experiment.json"
+    },
+    {
+      "method": "Q-U",
+      "seed": 2026,
+      "prefix": "formal-v1",
+      "config": "configs/experiment.json"
+    },
+    {
+      "method": "Q-U",
+      "seed": 3407,
+      "prefix": "seed-extension-v1",
+      "config": "configs/seed-extension.json"
+    },
+    {
+      "method": "A-B",
+      "seed": 42,
+      "prefix": "formal-v1",
+      "config": "configs/experiment.json"
+    },
+    {
+      "method": "A-B",
+      "seed": 2026,
+      "prefix": "formal-v1",
+      "config": "configs/experiment.json"
+    },
+    {
+      "method": "A-B",
+      "seed": 3407,
+      "prefix": "seed-extension-v1",
+      "config": "configs/seed-extension.json"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "notes/next-round-plan.md": "a3e3ccc0b3c92f50503111cb18911909fdbc41d44397ba5fd3685a49dddc8b28",
+  "notes/verification-seed-extension.md": "bd6695b8a5c777c1e3bf00f3d9ca2b5e996ee453fa0f41d6ff0f60debc01b45f",
+  "REPRODUCING.md": "206f5203f558772fccee5418199cb4ece92f42c92c4c11d151b64e15f4e0a8b6",
+  "configs/experiment.json": "97a68c21ec46859f11f7a5d1ddda9250daf96017daf4e2bd4c6eeeed61905188",
+  "configs/seed-extension.json": "c4c0b34fd5d6662671b310f0b7a36cc527eb63d2fec650bcbfe0ace8a015e664",
+  "configs/combined-v2.json": "92d4afeae67a2979d3c50953f6e0305f79a2718f1276e3b559b839e1378a8c1a",
+  "src/run_queue.py": "46e2e24c1b6343cf9bd283ceb73491449220f2b7ec46a5b3084374ae2cfd3bb5",
+  "src/run_experiment.py": "0a5d238ee6afed84fba4fa45cc5cb001c67b4a5fcdddff3203b4ead09524497e",
+  "src/protocol.py": "f5f69568180d111753b84e586205592e32925f2a4aaace9af201b068308aa01f",
+  "src/summarize.py": "b9b677e9f59b7ab9155526c745f467a7f5466d73c50d183340e6cf0ed5480c22",
+  "src/analyze_cases.py": "ae97765d1ada1c676bdc382505819dd16d34c28c99defe7ede9fa62c5108171c",
+  "src/analyze_format.py": "9810131623de6b2a7a35932eddfc65123eb1d10f773ec90d5722a8ae6a21a36a",
+  "src/reproduce_three_seeds.py": "47ee03f6704b310fcbc47aec7c4914334f88146afc340aaec400a0816ec299a9",
+  "src/replay_prediction.py": "83275750eed95d6ccb77f7b19129b64c9f269bd1115fe900fec9344c6fc0eefd",
+  "src/package_submission.py": "93ef15e250ee3734aa1e3430f8531ee554df4b4050aaea437459d12d37275530"
+}

@@ -1,0 +1,59 @@
+{
+  "executor": "/root/verify_p2",
+  "scope": "OPD training completion, rollouts and backups only",
+  "status": "PASS",
+  "archive_sha256": "70485018dc3e5210976cce8f81316c17df8e0ad5d1a716552443095fbd1bcf57",
+  "archive_files": 13,
+  "backup_adapter_files": 11,
+  "training_output_hashes_checked": 50,
+  "steps": 160,
+  "unique_questions": 160,
+  "endings": {
+    "stopped": 153,
+    "unfinished": 7
+  },
+  "training_seconds": 6358.540805045515,
+  "peak_cuda_gib": 21.993640899658203,
+  "snapshots_verified": [
+    40,
+    80,
+    120
+  ],
+  "parameters": 6422528,
+  "tensor_count": 224,
+  "adapter_sha256": "0c81c7c071b08c362351cf3f019201a47dd51d176c0efad376e7fec04011448d",
+  "summary_sha256": "b62f91a80b6462cd6f03ef742365309057e2a6aeee391f92a1be8b42fe91e194",
+  "rollouts_sha256": "c31a9699b490d7475d25a20aac7d22ff1631aa605887bf901b3b8face7dadc2e",
+  "settings": {
+    "max_steps": 160,
+    "seed": 42,
+    "data_seed": 42,
+    "lmbda": 1.0,
+    "beta": 0.0,
+    "loss_top_k": 128,
+    "loss_add_tail": false,
+    "temperature": 1.0,
+    "top_p": 0.8,
+    "top_k": 20,
+    "max_length": 3840,
+    "max_prompt_length": 768,
+    "max_completion_length": 3072,
+    "per_device_train_batch_size": 1,
+    "gradient_accumulation_steps": 1,
+    "learning_rate": 1e-05,
+    "warmup_steps": 16,
+    "bf16": true,
+    "gradient_checkpointing": true
+  },
+  "pins": {
+    "torch": "2.9.1",
+    "trl": "1.8.0",
+    "transformers": "4.57.3",
+    "datasets": "4.7.0",
+    "peft": "0.18.0",
+    "accelerate": "1.16.0",
+    "safetensors": "0.8.0",
+    "huggingface-hub": "0.36.2",
+    "tokenizers": "0.22.2"
+  }
+}

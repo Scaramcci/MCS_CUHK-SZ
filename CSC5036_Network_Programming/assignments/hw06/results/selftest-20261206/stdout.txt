@@ -1,0 +1,8 @@
+Error while loading plugin "pytest11".
+/opt/ros/lyrical/lib/python3.14/site-packages/launch_testing/__init__.py:15: in <module>
+    from . import tools
+/opt/ros/lyrical/lib/python3.14/site-packages/launch_testing/tools/__init__.py:15: in <module>
+    from .output import basic_output_filter
+/opt/ros/lyrical/lib/python3.14/site-packages/launch_testing/tools/output.py:19: in <module>
+    from osrf_pycommon.terminal_color import remove_ansi_escape_sequences
+E   ModuleNotFoundError: No module named 'osrf_pycommon'

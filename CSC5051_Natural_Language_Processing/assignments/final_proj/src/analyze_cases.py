@@ -15,13 +15,14 @@ def main():
     def checked(path):
         assert hashlib.sha256(Path(path).read_bytes()).hexdigest()==summary['inputs_sha256'][path]
         return read(path)
-    methods=cfg['methods'];seeds=cfg['seeds']
+    methods=cfg['methods'];seeds=summary.get('seeds',cfg['seeds'])
+    run_map={(m['method'],r['seed']):r['run'] for m in summary['methods'] for r in m['runs']}
     predictions={}
     for m in methods:
         for seed in seeds:
-            run=f'{a.prefix}-{m}-s{seed}-eval'
+            run=run_map[(m,seed)]+'-eval'
             meta=checked(f'results/{run}/metrics.json');assert meta['status']=='complete'
-            assert meta['config']==cfg
+            assert {k:v for k,v in meta['config'].items() if k!='seeds'}=={k:v for k,v in cfg.items() if k!='seeds'}
             assert meta['data_sha256']==hashlib.sha256(Path('data/frozen.json').read_bytes()).hexdigest()
             raw=checked(f'results/raw/{run}/test.json');assert len(raw)==len(data)
             assert len({r['id'] for r in raw})==len(raw)

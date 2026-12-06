@@ -1,0 +1,78 @@
+{
+  "math_by_level": {
+    "1": {
+      "questions": 43,
+      "pass_at_1": {
+        "original": 0.9476744186046512,
+        "teacher": 0.9767441860465116,
+        "sft": 0.9593023255813954,
+        "opd": 0.9593023255813954
+      },
+      "sft_wins": 2,
+      "opd_wins": 2,
+      "ties": 39
+    },
+    "2": {
+      "questions": 90,
+      "pass_at_1": {
+        "original": 0.8416666666666667,
+        "teacher": 0.9722222222222222,
+        "sft": 0.8694444444444445,
+        "opd": 0.8888888888888888
+      },
+      "sft_wins": 5,
+      "opd_wins": 9,
+      "ties": 76
+    },
+    "3": {
+      "questions": 105,
+      "pass_at_1": {
+        "original": 0.8214285714285714,
+        "teacher": 0.9285714285714286,
+        "sft": 0.8357142857142857,
+        "opd": 0.8690476190476191
+      },
+      "sft_wins": 9,
+      "opd_wins": 17,
+      "ties": 79
+    },
+    "4": {
+      "questions": 128,
+      "pass_at_1": {
+        "original": 0.71484375,
+        "teacher": 0.892578125,
+        "sft": 0.7578125,
+        "opd": 0.76953125
+      },
+      "sft_wins": 20,
+      "opd_wins": 26,
+      "ties": 82
+    },
+    "5": {
+      "questions": 134,
+      "pass_at_1": {
+        "original": 0.4701492537313433,
+        "teacher": 0.7182835820895522,
+        "sft": 0.47761194029850745,
+        "opd": 0.5093283582089553
+      },
+      "sft_wins": 19,
+      "opd_wins": 34,
+      "ties": 81
+    }
+  },
+  "ifeval_transitions": {
+    "sft": {
+      "retained": 407,
+      "lost": 13,
+      "gained": 11,
+      "still_failing": 110
+    },
+    "opd": {
+      "retained": 400,
+      "lost": 20,
+      "gained": 16,
+      "still_failing": 105
+    }
+  }
+}

@@ -1,0 +1,129 @@
+CSC5051 Natural Language Processing
+
+Where to Allocate Adaptation Capacity?
+A fixed-budget study on Qwen2.5-1.5B and SST-2
+Authors:
+
+Student IDs:
+
+Research question
+
+Main results
+
+Does where adaptation capacity is placed affect sentiment accuracy when the parameter budget stays
+fixed?
+
+Small allocation gaps; clearer resource choices
+
+We compare four static LoRA allocations, then compare uniform LoRA with QLoRA and a sequential bottleneck adapter.
+
+Method Mean ± SD (%) GiB Min
+
+Exactly matched LoRA capacity
+9,232,384 trainable parameters in each LoRA configuration.
+Method Attention rank
+L-U
+L-A
+L-M
+L-L
+
+MLP rank
+
+Late-layer LoRA leads by 0.08 points on average,
+with paired changes of +2, +3, −3 correct examples.
+95.18 ± 0.34 4.86 13.8
+95.15 ± 0.13 4.86 13.7
+94.99 ± 0.13 4.86 14.0
+95.26 ± 0.46 4.86 13.9
+94.57 ± 0.29 4.01 17.6
+95.18 ± 0.34 4.86 8.3
+
+L-U
+L-A
+L-M
+L-L
+Q-U
+A-B
+
+Adapter: matches uniform LoRA’s 95.18% mean with
+39.8% less observed update time.
+QLoRA: 17.5% less peak allocated memory, with
+94.57% mean accuracy.
+
+8
+8
+16–17
+5–6
+3–4
+9–10
+4 early; 15–16 late Same
+
+Memory and time are three-seed means. All adapted
+outputs are valid labels.
+
+L-U: uniform; L-A: attention-heavy; L-M: MLP-heavy;
+L-L: late-layer-heavy. The last ten of 28 layers receive extra capacity in L-L. Projection dimensions are
+included in the budget; equal sums of ranks alone
+would not be fair.
+
+Shared experimental protocol
+Data: 5,000 balanced training examples; 1,000 development examples; 872 held-out examples from official
+SST-2 validation. Normalized exact overlaps are removed.
+Training: two epochs, 626 updates, effective batch
+16, AdamW at 10−4; seeds 42, 2026 and 3407. Same
+data order within each seed. Final checkpoints used
+throughout.
+Evaluation: greedy label generation; invalid output
+counts as wrong. Accuracy is shown across three
+seeds and as mean ± sample SD.
+Hardware: one RTX A6000 48 GB. Memory is peak
+allocated PyTorch memory; time sums synchronized
+training updates.
+
+96.0
+Test accuracy (%)
+
+Q-U uses uniform LoRA on an NF4 base. A-B inserts
+a width-107 ReLU bottleneck after each feed-forward
+block: 9,249,716 parameters (+0.188%).
+
+Accuracy and seed variation
+
+95.5
+
+95.0
+
+94.5
+
+94.0
+
+L-U
+
+L-A
+
+L-M
+
+L-L
+
+Q-U
+
+A-B
+
+Diamonds: means; bars: sample SD; hollow circles: the
+three seeds. Bars are not confidence intervals.
+
+Failure, scope and reproducibility
+Failure (ID 13): all six methods at seed 42 predict negative for a positive review that mixes liking the characters
+with feeling pity.
+Scope: one model, one task, three seeds; shared GPU
+timing. Seed 3407 was added after viewing the initial results. Base-model strict scores are dominated by continued text. A post-hoc first-label check gives 93.12% for
+BF16 and 88.53% for raw NF4.
+Pinned versions, hashes and prediction replay support the
+comparison. Six checkpoints across three families reproduced all predictions in an independent clean environment.
+AI use: Codex assisted coding, analysis and writing.
+
+B9
+
+NLP Course of CUHK-Shenzhen
+
+

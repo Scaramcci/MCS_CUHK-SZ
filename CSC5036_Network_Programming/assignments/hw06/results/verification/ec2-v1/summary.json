@@ -1,0 +1,123 @@
+{
+  "executor": "/root/verifier",
+  "date_utc": "2026-12-06T11:10:02.534139+00:00",
+  "collective_and_test_hashes_unchanged": true,
+  "teacher_preserved": {
+    "network/comm.py": true,
+    "network/launcher.py": true,
+    "tests/test_correctness.py": true,
+    "benchmark/ping_pong.py": true,
+    "benchmark/run_benchmark.py": true,
+    "benchmark/fit_pingpong.py": true,
+    "benchmark/plot.py": true
+  },
+  "uploaded_source_matches_all_eight_ranks": true,
+  "inventory": {
+    "distinct_instances": 8,
+    "distinct_private_ips": 8,
+    "instance_type": "t3.small",
+    "az": "us-east-1a",
+    "python": [
+      "3.12.3"
+    ]
+  },
+  "alpha_us": 93.25,
+  "beta_ns_per_byte": 2.4939771434948144,
+  "pingpong_rows": 8,
+  "pingpong_client_exit_code": 0,
+  "pingpong_server_exit_code": 1,
+  "pingpong_note": "Server logged completed measurement client before accepting a second connection from rank7; second connection closed mid-header. Client CSV is complete and byte-identical to retrieved stdout. Exact origin of second connection not proven.",
+  "benchmark_checks": {
+    "4": {
+      "rows": 44,
+      "sizes_per_algorithm": 11,
+      "all_rank_exit_codes": 0,
+      "theory_crossover_bytes": 29912.062423901327,
+      "measured_crossover_interval_bytes": [
+        [
+          262144,
+          1048576
+        ]
+      ],
+      "all_analysis_values_match": true
+    },
+    "8": {
+      "rows": 44,
+      "sizes_per_algorithm": 11,
+      "all_rank_exit_codes": 0,
+      "theory_crossover_bytes": 70381.32335035606,
+      "measured_crossover_interval_bytes": [
+        [
+          262144,
+          1048576
+        ]
+      ],
+      "all_analysis_values_match": true
+    }
+  },
+  "input_sha256": {
+    "pingpong_20261206T110449Z.csv": "4e5336cf335a77cab3f2ac5797377aa1a6f8d7f197fcecea306c461e457c9b45",
+    "benchmark_N4_2026-12-06T110529Z.csv": "f4cb52fb5a11d4ef022ce2559ea3a94e72ad6817ddfcc85d1c3a65d16eccc100",
+    "benchmark_N8_2026-12-06T110654Z.csv": "525d9351b7674af2d440ae9b6ee9d2822bbc1da800aaddeeb4cd9788a24f5463"
+  },
+  "plot_commands": [
+    {
+      "command": [
+        "/home/scarramcci/Project/MCS_CUHK-SZ/CSC5036_Network_Programming/assignments/hw06/.venv/bin/python",
+        "/home/scarramcci/Project/MCS_CUHK-SZ/CSC5036_Network_Programming/assignments/hw06/src/Assignment-6/benchmark/fit_pingpong.py",
+        "/home/scarramcci/Project/MCS_CUHK-SZ/CSC5036_Network_Programming/assignments/hw06/src/Assignment-6/raw_data/pingpong_20261206T110449Z.csv",
+        "--output",
+        "/home/scarramcci/Project/MCS_CUHK-SZ/CSC5036_Network_Programming/assignments/hw06/results/verification/ec2-v1/plots/pingpong_fitting.png"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "/home/scarramcci/Project/MCS_CUHK-SZ/CSC5036_Network_Programming/assignments/hw06/.venv/bin/python",
+        "/home/scarramcci/Project/MCS_CUHK-SZ/CSC5036_Network_Programming/assignments/hw06/src/Assignment-6/benchmark/plot.py",
+        "/home/scarramcci/Project/MCS_CUHK-SZ/CSC5036_Network_Programming/assignments/hw06/src/Assignment-6/raw_data/benchmark_N4_2026-12-06T110529Z.csv",
+        "/home/scarramcci/Project/MCS_CUHK-SZ/CSC5036_Network_Programming/assignments/hw06/src/Assignment-6/raw_data/benchmark_N8_2026-12-06T110654Z.csv",
+        "--alpha-us",
+        "93.25",
+        "--beta-ns",
+        "2.4939771434948144",
+        "--output-dir",
+        "/home/scarramcci/Project/MCS_CUHK-SZ/CSC5036_Network_Programming/assignments/hw06/results/verification/ec2-v1/plots"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "plot_hash_equal": {
+    "broadcast_comparison_N8.png": true,
+    "allreduce_theory_N4.png": false,
+    "pingpong_fitting.png": true,
+    "allreduce_theory_N8.png": true,
+    "allreduce_comparison_N4.png": true,
+    "broadcast_comparison_N4.png": true,
+    "allreduce_comparison_N8.png": true
+  },
+  "passed": true,
+  "plot_command_precision": {
+    "alpha_us": "93.25",
+    "beta_ns_per_byte": "2.49397714349",
+    "exit_code": 0,
+    "hash_equal": {
+      "broadcast_comparison_N8.png": true,
+      "allreduce_theory_N4.png": true,
+      "allreduce_theory_N8.png": true,
+      "allreduce_comparison_N4.png": true,
+      "broadcast_comparison_N4.png": true,
+      "allreduce_comparison_N8.png": true
+    },
+    "note": "All 6 collective plots match byte-for-byte when using the original command precision; pingpong plot also matches. Full-precision beta altered 8 raster pixels in N4 theory plot, with no meaningful numerical difference."
+  },
+  "source_sha256": {
+    "collective/gather.py": "055c5584ced5d8a3bfb3263fe7c8a380db003c8a6063b316754825f8ad648f17",
+    "collective/scatter.py": "27d1a2d1b92e4356fac403ee4f95ea7fb3b7a1c65a6d3674519175f7ac3fe8b0",
+    "collective/allreduce.py": "c7326396f5ef1437732a69955b0bc42e730743d2e82d607ecaa166cb65e2e5f1",
+    "collective/reduce.py": "30ac86cc2e09b92b2a594ee79e888d14d855e2bebed1a5e8166ff062958725b3",
+    "collective/broadcast.py": "e353c8fccc63afd24129b0a5009ebe2f6a7ff6d7ad044ca668d273e37b56023a",
+    "collective/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "verification_script_sha256": "6adad2aabb5f8480701e6e4313f1b46f891fdd1ea84d2ac986b247c8ef8ea3be"
+}

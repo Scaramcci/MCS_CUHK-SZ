@@ -1,0 +1,4 @@
+# Archived submission ZIPs stay local, like current submission ZIPs.
+/results/submission-history/*.zip
+# Local renderer cache from independent checks.
+/results/verification/seed-extension/mpl-cache/

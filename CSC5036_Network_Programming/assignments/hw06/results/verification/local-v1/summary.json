@@ -1,0 +1,32 @@
+{
+  "executor": "/root/verifier",
+  "date": "2026-12-06",
+  "extended_confirmed_exit_code": 0,
+  "extended_command": "env -u PYTHONPATH PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 .venv/bin/python results/verification/local-v1/extended.py",
+  "cwd": "hw06",
+  "teacher_adapted_exit_code": 0,
+  "source_hashes_unchanged": true,
+  "source_sha256": {
+    "collective/gather.py": "055c5584ced5d8a3bfb3263fe7c8a380db003c8a6063b316754825f8ad648f17",
+    "collective/scatter.py": "27d1a2d1b92e4356fac403ee4f95ea7fb3b7a1c65a6d3674519175f7ac3fe8b0",
+    "collective/allreduce.py": "c7326396f5ef1437732a69955b0bc42e730743d2e82d607ecaa166cb65e2e5f1",
+    "collective/reduce.py": "30ac86cc2e09b92b2a594ee79e888d14d855e2bebed1a5e8166ff062958725b3",
+    "collective/broadcast.py": "e353c8fccc63afd24129b0a5009ebe2f6a7ff6d7ad044ca668d273e37b56023a",
+    "collective/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "network/comm.py": "89aa9a75dd063e0cb3e767a22eba536e6bd1985b1473939503ea1171bf1acd83",
+    "tests/test_correctness.py": "9daddcf92f0a43b2392b0144d11560f781aa82abcc1a9249169e0c4b389fe2f5"
+  },
+  "verification_artifact_sha256": {
+    "run.py": "eb694f8a4e29b11f9c38171307e7eeba49d2491f43c425a31bbcfc2987d1b385",
+    "teacher.txt": "0974e68fbc3ef886910254c3a073227afa00fcf3af09566a12b126f296a8fa59",
+    "extended.txt": "dce472768a130d19eadec4dfc3fff56523b8be7b5020f6e61bfd326456850c78",
+    "teacher-adapted.txt": "c788871c3756fe2c0bb90b93ec4f5f205832554ef6631536e6e7fe36c5cd42db",
+    "adapted-run.json": "f887593412d7fa6874a182d20c4b573a1d2f6b353f3f3e87775c75f9740cbb09",
+    "ports_plugin.py": "aa7e745c79942ac9219a81541d5df3b2bd4144c0bb1931d6fb34acb56ac40954",
+    "run.json": "2e8d3a9a4274dc3a06848d3f6bcbe64c384b732d27acf9c125db8576e65eaf37",
+    "ephemeral-range.txt": "457d5f0bdd8fd8302e2fcd01bcaf909005537cdc8208a2209f0e723fc4d96b40",
+    "adapted_run.py": "ee6cf8f196a0e2da3336c6305ab28b64c978f9dc81c3eef494aa646874165cbc",
+    "extended.py": "b0bc00f3900c5d361265564a099e76847e4918dc53f9a5385163810be2863d8c",
+    "extended-confirmed.txt": "dce472768a130d19eadec4dfc3fff56523b8be7b5020f6e61bfd326456850c78"
+  }
+}

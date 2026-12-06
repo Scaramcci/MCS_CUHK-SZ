@@ -1,0 +1,12 @@
+We adapt Qwen3-1.7B using the supplied 160-question MATH training panel and
+Qwen3-4B-Instruct-2507 teacher. Both runs use fresh rank-16 LoRA adapters on
+the query, key, value and output projections, seed 42, and the default
+learning rate $10^{-5}$. SFT minimizes response-token cross-entropy on
+offline teacher solutions for 64 updates (effective batch size 8).
+OPD uses 160 single-question updates: the student generates a response,
+then receives forward-KL supervision over the teacher's top 128 tokens
+at each response prefix, renormalizing both distributions on that support.
+The frozen base weights remain unchanged.
+The run uses one RTX A6000 (48 GB).
+This compares the default recipes: objectives, response sources and update
+budgets differ together.

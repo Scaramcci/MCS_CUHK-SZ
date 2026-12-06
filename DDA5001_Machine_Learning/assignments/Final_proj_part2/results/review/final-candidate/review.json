@@ -1,0 +1,149 @@
+{
+  "reviewer": "/root/review_p2",
+  "zip_sha256": "788cb9819a1f2ede69b94a5841e4b2c1d7aab33b827815d25e85ea8a3f37a376",
+  "member_count": 26,
+  "manifest": {
+    "README.md": {
+      "sha256": "52c80436ca0948804478acd5fcf0895efba8642a8abcb62d5f6cba429d50e87c",
+      "bytes": 726
+    },
+    "analysis_exercises.py": {
+      "sha256": "9b2a5e7d30dfd000c134b54dd31aa54dd5af9a458d5fb64e4b43f80686696764",
+      "bytes": 2491
+    },
+    "analyze_results.py": {
+      "sha256": "f0c69b247e8652ae2be09ef1d8a128edf54777c1ba561d5a481a5f3153f99bda",
+      "bytes": 2111
+    },
+    "check_analysis.py": {
+      "sha256": "eafbd04929c7df032c4167eb9c0d9331a7dee34d27a55abb61e908b333ac0d9f",
+      "bytes": 1598
+    },
+    "pass_rates.py": {
+      "sha256": "06021080f0b21d3e3f80c9f672ec4d3cc34f4c306ab1a755439cf8432a154921",
+      "bytes": 2252
+    },
+    "inspect_trajectory.py": {
+      "sha256": "52d3b8ff222b14b6d168a28ac8290b793a89b208df4d6f4cdd40bf4c5535796d",
+      "bytes": 2684
+    },
+    "data/MATH-LICENSE": {
+      "sha256": "8f6401fb0b1fbfcac17aac8d61e4e1b0d2de9aa190d8aa655fedc5fd783b2ace",
+      "bytes": 1070
+    },
+    "data/LICENSE": {
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "bytes": 11358
+    },
+    "booking-run/data/math-panel.jsonl": {
+      "sha256": "984f5e8ab2e03c60e192089334d8cb1b43638d5e34af75a5319a1f3709e614db",
+      "bytes": 1318031
+    },
+    "booking-run/sft/summary.json": {
+      "sha256": "5aebd7288bde67e8249260e1b53cb50b94fb1f53f210896fa86b33f201204eb9",
+      "bytes": 2935
+    },
+    "booking-run/opd/summary.json": {
+      "sha256": "b62f91a80b6462cd6f03ef742365309057e2a6aeee391f92a1be8b42fe91e194",
+      "bytes": 87316
+    },
+    "booking-run/opd/rollouts.jsonl": {
+      "sha256": "c31a9699b490d7475d25a20aac7d22ff1631aa605887bf901b3b8face7dadc2e",
+      "bytes": 391917
+    },
+    "booking-run/timing.tsv": {
+      "sha256": "fb048be369b6c101ff8bee0e49c20ecc5f40a96593192086a7a24dc31a3d190b",
+      "bytes": 199
+    },
+    "booking-run/elapsed-seconds.txt": {
+      "sha256": "7f53fe5246afc48c57bbdb12ff5cc88170ac5f1254fdfd4859d1fcbac58f8b74",
+      "bytes": 6
+    },
+    "booking-run/scores/summary.csv": {
+      "sha256": "779728365c201fc354eab49849918c08e9be0df5eaa0d507925cf31f8c1c4645",
+      "bytes": 528
+    },
+    "booking-run/scores/original-math.jsonl": {
+      "sha256": "e10a23b7da66f11d67af57a06701f842ac78faca0e0bead8756c2aba87a79956",
+      "bytes": 5721406
+    },
+    "booking-run/scores/original-ifeval.jsonl": {
+      "sha256": "5d492a40e63b8399b34c1b0a3c60284d1ed850868aa167f86e7e49d7202f9c5f",
+      "bytes": 4989725
+    },
+    "booking-run/scores/teacher-math.jsonl": {
+      "sha256": "10f8e9b8e6c6412150363a79164113f1b549fcc9f661398d44792a2e48517858",
+      "bytes": 8214917
+    },
+    "booking-run/scores/teacher-ifeval.jsonl": {
+      "sha256": "e3a25bb601e5a1f6b33f50f47432119410146b70f41834467e8ec09a5123e8a5",
+      "bytes": 5415434
+    },
+    "booking-run/scores/sft-math.jsonl": {
+      "sha256": "43de1ee9349e684512bfd0db69b189f9a1cb673737adeb8b4b88977a4e8ad21e",
+      "bytes": 6456630
+    },
+    "booking-run/scores/sft-ifeval.jsonl": {
+      "sha256": "1720f2ca0b0ac30a33d444647d05d3e08b7711afde2dc492c373ac4c411ed3bc",
+      "bytes": 5480884
+    },
+    "booking-run/scores/opd-math.jsonl": {
+      "sha256": "aebf005965413535cb6f11f00601893d9d4ba347e7603eff8a71e37e062c643f",
+      "bytes": 7130923
+    },
+    "booking-run/scores/opd-ifeval.jsonl": {
+      "sha256": "da16808781a5116f81b4ad0a5ca5bf1577c369d58dfe87b199076b42d1af37c6",
+      "bytes": 5563331
+    },
+    "report.pdf": {
+      "sha256": "3deadfe67452c67f4f62c00b4a99278fa8f106247853fcf9d478038b696c3de4",
+      "bytes": 275245
+    },
+    "analysis.json": {
+      "sha256": "4370f137f313f0d43cd824bba33c9cfbe8967766faa0abed64aec15fd92aa170",
+      "bytes": 1641
+    },
+    "build_report_tables.py": {
+      "sha256": "d235226ba13feb82eaf6eff1fc4f8cefb8c273f687753b7117de947dc7df9c74",
+      "bytes": 3086
+    }
+  },
+  "commands": [
+    {
+      "command": [
+        "python3",
+        "-B",
+        "check_analysis.py"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "python3",
+        "-B",
+        "analyze_results.py",
+        "booking-run/scores"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "python3",
+        "-B",
+        "build_report_tables.py",
+        "--out",
+        "/home/scarramcci/Project/MCS_CUHK-SZ/DDA5001_Machine_Learning/assignments/Final_proj_part2/results/review/final-candidate/tables"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "pdfinfo",
+        "report.pdf"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "checks": "CRC; exact official members plus 3; bytes match; no weights; packaged checks/analyze/tables pass; PDF 2 pages",
+  "readiness": "TECHNICAL_CONTENT_PASSES; CONTRIBUTIONS_BLANK_PER_USER"
+}

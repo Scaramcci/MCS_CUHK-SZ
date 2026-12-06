@@ -1,0 +1,10 @@
+{
+  "sft": {
+    "gain_over_original_pp": 2.200000000000002,
+    "remaining_gap_to_teacher_pp": 13.849999999999996
+  },
+  "opd": {
+    "gain_over_original_pp": 4.399999999999993,
+    "remaining_gap_to_teacher_pp": 11.650000000000006
+  }
+}

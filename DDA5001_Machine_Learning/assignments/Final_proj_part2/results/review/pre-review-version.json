@@ -1,0 +1,13 @@
+{
+  "reviewer": "/root/review_p2",
+  "stage": "pre-review only; no final PDF or ZIP inspected",
+  "files": {
+    "DDA5001_P2_Project_Handbook.pdf": "40e94535a5d783d72d92760514aa3e837d376bccd74edba1766538825cd6fec1",
+    "report/report.tex": "606a0c4f8804b5762c98a018a7dd42643cff75f19f9d372a580467f04bff181c",
+    "report/protocol.tex": "5f9ad467a2a091d9cb8910acf74f4db1405ace2981118968ec2325306d2bb023",
+    "report/training.tex": "9eb3b5d57f1a86138f2b80b109fb923667a81e4fe8acd09a5ea2f57ba0fd0424",
+    "report/evaluation.tex": "b9815f25a375a16d71646feefba6c8807752b15e12c07f2e79232ab564be2d13",
+    "notes/plan.md": "c27c3f473987902a8c7d90f0e243d05e0455d1fab60af9c10bf445d067b888c6",
+    "src/analysis_exercises.py": "9b2a5e7d30dfd000c134b54dd31aa54dd5af9a458d5fb64e4b43f80686696764"
+  }
+}

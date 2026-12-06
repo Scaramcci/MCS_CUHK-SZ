@@ -1,5 +1,5 @@
 {
-  "prefix": "formal-v1",
+  "prefix": "combined-v2",
   "methods": [
     {
       "method": "L-U",
@@ -33,12 +33,27 @@
           "steps": 626,
           "tokens": 303166,
           "response_tokens": 20000
+        },
+        {
+          "seed": 3407,
+          "run": "seed-extension-v1-L-U-s3407",
+          "correct": 830,
+          "n": 872,
+          "accuracy": 95.18348623853211,
+          "invalid": 0,
+          "train_seconds": 814.8529504071921,
+          "peak_allocated_gib": 4.858210563659668,
+          "peak_reserved_gib": 5.30859375,
+          "parameters": 9232384,
+          "steps": 626,
+          "tokens": 303166,
+          "response_tokens": 20000
         }
       ],
       "accuracy_mean": 95.18348623853211,
-      "accuracy_sd": 0.48654136320174696,
+      "accuracy_sd": 0.34403669724770225,
       "parameters": 9232384,
-      "time_mean_minutes": 13.93574443361722,
+      "time_mean_minutes": 13.817457124673659,
       "memory_mean_gib": 4.858210563659668
     },
     {
@@ -73,12 +88,27 @@
           "steps": 626,
           "tokens": 303166,
           "response_tokens": 20000
+        },
+        {
+          "seed": 3407,
+          "run": "seed-extension-v1-L-A-s3407",
+          "correct": 829,
+          "n": 872,
+          "accuracy": 95.06880733944953,
+          "invalid": 0,
+          "train_seconds": 814.8675502501428,
+          "peak_allocated_gib": 4.858210563659668,
+          "peak_reserved_gib": 5.310546875,
+          "parameters": 9232384,
+          "steps": 626,
+          "tokens": 303166,
+          "response_tokens": 20000
         }
       ],
-      "accuracy_mean": 95.18348623853211,
-      "accuracy_sd": 0.16218045440058568,
+      "accuracy_mean": 95.14525993883791,
+      "accuracy_sd": 0.1324197865113832,
       "parameters": 9232384,
-      "time_mean_minutes": 13.804602379142306,
+      "time_mean_minutes": 13.730110198595664,
       "memory_mean_gib": 4.858210563659668
     },
     {
@@ -113,12 +143,27 @@
           "steps": 626,
           "tokens": 303166,
           "response_tokens": 20000
+        },
+        {
+          "seed": 3407,
+          "run": "seed-extension-v1-L-M-s3407",
+          "correct": 829,
+          "n": 872,
+          "accuracy": 95.06880733944953,
+          "invalid": 0,
+          "train_seconds": 817.8144893553108,
+          "peak_allocated_gib": 4.858210563659668,
+          "peak_reserved_gib": 5.30859375,
+          "parameters": 9232384,
+          "steps": 626,
+          "tokens": 303166,
+          "response_tokens": 20000
         }
       ],
-      "accuracy_mean": 94.95412844036697,
-      "accuracy_sd": 0.16218045440057563,
+      "accuracy_mean": 94.99235474006116,
+      "accuracy_sd": 0.13241978651137498,
       "parameters": 9232384,
-      "time_mean_minutes": 14.21392952449775,
+      "time_mean_minutes": 14.01936684608356,
       "memory_mean_gib": 4.858210563659668
     },
     {
@@ -153,12 +198,27 @@
           "steps": 626,
           "tokens": 303166,
           "response_tokens": 20000
+        },
+        {
+          "seed": 3407,
+          "run": "seed-extension-v1-L-L-s3407",
+          "correct": 827,
+          "n": 872,
+          "accuracy": 94.83944954128441,
+          "invalid": 0,
+          "train_seconds": 895.5896768420935,
+          "peak_allocated_gib": 4.858210563659668,
+          "peak_reserved_gib": 5.310546875,
+          "parameters": 9232384,
+          "steps": 626,
+          "tokens": 303166,
+          "response_tokens": 20000
         }
       ],
-      "accuracy_mean": 95.47018348623854,
-      "accuracy_sd": 0.40545113600145916,
+      "accuracy_mean": 95.25993883792049,
+      "accuracy_sd": 0.46346925278983414,
       "parameters": 9232384,
-      "time_mean_minutes": 13.351097708086794,
+      "time_mean_minutes": 13.876230010069493,
       "memory_mean_gib": 4.858210563659668
     },
     {
@@ -193,12 +253,27 @@
           "steps": 626,
           "tokens": 303166,
           "response_tokens": 20000
+        },
+        {
+          "seed": 3407,
+          "run": "seed-extension-v1-Q-U-s3407",
+          "correct": 822,
+          "n": 872,
+          "accuracy": 94.26605504587155,
+          "invalid": 0,
+          "train_seconds": 1054.8723779171705,
+          "peak_allocated_gib": 4.008606910705566,
+          "peak_reserved_gib": 4.578125,
+          "parameters": 9232384,
+          "steps": 626,
+          "tokens": 303166,
+          "response_tokens": 20000
         }
       ],
-      "accuracy_mean": 94.72477064220183,
-      "accuracy_sd": 0.16218045440058568,
+      "accuracy_mean": 94.57186544342508,
+      "accuracy_sd": 0.2886022337641786,
       "parameters": 9232384,
-      "time_mean_minutes": 17.641559422194646,
+      "time_mean_minutes": 17.621441714336267,
       "memory_mean_gib": 4.008606910705566
     },
     {
@@ -233,17 +308,33 @@
           "steps": 626,
           "tokens": 303166,
           "response_tokens": 20000
+        },
+        {
+          "seed": 3407,
+          "run": "seed-extension-v1-A-B-s3407",
+          "correct": 827,
+          "n": 872,
+          "accuracy": 94.83944954128441,
+          "invalid": 0,
+          "train_seconds": 480.6415294967592,
+          "peak_allocated_gib": 4.861408233642578,
+          "peak_reserved_gib": 5.26953125,
+          "parameters": 9249716,
+          "steps": 626,
+          "tokens": 303166,
+          "response_tokens": 20000
         }
       ],
-      "accuracy_mean": 95.35550458715596,
-      "accuracy_sd": 0.24327068160087348,
+      "accuracy_mean": 95.18348623853211,
+      "accuracy_sd": 0.34403669724770225,
       "parameters": 9249716,
-      "time_mean_minutes": 8.47643782942711,
+      "time_mean_minutes": 8.321189272377847,
       "memory_mean_gib": 4.861408233642578
     }
   ],
   "base": [
     {
+      "run": "formal-v1-BASE-s42-eval",
       "method": "BASE",
       "correct": 245,
       "n": 872,
@@ -251,6 +342,7 @@
       "invalid": 616
     },
     {
+      "run": "formal-v1-BASE-Q-s42-eval",
       "method": "BASE-Q",
       "correct": 6,
       "n": 872,
@@ -265,40 +357,99 @@
     "results/formal-v1-L-U-s2026/metrics.json": "19ec8375096c8cbe81b28d035d2e5b7e530bd5b82aa7e768b7754d6eea8acd56",
     "results/formal-v1-L-U-s2026-eval/metrics.json": "a7c94dc0b025d775663ab1c216ce7afd42cef09bfe8787dd56f2e9c273960b64",
     "results/raw/formal-v1-L-U-s2026-eval/test.json": "3f4c39bd68d4d90ebd0e61ad8b3d9d945d7a31855144212c80a3553ae7c1824a",
+    "results/seed-extension-v1-L-U-s3407/metrics.json": "3bb7de348d4ef9e8b290aecc2b93bc665985e2bc230e696e1e46094f8dc3de36",
+    "results/seed-extension-v1-L-U-s3407-eval/metrics.json": "7c62de3cbe9cba31655fe46962a1046a9f4b57873f53531436faf5c7044fa5a2",
+    "results/raw/seed-extension-v1-L-U-s3407-eval/test.json": "3d5b418bca2b1968bf5b05d519123e81b1002fcb3471a6f4cc2199df21cd51c0",
     "results/formal-v1-L-A-s42/metrics.json": "e46089e1f5eab75009aba46cbe510e45b1a6f654f108bae7dc0bb851bed30d76",
     "results/formal-v1-L-A-s42-eval/metrics.json": "c063fe982d55284f86fa5de8fe385c31226f111fa747d6cb2372d27a90343b83",
     "results/raw/formal-v1-L-A-s42-eval/test.json": "6b0965db6af12860301682e9e3da7762efb3d8bbc5fea527575b8f297d14131b",
     "results/formal-v1-L-A-s2026/metrics.json": "3fdbde3be3ea1596c275f5654a19bb7ada5cfd5d826396dfca5280b11f1eede4",
     "results/formal-v1-L-A-s2026-eval/metrics.json": "e3862b2a906d064decff8f36f1b92dc69198672b0192a62760bffab6c1f6513a",
     "results/raw/formal-v1-L-A-s2026-eval/test.json": "021aebb931cc3930344458c96f83e93c7cde261907c67b00e70aa204daf10911",
+    "results/seed-extension-v1-L-A-s3407/metrics.json": "c676877656d8845d3c125232547c5e744ca9f041088dd1755f060e44e082ac93",
+    "results/seed-extension-v1-L-A-s3407-eval/metrics.json": "3c0681a1f9de358932ae5d228a09e0abad8331e2d6da3a940181f2b0bb264aeb",
+    "results/raw/seed-extension-v1-L-A-s3407-eval/test.json": "b0f6bff4d2e4ee2b66ae2caa6fdf0c618bde7ae04adf91d4fdc626d9e827bc70",
     "results/formal-v1-L-M-s42/metrics.json": "e091812e659d3b78948191ae4d197fd93c1a89eb2e7d632866c8327c91ed65eb",
     "results/formal-v1-L-M-s42-eval/metrics.json": "27bb4e30d0db11c4dc817a536908eaf1a558882658b2f795c109c0e53a7b4e8b",
     "results/raw/formal-v1-L-M-s42-eval/test.json": "187d923d39ec7312eba6faaef08a4b36f7c2e3db631f544033d5ccd3f3a19f8e",
     "results/formal-v1-L-M-s2026/metrics.json": "0f64d2a9a39b98f3681368ee18758e7184e3a318861d8f71587ecfcf78263c1f",
     "results/formal-v1-L-M-s2026-eval/metrics.json": "413bb333976280b14abc7e854857e6d32a51bb56e5b653210f631899612dec95",
     "results/raw/formal-v1-L-M-s2026-eval/test.json": "bf65435cd1d813a0bddf637d8b8df95e926b516fb58f9cef8edf25908daa50dc",
+    "results/seed-extension-v1-L-M-s3407/metrics.json": "1742211b47452a43b7a5559fb3043399357290bc5ebc16ce18f3813fdeb7a968",
+    "results/seed-extension-v1-L-M-s3407-eval/metrics.json": "9b4b38d064eca84f2dd42aa0b5cddbd89dad47c842a4ada8e2a7410cdae91708",
+    "results/raw/seed-extension-v1-L-M-s3407-eval/test.json": "bcd8b150a45bcda9b75816b6c69e84b8ab4eac9aec923168207a54c734642abb",
     "results/formal-v1-L-L-s42/metrics.json": "bc3e76c4b3ffcfa26faaa6da946c4077f4a358781483fb3c01c7dd7045b5372e",
     "results/formal-v1-L-L-s42-eval/metrics.json": "cf7753eb215d00f305ed9723a4b5353c0fa47cc8e58c24f10c5796730918bf3c",
     "results/raw/formal-v1-L-L-s42-eval/test.json": "34fd1345cb990f00a94977f73bef3ed31e067a66b9b396809f50a371d6552f98",
     "results/formal-v1-L-L-s2026/metrics.json": "e9b2e3ac40c17f119ebfa651fb7f959628a9421ccfe1e1c500299e0c8c49696d",
     "results/formal-v1-L-L-s2026-eval/metrics.json": "6ceb2debce738d335c728cd749e85010fbb378500212f032abc2ddd402d5f111",
     "results/raw/formal-v1-L-L-s2026-eval/test.json": "5a81cbb0274f46e8ac4a4b548fcb675e7cb25fe5c8d6bbabb3b2a37f69bd4b32",
+    "results/seed-extension-v1-L-L-s3407/metrics.json": "8270562cdc85a6ff4aebded770d0d10a3a422f42092a48ab919f369e1f805e58",
+    "results/seed-extension-v1-L-L-s3407-eval/metrics.json": "abdaf67a2bed783bda53042a92d2fdb3c57ab41776a37eb1ff9ac6aa09629cc9",
+    "results/raw/seed-extension-v1-L-L-s3407-eval/test.json": "2d921da13e3cfac543da0efbb1355aaa598df5991db16b95fee2749a442e7a28",
     "results/formal-v1-Q-U-s42/metrics.json": "c2bcb5a7a6dd6768720936c204b58dcc94005e51a7df21f02888becf3312d871",
     "results/formal-v1-Q-U-s42-eval/metrics.json": "b6b0c36b59312816ec541b913141a4ff4516c0ac66f00755b11b32f622805abb",
     "results/raw/formal-v1-Q-U-s42-eval/test.json": "22fe776b247f0c82702ead6ee7a9b6ea8d3f8754a0a51712ad41c1c0d57df6a8",
     "results/formal-v1-Q-U-s2026/metrics.json": "d80fa5fda842317c7d0d4cc018532f3932bba85e84ce258b4d06146f994c8d41",
     "results/formal-v1-Q-U-s2026-eval/metrics.json": "21a56a1d6a9b7d2f0ce65ee8f16ed8c90eb1944aad9f403c8e44c7a95d3e6ee0",
     "results/raw/formal-v1-Q-U-s2026-eval/test.json": "bca8f2335ae65b1fb64ca3271ca9636a8a786d0109782338b7992d8d7ac2c924",
+    "results/seed-extension-v1-Q-U-s3407/metrics.json": "95738a018775a0ea71610da68072246251277c87e8338101d3b0e40a94f4f671",
+    "results/seed-extension-v1-Q-U-s3407-eval/metrics.json": "326f928db5fe669a7b22d8f74f401a1ae9344361b9dae93bbf56c5dbaf4401eb",
+    "results/raw/seed-extension-v1-Q-U-s3407-eval/test.json": "e925c11af2b581373f678bd96a50677fcfd7c440ac63703ac42337a8ad71e95c",
     "results/formal-v1-A-B-s42/metrics.json": "7d3d26f001549806a0176d92ead2a8bb3d81155bfbf36c7de29b3a484560c4db",
     "results/formal-v1-A-B-s42-eval/metrics.json": "541b17f63639d7f123cc20da3d95e6f791088163d6f2710b938a1cc4591161f7",
     "results/raw/formal-v1-A-B-s42-eval/test.json": "b648cdde7db96b4283baac9f7f09cf449b712b830991e29c395cfbe8256379f1",
     "results/formal-v1-A-B-s2026/metrics.json": "9644c05e20d02b89d9f82a81e90d74945580721b2820fdad058ff7d4b2465c2b",
     "results/formal-v1-A-B-s2026-eval/metrics.json": "3b44ae8a01fb4ae0d0ee811c38c46152552585421fd7a983620c41a2f9c70c25",
     "results/raw/formal-v1-A-B-s2026-eval/test.json": "7a18d2107aff13bf29e639fb9e2140fdc4362959b317f8cee86623898d9bf5db",
+    "results/seed-extension-v1-A-B-s3407/metrics.json": "7bbaa2b0fe066ac181aad9cca5a3cff7cb6e6f68959adc5e3a2f26b2937af6b3",
+    "results/seed-extension-v1-A-B-s3407-eval/metrics.json": "6ab849a069a8533b7e30b7c42243293e8eeac43bbaf89d8b4da799aa074eff20",
+    "results/raw/seed-extension-v1-A-B-s3407-eval/test.json": "43d40e67fe316eb0ce3874e50958c869eebc5a26d8e62ea21ac85cafd9d32e2b",
     "results/raw/formal-v1-BASE-s42-eval/test.json": "e595362cd4d89cdde27fdfa351888dda10cf017f32a14dad530653db672d5bcd",
     "results/formal-v1-BASE-s42-eval/metrics.json": "b93eb27d11f6c4f8233d71c9f3da1a5996e9fbb3abf2b612964bb9c5075767f6",
     "results/raw/formal-v1-BASE-Q-s42-eval/test.json": "1f0607f2df505265dfd293863f6d85c116df75754990bb6177dab0f4d72a4588",
-    "results/formal-v1-BASE-Q-s42-eval/metrics.json": "cfff4f2c1c4b88f6e72e55c82b46f8fcc344bbb4bd5d223c472188fb596740fc"
+    "results/formal-v1-BASE-Q-s42-eval/metrics.json": "cfff4f2c1c4b88f6e72e55c82b46f8fcc344bbb4bd5d223c472188fb596740fc",
+    "configs/combined-v2.json": "92d4afeae67a2979d3c50953f6e0305f79a2718f1276e3b559b839e1378a8c1a",
+    "configs/experiment.json": "97a68c21ec46859f11f7a5d1ddda9250daf96017daf4e2bd4c6eeeed61905188",
+    "configs/seed-extension.json": "c4c0b34fd5d6662671b310f0b7a36cc527eb63d2fec650bcbfe0ace8a015e664"
   },
-  "standard_deviation": "sample, ddof=1; two seeds"
+  "standard_deviation": "sample, ddof=1; 3 seeds",
+  "seeds": [
+    42,
+    2026,
+    3407
+  ],
+  "manifest": "configs/combined-v2.json",
+  "timing_by_batch": [
+    {
+      "method": "L-U",
+      "initial_mean_minutes": 13.93574443361722,
+      "extension_minutes": 13.580882506786535
+    },
+    {
+      "method": "L-A",
+      "initial_mean_minutes": 13.804602379142306,
+      "extension_minutes": 13.58112583750238
+    },
+    {
+      "method": "L-M",
+      "initial_mean_minutes": 14.21392952449775,
+      "extension_minutes": 13.63024148925518
+    },
+    {
+      "method": "L-L",
+      "initial_mean_minutes": 13.351097708086794,
+      "extension_minutes": 14.92649461403489
+    },
+    {
+      "method": "Q-U",
+      "initial_mean_minutes": 17.641559422194646,
+      "extension_minutes": 17.58120629861951
+    },
+    {
+      "method": "A-B",
+      "initial_mean_minutes": 8.47643782942711,
+      "extension_minutes": 8.01069215827932
+    }
+  ]
 }

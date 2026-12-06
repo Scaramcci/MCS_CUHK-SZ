@@ -1,0 +1,74 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=17mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,booktabs,microtype,xcolor}
+\usepackage[hidelinks]{hyperref}
+\usepackage{titlesec}
+\titleformat{\section}{\normalsize\bfseries}{\thesection}{0.5em}{}
+\titlespacing*{\section}{0pt}{7pt}{3pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\tabcolsep}{7pt}
+\newcommand{\qid}[1]{{\small\texttt{#1}}}
+\makeatletter
+\newcommand{\inputtable}[1]{\@@input #1 }
+\makeatother
+\begin{document}
+\begin{center}
+{\Large\bfseries Offline SFT and On-Policy Distillation}\\[3pt]
+{\small DDA5001 Machine Learning --- Final Project, Part II}
+\end{center}
+\vspace{-6pt}
+\section{Training protocol and observed prefixes}
+\input{protocol}
+\par
+\input{training}
+\section{Benchmark performance and teacher recovery}
+\input{evaluation}
+\begin{center}
+\small
+\begin{tabular}{lrrrrrr}
+\toprule
+& \multicolumn{3}{c}{MATH-500 (\%)} & \multicolumn{3}{c}{IFEval (\%)}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Model & pass@1 & pass@2 & pass@4 & pass@1 & pass@2 & pass@4\\
+\midrule
+\inputtable{tables/benchmark.tex}
+\bottomrule
+\end{tabular}
+\end{center}
+\input{benchmark-discussion}
+\newpage
+\section{MATH difficulty and matched responses}
+\begin{center}
+\small
+\begin{tabular}{crrrrrrrr}
+\toprule
+Level & $N$ & Original & SFT & OPD & Teacher & SFT wins & OPD wins & Ties\\
+\midrule
+\inputtable{tables/levels.tex}
+\bottomrule
+\end{tabular}
+\end{center}
+\vspace{-4pt}
+{\small Scores are pass@1 (\%); wins compare the number of correct draws on each question.}
+\par
+\input{math-discussion}
+\section{Instruction retention and tradeoffs}
+\begin{center}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Adapter & Retained & Lost & Gained & Still failing\\
+\midrule
+\inputtable{tables/transitions.tex}
+\bottomrule
+\end{tabular}
+\end{center}
+\vspace{-4pt}
+{\small Prompt-level transitions relative to Original; pass means at least one successful draw (pass@4).}
+\par
+\input{ifeval-discussion}
+\par
+\input{closing}
+\end{document}

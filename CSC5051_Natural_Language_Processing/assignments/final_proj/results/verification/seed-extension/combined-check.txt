@@ -1,0 +1,21 @@
+{
+  "status": "passed",
+  "fixture": "synthetic-only; temporary files deleted; no experimental metrics",
+  "checks": [
+    "duplicate_run rejected",
+    "missing_run rejected",
+    "duplicate_seed rejected",
+    "nonseed_config_drift rejected",
+    "cost plots cover new cost range",
+    "three learning curves per method",
+    "seed plot covers all synthetic scores",
+    "analysis consumes explicit old/new run mapping, all 18 adaptations and 2 original baselines"
+  ],
+  "known_statistics": "100,75,50 -> mean75/sample SD25",
+  "hashes": {
+    "src/summarize.py": "7aa97854624bd51f077092f985959bb84f39579da7b1c5c6d255aed3ff921c66",
+    "src/analyze_cases.py": "ae97765d1ada1c676bdc382505819dd16d34c28c99defe7ede9fa62c5108171c",
+    "src/analyze_format.py": "9810131623de6b2a7a35932eddfc65123eb1d10f773ec90d5722a8ae6a21a36a",
+    "configs/combined-v2.json": "92d4afeae67a2979d3c50953f6e0305f79a2718f1276e3b559b839e1378a8c1a"
+  }
+}

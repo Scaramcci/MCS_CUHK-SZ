@@ -1,0 +1,66 @@
+[
+  {
+    "variant": "original",
+    "benchmark": "math",
+    "questions": "500",
+    "pass@1": "0.7145",
+    "pass@2": "0.7936666666666666",
+    "pass@4": "0.86"
+  },
+  {
+    "variant": "teacher",
+    "benchmark": "math",
+    "questions": "500",
+    "pass@1": "0.875",
+    "pass@2": "0.906",
+    "pass@4": "0.926"
+  },
+  {
+    "variant": "sft",
+    "benchmark": "math",
+    "questions": "500",
+    "pass@1": "0.7365",
+    "pass@2": "0.8106666666666666",
+    "pass@4": "0.868"
+  },
+  {
+    "variant": "opd",
+    "benchmark": "math",
+    "questions": "500",
+    "pass@1": "0.7585",
+    "pass@2": "0.8303333333333334",
+    "pass@4": "0.876"
+  },
+  {
+    "variant": "original",
+    "benchmark": "ifeval",
+    "questions": "541",
+    "pass@1": "0.6959334565619224",
+    "pass@2": "0.7461491065927296",
+    "pass@4": "0.7763401109057301"
+  },
+  {
+    "variant": "teacher",
+    "benchmark": "ifeval",
+    "questions": "541",
+    "pass@1": "0.833641404805915",
+    "pass@2": "0.8592113370301909",
+    "pass@4": "0.8761552680221811"
+  },
+  {
+    "variant": "sft",
+    "benchmark": "ifeval",
+    "questions": "541",
+    "pass@1": "0.6792975970425139",
+    "pass@2": "0.7332101047443007",
+    "pass@4": "0.7726432532347505"
+  },
+  {
+    "variant": "opd",
+    "benchmark": "ifeval",
+    "questions": "541",
+    "pass@1": "0.6802218114602587",
+    "pass@2": "0.7341343191620456",
+    "pass@4": "0.7689463955637708"
+  }
+]

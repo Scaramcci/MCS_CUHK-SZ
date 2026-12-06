@@ -13,6 +13,7 @@ from datetime import datetime, timezone
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--prefix', required=True)
+    parser.add_argument('--skip-base', action='store_true')
     parser.add_argument('--config', default='configs/experiment.json')
     args = parser.parse_args()
     if Path(args.prefix).name != args.prefix:
@@ -47,7 +48,8 @@ def main():
         for method, seed in queue: launch('train', method, seed)
         for method, seed in queue:
             launch('evaluate', method, seed, f'checkpoints/{args.prefix}-{method}-s{seed}')
-        for method in ('BASE', 'BASE-Q'): launch('evaluate', method, 42)
+        if not args.skip_base:
+            for method in ('BASE', 'BASE-Q'): launch('evaluate', method, 42)
     finally:
         monitor.terminate()
         monitor.wait(timeout=15)

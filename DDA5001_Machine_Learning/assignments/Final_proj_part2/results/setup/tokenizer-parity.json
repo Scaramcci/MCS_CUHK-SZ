@@ -1,0 +1,9 @@
+{
+  "benchmark_prompts_checked": 1041,
+  "all_prompt_token_ids_identical": true,
+  "backend_tokenizer_identical": true,
+  "special_token_ids_identical": true,
+  "model_type": "qwen3",
+  "merged_transformers_version": "4.57.3",
+  "warning_investigation": "Pinned transformers warns for local config versions 4.57.3 through 4.x without excluding qwen3 in that branch; default flag only warns and leaves tokenizer unchanged."
+}

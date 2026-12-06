@@ -1,0 +1,13 @@
+\textbf{Training example (rollout 1).}
+Question ID: {\scriptsize\texttt{ff70f3ea5742efdcf95582e1263288256e6aeef9e8be463861f8d5cfac2a0fdb}}.
+The question asks for the remainder of $8\cdot10^{18}+1^{18}$ modulo 9.
+Both the offline teacher and the saved student rollout use $10\equiv1\pmod9$
+and conclude $8+1\equiv0\pmod9$, giving $\boxed{0}$.
+Their prefixes nevertheless differ: the teacher starts by simplifying
+$1^{18}=1$, whereas the student first inserts the redundant identity
+``$a\bmod9=(a\bmod9)$'' and later explicitly states the modular-product rule.
+The teacher target contains 360 tokens; the student rollout contains 395 and
+ends naturally. During OPD the teacher scores the \emph{student-generated}
+sequence's prefixes, including those extra steps. The offline teacher
+solution supplies the SFT targets. This example shows how the two methods
+visit different prefixes even when their final answers agree.

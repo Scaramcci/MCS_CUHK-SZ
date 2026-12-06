@@ -1,0 +1,20 @@
+{
+  "all_isolated_scoring_dependencies_match_eval_freeze": true,
+  "dependencies": {
+    "absl-py": "2.1.0",
+    "antlr4-python3-runtime": "4.13.2",
+    "click": "8.5.1",
+    "cloudpickle": "3.1.3",
+    "immutabledict": "4.2.1",
+    "joblib": "1.6.0",
+    "langdetect": "1.0.9",
+    "latex2sympy2-extended": "1.11.0",
+    "math-verify": "0.9.0",
+    "mpmath": "1.3.0",
+    "nltk": "3.9.1",
+    "regex": "2026.12.2",
+    "six": "1.17.0",
+    "sympy": "1.14.0",
+    "tqdm": "4.70.1"
+  }
+}

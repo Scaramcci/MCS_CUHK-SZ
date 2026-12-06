@@ -1,0 +1,36 @@
+{
+  "executor": "/root/verifier",
+  "utc_started": "2026-12-06T10:32:00.238539+00:00",
+  "before": {
+    "collective/gather.py": "055c5584ced5d8a3bfb3263fe7c8a380db003c8a6063b316754825f8ad648f17",
+    "collective/scatter.py": "27d1a2d1b92e4356fac403ee4f95ea7fb3b7a1c65a6d3674519175f7ac3fe8b0",
+    "collective/allreduce.py": "c7326396f5ef1437732a69955b0bc42e730743d2e82d607ecaa166cb65e2e5f1",
+    "collective/reduce.py": "30ac86cc2e09b92b2a594ee79e888d14d855e2bebed1a5e8166ff062958725b3",
+    "collective/broadcast.py": "e353c8fccc63afd24129b0a5009ebe2f6a7ff6d7ad044ca668d273e37b56023a",
+    "collective/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "network/comm.py": "89aa9a75dd063e0cb3e767a22eba536e6bd1985b1473939503ea1171bf1acd83",
+    "tests/test_correctness.py": "9daddcf92f0a43b2392b0144d11560f781aa82abcc1a9249169e0c4b389fe2f5"
+  },
+  "adaptation": "Verifier plugin replaces only _find_free_port with contiguous 8-port blocks 28000-31000 outside ephemeral allocation range; original teacher files unchanged.",
+  "command": [
+    "/home/scarramcci/Project/MCS_CUHK-SZ/CSC5036_Network_Programming/assignments/hw06/.venv/bin/python",
+    "-m",
+    "pytest",
+    "-p",
+    "ports_plugin",
+    "tests/test_correctness.py",
+    "-v"
+  ],
+  "exit_code": 0,
+  "after": {
+    "collective/gather.py": "055c5584ced5d8a3bfb3263fe7c8a380db003c8a6063b316754825f8ad648f17",
+    "collective/scatter.py": "27d1a2d1b92e4356fac403ee4f95ea7fb3b7a1c65a6d3674519175f7ac3fe8b0",
+    "collective/allreduce.py": "c7326396f5ef1437732a69955b0bc42e730743d2e82d607ecaa166cb65e2e5f1",
+    "collective/reduce.py": "30ac86cc2e09b92b2a594ee79e888d14d855e2bebed1a5e8166ff062958725b3",
+    "collective/broadcast.py": "e353c8fccc63afd24129b0a5009ebe2f6a7ff6d7ad044ca668d273e37b56023a",
+    "collective/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "network/comm.py": "89aa9a75dd063e0cb3e767a22eba536e6bd1985b1473939503ea1171bf1acd83",
+    "tests/test_correctness.py": "9daddcf92f0a43b2392b0144d11560f781aa82abcc1a9249169e0c4b389fe2f5"
+  },
+  "utc_finished": "2026-12-06T10:33:21.638785+00:00"
+}

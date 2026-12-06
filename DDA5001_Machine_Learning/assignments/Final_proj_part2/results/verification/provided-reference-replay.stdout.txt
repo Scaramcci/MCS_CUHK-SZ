@@ -1,0 +1,128 @@
+original-math.jsonl: replayed 250/2000
+original-math.jsonl: replayed 500/2000
+original-math.jsonl: replayed 750/2000
+original-math.jsonl: replayed 1000/2000
+original-math.jsonl: replayed 1250/2000
+original-math.jsonl: replayed 1500/2000
+original-math.jsonl: replayed 1750/2000
+original-math.jsonl: replayed 2000/2000
+original-math.jsonl: coverage and aggregation passed; {'pass@1': 0.7145, 'pass@2': 0.7936666666666666, 'pass@4': 0.86}
+teacher-math.jsonl: replayed 250/2000
+teacher-math.jsonl: replayed 500/2000
+teacher-math.jsonl: replayed 750/2000
+teacher-math.jsonl: replayed 1000/2000
+teacher-math.jsonl: replayed 1250/2000
+teacher-math.jsonl: replayed 1500/2000
+teacher-math.jsonl: replayed 1750/2000
+teacher-math.jsonl: replayed 2000/2000
+teacher-math.jsonl: coverage and aggregation passed; {'pass@1': 0.875, 'pass@2': 0.906, 'pass@4': 0.926}
+original-ifeval.jsonl: replayed 250/2164
+original-ifeval.jsonl: replayed 500/2164
+original-ifeval.jsonl: replayed 750/2164
+original-ifeval.jsonl: replayed 1000/2164
+original-ifeval.jsonl: replayed 1250/2164
+original-ifeval.jsonl: replayed 1500/2164
+original-ifeval.jsonl: replayed 1750/2164
+original-ifeval.jsonl: replayed 2000/2164
+original-ifeval.jsonl: coverage and aggregation passed; {'pass@1': 0.6959334565619224, 'pass@2': 0.7461491065927295, 'pass@4': 0.7763401109057301}
+teacher-ifeval.jsonl: replayed 250/2164
+teacher-ifeval.jsonl: replayed 500/2164
+teacher-ifeval.jsonl: replayed 750/2164
+teacher-ifeval.jsonl: replayed 1000/2164
+teacher-ifeval.jsonl: replayed 1250/2164
+teacher-ifeval.jsonl: replayed 1500/2164
+teacher-ifeval.jsonl: replayed 1750/2164
+teacher-ifeval.jsonl: replayed 2000/2164
+teacher-ifeval.jsonl: coverage and aggregation passed; {'pass@1': 0.833641404805915, 'pass@2': 0.859211337030191, 'pass@4': 0.8761552680221811}
+{
+  "executor": "/root/verify_p2",
+  "score_directory": "DDA5001_Machine_Learning/assignments/Final_proj_part2/src/data/reference",
+  "arms": [
+    "original",
+    "teacher"
+  ],
+  "status": "LABEL_MISMATCH",
+  "hashes": {
+    "original-math.jsonl": "e10a23b7da66f11d67af57a06701f842ac78faca0e0bead8756c2aba87a79956",
+    "teacher-math.jsonl": "10f8e9b8e6c6412150363a79164113f1b549fcc9f661398d44792a2e48517858",
+    "original-ifeval.jsonl": "5d492a40e63b8399b34c1b0a3c60284d1ed850868aa167f86e7e49d7202f9c5f",
+    "teacher-ifeval.jsonl": "e3a25bb601e5a1f6b33f50f47432119410146b70f41834467e8ec09a5123e8a5"
+  },
+  "replay": {
+    "original-math.jsonl": {
+      "rows": 2000,
+      "mismatches": 0
+    },
+    "teacher-math.jsonl": {
+      "rows": 2000,
+      "mismatches": 4
+    },
+    "original-ifeval.jsonl": {
+      "rows": 2164,
+      "mismatches": 0
+    },
+    "teacher-ifeval.jsonl": {
+      "rows": 2164,
+      "mismatches": 0
+    }
+  },
+  "mismatches": [
+    {
+      "file": "teacher-math.jsonl",
+      "id": "test/prealgebra/1233.json",
+      "draw": 0,
+      "difference": {
+        "correct": {
+          "recorded": false,
+          "replayed": true
+        }
+      }
+    },
+    {
+      "file": "teacher-math.jsonl",
+      "id": "test/prealgebra/1233.json",
+      "draw": 1,
+      "difference": {
+        "correct": {
+          "recorded": false,
+          "replayed": true
+        }
+      }
+    },
+    {
+      "file": "teacher-math.jsonl",
+      "id": "test/prealgebra/1233.json",
+      "draw": 2,
+      "difference": {
+        "correct": {
+          "recorded": false,
+          "replayed": true
+        }
+      }
+    },
+    {
+      "file": "teacher-math.jsonl",
+      "id": "test/prealgebra/1233.json",
+      "draw": 3,
+      "difference": {
+        "correct": {
+          "recorded": false,
+          "replayed": true
+        }
+      }
+    }
+  ],
+  "seconds": 8.558848986000157,
+  "python": "3.14.7 | packaged by Anaconda, Inc. | (main, Aug 14 2026, 10:21:40) [GCC 14.3.0]",
+  "scoring_packages": {
+    "math-verify": "0.9.0",
+    "nltk": "3.9.1",
+    "langdetect": "1.0.9",
+    "absl-py": "2.1.0",
+    "immutabledict": "4.2.1",
+    "latex2sympy2-extended": "1.11.0",
+    "sympy": "1.14.0",
+    "regex": "2026.12.2"
+  },
+  "scope": "Recorded response replay and independent aggregation; not model generation replay"
+}

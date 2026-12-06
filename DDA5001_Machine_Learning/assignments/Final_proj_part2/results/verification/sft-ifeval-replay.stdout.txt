@@ -1,0 +1,43 @@
+sft-ifeval.jsonl: replayed 250/2164
+sft-ifeval.jsonl: replayed 500/2164
+sft-ifeval.jsonl: replayed 750/2164
+sft-ifeval.jsonl: replayed 1000/2164
+sft-ifeval.jsonl: replayed 1250/2164
+sft-ifeval.jsonl: replayed 1500/2164
+sft-ifeval.jsonl: replayed 1750/2164
+sft-ifeval.jsonl: replayed 2000/2164
+sft-ifeval.jsonl: coverage and aggregation passed; {'pass@1': 0.6792975970425139, 'pass@2': 0.7332101047443007, 'pass@4': 0.7726432532347505}
+{
+  "executor": "/root/verify_p2",
+  "score_directory": "DDA5001_Machine_Learning/assignments/Final_proj_part2/local_artifacts/run-20261205/booking-run/scores",
+  "arms": [
+    "sft"
+  ],
+  "benchmarks": [
+    "ifeval"
+  ],
+  "status": "PASS",
+  "hashes": {
+    "sft-ifeval.jsonl": "1720f2ca0b0ac30a33d444647d05d3e08b7711afde2dc492c373ac4c411ed3bc"
+  },
+  "replay": {
+    "sft-ifeval.jsonl": {
+      "rows": 2164,
+      "mismatches": 0
+    }
+  },
+  "mismatches": [],
+  "seconds": 1.4382744119993731,
+  "python": "3.14.7 | packaged by Anaconda, Inc. | (main, Aug 14 2026, 10:21:40) [GCC 14.3.0]",
+  "scoring_packages": {
+    "math-verify": "0.9.0",
+    "nltk": "3.9.1",
+    "langdetect": "1.0.9",
+    "absl-py": "2.1.0",
+    "immutabledict": "4.2.1",
+    "latex2sympy2-extended": "1.11.0",
+    "sympy": "1.14.0",
+    "regex": "2026.12.2"
+  },
+  "scope": "Recorded response replay and independent aggregation; not model generation replay"
+}

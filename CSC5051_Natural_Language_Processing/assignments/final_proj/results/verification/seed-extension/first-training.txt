@@ -1,0 +1,17 @@
+{
+  "package_versions": "61/61 exact match after package-name normalization",
+  "runs": [
+    {
+      "run": "seed-extension-v1-L-L-s3407",
+      "training_evidence": "passed",
+      "steps": 626,
+      "examples": 10000,
+      "nonpadding_tokens": 303166,
+      "response_tokens": 20000,
+      "checkpoint_transfer": "pending; no local checkpoint directory",
+      "checkpoint_files": 10,
+      "train_minutes": 14.92649461403489
+    }
+  ],
+  "scope": "training only; no final test read"
+}

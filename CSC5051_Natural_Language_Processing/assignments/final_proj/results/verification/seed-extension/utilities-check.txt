@@ -1,0 +1,14 @@
+{
+  "status": "passed",
+  "scope": "synthetic utility fixtures and stub training; not a real submission review",
+  "checks": [
+    "reproducer new-prefix mapping, nonoverwrite and failure stop",
+    "3407 replay resolves actual summary run",
+    "package all18 training + mapped baselines, hashes, data exclusion and nonoverwrite"
+  ],
+  "hashes": {
+    "reproduce_three_seeds.py": "47ee03f6704b310fcbc47aec7c4914334f88146afc340aaec400a0816ec299a9",
+    "replay_prediction.py": "83275750eed95d6ccb77f7b19129b64c9f269bd1115fe900fec9344c6fc0eefd",
+    "package_submission.py": "93ef15e250ee3734aa1e3430f8531ee554df4b4050aaea437459d12d37275530"
+  }
+}

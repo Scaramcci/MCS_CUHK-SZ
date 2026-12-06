@@ -1,0 +1,62 @@
+[
+  {
+    "id": "test/prealgebra/1233.json",
+    "draw": 0,
+    "reference_answer": "10",
+    "recorded": {
+      "correct": false,
+      "parsed": "[]",
+      "boxed": true
+    },
+    "replayed": {
+      "correct": true,
+      "parsed": "[10*(1/100)]",
+      "boxed": true
+    }
+  },
+  {
+    "id": "test/prealgebra/1233.json",
+    "draw": 1,
+    "reference_answer": "10",
+    "recorded": {
+      "correct": false,
+      "parsed": "[]",
+      "boxed": true
+    },
+    "replayed": {
+      "correct": true,
+      "parsed": "[10*(1/100)]",
+      "boxed": true
+    }
+  },
+  {
+    "id": "test/prealgebra/1233.json",
+    "draw": 2,
+    "reference_answer": "10",
+    "recorded": {
+      "correct": false,
+      "parsed": "[]",
+      "boxed": true
+    },
+    "replayed": {
+      "correct": true,
+      "parsed": "[10*(1/100)]",
+      "boxed": true
+    }
+  },
+  {
+    "id": "test/prealgebra/1233.json",
+    "draw": 3,
+    "reference_answer": "10",
+    "recorded": {
+      "correct": false,
+      "parsed": "[]",
+      "boxed": true
+    },
+    "replayed": {
+      "correct": true,
+      "parsed": "[10*(1/100)]",
+      "boxed": true
+    }
+  }
+]

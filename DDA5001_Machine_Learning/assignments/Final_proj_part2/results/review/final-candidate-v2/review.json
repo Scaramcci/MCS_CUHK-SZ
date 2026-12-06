@@ -1,0 +1,12 @@
+{
+  "reviewer": "/root/review_p2",
+  "zip_sha256": "1781d9189f9ad66b34ce6b3f3e37fe57c742e015484ccd6114c0d5cfba11f08e",
+  "pdf_sha256": "70a78b082acbdc130c6edcd0dcc55c7a55f5241c1a9826081460c794235838ac",
+  "changed_members": [
+    "report.pdf"
+  ],
+  "unchanged_members": 25,
+  "pages": 2,
+  "text_change_only": "smallest multiple \u2192 smallest positive multiple",
+  "status": "TECHNICAL_CONTENT_PASSES; CONTRIBUTIONS_BLANK_PER_USER"
+}

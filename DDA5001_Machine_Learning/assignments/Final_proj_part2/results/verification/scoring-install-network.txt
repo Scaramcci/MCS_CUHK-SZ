@@ -1,0 +1,65 @@
+Collecting math-verify==0.9.0
+  Downloading math_verify-0.9.0-py3-none-any.whl.metadata (1.6 kB)
+Collecting nltk==3.9.1
+  Downloading nltk-3.9.1-py3-none-any.whl.metadata (2.9 kB)
+Collecting langdetect==1.0.9
+  Downloading langdetect-1.0.9.tar.gz (981 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 981.5/981.5 kB 24.9 MB/s  0:00:00
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'done'
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Collecting absl-py==2.1.0
+  Downloading absl_py-2.1.0-py3-none-any.whl.metadata (2.3 kB)
+Collecting immutabledict==4.2.1
+  Downloading immutabledict-4.2.1-py3-none-any.whl.metadata (3.5 kB)
+Collecting latex2sympy2-extended==1.11.0
+  Downloading latex2sympy2_extended-1.11.0-py3-none-any.whl.metadata (5.3 kB)
+Collecting sympy==1.14.0
+  Using cached sympy-1.14.0-py3-none-any.whl.metadata (12 kB)
+Collecting regex==2026.12.2
+  Downloading regex-2026.12.2-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (40 kB)
+Collecting click (from nltk==3.9.1)
+  Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+Collecting joblib (from nltk==3.9.1)
+  Using cached joblib-1.6.0-py3-none-any.whl.metadata (6.5 kB)
+Collecting tqdm (from nltk==3.9.1)
+  Using cached tqdm-4.70.1-py3-none-any.whl.metadata (57 kB)
+Collecting six (from langdetect==1.0.9)
+  Using cached six-1.17.0-py2.py3-none-any.whl.metadata (1.7 kB)
+Collecting antlr4-python3-runtime<=4.13.2,>=4.9.3 (from latex2sympy2-extended==1.11.0)
+  Downloading antlr4_python3_runtime-4.13.2-py3-none-any.whl.metadata (304 bytes)
+Collecting mpmath<1.4,>=1.1.0 (from sympy==1.14.0)
+  Using cached mpmath-1.3.0-py3-none-any.whl.metadata (8.6 kB)
+Collecting cloudpickle>=3.0 (from joblib->nltk==3.9.1)
+  Downloading cloudpickle-3.1.3-py3-none-any.whl.metadata (7.1 kB)
+Downloading math_verify-0.9.0-py3-none-any.whl (29 kB)
+Downloading nltk-3.9.1-py3-none-any.whl (1.5 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.5/1.5 MB 26.6 MB/s  0:00:00
+Downloading absl_py-2.1.0-py3-none-any.whl (133 kB)
+Downloading immutabledict-4.2.1-py3-none-any.whl (4.7 kB)
+Downloading latex2sympy2_extended-1.11.0-py3-none-any.whl (209 kB)
+Using cached sympy-1.14.0-py3-none-any.whl (6.3 MB)
+Downloading regex-2026.12.2-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (821 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 821.1/821.1 kB 31.5 MB/s  0:00:00
+Downloading antlr4_python3_runtime-4.13.2-py3-none-any.whl (144 kB)
+Using cached mpmath-1.3.0-py3-none-any.whl (536 kB)
+Downloading click-8.5.1-py3-none-any.whl (126 kB)
+Using cached joblib-1.6.0-py3-none-any.whl (306 kB)
+Downloading cloudpickle-3.1.3-py3-none-any.whl (22 kB)
+Using cached six-1.17.0-py2.py3-none-any.whl (11 kB)
+Using cached tqdm-4.70.1-py3-none-any.whl (80 kB)
+Building wheels for collected packages: langdetect
+  Building wheel for langdetect (pyproject.toml): started
+  Building wheel for langdetect (pyproject.toml): finished with status 'done'
+  Created wheel for langdetect: filename=langdetect-1.0.9-py3-none-any.whl size=993332 sha256=92ce68bd0679fedb7ffec1375697e284d5f3194c16c71c010156e2df7463d143
+  Stored in directory: /home/scarramcci/.cache/pip/wheels/13/60/5a/f2012969b3f7413b62b7b7063d6c9b45c93004a978cbe8ea2f
+Successfully built langdetect
+Installing collected packages: mpmath, antlr4-python3-runtime, tqdm, sympy, six, regex, immutabledict, cloudpickle, click, absl-py, latex2sympy2-extended, langdetect, joblib, nltk, math-verify
+
+Successfully installed absl-py-2.1.0 antlr4-python3-runtime-4.13.2 click-8.5.1 cloudpickle-3.1.3 immutabledict-4.2.1 joblib-1.6.0 langdetect-1.0.9 latex2sympy2-extended-1.11.0 math-verify-0.9.0 mpmath-1.3.0 nltk-3.9.1 regex-2026.12.2 six-1.17.0 sympy-1.14.0 tqdm-4.70.1
+
+[notice] A new release of pip is available: 26.2.1 -> 26.3
+[notice] To update, run: /home/scarramcci/Project/MCS_CUHK-SZ/DDA5001_Machine_Learning/assignments/Final_proj_part2/results/verification/.venv/bin/python -m pip install --upgrade pip

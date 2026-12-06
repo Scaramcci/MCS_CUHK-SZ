@@ -29,7 +29,7 @@
 - `report/answers.tex`、`report/replacement-tables.tex`：正文与逐步置换表。
 - `src/check_answers.py`：标准库脚本，穷举属性闭包与投影，检查最小覆盖、范式、chase、置换过程和优先图。
 - `results/self-check-v1.json`：实际运行输出；属于作者自查，不冒充独立验证。
-- `results/build-record-v3.json`：输入/输出哈希、环境、编译命令与状态。
+- `results/build-record-v4.json`：输入/输出哈希、环境、编译命令与状态。
 
 在 hw02 目录复查：
 
@@ -50,3 +50,7 @@ pdflatex -interaction=nonstopmode -halt-on-error -output-directory=../results an
 - 后续完成：Q1 全部推导、Q2 两种图与加锁序列、Q3 三张 16 行置换表；Python 自查通过，LaTeX 编译成功，四页均已查看，无溢出版面警告。
 - 首次编译命令工作目录不正确，重定向失败且未开始编译；改正工作目录后成功，详见构建记录。
 - 当前交付为 AI 参考解答，未组装学校 submission 包，未声称提交合规或教师认可。
+
+## 2026-12-05 精简版
+
+将长段落改为公式、依赖与键表、锁状态表及 LRU/FIFO 差异表，保留全部小问的结论和证明要点。正文与 PDF 仍为四页。旧版源文件和 PDF 保存在 `results/history-v3/`；新版编译与逐页目视检查完成，独立复查记录见 `notes/review.md` 的 v4 小节。

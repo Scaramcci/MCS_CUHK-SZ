@@ -1,0 +1,9 @@
+{
+  "checked_on_client_date": "2026-12-05",
+  "command": "sha256sum -c ../../results/run-10R3a5Il/checkpoint-sha256.txt",
+  "cwd": "../Final_proj/checkpoints/run-10R3a5Il",
+  "exit_code": 0,
+  "verified_files": 12,
+  "result": "All twelve existing local best.pt/last.pt files matched the saved remote hash manifest.",
+  "scope": "Read-only check of previous project backups; no files in Part I modified."
+}

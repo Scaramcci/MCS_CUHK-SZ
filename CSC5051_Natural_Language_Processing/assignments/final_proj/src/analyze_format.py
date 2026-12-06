@@ -10,9 +10,9 @@ def main():
     p=argparse.ArgumentParser();p.add_argument('--prefix',default='formal-v1');a=p.parse_args()
     summary=json.loads(Path('results/summary/summary.json').read_text());assert summary['prefix']==a.prefix
     results=[]
-    runs=[(m['method'],r['seed']) for m in summary['methods'] for r in m['runs']]+[('BASE',42),('BASE-Q',42)]
-    for method,seed in runs:
-        path=f'results/raw/{a.prefix}-{method}-s{seed}-eval/test.json'
+    runs=[(m['method'],r['seed'],r['run']+'-eval') for m in summary['methods'] for r in m['runs']]+[(m['method'],42,m.get('run',a.prefix+'-'+m['method']+'-s42-eval')) for m in summary['base']]
+    for method,seed,run in runs:
+        path=f'results/raw/{run}/test.json'
         assert hashlib.sha256(Path(path).read_bytes()).hexdigest()==summary['inputs_sha256'][path]
         raw=json.loads(Path(path).read_text());correct=0;invalid=0
         for row in raw:

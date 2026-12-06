@@ -1,0 +1,174 @@
+============================= test session starts ==============================
+platform linux -- Python 3.14.7, pytest-9.2.0, pluggy-1.7.0 -- /home/scarramcci/Project/MCS_CUHK-SZ/CSC5036_Network_Programming/assignments/hw06/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/scarramcci/Project/MCS_CUHK-SZ/CSC5036_Network_Programming/assignments/hw06/src/Assignment-6
+collecting ... collected 71 items
+
+tests/test_correctness.py::TestNaiveBroadcast::test_basic[0-0-2] PASSED  [  1%]
+tests/test_correctness.py::TestNaiveBroadcast::test_basic[0-0-4] PASSED  [  2%]
+tests/test_correctness.py::TestNaiveBroadcast::test_basic[0-1-2] PASSED  [  4%]
+tests/test_correctness.py::TestNaiveBroadcast::test_basic[0-1-4] PASSED  [  5%]
+tests/test_correctness.py::TestNaiveBroadcast::test_basic[0-1024-2] PASSED [  7%]
+tests/test_correctness.py::TestNaiveBroadcast::test_basic[0-1024-4] PASSED [  8%]
+tests/test_correctness.py::TestNaiveBroadcast::test_basic[0-65536-2] PASSED [  9%]
+tests/test_correctness.py::TestNaiveBroadcast::test_basic[0-65536-4] PASSED [ 11%]
+tests/test_correctness.py::TestNaiveBroadcast::test_nonzero_root[2] PASSED [ 12%]
+tests/test_correctness.py::TestNaiveBroadcast::test_nonzero_root[4] PASSED [ 14%]
+tests/test_correctness.py::TestTreeBroadcast::test_basic[0-0-2] PASSED   [ 15%]
+tests/test_correctness.py::TestTreeBroadcast::test_basic[0-0-4] PASSED   [ 16%]
+tests/test_correctness.py::TestTreeBroadcast::test_basic[0-0-8] PASSED   [ 18%]
+tests/test_correctness.py::TestTreeBroadcast::test_basic[0-1-2] PASSED   [ 19%]
+tests/test_correctness.py::TestTreeBroadcast::test_basic[0-1-4] PASSED   [ 21%]
+tests/test_correctness.py::TestTreeBroadcast::test_basic[0-1-8] PASSED   [ 22%]
+tests/test_correctness.py::TestTreeBroadcast::test_basic[0-1024-2] PASSED [ 23%]
+tests/test_correctness.py::TestTreeBroadcast::test_basic[0-1024-4] PASSED [ 25%]
+tests/test_correctness.py::TestTreeBroadcast::test_basic[0-1024-8] PASSED [ 26%]
+tests/test_correctness.py::TestTreeBroadcast::test_basic[0-65536-2] PASSED [ 28%]
+tests/test_correctness.py::TestTreeBroadcast::test_basic[0-65536-4] PASSED [ 29%]
+tests/test_correctness.py::TestTreeBroadcast::test_basic[0-65536-8] PASSED [ 30%]
+tests/test_correctness.py::TestTreeBroadcast::test_nonzero_root[2] PASSED [ 32%]
+tests/test_correctness.py::TestTreeBroadcast::test_nonzero_root[4] PASSED [ 33%]
+tests/test_correctness.py::TestTreeBroadcast::test_nonzero_root[8] FAILED [ 35%]
+tests/test_correctness.py::TestTreeAllreduce::test_correctness[1-2] PASSED [ 36%]
+tests/test_correctness.py::TestTreeAllreduce::test_correctness[1-4] PASSED [ 38%]
+tests/test_correctness.py::TestTreeAllreduce::test_correctness[4-2] 
+
+=================================== FAILURES ===================================
+____________________ TestTreeBroadcast.test_nonzero_root[8] ____________________
+
+self = <test_correctness.TestTreeBroadcast object at 0x73dffc788290>, size = 8
+
+    @pytest.mark.parametrize("size", [2, 4, 8])
+    def test_nonzero_root(self, size):
+        root = size - 1
+>       results = run_collective(
+            _bcast_worker, size,
+            {"bcast_fn": tree_broadcast, "msg_size": 1024, "root": root},
+        )
+
+tests/test_correctness.py:194: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+fn = <function _bcast_worker at 0x73dffc7617a0>, size = 8
+args_dict = {'bcast_fn': <function tree_broadcast at 0x73dffc7610c0>, 'msg_size': 1024, 'root': 7}
+timeout = 30
+
+    def run_collective(fn, size, args_dict=None, timeout=30):
+        """Run fn on `size` local processes, return {rank: result}."""
+        if args_dict is None:
+            args_dict = {}
+    
+        base_port = _find_free_port()
+    
+        manager = mp.Manager()
+        result_dict = manager.dict()
+        error_dict = manager.dict()
+    
+        procs = []
+        for rank in range(size):
+            p = mp.Process(
+                target=_run_worker,
+                args=(fn, rank, size, base_port, args_dict, result_dict, error_dict),
+            )
+            p.start()
+            procs.append(p)
+    
+        for p in procs:
+            p.join(timeout=timeout)
+            if p.is_alive():
+                p.terminate()
+                p.join(timeout=5)
+    
+        if error_dict:
+            for rank, tb in error_dict.items():
+                print(f"\n--- Rank {rank} error ---\n{tb}", file=sys.stderr)
+>           pytest.fail(f"Errors in ranks: {list(error_dict.keys())}")
+E           Failed: Errors in ranks: [3, 6, 7, 5, 2, 4]
+
+tests/test_correctness.py:93: Failed
+----------------------------- Captured stderr call -----------------------------
+
+--- Rank 3 error ---
+Traceback (most recent call last):
+  File "/home/scarramcci/Project/MCS_CUHK-SZ/CSC5036_Network_Programming/assignments/hw06/src/Assignment-6/tests/test_correctness.py", line 55, in _run_worker
+    comm = Comm(rank, size, hosts, base_port)
+  File "/home/scarramcci/Project/MCS_CUHK-SZ/CSC5036_Network_Programming/assignments/hw06/src/Assignment-6/network/comm.py", line 56, in __init__
+    self._setup()
+    ~~~~~~~~~~~^^
+  File "/home/scarramcci/Project/MCS_CUHK-SZ/CSC5036_Network_Programming/assignments/hw06/src/Assignment-6/network/comm.py", line 140, in _setup
+    server.bind(("0.0.0.0", self._base_port + self._rank))
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+OSError: [Errno 98] Address already in use
+
+
+--- Rank 6 error ---
+Traceback (most recent call last):
+  File "/home/scarramcci/Project/MCS_CUHK-SZ/CSC5036_Network_Programming/assignments/hw06/src/Assignment-6/tests/test_correctness.py", line 55, in _run_worker
+    comm = Comm(rank, size, hosts, base_port)
+  File "/home/scarramcci/Project/MCS_CUHK-SZ/CSC5036_Network_Programming/assignments/hw06/src/Assignment-6/network/comm.py", line 56, in __init__
+    self._setup()
+    ~~~~~~~~~~~^^
+  File "/home/scarramcci/Project/MCS_CUHK-SZ/CSC5036_Network_Programming/assignments/hw06/src/Assignment-6/network/comm.py", line 195, in _setup
+    assert set(self._send_socks.keys()) == expected, "Missing send connections"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Missing send connections
+
+
+--- Rank 7 error ---
+Traceback (most recent call last):
+  File "/home/scarramcci/Project/MCS_CUHK-SZ/CSC5036_Network_Programming/assignments/hw06/src/Assignment-6/tests/test_correctness.py", line 55, in _run_worker
+    comm = Comm(rank, size, hosts, base_port)
+  File "/home/scarramcci/Project/MCS_CUHK-SZ/CSC5036_Network_Programming/assignments/hw06/src/Assignment-6/network/comm.py", line 56, in __init__
+    self._setup()
+    ~~~~~~~~~~~^^
+  File "/home/scarramcci/Project/MCS_CUHK-SZ/CSC5036_Network_Programming/assignments/hw06/src/Assignment-6/network/comm.py", line 195, in _setup
+    assert set(self._send_socks.keys()) == expected, "Missing send connections"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Missing send connections
+
+
+--- Rank 5 error ---
+Traceback (most recent call last):
+  File "/home/scarramcci/Project/MCS_CUHK-SZ/CSC5036_Network_Programming/assignments/hw06/src/Assignment-6/tests/test_correctness.py", line 55, in _run_worker
+    comm = Comm(rank, size, hosts, base_port)
+  File "/home/scarramcci/Project/MCS_CUHK-SZ/CSC5036_Network_Programming/assignments/hw06/src/Assignment-6/network/comm.py", line 56, in __init__
+    self._setup()
+    ~~~~~~~~~~~^^
+  File "/home/scarramcci/Project/MCS_CUHK-SZ/CSC5036_Network_Programming/assignments/hw06/src/Assignment-6/network/comm.py", line 195, in _setup
+    assert set(self._send_socks.keys()) == expected, "Missing send connections"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Missing send connections
+
+
+--- Rank 2 error ---
+Traceback (most recent call last):
+  File "/home/scarramcci/Project/MCS_CUHK-SZ/CSC5036_Network_Programming/assignments/hw06/src/Assignment-6/tests/test_correctness.py", line 55, in _run_worker
+    comm = Comm(rank, size, hosts, base_port)
+  File "/home/scarramcci/Project/MCS_CUHK-SZ/CSC5036_Network_Programming/assignments/hw06/src/Assignment-6/network/comm.py", line 56, in __init__
+    self._setup()
+    ~~~~~~~~~~~^^
+  File "/home/scarramcci/Project/MCS_CUHK-SZ/CSC5036_Network_Programming/assignments/hw06/src/Assignment-6/network/comm.py", line 178, in _setup
+    raise RuntimeError(
+    ...<2 lines>...
+    )
+RuntimeError: Rank 2: cannot connect to rank 3 at 127.0.0.1:35130
+
+
+--- Rank 4 error ---
+Traceback (most recent call last):
+  File "/home/scarramcci/Project/MCS_CUHK-SZ/CSC5036_Network_Programming/assignments/hw06/src/Assignment-6/tests/test_correctness.py", line 55, in _run_worker
+    comm = Comm(rank, size, hosts, base_port)
+  File "/home/scarramcci/Project/MCS_CUHK-SZ/CSC5036_Network_Programming/assignments/hw06/src/Assignment-6/network/comm.py", line 56, in __init__
+    self._setup()
+    ~~~~~~~~~~~^^
+  File "/home/scarramcci/Project/MCS_CUHK-SZ/CSC5036_Network_Programming/assignments/hw06/src/Assignment-6/network/comm.py", line 195, in _setup
+    assert set(self._send_socks.keys()) == expected, "Missing send connections"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Missing send connections
+
+=========================== short test summary info ============================
+FAILED tests/test_correctness.py::TestTreeBroadcast::test_nonzero_root[8] - F...
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! KeyboardInterrupt !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+/home/scarramcci/miniconda3/lib/python3.14/selectors.py:398: KeyboardInterrupt
+(to show a full traceback on KeyboardInterrupt use --full-trace)
+=================== 1 failed, 26 passed in 214.50s (0:03:34) ===================

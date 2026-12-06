@@ -1,0 +1,13 @@
+{
+  "zip_sha256": "9f0512384c9dd47a174ef5786a76c4f8341e81b5b6c696c5d02417c0fa14ff8c",
+  "zip_bytes": 575674,
+  "plot_command": "python3 benchmark/plot.py raw_data/benchmark_N4_2026-12-06T110529Z.csv raw_data/benchmark_N8_2026-12-06T110654Z.csv --alpha-us 93.25 --beta-ns 2.49397714349",
+  "plots_visually_inspected": [
+    "pingpong_fitting.png",
+    "broadcast_comparison_N4.png",
+    "broadcast_comparison_N8.png",
+    "allreduce_theory_N4.png",
+    "allreduce_theory_N8.png"
+  ],
+  "uploaded_to_blackboard": false
+}

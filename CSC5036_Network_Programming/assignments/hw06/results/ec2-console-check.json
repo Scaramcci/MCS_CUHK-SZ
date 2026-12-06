@@ -1,0 +1,11 @@
+{
+  "observed_utc": "2026-12-06T10:48:50.544221+00:00",
+  "source": "read-only AWS EC2 console inspection",
+  "instance_count": 8,
+  "type": "t3.small",
+  "availability_zone": "us-east-1a",
+  "cpu_credit_mode_all": "unlimited",
+  "status_checks_all": "3/3 passed",
+  "settings_modified": false,
+  "internal_tcp_rule": "User saved self-reference; subsequent private TCP checks and completed N=4/N=8 benchmarks establish connectivity"
+}

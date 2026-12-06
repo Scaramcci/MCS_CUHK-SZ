@@ -1,0 +1,141 @@
+{
+  "candidate": "local_artifacts/candidate/part2-analysis.zip",
+  "sha256": "1781d9189f9ad66b34ce6b3f3e37fe57c742e015484ccd6114c0d5cfba11f08e",
+  "bytes": 12236714,
+  "pdf_sha256": "70a78b082acbdc130c6edcd0dcc55c7a55f5241c1a9826081460c794235838ac",
+  "revision": 2,
+  "members": [
+    {
+      "path": "README.md",
+      "bytes": 726,
+      "sha256": "52c80436ca0948804478acd5fcf0895efba8642a8abcb62d5f6cba429d50e87c"
+    },
+    {
+      "path": "analysis_exercises.py",
+      "bytes": 2491,
+      "sha256": "9b2a5e7d30dfd000c134b54dd31aa54dd5af9a458d5fb64e4b43f80686696764"
+    },
+    {
+      "path": "analyze_results.py",
+      "bytes": 2111,
+      "sha256": "f0c69b247e8652ae2be09ef1d8a128edf54777c1ba561d5a481a5f3153f99bda"
+    },
+    {
+      "path": "check_analysis.py",
+      "bytes": 1598,
+      "sha256": "eafbd04929c7df032c4167eb9c0d9331a7dee34d27a55abb61e908b333ac0d9f"
+    },
+    {
+      "path": "pass_rates.py",
+      "bytes": 2252,
+      "sha256": "06021080f0b21d3e3f80c9f672ec4d3cc34f4c306ab1a755439cf8432a154921"
+    },
+    {
+      "path": "inspect_trajectory.py",
+      "bytes": 2684,
+      "sha256": "52d3b8ff222b14b6d168a28ac8290b793a89b208df4d6f4cdd40bf4c5535796d"
+    },
+    {
+      "path": "data/MATH-LICENSE",
+      "bytes": 1070,
+      "sha256": "8f6401fb0b1fbfcac17aac8d61e4e1b0d2de9aa190d8aa655fedc5fd783b2ace"
+    },
+    {
+      "path": "data/LICENSE",
+      "bytes": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "path": "booking-run/data/math-panel.jsonl",
+      "bytes": 1318031,
+      "sha256": "984f5e8ab2e03c60e192089334d8cb1b43638d5e34af75a5319a1f3709e614db"
+    },
+    {
+      "path": "booking-run/sft/summary.json",
+      "bytes": 2935,
+      "sha256": "5aebd7288bde67e8249260e1b53cb50b94fb1f53f210896fa86b33f201204eb9"
+    },
+    {
+      "path": "booking-run/opd/summary.json",
+      "bytes": 87316,
+      "sha256": "b62f91a80b6462cd6f03ef742365309057e2a6aeee391f92a1be8b42fe91e194"
+    },
+    {
+      "path": "booking-run/opd/rollouts.jsonl",
+      "bytes": 391917,
+      "sha256": "c31a9699b490d7475d25a20aac7d22ff1631aa605887bf901b3b8face7dadc2e"
+    },
+    {
+      "path": "booking-run/timing.tsv",
+      "bytes": 199,
+      "sha256": "fb048be369b6c101ff8bee0e49c20ecc5f40a96593192086a7a24dc31a3d190b"
+    },
+    {
+      "path": "booking-run/elapsed-seconds.txt",
+      "bytes": 6,
+      "sha256": "7f53fe5246afc48c57bbdb12ff5cc88170ac5f1254fdfd4859d1fcbac58f8b74"
+    },
+    {
+      "path": "booking-run/scores/summary.csv",
+      "bytes": 528,
+      "sha256": "779728365c201fc354eab49849918c08e9be0df5eaa0d507925cf31f8c1c4645"
+    },
+    {
+      "path": "booking-run/scores/original-math.jsonl",
+      "bytes": 5721406,
+      "sha256": "e10a23b7da66f11d67af57a06701f842ac78faca0e0bead8756c2aba87a79956"
+    },
+    {
+      "path": "booking-run/scores/original-ifeval.jsonl",
+      "bytes": 4989725,
+      "sha256": "5d492a40e63b8399b34c1b0a3c60284d1ed850868aa167f86e7e49d7202f9c5f"
+    },
+    {
+      "path": "booking-run/scores/teacher-math.jsonl",
+      "bytes": 8214917,
+      "sha256": "10f8e9b8e6c6412150363a79164113f1b549fcc9f661398d44792a2e48517858"
+    },
+    {
+      "path": "booking-run/scores/teacher-ifeval.jsonl",
+      "bytes": 5415434,
+      "sha256": "e3a25bb601e5a1f6b33f50f47432119410146b70f41834467e8ec09a5123e8a5"
+    },
+    {
+      "path": "booking-run/scores/sft-math.jsonl",
+      "bytes": 6456630,
+      "sha256": "43de1ee9349e684512bfd0db69b189f9a1cb673737adeb8b4b88977a4e8ad21e"
+    },
+    {
+      "path": "booking-run/scores/sft-ifeval.jsonl",
+      "bytes": 5480884,
+      "sha256": "1720f2ca0b0ac30a33d444647d05d3e08b7711afde2dc492c373ac4c411ed3bc"
+    },
+    {
+      "path": "booking-run/scores/opd-math.jsonl",
+      "bytes": 7130923,
+      "sha256": "aebf005965413535cb6f11f00601893d9d4ba347e7603eff8a71e37e062c643f"
+    },
+    {
+      "path": "booking-run/scores/opd-ifeval.jsonl",
+      "bytes": 5563331,
+      "sha256": "da16808781a5116f81b4ad0a5ca5bf1577c369d58dfe87b199076b42d1af37c6"
+    },
+    {
+      "path": "report.pdf",
+      "bytes": 275253,
+      "sha256": "70a78b082acbdc130c6edcd0dcc55c7a55f5241c1a9826081460c794235838ac"
+    },
+    {
+      "path": "analysis.json",
+      "bytes": 1641,
+      "sha256": "4370f137f313f0d43cd824bba33c9cfbe8967766faa0abed64aec15fd92aa170"
+    },
+    {
+      "path": "build_report_tables.py",
+      "bytes": 3086,
+      "sha256": "d235226ba13feb82eaf6eff1fc4f8cefb8c273f687753b7117de947dc7df9c74"
+    }
+  ],
+  "status": "technical content and exact v2 package passed independent review; contribution fields blank at user request",
+  "review_evidence": "notes/review.md; results/review/final-candidate-v2/review.json"
+}

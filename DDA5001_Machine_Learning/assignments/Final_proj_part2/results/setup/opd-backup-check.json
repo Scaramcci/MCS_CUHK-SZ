@@ -1,0 +1,6 @@
+{
+  "archive_sha256": "70485018dc3e5210976cce8f81316c17df8e0ad5d1a716552443095fbd1bcf57",
+  "remote_archive_hash_matches": true,
+  "individual_training_files_matched": 50,
+  "adapter_local_path": "checkpoints/run-20261205/opd-adapter"
+}

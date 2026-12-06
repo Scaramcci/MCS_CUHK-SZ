@@ -1,0 +1,18 @@
+The original model passes 420 of 541 prompts at pass@4. SFT loses 13 and
+gains 11, leaving 418; OPD loses 20 and gains 16, leaving 416.
+Their MATH pass@1 gains of 2.20 and 4.40 points therefore coincide with
+IFEval pass@1 decreases of 1.66 and 1.57 points, respectively.
+OPD has slightly higher IFEval pass@1 than SFT but lower pass@4.
+For these default recipes, greater math recovery does not translate into
+better instruction retention.
+
+\textbf{Inspected constraint: prompt 3445, draw 0.}
+The prompt asks for a description of a major without the words
+``computer'' or ``science'' (\texttt{keywords:forbidden\_words}).
+Original passes with ``I can tell others that I am studying technology or
+information systems.'' Both SFT and OPD fail: their explanations repeat
+the forbidden words even though the suggested quoted introduction avoids
+them. The respective \texttt{instruction\_pass} lists are
+\texttt{[True]}, \texttt{[False]}, \texttt{[False]}.
+All four draws fail for both adapters, so this prompt belongs to both
+adapters' lost category, not just a single-draw failure.

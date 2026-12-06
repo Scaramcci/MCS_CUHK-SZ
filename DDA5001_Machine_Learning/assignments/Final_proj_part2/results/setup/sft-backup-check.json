@@ -1,0 +1,6 @@
+{
+  "archive_sha256": "0d476868b50316a2880abc185b164c8c1c9040d7432214b4eec53de36be28f88",
+  "remote_hash_matches": true,
+  "adapter_local_path": "checkpoints/run-20261205/sft-adapter",
+  "contents": "SFT summary, adapter and intermediate checkpoints"
+}

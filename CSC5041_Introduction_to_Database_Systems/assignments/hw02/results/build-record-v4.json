@@ -1,0 +1,22 @@
+{
+  "version": "v4",
+  "date": "2026-12-05",
+  "executor": "root author",
+  "change": "Concise formula/table-focused rewrite; numerical results unchanged",
+  "status": "Compiled, visually checked, and independently reviewed; all questions covered",
+  "command": "pdflatex -interaction=nonstopmode -halt-on-error -output-directory=../results answers.tex > ../results/compile-v4-final.txt",
+  "cwd": "hw02/report",
+  "exit_code": 0,
+  "pages": 4,
+  "layout": "No Overfull or Underfull warnings; no clipping or overlapping content observed",
+  "previous_version": "results/history-v3/",
+  "files": {
+    "report/answers.tex": "f86e0cbca475f6d59536bc3b016ef972c1d311f6776877fd1de1712dbc76785b",
+    "report/replacement-tables.tex": "71bccfb899accf4fe040eefb4e6493fb4fb8a17b7da13dd1b40f30a828a13a01",
+    "report/226040255-Assg2.pdf": "1e6506a860ddbe01097d3ce06901eae2471b30ac9e8718536f8f9102b87eafbd",
+    "requirements/Assignment_2_Questions.pdf": "fc15219ccc74a8ef18830e6c2f7f284d29c98e6b571108aee267481424d05d36"
+  },
+  "self_check": "Existing numerical self-check remains applicable: dependencies, decomposition sets, schedule and replacement rows unchanged.",
+  "changes_after_review": "Replaced keys with superkeys for all nontrivial projected determinants.",
+  "review": "notes/review.md, v4"
+}

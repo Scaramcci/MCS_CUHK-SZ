@@ -1,68 +1,64 @@
 # Four-minute poster pitch
 
-Timing is a rehearsal guide, not a measured delivery time. The main script is approximately 558 words; rehearse aloud and adjust pace. Member introductions are intentionally omitted until identities are supplied.
+The timing below is a rehearsal guide, not a measured delivery. Rehearse aloud before presenting. Member introductions remain blank until supplied.
 
 ## 0:00–0:40 — Question
 
-Our question is: where should a fixed LoRA parameter budget go?
+Where should a fixed LoRA parameter budget go?
 
-A uniform rank is easy to choose, but it does not tell us whether attention, the MLP, or later layers deserve more capacity. We tested these preferences on Qwen2.5-1.5B sentiment classification. We also compared ordinary LoRA with quantized LoRA and a sequential bottleneck adapter.
+A uniform rank is convenient, but attention projections, MLP projections and later layers may use capacity differently. We compared four allocations on Qwen2.5-1.5B sentiment classification. We also compared uniform LoRA with QLoRA and a sequential bottleneck adapter.
 
-The main finding is that late-layer allocation gives a small, consistent gain in our two seeds, while changing the adaptation family produces the larger memory and time choices.
+Our main finding is that allocation differences are small and depend on the seed. Adaptation families produce clearer choices in memory and observed training time.
 
 ## 0:40–1:30 — Fair comparison
 
-Please look at the allocation table on the left.
+All four LoRA allocations have exactly 9,232,384 trainable parameters. We count the actual projection dimensions; equal sums of ranks would not guarantee equal budgets. The late-layer allocation gives extra capacity to the final ten of twenty-eight layers.
 
-All four LoRA allocations have exactly 9,232,384 trainable parameters. We count each projection's dimensions, so equal rank sums are not mistaken for equal parameter budgets. The late-layer version uses rank four in the first eighteen layers and ranks fifteen or sixteen in the last ten.
+Each method uses the same five thousand training examples, two epochs and 626 updates. The evaluation contains 872 held-out examples. Within each seed, data order is identical across methods. We always evaluate the final checkpoint, without choosing it from development scores.
 
-Every configuration trains on the same five thousand examples for two epochs. The effective batch is sixteen, and each run performs 626 updates. We use two seeds and the same data order within each seed. The final checkpoint is always used. The held-out evaluation contains 872 examples.
+The original comparison used two seeds. After reviewing those results, we fixed a third seed and added six runs, keeping every other training setting unchanged. The final comparison contains eighteen runs. This extension checks stability; it is not a new blind test.
 
-The bottleneck adapter is approximately matched: its integer width gives 0.188 percent more parameters. We disclose that difference.
+## 1:30–2:35 — Results and resources
 
-## 1:30–2:35 — Results and resource choices
+The late-layer mean is 95.26 percent, compared with 95.18 percent for uniform LoRA. The paired differences are two extra correct examples, three extra examples, and three fewer examples. The third seed therefore changes the apparent consistency of the original advantage.
 
-The results table and seed plot show all twelve runs.
+The four LoRA means span only 0.27 percentage points. We report all seed scores and sample standard deviations, without claiming a stable winner or statistical significance.
 
-Late-layer LoRA has the highest mean accuracy, 95.47 percent, compared with 95.18 percent for uniform LoRA. This corresponds to two additional correct examples in one seed and three in the other. Attention-heavy allocation ties the uniform mean, while MLP-heavy allocation averages 94.95 percent. The error bars show sample standard deviations from two seeds, not confidence intervals.
+The bottleneck adapter matches uniform LoRA's mean accuracy, 95.18 percent, with about 8.32 minutes of measured update time versus 13.82 minutes. That is 39.8 percent less observed time.
 
-For resources, the adapter reaches 95.36 percent and uses about 8.5 minutes of measured training time per run, compared with 13.9 minutes for uniform LoRA. That is 39.2 percent less observed time.
+QLoRA reaches 94.57 percent and reduces peak allocated memory from 4.86 to 4.01 GiB, a 17.5 percent reduction. It takes about 17.62 minutes per run. These measurements describe this implementation on a shared A6000. The report also separates the original and added batches so date-specific timing variation remains visible.
 
-QLoRA reaches 94.72 percent and reduces peak allocated memory from 4.86 to 4.01 GiB, a 17.5 percent reduction. Its training time is longer, about 17.6 minutes. So the choice depends on whether memory or time is the tighter constraint. These timings come from one shared RTX A6000 and are not universal speed guarantees.
+## 2:35–3:25 — Failure and format
 
-## 2:35–3:25 — Failure and format diagnostic
+Our fixed failure example is a positive review that mixes liking the characters with feeling pity. All six methods misclassify it in seed forty-two. Moving capacity does not resolve every difficult sentiment judgment.
 
-The failure example at the bottom is useful because all six methods make the same mistake in seed forty-two. The review expresses liking for the characters but qualifies that feeling as pity. Its gold label is positive; every model predicts negative. More capacity in a different location does not resolve every compositional judgment.
+There is also a formatting issue in the unadapted controls. They often produce a label followed by extra text, which the prespecified strict parser rejects. A separately labelled post-hoc first-label check gives 93.12 percent for the BF16 base and 88.53 percent for raw NF4. We retain the strict primary metric and do not equate those format failures with pure sentiment failures.
 
-We also found an evaluation trap. The unadapted base often generates a correct-looking label followed by extra text, which our fixed strict parser rejects. A post-hoc first-label diagnostic gives 93.12 percent for the BF16 base and 88.53 percent for raw NF4. We keep the original strict metric and report this diagnostic separately, rather than interpreting format failures as pure sentiment failures.
+## 3:25–4:00 — Takeaway
 
-## 3:25–4:00 — Scope and takeaway
+This study covers one model, one task and three seeds. The third seed was valuable because it tested whether the initial pattern persisted.
 
-The study covers one model, one task and two seeds. Independent checks recomputed every score, and three representative checkpoints reproduced all predictions in a clean environment.
-
-Our takeaway is precise: late-layer allocation is the best mean-accuracy choice in this experiment, with a small paired gain. The adapter offers a favorable observed time trade-off, while QLoRA offers a memory trade-off. Exact budget accounting and explicit output-format checks are essential to interpreting those comparisons.
+Our practical takeaway is to compare accuracy, memory and time under an exactly accounted budget. In this experiment, allocation rankings vary across seeds, while adapters offer lower observed update time and QLoRA offers lower memory use. Reproducibility records and prediction replay make both the small differences and the resource choices auditable.
 
 # Ninety-second version
 
-We ask where a fixed LoRA budget should go: uniformly across the model, toward attention, toward the MLP, or toward later layers.
+We compare four ways to allocate a fixed LoRA budget: uniform, attention-heavy, MLP-heavy and late-layer-heavy. All have exactly 9.23 million trainable parameters. We also include QLoRA and a bottleneck adapter, using the same model, five thousand training examples and evaluation protocol.
 
-We keep exactly 9.23 million trainable parameters across the LoRA variants and train Qwen2.5-1.5B on the same five thousand SST-2 examples. Six configurations and two seeds give twelve runs, evaluated on 872 held-out examples.
+Eighteen runs across three seeds show closely spaced allocation results. Late-layer LoRA averages 95.26 percent against 95.18 percent for uniform LoRA, but the paired changes are plus two, plus three and minus three correct examples. The third seed was added after reviewing the initial experiment and shows why the original advantage should not be described as consistent.
 
-Late-layer LoRA reaches the highest mean accuracy, 95.47 percent, versus 95.18 percent for uniform LoRA. The paired gain is two and three examples. Attention-heavy allocation ties the uniform mean, and MLP-heavy allocation averages 94.95 percent.
+The adapter matches uniform LoRA's mean with 39.8 percent less observed update time. QLoRA uses 17.5 percent less peak allocated memory at 94.57 percent accuracy. Timings depend on our shared GPU execution.
 
-Changing adaptation family gives clearer resource choices. A bottleneck adapter reaches 95.36 percent with 39.2 percent less observed training time. QLoRA reduces memory by 17.5 percent and reaches 94.72 percent, but takes longer to train.
+We preserve a common failure case and separate base-model output-format problems from sentiment judgments. The message is to report seed variation and resource trade-offs together, rather than choosing a winner from one favorable run.
 
-Two seeds and a single task do not establish a universal ranking. We also separate output-format errors from sentiment errors in the unadapted controls. The practical message is to count parameters exactly and compare accuracy, memory and time together under one frozen protocol.
+# Optional one-minute extension
 
-# Optional one-minute extension for a five-minute discussion
+The exact budget depends on matrix dimensions. One shared rank costs 9,728 parameters per layer in attention and 31,488 in the MLP. We solve the integer accounting constraint and distribute remainder ranks deterministically. Simply adding one attention rank and removing one MLP rank would not preserve the budget.
 
-The fixed-budget construction uses the actual attention and MLP projection dimensions. One shared rank costs 9,728 parameters per layer in attention and 31,488 in the MLP. This means that adding one rank to attention and removing one from the MLP would change the total budget. We instead solve the integer accounting constraint and distribute remainders deterministically across layers.
+We also keep both directions of an allocation disagreement at seed forty-two. Attention-heavy LoRA correctly labels a descriptive documentary review that uniform LoRA misses, but incorrectly labels a criticism of a friendship story that uniform LoRA gets right. Those examples explain individual disagreements; the complete three-seed table determines the aggregate comparison.
 
-We also keep both directions of a disagreement. In the first attention-gain example, attention-heavy LoRA correctly labels a descriptive documentary review. In the first reverse example, it incorrectly treats a criticism of a friendship story as positive. Those cases illustrate why one selected success cannot establish an aggregate advantage: attention-heavy and uniform LoRA have exactly the same two-seed mean here.
+# Recorded replay and questions
 
-# Recorded replay and likely questions
-
-Run from the project directory after generating or restoring the local raw predictions:
+Run from the project directory after generating or restoring the raw predictions. The commands use the current summary's run mapping:
 
 ```bash
 python src/replay_prediction.py --method L-U --seed 42 --id 0
@@ -71,11 +67,10 @@ python src/replay_prediction.py --method L-A --seed 42 --id 266
 python src/replay_prediction.py --method L-A --seed 42 --id 292
 ```
 
-These commands replay saved predictions; they do not perform live inference.
+These are recorded predictions, not live inference.
 
-- **Why two seeds?** They satisfy the planned bounded experiment and expose variation. We do not claim statistical significance or universal optimality.
-- **Why are unadapted strict scores so low?** Continued text is rejected by the prespecified parser. The separate first-label diagnostic measures the size of that format effect without replacing the primary result.
-- **Are all budgets exact?** The five LoRA/QLoRA configurations match exactly. The adapter's integer bottleneck width is 0.188 percent above the target.
-- **Is the adapter always faster?** This implementation was faster in the measured runs. Shared GPU load, architecture and hardware affect timing.
-- **What was independently reproduced?** All metrics were recomputed, and all saved predictions for three representative seed-42 checkpoints were reproduced in a clean environment. A full independent retraining was not performed.
-- **What did AI do?** Codex assisted planning, coding, execution, analysis and drafting. Human contributions must be supplied by the actual members.
+- **Why add a third seed?** To check stability after observing small initial differences. It was fixed before the added runs, with no other training changes.
+- **Does late-layer LoRA win?** It has the highest mean here, but the paired difference changes sign. We do not claim a stable ranking.
+- **Are budgets exact?** LoRA/QLoRA match exactly. Adapter width produces 0.188 percent more trainable parameters.
+- **Is the adapter always faster?** No universal speed claim is made; these are synchronized update times from this implementation and hardware.
+- **What did AI do?** Codex assisted planning, coding, execution, analysis and drafting. Actual member contributions remain for the team to fill.

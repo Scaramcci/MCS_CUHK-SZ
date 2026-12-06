@@ -1,0 +1,19 @@
+{
+  "variant": "opd",
+  "benchmark": "math",
+  "sha256": "aebf005965413535cb6f11f00601893d9d4ba347e7603eff8a71e37e062c643f",
+  "remote_hash_match": true,
+  "first512_snapshot_matches": true,
+  "questions": 500,
+  "n": 4,
+  "correct_draw_histogram": {
+    "0": 62,
+    "1": 30,
+    "2": 47,
+    "3": 51,
+    "4": 310
+  },
+  "pass@1": 0.7585,
+  "pass@2": 0.8303333333333334,
+  "pass@4": 0.876
+}

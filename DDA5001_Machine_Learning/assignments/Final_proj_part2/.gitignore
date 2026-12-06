@@ -4,3 +4,9 @@ src/assets/
 src/booking-run/
 src/part2-analysis.zip
 *.jsonl
+
+# Review copies contain raw run summaries/responses; keep them locally.
+results/review/final-candidate/extracted/
+results/review/final-candidate/page-*.png
+results/review/final-candidate-v2/page-*.png
+results/review/final-candidate-v2/report.pdf

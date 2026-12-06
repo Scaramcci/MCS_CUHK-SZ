@@ -1,0 +1,30 @@
+{
+  "order": [
+    [
+      "L-L",
+      3407
+    ],
+    [
+      "L-M",
+      3407
+    ],
+    [
+      "L-U",
+      3407
+    ],
+    [
+      "Q-U",
+      3407
+    ],
+    [
+      "A-B",
+      3407
+    ],
+    [
+      "L-A",
+      3407
+    ]
+  ],
+  "config": "configs/seed-extension.json",
+  "config_sha256": "c4c0b34fd5d6662671b310f0b7a36cc527eb63d2fec650bcbfe0ace8a015e664"
+}

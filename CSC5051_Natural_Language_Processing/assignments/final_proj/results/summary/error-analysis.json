@@ -15,6 +15,13 @@
       "net_percentage_points": 0.45871559633027525
     },
     {
+      "method": "L-A",
+      "seed": 3407,
+      "gained": 0,
+      "lost": 1,
+      "net_percentage_points": -0.11467889908256881
+    },
+    {
       "method": "L-M",
       "seed": 42,
       "gained": 0,
@@ -27,6 +34,13 @@
       "gained": 3,
       "lost": 3,
       "net_percentage_points": 0.0
+    },
+    {
+      "method": "L-M",
+      "seed": 3407,
+      "gained": 0,
+      "lost": 1,
+      "net_percentage_points": -0.11467889908256881
     },
     {
       "method": "L-L",
@@ -43,6 +57,13 @@
       "net_percentage_points": 0.3440366972477064
     },
     {
+      "method": "L-L",
+      "seed": 3407,
+      "gained": 1,
+      "lost": 4,
+      "net_percentage_points": -0.3440366972477064
+    },
+    {
       "method": "Q-U",
       "seed": 42,
       "gained": 6,
@@ -57,6 +78,13 @@
       "net_percentage_points": -0.22935779816513763
     },
     {
+      "method": "Q-U",
+      "seed": 3407,
+      "gained": 1,
+      "lost": 9,
+      "net_percentage_points": -0.9174311926605505
+    },
+    {
       "method": "A-B",
       "seed": 42,
       "gained": 13,
@@ -69,6 +97,13 @@
       "gained": 18,
       "lost": 12,
       "net_percentage_points": 0.6880733944954128
+    },
+    {
+      "method": "A-B",
+      "seed": 3407,
+      "gained": 11,
+      "lost": 14,
+      "net_percentage_points": -0.3440366972477064
     }
   ],
   "slices": [
@@ -78,7 +113,8 @@
       "n": 164,
       "correct_by_seed": [
         155,
-        153
+        153,
+        154
       ]
     },
     {
@@ -87,7 +123,8 @@
       "n": 164,
       "correct_by_seed": [
         153,
-        156
+        156,
+        154
       ]
     },
     {
@@ -96,6 +133,7 @@
       "n": 164,
       "correct_by_seed": [
         153,
+        154,
         154
       ]
     },
@@ -105,7 +143,8 @@
       "n": 164,
       "correct_by_seed": [
         154,
-        154
+        154,
+        153
       ]
     },
     {
@@ -114,6 +153,7 @@
       "n": 164,
       "correct_by_seed": [
         151,
+        153,
         153
       ]
     },
@@ -123,7 +163,8 @@
       "n": 164,
       "correct_by_seed": [
         156,
-        153
+        153,
+        156
       ]
     },
     {
@@ -132,7 +173,8 @@
       "n": 114,
       "correct_by_seed": [
         104,
-        103
+        103,
+        104
       ]
     },
     {
@@ -141,6 +183,7 @@
       "n": 114,
       "correct_by_seed": [
         101,
+        104,
         104
       ]
     },
@@ -150,7 +193,8 @@
       "n": 114,
       "correct_by_seed": [
         102,
-        104
+        104,
+        103
       ]
     },
     {
@@ -159,7 +203,8 @@
       "n": 114,
       "correct_by_seed": [
         106,
-        102
+        102,
+        105
       ]
     },
     {
@@ -168,7 +213,8 @@
       "n": 114,
       "correct_by_seed": [
         103,
-        102
+        102,
+        104
       ]
     },
     {
@@ -177,7 +223,8 @@
       "n": 114,
       "correct_by_seed": [
         102,
-        102
+        102,
+        101
       ]
     },
     {
@@ -186,7 +233,8 @@
       "n": 872,
       "correct_by_seed": [
         833,
-        827
+        827,
+        830
       ]
     },
     {
@@ -195,7 +243,8 @@
       "n": 872,
       "correct_by_seed": [
         829,
-        831
+        831,
+        829
       ]
     },
     {
@@ -204,7 +253,8 @@
       "n": 872,
       "correct_by_seed": [
         829,
-        827
+        827,
+        829
       ]
     },
     {
@@ -213,7 +263,8 @@
       "n": 872,
       "correct_by_seed": [
         835,
-        830
+        830,
+        827
       ]
     },
     {
@@ -222,7 +273,8 @@
       "n": 872,
       "correct_by_seed": [
         827,
-        825
+        825,
+        822
       ]
     },
     {
@@ -231,7 +283,8 @@
       "n": 872,
       "correct_by_seed": [
         830,
-        833
+        833,
+        827
       ]
     }
   ]

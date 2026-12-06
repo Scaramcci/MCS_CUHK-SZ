@@ -1,0 +1,14 @@
+\textbf{Matched examples (draw 0 for all three models).}
+On \qid{test/number\_theory/1032.json} (Level 3), the task asks for the
+smallest positive multiple of 30 using only digits 0 and 2. Original and SFT return
+$202020$: their candidate searches skip the smaller valid number $2220$.
+OPD checks $2220$, whose digit sum is 6 and final digit is 0, and returns
+the correct answer. This is a change in the searched candidates, rather
+than answer formatting.
+
+On \qid{test/prealgebra/1622.json} (Level 2), a hexagon is divided into six
+equilateral triangles, each with perimeter 21. Original and SFT divide by
+3 to obtain side length 7, then return $6\times7=42$. OPD instead treats
+21 as the side length and returns $126$. This illustrates a local reasoning
+regression despite using the same question and draw. Together, the examples
+show that the two recipes can change which reasoning errors occur.

@@ -1,0 +1,72 @@
+{
+  "package_versions": "61/61 exact match after package-name normalization",
+  "runs": [
+    {
+      "run": "seed-extension-v1-L-U-s3407",
+      "training_evidence": "passed",
+      "steps": 626,
+      "examples": 10000,
+      "nonpadding_tokens": 303166,
+      "response_tokens": 20000,
+      "checkpoint_transfer": "verified",
+      "checkpoint_files": 10,
+      "train_minutes": 13.580882506786535
+    },
+    {
+      "run": "seed-extension-v1-L-A-s3407",
+      "training_evidence": "passed",
+      "steps": 626,
+      "examples": 10000,
+      "nonpadding_tokens": 303166,
+      "response_tokens": 20000,
+      "checkpoint_transfer": "verified",
+      "checkpoint_files": 10,
+      "train_minutes": 13.58112583750238
+    },
+    {
+      "run": "seed-extension-v1-L-M-s3407",
+      "training_evidence": "passed",
+      "steps": 626,
+      "examples": 10000,
+      "nonpadding_tokens": 303166,
+      "response_tokens": 20000,
+      "checkpoint_transfer": "verified",
+      "checkpoint_files": 10,
+      "train_minutes": 13.63024148925518
+    },
+    {
+      "run": "seed-extension-v1-L-L-s3407",
+      "training_evidence": "passed",
+      "steps": 626,
+      "examples": 10000,
+      "nonpadding_tokens": 303166,
+      "response_tokens": 20000,
+      "checkpoint_transfer": "verified",
+      "checkpoint_files": 10,
+      "train_minutes": 14.92649461403489
+    },
+    {
+      "run": "seed-extension-v1-Q-U-s3407",
+      "training_evidence": "passed",
+      "steps": 626,
+      "examples": 10000,
+      "nonpadding_tokens": 303166,
+      "response_tokens": 20000,
+      "checkpoint_transfer": "verified",
+      "checkpoint_files": 10,
+      "train_minutes": 17.58120629861951
+    },
+    {
+      "run": "seed-extension-v1-A-B-s3407",
+      "training_evidence": "passed",
+      "steps": 626,
+      "examples": 10000,
+      "nonpadding_tokens": 303166,
+      "response_tokens": 20000,
+      "checkpoint_transfer": "verified",
+      "checkpoint_files": 12,
+      "train_minutes": 8.01069215827932
+    }
+  ],
+  "scope": "training only; no final test read"
+}

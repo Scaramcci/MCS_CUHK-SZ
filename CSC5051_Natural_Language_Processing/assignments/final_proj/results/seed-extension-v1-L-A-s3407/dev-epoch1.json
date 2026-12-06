@@ -1,0 +1,8 @@
+{
+  "n": 1000,
+  "correct": 947,
+  "accuracy": 0.947,
+  "invalid": 0,
+  "seconds": 14.577788392081857,
+  "predictions_sha256": "f1efc09e6759a207247c387075b55d142231d19381cad81290749cdc161e80ae"
+}

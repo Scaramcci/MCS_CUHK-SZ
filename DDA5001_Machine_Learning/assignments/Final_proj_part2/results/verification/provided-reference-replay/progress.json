@@ -1,0 +1,66 @@
+{
+  "replay": {
+    "original-math.jsonl": {
+      "rows": 2000,
+      "mismatches": 0
+    },
+    "teacher-math.jsonl": {
+      "rows": 2000,
+      "mismatches": 4
+    },
+    "original-ifeval.jsonl": {
+      "rows": 2164,
+      "mismatches": 0
+    },
+    "teacher-ifeval.jsonl": {
+      "rows": 2164,
+      "mismatches": 0
+    }
+  },
+  "mismatches": [
+    {
+      "file": "teacher-math.jsonl",
+      "id": "test/prealgebra/1233.json",
+      "draw": 0,
+      "difference": {
+        "correct": {
+          "recorded": false,
+          "replayed": true
+        }
+      }
+    },
+    {
+      "file": "teacher-math.jsonl",
+      "id": "test/prealgebra/1233.json",
+      "draw": 1,
+      "difference": {
+        "correct": {
+          "recorded": false,
+          "replayed": true
+        }
+      }
+    },
+    {
+      "file": "teacher-math.jsonl",
+      "id": "test/prealgebra/1233.json",
+      "draw": 2,
+      "difference": {
+        "correct": {
+          "recorded": false,
+          "replayed": true
+        }
+      }
+    },
+    {
+      "file": "teacher-math.jsonl",
+      "id": "test/prealgebra/1233.json",
+      "draw": 3,
+      "difference": {
+        "correct": {
+          "recorded": false,
+          "replayed": true
+        }
+      }
+    }
+  ]
+}

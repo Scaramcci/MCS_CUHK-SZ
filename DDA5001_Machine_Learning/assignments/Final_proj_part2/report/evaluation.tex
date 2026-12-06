@@ -1,0 +1,8 @@
+We use four non-thinking samples per question on MATH-500 ($N=500$) and
+IFEval ($N=541$), with the supplied matched prompts, seeds and sampling
+policy. Response budgets are 4,096 and 3,072 tokens, respectively.
+For $c$ successful draws, pass@$k$ is averaged over questions as
+$1-\binom{4-c}{k}/\binom{4}{k}$, for $k\in\{1,2,4\}$.
+IFEval uses strict prompt-level scoring: a response must satisfy every constraint.
+Original and teacher results are supplied references; SFT and OPD results
+come from this run. Percentages below use the supplied reference labels.

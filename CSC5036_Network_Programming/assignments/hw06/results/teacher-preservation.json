@@ -1,0 +1,12 @@
+{
+  "original_archive_sha256": "9c583a12fc59851a490e620cf5604e341f91c6f44ea140b41040b84127fc7d09",
+  "unchanged_teacher_files": [
+    "Assignment-6/benchmark/fit_pingpong.py",
+    "Assignment-6/benchmark/ping_pong.py",
+    "Assignment-6/benchmark/plot.py",
+    "Assignment-6/benchmark/run_benchmark.py",
+    "Assignment-6/network/comm.py",
+    "Assignment-6/network/launcher.py",
+    "Assignment-6/tests/test_correctness.py"
+  ]
+}

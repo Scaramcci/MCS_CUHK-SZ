@@ -1,0 +1,75 @@
+Loaded 88 data points.
+
+World size N=4
+
+============================================================
+  ALLREDUCE
+============================================================
+          size  ring_allreduce  tree_allreduce   speedup
+            64         1.810ms         0.445ms     4.07x
+           256         1.751ms         0.468ms     3.74x
+          1024         1.702ms         0.619ms     2.75x
+          4096         1.709ms         0.522ms     3.27x
+         16384         1.812ms         0.595ms     3.05x
+         65536         1.877ms         0.915ms     2.05x
+        262144         2.631ms         1.486ms     1.77x
+       1048576         4.439ms         5.853ms     0.76x
+       4194304        12.317ms        36.750ms     0.34x
+      16777216        63.874ms       215.366ms     0.30x
+      67108864       316.981ms      1126.002ms     0.28x
+
+============================================================
+  BROADCAST
+============================================================
+          size  naive_broadcast  tree_broadcast   speedup
+            64         0.014ms         0.082ms     0.17x
+           256         0.017ms         0.084ms     0.20x
+          1024         0.066ms         0.112ms     0.59x
+          4096         0.058ms         0.286ms     0.20x
+         16384         0.055ms         0.157ms     0.35x
+         65536         0.149ms         0.217ms     0.69x
+        262144         0.815ms         0.570ms     1.43x
+       1048576         4.722ms         2.585ms     1.83x
+       4194304        21.078ms        18.090ms     1.17x
+      16777216        87.352ms        67.686ms     1.29x
+      67108864       569.189ms       462.194ms     1.23x
+Saved: CSC5036_Network_Programming/assignments/hw06/results/verification/ec2-v1/plots-command-precision/broadcast_comparison_N4.png
+Saved: CSC5036_Network_Programming/assignments/hw06/results/verification/ec2-v1/plots-command-precision/allreduce_comparison_N4.png
+Saved: CSC5036_Network_Programming/assignments/hw06/results/verification/ec2-v1/plots-command-precision/allreduce_theory_N4.png
+
+World size N=8
+
+============================================================
+  ALLREDUCE
+============================================================
+          size  ring_allreduce  tree_allreduce   speedup
+            64         4.585ms         0.699ms     6.56x
+           256         4.328ms         0.789ms     5.48x
+          1024         4.155ms         0.948ms     4.38x
+          4096         4.482ms         0.875ms     5.12x
+         16384         4.688ms         0.946ms     4.95x
+         65536         4.860ms         1.643ms     2.96x
+        262144         5.786ms         2.959ms     1.96x
+       1048576         8.418ms        10.642ms     0.79x
+       4194304        17.848ms        58.644ms     0.30x
+      16777216        73.648ms       313.807ms     0.23x
+      67108864       327.339ms      1666.737ms     0.20x
+
+============================================================
+  BROADCAST
+============================================================
+          size  naive_broadcast  tree_broadcast   speedup
+            64         0.041ms         0.248ms     0.16x
+           256         0.044ms         0.193ms     0.23x
+          1024         0.047ms         0.176ms     0.27x
+          4096         0.040ms         0.314ms     0.13x
+         16384         0.104ms         0.334ms     0.31x
+         65536         0.264ms         0.619ms     0.43x
+        262144         2.168ms         1.013ms     2.14x
+       1048576        11.787ms         4.903ms     2.40x
+       4194304        48.095ms        29.299ms     1.64x
+      16777216       195.834ms       101.701ms     1.93x
+      67108864      1298.941ms       692.266ms     1.88x
+Saved: CSC5036_Network_Programming/assignments/hw06/results/verification/ec2-v1/plots-command-precision/broadcast_comparison_N8.png
+Saved: CSC5036_Network_Programming/assignments/hw06/results/verification/ec2-v1/plots-command-precision/allreduce_comparison_N8.png
+Saved: CSC5036_Network_Programming/assignments/hw06/results/verification/ec2-v1/plots-command-precision/allreduce_theory_N8.png

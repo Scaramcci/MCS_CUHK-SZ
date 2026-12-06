@@ -19,6 +19,14 @@
       "prefix_accuracy": 94.83944954128441
     },
     {
+      "method": "L-U",
+      "seed": 3407,
+      "n": 872,
+      "prefix_correct": 830,
+      "prefix_invalid": 0,
+      "prefix_accuracy": 95.18348623853211
+    },
+    {
       "method": "L-A",
       "seed": 42,
       "n": 872,
@@ -35,6 +43,14 @@
       "prefix_accuracy": 95.29816513761467
     },
     {
+      "method": "L-A",
+      "seed": 3407,
+      "n": 872,
+      "prefix_correct": 829,
+      "prefix_invalid": 0,
+      "prefix_accuracy": 95.06880733944953
+    },
+    {
       "method": "L-M",
       "seed": 42,
       "n": 872,
@@ -49,6 +65,14 @@
       "prefix_correct": 827,
       "prefix_invalid": 0,
       "prefix_accuracy": 94.83944954128441
+    },
+    {
+      "method": "L-M",
+      "seed": 3407,
+      "n": 872,
+      "prefix_correct": 829,
+      "prefix_invalid": 0,
+      "prefix_accuracy": 95.06880733944953
     },
     {
       "method": "L-L",
@@ -67,6 +91,14 @@
       "prefix_accuracy": 95.18348623853211
     },
     {
+      "method": "L-L",
+      "seed": 3407,
+      "n": 872,
+      "prefix_correct": 827,
+      "prefix_invalid": 0,
+      "prefix_accuracy": 94.83944954128441
+    },
+    {
       "method": "Q-U",
       "seed": 42,
       "n": 872,
@@ -83,6 +115,14 @@
       "prefix_accuracy": 94.61009174311927
     },
     {
+      "method": "Q-U",
+      "seed": 3407,
+      "n": 872,
+      "prefix_correct": 822,
+      "prefix_invalid": 0,
+      "prefix_accuracy": 94.26605504587155
+    },
+    {
       "method": "A-B",
       "seed": 42,
       "n": 872,
@@ -97,6 +137,14 @@
       "prefix_correct": 833,
       "prefix_invalid": 0,
       "prefix_accuracy": 95.52752293577981
+    },
+    {
+      "method": "A-B",
+      "seed": 3407,
+      "n": 872,
+      "prefix_correct": 827,
+      "prefix_invalid": 0,
+      "prefix_accuracy": 94.83944954128441
     },
     {
       "method": "BASE",

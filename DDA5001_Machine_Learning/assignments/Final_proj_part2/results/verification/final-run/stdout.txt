@@ -1,0 +1,29 @@
+{
+  "executor": "/root/verify_p2",
+  "status": "PASS_WITH_KNOWN_REFERENCE_LABEL_DISCREPANCY",
+  "remote_output_files_verified": 62,
+  "pipeline_exit": 0,
+  "elapsed_seconds": 12711,
+  "new_adapter_response_replays": 8328,
+  "new_adapter_label_mismatches": 0,
+  "all_response_replays": 16656,
+  "provided_teacher_known_label_mismatches": 4,
+  "analysis_matches_independent_and_official": true,
+  "ifeval_transitions": {
+    "sft": {
+      "retained": 407,
+      "lost": 13,
+      "gained": 11,
+      "still_failing": 110
+    },
+    "opd": {
+      "retained": 400,
+      "lost": 20,
+      "gained": 16,
+      "still_failing": 105
+    }
+  },
+  "official_export_files": 23,
+  "official_export_sha256": "9c5621744d2c94958417980d908e8488b3a67e9c6ca80f26d2373a7ab0b33a0e",
+  "scope": "Technical run and official machine export; report/candidate package reserved for Reviewer"
+}

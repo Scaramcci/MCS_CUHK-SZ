@@ -1,0 +1,23 @@
+[
+  {
+    "snapshot": "local_artifacts/run-20261205/opd-first40.jsonl",
+    "rows": 40,
+    "sha256": "95b44738eab1465ae7b41157e3db32edd7eb674e919528c4298917862d473048",
+    "matches_remote": true,
+    "status": "partial training trajectory snapshot, not a completed run"
+  },
+  {
+    "snapshot": "local_artifacts/run-20261205/opd-first80.jsonl",
+    "rows": 80,
+    "sha256": "07d61f4a5ab0fce2199d51482ff643966f47d911f15098c049efa5dc9957bb4d",
+    "matches_remote": true,
+    "status": "partial training trajectory snapshot, not a completed run"
+  },
+  {
+    "snapshot": "local_artifacts/run-20261205/opd-first120.jsonl",
+    "rows": 120,
+    "sha256": "f5352ac341c999440c217bd245a288eab00d630e93d8cd9df9734db201f138b3",
+    "matches_remote": true,
+    "status": "partial training trajectory snapshot, not a completed run"
+  }
+]

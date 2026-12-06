@@ -1,0 +1,21 @@
+{
+  "executor": "/root",
+  "command": [
+    "/home/scarramcci/Project/MCS_CUHK-SZ/CSC5036_Network_Programming/assignments/hw06/.venv/bin/python",
+    "-m",
+    "pytest",
+    "tests/test_correctness.py",
+    "-v"
+  ],
+  "cwd": "src/Assignment-6",
+  "exit_code": 3,
+  "timestamp_utc": "2026-12-06T10:25:56.626957+00:00",
+  "sha256": {
+    "src/Assignment-6/collective/gather.py": "055c5584ced5d8a3bfb3263fe7c8a380db003c8a6063b316754825f8ad648f17",
+    "src/Assignment-6/collective/scatter.py": "27d1a2d1b92e4356fac403ee4f95ea7fb3b7a1c65a6d3674519175f7ac3fe8b0",
+    "src/Assignment-6/collective/allreduce.py": "c7326396f5ef1437732a69955b0bc42e730743d2e82d607ecaa166cb65e2e5f1",
+    "src/Assignment-6/collective/reduce.py": "30ac86cc2e09b92b2a594ee79e888d14d855e2bebed1a5e8166ff062958725b3",
+    "src/Assignment-6/collective/broadcast.py": "e353c8fccc63afd24129b0a5009ebe2f6a7ff6d7ad044ca668d273e37b56023a",
+    "src/Assignment-6/collective/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

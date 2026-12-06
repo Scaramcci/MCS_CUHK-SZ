@@ -1,0 +1,46 @@
+{
+  "executor": "/root/verify_p2",
+  "scope": "SFT completion and downloaded backups only",
+  "archive_sha256": "0d476868b50316a2880abc185b164c8c1c9040d7432214b4eec53de36be28f88",
+  "archive_files_verified": 37,
+  "adapter_files_verified": 11,
+  "input_hashes_verified": 18,
+  "steps": 64,
+  "questions": 160,
+  "seed": 42,
+  "panel_sha256": "984f5e8ab2e03c60e192089334d8cb1b43638d5e34af75a5319a1f3709e614db",
+  "adapter_tensors": 224,
+  "adapter_parameters": 6422528,
+  "adapter_sha256": "b152e67a167848be72a7435e3fdc90bb902993916b43cbbcbf1ea6cfd20166f9",
+  "training_settings": {
+    "max_steps": 64,
+    "seed": 42,
+    "data_seed": 42,
+    "learning_rate": 1e-05,
+    "gradient_accumulation_steps": 8,
+    "per_device_train_batch_size": 1,
+    "bf16": true,
+    "completion_only_loss": true,
+    "max_length": null,
+    "warmup_steps": 6,
+    "gradient_checkpointing": true
+  },
+  "pinned_packages": {
+    "torch": "2.9.1",
+    "trl": "0.25.1",
+    "transformers": "4.57.3",
+    "datasets": "4.0.0",
+    "peft": "0.18.1",
+    "accelerate": "1.12.0",
+    "safetensors": "0.8.0",
+    "huggingface-hub": "0.36.2",
+    "tokenizers": "0.22.2"
+  },
+  "summary_sha256": "5aebd7288bde67e8249260e1b53cb50b94fb1f53f210896fa86b33f201204eb9",
+  "model_hash_manifest": "results/setup/model-sha256.txt",
+  "limitations": [
+    "No base-model weights downloaded or rehashed by this verifier.",
+    "No training replay or inference performed; OPD/evaluation not covered."
+  ]
+}
+PASS: SFT completion and local-backup consistency checks

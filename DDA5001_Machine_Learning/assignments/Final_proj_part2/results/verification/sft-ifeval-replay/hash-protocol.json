@@ -1,0 +1,16 @@
+{
+  "sha256": "1720f2ca0b0ac30a33d444647d05d3e08b7711afde2dc492c373ac4c411ed3bc",
+  "matches_remote_hash": true,
+  "paired_reference_arms": [
+    "original",
+    "teacher"
+  ],
+  "paired_fields": [
+    "prompt",
+    "seed",
+    "sampling",
+    "budget",
+    "instruction_ids"
+  ],
+  "paired_rows": 2164
+}

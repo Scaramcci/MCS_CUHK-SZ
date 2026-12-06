@@ -1,0 +1,75 @@
+{
+  "sha256": "aebf005965413535cb6f11f00601893d9d4ba347e7603eff8a71e37e062c643f",
+  "matches_remote_hash": true,
+  "snapshot_prefix_rows": 512,
+  "paired_reference_arms": [
+    "original",
+    "teacher",
+    "sft"
+  ],
+  "paired_fields": [
+    "prompt",
+    "seed",
+    "sampling",
+    "budget",
+    "level",
+    "answer"
+  ],
+  "paired_rows": 2000,
+  "proposed_examples": [
+    {
+      "id": "test/number_theory/1032.json",
+      "variant": "original",
+      "level": 3,
+      "draw": 0,
+      "correct": false,
+      "parsed": "[202020]",
+      "answer": "2220"
+    },
+    {
+      "id": "test/number_theory/1032.json",
+      "variant": "sft",
+      "level": 3,
+      "draw": 0,
+      "correct": false,
+      "parsed": "[202020]",
+      "answer": "2220"
+    },
+    {
+      "id": "test/number_theory/1032.json",
+      "variant": "opd",
+      "level": 3,
+      "draw": 0,
+      "correct": true,
+      "parsed": "[2220]",
+      "answer": "2220"
+    },
+    {
+      "id": "test/prealgebra/1622.json",
+      "variant": "original",
+      "level": 2,
+      "draw": 0,
+      "correct": true,
+      "parsed": "[42]",
+      "answer": "42"
+    },
+    {
+      "id": "test/prealgebra/1622.json",
+      "variant": "sft",
+      "level": 2,
+      "draw": 0,
+      "correct": true,
+      "parsed": "[42]",
+      "answer": "42"
+    },
+    {
+      "id": "test/prealgebra/1622.json",
+      "variant": "opd",
+      "level": 2,
+      "draw": 0,
+      "correct": false,
+      "parsed": "[126]",
+      "answer": "42"
+    }
+  ]
+}

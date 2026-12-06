@@ -1,0 +1,24 @@
+{
+  "author": "/root",
+  "pages": 2,
+  "format": "A4, 11pt, two pages",
+  "pdf_sha256": "70a78b082acbdc130c6edcd0dcc55c7a55f5241c1a9826081460c794235838ac",
+  "compile_exit": 0,
+  "rendered_pages_visually_inspected": 2,
+  "contributions": "blank at explicit user request",
+  "source_hashes": {
+    "report/benchmark-discussion.tex": "0f59fc6865fb56a26c1d26496bc71ed66a750d189889bd968f666debaf72761a",
+    "report/closing.tex": "29462eff835f202567001a4da1ed2c6f790242655cc9be78666deefd75dd2a21",
+    "report/evaluation.tex": "395a18c5856fe7cec06a43ce7c97d56c2f01708463396728dad76f81b17c8890",
+    "report/ifeval-discussion.tex": "ccf349fddce58e08fa791526effc70c19da488153aa4f6abd446f9947f9302e7",
+    "report/math-cases.tex": "4ebc7d4449678d3571a83e7e215f6b90dbf11738ad6fb303b160fecfccf96e44",
+    "report/math-discussion.tex": "b045979382063608915e64e0dcf924981a73d5a0a4c1f416ff7b2bd4e293111a",
+    "report/protocol.tex": "441a5b3bf0e14bef7b01b7ac7789183d76a10e6621410109dadf155a510af435",
+    "report/report.tex": "3997cf0eea0d2d5b7888e2a4a799ce881b72b069ca2c6e1b2776558a797e62e9",
+    "report/tables/benchmark.tex": "e5a77eedc62b9cefb0bf048e58f0f36364e1f8c741af61e64b6f050baf75466f",
+    "report/tables/levels.tex": "f2c3e1699a51b412b4db4b956f6799b7c66e9f57471f58402541bdcdd5adcceb",
+    "report/tables/transitions.tex": "a6811d7c21efc0d958f4266a1e47481fe6d7ae732cb96d2c7a926469b9bdf5e1",
+    "report/training.tex": "9eb3b5d57f1a86138f2b80b109fb923667a81e4fe8acd09a5ea2f57ba0fd0424"
+  },
+  "revision": "v2: add positive to the least-multiple example"
+}

@@ -9,13 +9,14 @@ def read(path):return json.loads(Path(path).read_text())
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument('--prefix',default='formal-v1')
+    p.add_argument('--prefix',default=None)
     p.add_argument('--method',default='L-U',choices=['L-U','L-A','L-M','L-L','Q-U','A-B'])
-    p.add_argument('--seed',type=int,default=42,choices=[42,2026])
+    p.add_argument('--seed',type=int,default=42,choices=[42,2026,3407])
     p.add_argument('--id',type=int,required=True,help='Official SST-2 validation idx')
     a=p.parse_args()
-    summary=read('results/summary/summary.json');assert summary['prefix']==a.prefix
-    run=f'{a.prefix}-{a.method}-s{a.seed}-eval'
+    summary=read('results/summary/summary.json')
+    if a.prefix is not None: assert summary['prefix']==a.prefix
+    run=next(r['run'] for m in summary['methods'] if m['method']==a.method for r in m['runs'] if r['seed']==a.seed)+'-eval'
     path=f'results/raw/{run}/test.json'
     assert hashlib.sha256(Path(path).read_bytes()).hexdigest()==summary['inputs_sha256'][path]
     metapath=f'results/{run}/metrics.json'

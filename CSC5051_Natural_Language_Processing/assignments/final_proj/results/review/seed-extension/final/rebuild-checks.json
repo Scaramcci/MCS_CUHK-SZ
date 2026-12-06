@@ -1,0 +1,9 @@
+{
+  "report_text_match": true,
+  "report_undefined": false,
+  "report_overfull": false,
+  "poster_text_match": true,
+  "poster_undefined": false,
+  "poster_overfull": false,
+  "pitch_words_including_preface": 522
+}

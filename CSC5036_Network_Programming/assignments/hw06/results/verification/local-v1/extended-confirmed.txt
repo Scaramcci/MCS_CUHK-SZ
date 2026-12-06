@@ -1,0 +1,8 @@
+{"size": 1, "elements": 0, "repetitions": 3, "result": "PASS"}
+{"size": 1, "elements": 31, "repetitions": 3, "result": "PASS"}
+{"size": 3, "elements": 0, "repetitions": 3, "result": "PASS"}
+{"size": 3, "elements": 93, "repetitions": 3, "result": "PASS"}
+{"size": 5, "elements": 155, "repetitions": 3, "result": "PASS"}
+{"size": 7, "elements": 217, "repetitions": 3, "result": "PASS"}
+{"size": 8, "elements": 0, "repetitions": 3, "result": "PASS"}
+{"size": 8, "elements": 524288, "repetitions": 3, "result": "PASS"}
