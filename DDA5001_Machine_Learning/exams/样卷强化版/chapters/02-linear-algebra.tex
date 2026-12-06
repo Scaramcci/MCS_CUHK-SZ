@@ -1,0 +1,77 @@
+\chapter{把数据变成可以计算的向量与矩阵}
+\src{第 2 讲第 4--29 页。空间、秩和正定性在第 4 章继续，特征值和 SVD 在第 14 章展开。}
+\section{从单个特征到一列数}
+上一章每个人只有一个特征。现在假设三位申请人的收入与负债，按已经约定的单位记录为 $(2,1),(0,2),(1,0)$。每条记录需要保留两个数的顺序：第一个始终是收入，第二个始终是负债。
+
+把一条记录竖着写成 $x=(2,1)\T$，就得到列向量（column vector）。符号 $\T$ 表示转置（transpose），把横排变竖排，或把矩阵的行列交换。$x\in\R^2$ 表示两个坐标都可取实数。一般的 $x\in\R^d$ 有 $d$ 个特征；$x_j$ 指第 $j$ 个坐标。若同时标明样本与特征，写 $x_{ij}$ 表示第 $i$ 条样本的第 $j$ 个特征。
+
+向量相加按同位置加，乘一个数按同位置乘。例如 $(2,1)\T+(1,-1)\T=(3,0)\T$，$2(2,1)\T=(4,2)\T$。在平面上，它们可以表示位置，也可以表示移动。机器学习常通过“当前参数向量加一个改变量”更新所有权重，坐标必须始终对应同一个特征。
+\section{内积：把几个特征合成一个得分}
+若收入的权重为 3，负债的权重为 $-1$，第一位申请人的得分为 $3\cdot2+(-1)\cdot1=5$。把权重组成 $w=(3,-1)\T$，这项计算写成内积（inner product）
+\begin{equation}
+w\T x=\sum_{j=1}^d w_jx_j.
+\end{equation}
+结果是一个数，叫标量（scalar）。先对应相乘，再加总，既不要把每对相乘的结果直接当输出，也不要把不对应的坐标随便相乘。
+
+几何上内积也能衡量方向是否一致。$u=(1,0)\T$ 与 $v=(0,2)\T$ 内积为 0，两个方向垂直，数学上称正交（orthogonal）。$u\T(3,2)\T=3$ 提取出向右的分量。若两个非零向量夹角为 $\phi$，有 $u\T v=\norm u_2\norm v_2\cos\phi$。这里的长度马上解释。
+\section{范数：先说清楚“有多大”}
+向量 $(3,4)\T$ 在平面上的直线长度是 5，这是勾股定理 $\sqrt{3^2+4^2}$。这种长度叫欧氏范数或 $\ell_2$ 范数（Euclidean norm）：
+\[
+\norm{x}_2=\sqrt{\sum_j x_j^2}.
+\]
+两个点的距离为 $\norm{x-y}_2$。例如 $(2,1)$ 到 $(0,2)$ 的差向量是 $(2,-1)$，距离 $\sqrt5$，平方距离为 5。平方距离能省掉开方，也更方便求导。
+
+其他任务会用不同的“大小”。$\ell_1$ 范数把各坐标绝对值相加，$\ell_\infty$ 范数只看绝对值最大的坐标。对于 $(-3,4)$，三者分别为 7、5、4。一般 $p\ge1$ 时，$\norm x_p=(\sum_j|x_j|^p)^{1/p}$。这些不是随意命名的分数：范数需要非负且只有零向量长度为零、缩放时乘该倍数的绝对值，并满足三角不等式 $\norm{x+y}\le\norm x+\norm y$。直观上绕路不会短于直走。
+
+从内积的夹角表达式，因 $|\cos\phi|\le1$，得到
+\begin{equation}|u\T v|\le\norm u_2\norm v_2.\end{equation}
+这叫 Cauchy--Schwarz 不等式。它将一个不好直接控制的内积变成两个长度的乘积，感知机的收敛证明和梯度方向的分析都需要它。等号在非零向量平行时成立。
+\begin{studyfigure}{同一个向量的长度与投影。虚线把 $(3,2)$ 分为水平部分和垂直部分。}
+\draw[axisline](0,0)--(4.4,0)node[right]{$x_1$};\draw[axisline](0,0)--(0,3)node[above]{$x_2$};
+\draw[flowline,accent](0,0)--(3,2)node[above right]{$x=(3,2)$};
+\draw[flowline](0,0)--(3,0)node[midway,below]{水平分量 3};
+\draw[dashed,warm,thick](3,0)--(3,2)node[midway,right]{垂直分量 2};
+\draw(2.8,0)--(2.8,.2)--(3,.2);
+\node at (7,1.6){$\norm{x}_2^2=3^2+2^2=13$};
+\node at (7,.6){$u=(1,0)\T,\quad u\T x=3$};
+\end{studyfigure}
+\section{矩阵：一次完成三条预测}
+将三条样本分别作为一行，组成数据矩阵（data matrix）
+\[
+X=\begin{pmatrix}2&1\\0&2\\1&0\end{pmatrix}\in\R^{3\times2}.
+\]
+左边的 3 表示样本数，右边的 2 表示特征数。单条样本是列向量，但放进这张表时转成一行 $x_i\T$。三个得分就是
+\[
+Xw=\begin{pmatrix}2\cdot3+1\cdot(-1)\\0\cdot3+2\cdot(-1)\\1\cdot3+0\cdot(-1)\end{pmatrix}
+=\begin{pmatrix}5\\-2\\3\end{pmatrix}.
+\]
+这就是矩阵乘向量的含义，每一行完成一次内积。图中从左至右读，消去的是两份数据共同的“特征”维，保留的是样本维和输出维。
+\input{figures/old-02}
+如果要同时算两个得分，用两列权重组成 $W\in\R^{2\times2}$，则 $XW\in\R^{3\times2}$，每条样本有两个输出。例如
+\[
+W=\begin{pmatrix}3&1\\-1&2\end{pmatrix},\quad
+XW=\begin{pmatrix}5&4\\-2&4\\3&1\end{pmatrix}.
+\]
+结果第一列是刚才的预测，第二列用新权重 $(1,2)\T$ 逐条计算。一般 $A\in\R^{m\times p},B\in\R^{p\times q}$ 时，$AB\in\R^{m\times q}$，第 $(i,j)$ 项为 $\sum_{k=1}^p A_{ik}B_{kj}$。内侧尺寸 $p$ 相同，才有对应相乘的意义。$AB$ 与 $BA$ 通常不同，甚至后者无法相乘。
+\ex{矩阵乘法的三种读法}
+给 $A=\begin{pmatrix}1&2\\3&4\end{pmatrix}$、$B=\begin{pmatrix}2&0\\1&-1\end{pmatrix}$，计算乘积并解释其第一列。
+\sol 按行乘列得到 $(AB)_{11}=1\cdot2+2\cdot1=4$，$(AB)_{12}=1\cdot0+2(-1)=-2$；第二行是 $10,-4$。所以 $AB=\begin{pmatrix}4&-2\\10&-4\end{pmatrix}$。
+
+第一列也可先取 $B$ 的第一列 $(2,1)\T$，再算 $A(2,1)\T$。还可将整个乘积写成两个“列乘行”之和：
+\[
+\begin{pmatrix}1\\3\end{pmatrix}(2,0)+\begin{pmatrix}2\\4\end{pmatrix}(1,-1)
+=\begin{pmatrix}2&0\\6&0\end{pmatrix}+\begin{pmatrix}2&-2\\4&-4\end{pmatrix}.
+\]
+这个读法叫外积（outer product）分解。列向量乘行向量保留了所有坐标配对，得到矩阵；内积则将对应配对加总成一个数。第 17 章将用外积把一个样本对每条网络连接的影响排成梯度表。
+\section{转置、单位矩阵与按元素运算}
+$X\T$ 把样本表的行列交换，形状变成 $2\times3$。由乘法的逐项定义可检查 $(AB)\T=B\T A\T$，顺序必须反过来。例如 $(Xw)\T=w\T X\T$，两侧都是一行三个预测。
+
+单位矩阵（identity matrix）$I_d$ 对角线为 1，其他位置为 0。$I_dx=x$，每个坐标原样通过。对角矩阵（diagonal matrix）$D=\diag(2,3)$ 则将第一坐标乘 2、第二坐标乘 3。矩阵的迹（trace）是对角线之和，$\tr(D)=5$；Frobenius 范数把所有元素的平方相加再开方，例如 $\norm A_F^2=1+4+9+16=30$。因为 $A\T A$ 的每个对角项恰是一列元素平方和，$\norm A_F^2=\tr(A\T A)$。
+
+逐元素相乘用 $\odot$ 区分。例如 $(2,3)\T\odot(4,5)\T=(8,15)\T$，既不是内积 23，也不是一个 $2\times2$ 矩阵。激活函数的逐坐标导数、Adam 的梯度平方，都用这种按元素的运算。
+\checkit{三个样本、四个特征，想一次得到每个样本的两类得分，权重应是什么形状？}{样本按行时是 $X_{3\times4}W_{4\times2}$，结果 $3\times2$。若把特征表改成每列一条样本，乘法顺序也必须随之调整，不能只改形状标签。}
+\english{Each row of the design matrix represents one sample, and each column represents one feature.}{这是回归章节的数据约定；后文 PCA 会明确改用样本列。}
+
+\section{课程补充：Hölder 不等式把内积界推广到其他范数}
+若 $p,q\geq1$ 且 $1/p+1/q=1$，则 $|u\T v|\leq\norm u_p\norm v_q$。$p=q=2$ 就是本章的 Cauchy--Schwarz；$p=1,q=\infty$ 时，可直接验证 $|\sum_iu_iv_i|\leq\sum_i|u_i||v_i|\leq(\max_i|v_i|)\sum_i|u_i|$。这里“对偶”范数配对不是要求两个向量相同，而是选择能控制同一个内积的两种尺度。
+

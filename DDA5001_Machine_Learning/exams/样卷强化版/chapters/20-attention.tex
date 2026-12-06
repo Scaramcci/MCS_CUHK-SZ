@@ -1,0 +1,115 @@
+\chapter{让词根据上下文取信息：注意力机制}
+\src{Lecture 21；Lecture 22 注意力复习；Tutorial 2。}
+\section{从字符到向量，不要跳过输入这一步}
+计算机不能直接对词语求梯度，先用 tokenizer 将文本切成 token，再给每个 token 一个整数 ID。token 可以是字符、词或子词，取决于分词器。词表大小 $V_{\rm vocab}$ 是可用 ID 的总数，不是当前句子长度。
+嵌入表 $E\in\R^{V_{\rm vocab}\times d}$ 为每个 ID 存一个 $d$ 维可训练向量。查 ID 为 $j$ 的 token，就是取第 $j$ 行；等价于 $V_{\rm vocab}$ 维 one-hot 行向量乘 $E$。嵌入不是把 ID 的数值大小当作语义距离。
+
+长度 $n$ 的序列形成 $X\in\R^{n\times d}$，每行一个 token。静态查表给同一个 token 相同的初始向量，但 bank 在河岸和金融语境中含义不同，需要让一个位置从其他位置读取信息。注意力提供“根据当前需求选择信息并加权组合”的机制。
+
+\input{figures/old-27}
+图中的箭头是语境作用的教学示意，不代表真实模型已测得这些精确注意力权重。接下来用可手算矩阵展示实际计算。
+
+\section{先理解加权平均，再理解权重从哪里来}
+假设三个位置各有信息向量 $v_1,v_2,v_3$。当前词若分配权重 $(0.1,0.7,0.2)$，输出为 $0.1v_1+0.7v_2+0.2v_3$。权重非负且和为一，因此输出是这些 value 的凸组合。重点是权重随当前输入变化，不是固定连接权重。
+
+Query 表示当前位置想找什么，Key 表示每个位置可被怎样匹配，Value 表示匹配后实际读取的内容。它们都是学习到的数值表示，不是人工逐词写出的自然语言问题、关键词与解释。
+\[
+Q=XW_Q\in\R^{n\times d_k},\quad
+K=XW_K\in\R^{n\times d_k},\quad
+V=XW_V\in\R^{n\times d_v}.
+\]
+$W_Q,W_K\in\R^{d\times d_k}$，$W_V\in\R^{d\times d_v}$。自注意力的三者来自同一序列，但使用不同矩阵；交叉注意力则可让 Query 来自一个序列，Key、Value 来自另一个序列。
+
+\begin{studyfigure}{同一输入经过三个可学习投影，再经历匹配、归一化和读取。}
+\node[stepbox](x){$X$};\node[stepbox,above right=4mm and 8mm of x](q){$Q=XW_Q$};\node[stepbox,right=8mm of x](k){$K=XW_K$};\node[stepbox,below right=4mm and 8mm of x](v){$V=XW_V$};\node[stepbox,right=11mm of k](a){$A=\softmax_{\rm row}$\\$(QK\T/\sqrt{d_k}+M)$};\node[stepbox,right=8mm of a](o){$O=AV$};\draw[flowline](x)--(q);\draw[flowline](x)--(k);\draw[flowline](x)--(v);\draw[flowline](q.east)-|(a.north);\draw[flowline](k)--(a);\draw[flowline](a)--(o);\draw[flowline](v.east)-|(o.south);
+\end{studyfigure}
+
+\ex{基础：一个 query 先完成一次“找信息”}
+设当前需求向量 $q=(1,0)$，两个可被匹配的位置 key 为 $k_1=(1,0),k_2=(0,1)$。先暂不缩放，点积分数为 $1,0$；Softmax 权重为 $(e/(e+1),1/(e+1))\approx(0.731059,0.268941)$。若它们的 value 是标量 $v_1=10,v_2=2$，读出的信息为 $0.731059(10)+0.268941(2)\approx7.848469$。
+
+为什么不直接把 key 当输出？本例 key 用来描述“是否匹配第一种需求”，value 却是要读取的数值，两种职责不同。学习到的三个投影让模型能在一个空间比较匹配，在另一个空间传递信息。若有许多 query，就把每次同样的点积排成矩阵；并没有引入另一套机制。
+
+图中的 $M$ 是后文要解释的屏蔽矩阵，暂时取全零即可，不影响当前未屏蔽计算。
+\section{匹配矩阵的每个格子究竟是谁看谁}
+$QK\T$ 的形状为 $n\times n$，第 $(i,j)$ 项是 $q_i\T k_j$：第 $i$ 个 query 对第 $j$ 个 key 的匹配分数。行固定“谁在查询”，列固定“去看谁”。对每一行做 Softmax，得到 $A_{ij}$，然后
+$O_i=\sum_jA_{ij}v_j$。不能沿列归一化后仍解释为每个 query 分配总共一份注意力。
+
+为什么除以 $\sqrt{d_k}$？若 query、key 各分量零均值、方差一且近似独立，内积是 $d_k$ 项乘积之和，方差约为 $d_k$，标准差约 $\sqrt{d_k}$。维数大时原分数尺度变大，Softmax 容易极端饱和，梯度变小。缩放控制尺度。这个推导依赖简化独立性与方差假设，不是说真实训练表示始终严格满足它们。
+
+\section{手算一次注意力：先不加 mask}
+\ex{从输入投影一直算到输出向量}
+两个 token，$d=d_k=d_v=2$，取
+\[
+X=\begin{pmatrix}1&0\\0&1\end{pmatrix},\quad
+W_Q=W_K=I_2,\quad W_V=\begin{pmatrix}2&0\\0&4\end{pmatrix}.
+\]
+则 $Q=K=I_2$，$V=\bigl[\begin{smallmatrix}2&0\\0&4\end{smallmatrix}\bigr]$，缩放分数
+$S=QK\T/\sqrt2=\bigl[\begin{smallmatrix}1/\sqrt2&0\\0&1/\sqrt2\end{smallmatrix}\bigr]$。
+记 $a=e^{1/\sqrt2}/(e^{1/\sqrt2}+1)\approx0.66976155$，逐行 Softmax 得
+\[
+A=\begin{pmatrix}a&1-a\\1-a&a\end{pmatrix},\qquad
+O=AV=\begin{pmatrix}2a&4(1-a)\\2(1-a)&4a\end{pmatrix}
+\approx\begin{pmatrix}1.339523&1.320954\\0.660477&2.679046\end{pmatrix}.
+\]
+第一行虽然更看自己，也仍读取第二个 token 的部分 value；注意力不是只选择一个最大位置。$A$ 的每行和为一，但 $O$ 的每行和不需要为一，因为 value 不是概率。
+
+\section{因果 mask：训练时不能提前看到答案}
+预测序列下一个 token 时，位置 $i$ 只能看当前位置及之前，不能看未来 $j>i$。定义加性 mask
+\[
+M_{ij}=\begin{cases}0,&j\leq i,\\-\infty,&j>i.\end{cases}
+\quad A=\softmax_{\rm row}(S+M).
+\]
+加 $-\infty$ 后指数为零，屏蔽位置权重为零；其余允许位置重新归一化。实际实现用布尔条件填充，不能用 $0\times(-\infty)$ 构造零，因为浮点计算会产生 NaN。若一行所有位置都屏蔽，Softmax 无法按普通公式归一化，需要模型或实现明确处理。
+
+\ex{在同一算例上加因果约束}
+上一题第一行第二列被屏蔽，第一行注意力变成 $(1,0)$，输出变为 $(2,0)$。第二行可以看两个位置，保持 $(1-a,a)$，输出仍为 $(2(1-a),4a)$。所以
+\[
+A_{\rm causal}=\begin{pmatrix}1&0\\1-a&a\end{pmatrix}.
+\]
+第一行输出变化不是参数变了，而是信息访问权限变了。训练中整句可以一次并行计算各位置，但 mask 保证每个位置只能用自己的前缀。
+
+\begin{studyfigure}{因果注意力的可见区域：行是 query，列是 key。}
+\foreach \i in {0,1,2,3}{\foreach \j in {0,1,2,3}{\ifnum\j>\i\fill[gray!25](\j,-\i)rectangle++(1,-1);\else\fill[accent!20](\j,-\i)rectangle++(1,-1);\fi\draw(\j,-\i)rectangle++(1,-1);}}
+\foreach \i in {1,2,3,4}{\node at({\i-.5},.35){\i};\node at(-.4,{.5-\i}){\i};}\node at(2,.9){key 位置};\node[rotate=90]at(-1,-2){query 位置};\node[right]at(4.3,-1){绿色：可见};\node[right]at(4.3,-2){灰色：未来，屏蔽};
+\end{studyfigure}
+Padding mask 处理不同长度序列补齐的占位 token。通常屏蔽 padding 对应的 key 列，使其他位置不读取无效内容；padding query 的输出和损失还需按任务单独忽略。因果 mask 与 padding mask 解决不同问题，可同时使用。
+
+\section{多头不是把若干结果简单求平均}
+一个头只有一种匹配空间。多头注意力为各头学习独立的 $W_Q^{(h)},W_K^{(h)},W_V^{(h)}$，分别产生 $O^{(h)}\in\R^{n\times d_v}$，再沿特征维拼接：
+\[
+O_{\rm cat}=[O^{(1)}|\cdots|O^{(H)}]\in\R^{n\times Hd_v},\qquad
+O=O_{\rm cat}W_O,\quad W_O\in\R^{Hd_v\times d}.
+\]
+拼接保留各头不同的坐标，$W_O$ 再学习组合。平均会丢失头身份，是另一种操作。不同头可能学习不同关系，但不能未经分析就给每个头指定固定语法功能。
+
+\ex{多头形状与参数量}
+$d=12,H=3,d_k=d_v=4$，每头的三个投影各为 $12\times4$，三头合计 $3\times3\times12\times4=432$ 个权重。输出投影为 $12\times12$，再加 $144$，总计 $576=4d^2$，不含偏置。每头注意力矩阵仍为 $n\times n$，不是 $4\times4$。
+
+\section{为什么还需要位置信息}
+若把输入 token 行顺序同时打乱，不带位置与 mask 的自注意力只会相应打乱输出，无法仅凭查表分清“甲追乙”和“乙追甲”的顺序。可给 token 嵌入加学习到的位置向量，或用固定正弦余弦表示等。加法要求位置向量与 token 向量同为 $d$ 维。位置方案有多种，具体遵循模型设置；不能把“有因果 mask”直接等同于已经拥有充分的位置编码。
+
+\checkit{注意力矩阵里第 2 行第 5 列大，应该怎样说？}{第 2 个位置读取第 5 个位置 value 的权重大。不是第 5 个位置看第 2 个，也不能仅凭这个权重直接推断因果解释或人类语义关系。}
+
+
+\exam{从注意力流程图写公式、mask 与矩阵尺寸}{Q1(l)、Q4(a)(b)(c)，题目第 3、6 页}
+样卷把流程图画成从下往上：投影得到 $Q,K,V$，$QK\T$ 计算匹配程度，scale 缩放，softmax 转成权重，最后与 $V$ 相乘。沿箭头逐步翻译，比背一条长公式更不容易转置错误。
+\ex{公式、缩放和因果性合在一起（9 分）}
+给 $Q,K\in\R^{n\times d_k},V\in\R^{n\times d_v}$，写自回归注意力输出，解释缩放和 mask，再写 $n=3$ 的 mask。
+\sol 先看形状：$QK\T$ 是 $n\times n$，第 $(i,j)$ 项是位置 $i$ 的查询与位置 $j$ 的键的匹配分数。于是
+\[Y=\softmax_{\mathrm{row}}\!\left(\frac{QK\T}{\sqrt{d_k}}+M\right)V\in\R^{n\times d_v},\qquad
+M_{ij}=\begin{cases}0&j\le i,\\-\infty&j>i.\end{cases}\]
+行 softmax 意味着每个查询位置对允许的键位置分配总和为 1 的权重。若各坐标乘积近似独立、零均值、单位方差，点积的方差为 $d_k$；除 $\sqrt{d_k}$ 使方差约为 1，避免分数尺度随维度增大而使 softmax 过度饱和、梯度过小。这是缩放的直觉假设，不是宣称训练中的所有坐标始终独立。
+\[M=\begin{pmatrix}0&-\infty&-\infty\\0&0&-\infty\\0&0&0\end{pmatrix}.\]
+位置 $i$ 预测下一个 token，但只能看当前位置及过去。训练时整段真实文本同时放在输入中；不遮未来就可能直接看到预测目标，造成泄漏。不是把未来的输入删掉，而是每一行拥有不同的可见范围。推理时通常只有已生成前缀，训练时也必须保持同样因果约束。
+
+\ex{算一个可以完全手算的 causal attention（4 分）}
+设 $d_k=1$，$Q=K=(0,0,0)\T$，$V=(2,4,9)\T$。求无 mask 与 causal mask 下的输出。
+\sol 所有原始分数为零。无 mask 时每行权重都是 $(1/3,1/3,1/3)$，三个输出都为 5。加 causal mask 后权重矩阵为
+\[A=\begin{pmatrix}1&0&0\\1/2&1/2&0\\1/3&1/3&1/3\end{pmatrix},\qquad Y=AV=(2,3,5)\T.\]
+第一行只看自身，第二行平均前两个，第三行才平均全部。注意被遮住的分数不能简单填 0，因为 $e^0=1$，仍会获得权重。
+
+\ex{换一组尺寸，检查你是否真会推（4 分）}
+输入 $X\in\R^{20\times768}$，12 个头，每头 $d_k=d_v=64$。求单头 $W_h^{(q)}$、$Q_h$、注意力矩阵、拼接输出、$W^{(o)}$ 的形状。
+\sol $W_h^{(q)}$ 是 $768\times64$，使 $XW_h^{(q)}$ 得到 $20\times64$；$Q_hK_h\T$ 是 $20\times20$；单头输出是 $20\times64$，12 头沿特征列拼接为 $20\times768$，再乘 $768\times768$ 的 $W^{(o)}$。头数不是序列长度，拼接也不是把行数乘 12。不同头通常有不同的可学习投影；把它们装进一个大矩阵实现，不意味着参数被共享。
+\warning{样卷 $d=512,H=8$ 的对应答案为 $512\times64$ 和 $512\times512$；应会从输入输出推导，而不只记这两个数字。}
+

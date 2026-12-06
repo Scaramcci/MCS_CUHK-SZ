@@ -1,0 +1,84 @@
+\chapter{来源、约定与第二遍学习路线}
+\section{原课件与本书章节的对应}
+本书按知识依赖重排；同讲的批注版和补充版也作为来源。PDF 页码指阅读器页序，可能不同于动画页脚编号。原件未修改。下表供回查，正文不要求读者同时打开课件。
+\begin{longtable}{p{.2\linewidth}p{.43\linewidth}p{.25\linewidth}}
+\toprule 来源 & 主题 & 本书章节\\\midrule\endhead
+Lecture 1--2 & 任务、线代、微积分、概率 & 1--4、6\\
+Lecture 3 & 回归、感知机 & 4--5\\
+Lecture 4--5 & MLE、噪声、概率界 & 6--7、9\\
+Lecture 6--7 & 增长函数、VC、Bayes、Logistic & 8--10\\
+Lecture 8 & Sigmoid、Softmax、交叉熵 & 8\\
+Lecture 9--10 & 凸性、GD、动量、加速 & 11\\
+Lecture 11--12 & 过拟合、验证、Ridge & 12--13\\
+Lecture 13 & Lasso、近端梯度、数据窥探 & 12--13\\
+Lecture 14 & PCA、SVD、人脸重构 & 14\\
+Lecture 15 & k-means、聚类变体 & 15\\
+Lecture 16--17 & 网络、激活、反向传播 & 16--17\\
+Lecture 18--19 & SGD、AdaGrad、Adam/W、Muon & 18\\
+Lecture 20 & 深度网络、CNN、自编码器 & 19\\
+Lecture 21 & 嵌入、QKV、多头、mask & 20\\
+Lecture 22 & FFN、残差、归一化、复杂度 & 21\\
+Tutorial 1 & 编程与实验核验流程 & 22\\
+Tutorial 2、Part I & 字符LM、shift、公平比较 & 18、21\\
+Part II Tutorial & LoRA、SFT、OPD、评价 & 22\\\bottomrule
+\end{longtable}
+
+\section{作业题型需要先掌握什么}
+\begin{longtable}{p{.2\linewidth}p{.7\linewidth}}
+\toprule 原题 & 阅读顺序与解题目标\\\midrule\endhead
+HW1 P1--2 & 第2、4、13、14章：秩、正规方程、SVD全部解、Ridge唯一性。\\
+HW1 P3 & 第3、6--7、11章：Laplace似然、平滑绝对损失、梯度与有限差分。\\
+HW1 P4--5 & 第5章：感知机进展/长度双界，Pocket历史最佳与当前参数。\\
+HW2 P1--2 & 第8、10--11章：概率与分数、Softmax Jacobian、平均梯度、动量。\\
+HW2 P3 & 第12章：Legendre递推、正交积分、随机目标归一化、干净总体误差。\\
+HW3 P1 & 第12--13章：固定折、平均损失的$m\lambda$、选择后重拟合。\\
+HW3 P2 & 第14章：按列放样本、中心化、薄SVD、像素MSE。\\
+HW3 P3 & 第16--19章：参数量、线性层合并、BP、验证选择检查点。\\\bottomrule
+\end{longtable}
+这些来自实际作业的学习重点，不是教师承诺的考试题目。已提供材料说明期末覆盖课程内容；伪维在批注课件明确标注不考，本书作为补充保留。未提供的新通知不能由本书推断。
+
+\section{跨章节最容易混用的约定}
+向量默认是列向量。回归数据每行一条样本；PCA每列一条样本；Transformer每行一个token。先写形状，再写乘法。内积输出标量，外积输出矩阵，Hadamard积逐元素计算。
+
+感知机用$\pm1$标签，BCE常用$0/1$，以$t=(y+1)/2$换算。logits是未归一化分数，Softmax/Sigmoid给模型概率。总损失、每样本平均、每token平均、每像素平均的分母不同。$\lambda\norm\theta^2$与$\lambda\norm\theta^2/2$也有不同梯度。
+
+训练误差用于拟合，验证用于选择，测试估计最终风险；有限测试误差不等于总体误差。理论界是条件下的充分保证，不是实测性能。参数由训练优化，学习率、簇数、隐藏宽度等超参数由设计或验证选择。
+
+\section{保留主题，但不照抄原文错误}
+二元交叉熵采用正确的两个负对数项；VC示例按$d_{\rm VC}=3,\epsilon=\delta=0.1$重算，29300满足给定界，22000不满足；Adam二阶矩使用$\beta_2$，修正量与递推状态分开；AdamW衰减当前权重；mask使用条件填充，避免$0\times(-\infty)$；LayerNorm补数值稳定项。欠定系统对任意标签可零残差还需满行秩，PCA散布矩阵与协方差有尺度区别。旧版k-means例题提前停止的问题已完整重算。
+
+课件实验图和经验比较只代表原设定，本书自编数字、示意图和例题不伪装成课程实测。本次教材编写没有重新运行课程训练实验。项目行政规则存在版本更新，教材不把旧规则写成新的执行要求。
+
+\section{第二遍可以沿哪些线索复习}
+先沿“数据表示→损失→求导→更新”复述一次，再沿“概率模型→似然→训练目标→泛化”复述，最后沿“线性表示→隐藏层→BP→注意力→语言模型”复述。遇到公式先说输入输出形状，再说固定谁、优化谁，最后代入一个小例。能完整做出例题后，再回原作业练习更大的矩阵与实验设计。
+
+旧讲义与独立中英术语表均保留。来源清单、文件哈希及独立检查记录见同目录 notes。
+
+\section{样卷新增词汇与题干表达}
+原有独立中英术语表继续适用，下面补充本次样卷的读题用语与后训练词汇。
+\begin{longtable}{p{46mm}p{27mm}p{73mm}}
+\toprule 英文&中文&读题时的具体含义\\\midrule\endhead
+single-choice&单选&恰好一个正确选项。\\
+multiple-choice&多选&本样卷至少两个正确选项。\\
+choose wrong statements&选择错误陈述&不要误选正确的公式。\\
+guaranteed for every&对所有情况保证&一个合法反例就能否定。\\
+justify briefly&简要说明理由&写算法名称后还要给选择依据。\\
+extrapolated point&外推点&Nesterov 在这里计算梯度。\\
+catalyst for overfitting&过拟合促进因素&在课程讨论情境下，增加它倾向于加重过拟合。\\
+generalization gap&泛化差距&样本外误差与训练误差之差，不等于上界本身。\\
+decoupled weight decay&解耦权重衰减&独立于自适应梯度缩放的参数收缩。\\
+coordinate-wise&逐坐标&平方、除法等分别作用于每个元素。\\
+causal mask&因果掩码&禁止当前位置读取未来位置。\\
+loss mask&损失掩码&指定哪些目标位置参与损失计分。\\
+concatenation&拼接&多头输出通常沿特征维拼接。\\
+vocabulary size&词表大小&输出分类器的类别数。\\
+subword tokenization&子词分词&用可复用的词片段构建序列。\\
+master weights&主权重副本&指定混合精度配置中用于更新的高精度参数副本。\\
+optimizer states&优化器状态&例如 Adam 一阶、二阶矩。\\
+activation memory&激活显存&中间表示的存储；18 字节账本不包含它。\\
+preferred / rejected response&偏好／被拒回答&DPO 比较的较好与较差答案。\\
+reference model&参考模型&衡量相对概率变化的固定模型。\\
+verifiable reward&可验证奖励&能由规则、答案或测试检查的奖励。\\
+rollout&采样生成轨迹&对一个问题生成的一条回答过程。\\
+advantage&优势&相对基准的好坏，GRPO 中由组内奖励构造。\\
+\bottomrule\end{longtable}

@@ -1,0 +1,12 @@
+\begin{studyfigure}{归一化余弦步长 $(\eta_t-\eta_{\min})/(\eta_0-\eta_{\min})$。中点为两端平均。}
+\begin{scope}[x=8cm,y=2.8cm]
+\draw[axisline](0,0)--(1.08,0)node[right]{$t/T$};
+\draw[axisline](0,0)--(0,1.13)node[above]{归一化步长};
+\draw[accent,thick,domain=0:1,samples=64] plot(\x,{(1+cos(180*\x))/2});
+\draw[dotted](.5,0)--(.5,.5)--(0,.5);
+\node[below]at(.5,0){$1/2$};
+\node[below]at(1,0){$1$};
+\node[left]at(0,.5){$1/2$};
+\node[left]at(0,1){$1$};
+\end{scope}
+\end{studyfigure}

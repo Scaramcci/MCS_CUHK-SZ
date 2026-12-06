@@ -1,0 +1,11 @@
+\begin{studyfigure}{$u^2$ 的割线（橙色）位于两个端点之间的曲线上方，$u=0$ 的切线（灰色）提供全局下界。}
+\begin{scope}[x=2cm,y=1.26cm]
+\draw[axisline] (-2.1,0)--(2.18,0) node[right]{$u$};
+\draw[axisline] (0,-.15)--(0,3.4) node[above]{$L(u)$};
+\draw[accent,very thick,domain=-1.75:1.75,samples=60] plot(\x,{\x*\x});
+\draw[warm,thick] (-1.25,1.5625)--(1.55,2.4025);
+\draw[densely dashed,gray,thick] (-1.75,0)--(1.75,0);
+\fill[warm] (-1.25,1.5625) circle(2pt);
+\fill[warm] (1.55,2.4025) circle(2pt);
+\end{scope}
+\end{studyfigure}

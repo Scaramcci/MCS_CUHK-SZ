@@ -1,0 +1,9 @@
+\begin{studyfigure}{最小二乘投影。灰线为可拟合的方向；对只含截距的三样本问题，这一方向就是全 1 向量。}
+\fill[inkblue!7] (0,0) -- (6,0) -- (7.1,1.1) -- (1.1,1.1) -- cycle;
+\draw[thick,gray] (.3,.47)--(6.5,.47) node[right]{$\mathrm{col}(X)$};
+\coordinate (o) at (1,.47); \coordinate (p) at (4,.47); \coordinate (y) at (4,2.5);
+\draw[flowline] (o)--(y) node[above]{$y$};
+\draw[flowline,accent] (o)--(p) node[midway,below]{$X\hat\theta$};
+\draw[dashed,warm,thick] (p)--(y) node[midway,right]{$e=y-X\hat\theta$};
+\draw (3.8,.47)--(3.8,.67)--(4,.67);
+\end{studyfigure}

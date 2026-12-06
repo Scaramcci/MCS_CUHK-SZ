@@ -1,0 +1,11 @@
+\begin{studyfigure}{损失取决于模型给真实标签的概率。给错答案很大信心时，真实类概率接近零，损失迅速增大。}
+\begin{scope}[x=7.5cm,y=1.35cm]
+\draw[axisline] (0,0)--(1.10,0) node[right]{真实类概率 $p_y$};
+\draw[axisline] (0,0)--(0,3.43) node[above]{$-\log p_y$};
+\draw[very thick,warm,domain=.045:1,samples=85] plot(\x,{-ln(\x)});
+\foreach \x in {.25,.5,1}{\draw[dotted] (\x,0)--(\x,{-ln(\x)});}
+\node[below] at (.25,0){$1/4$};
+\node[below] at (.5,0){$1/2$};
+\node[below] at (1,0){$1$};
+\end{scope}
+\end{studyfigure}
