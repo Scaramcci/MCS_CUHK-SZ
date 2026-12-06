@@ -1,0 +1,86 @@
+\documentclass[11pt,a4paper,fontset=fandol]{ctexart}
+\usepackage[margin=22mm]{geometry}
+\usepackage{amsmath,amssymb,graphicx,enumitem}
+\newcommand{\ans}[1]{\par\textbf{参考答案：}#1\par}
+\begin{document}
+\title{DDA5001 2026 年秋季模拟期末考试\\中文题目与参考答案}\date{}\maketitle
+考试时间：2 小时。总分 100 分：基本概念 55 分；机器学习模型的梯度优化 12 分；训练与测试 12 分；Transformer 与大语言模型 21 分。请在答题纸写姓名和学号。即使不能完成整题，也请写出会做的部分，可获得相应部分分数。
+
+本稿翻译同目录原题卷与 SLU 参考答案，答案紧随各小题。原图见对应原卷页码。译注与教师参考答案分开，避免将原答案中的简化表述或下标问题静默改写。
+\section*{第 1 题：基本概念（55 分）}
+单选题恰好一个正确答案。5 分多选题至少两个正确答案：全部选对且无错选得 5 分；漏选一个扣 2 分，错选一个扣 2 分；漏选两个扣 5 分，错选两个扣 5 分；全选扣 5 分（没有全部选项都正确的题）。本题不需要说明理由。
+\begin{enumerate}[label=(\alph*)]
+\item （3 分）感知机学习算法能学习一个二元线性分类器，使任意二元训练数据集的训练误差为零。判断正误。
+\ans{错误。需要数据线性可分。}
+\item （3 分）对于任意设计矩阵 $X$ 和目标向量 $y$，哪个学习问题保证有唯一解？
+\begin{enumerate}[label=(\arabic*)]\item $\min_\theta\|X\theta-y\|_2^2$。\item $\min_\theta\|X\theta-y\|_1$。\item $\min_\theta\|X\theta-y\|_2^2+\frac\lambda2\|\theta\|_2^2$，$\lambda>0$。\end{enumerate}
+\ans{(3)。}
+\item （3 分）有限假设空间 $\mathcal H$ 的泛化误差界如何随 $|\mathcal H|$ 变化？(1) 与 $|\mathcal H|$ 成正比；(2) 与 $\sqrt{|\mathcal H|}$ 成正比；(3) 对数式增长，即正比于 $\sqrt{\log|\mathcal H|}$；(4) 与其无关。
+\ans{(3)。}
+\item （3 分）已学得二元逻辑回归模型 $f_{\hat\theta}(x,y)=1/(1+\exp(-y\hat\theta^Tx))$。若 $\hat\theta^Tx\ne0$，如何将测试点分为 $+1$ 或 $-1$？
+\ans{$\operatorname{sign}(\hat\theta^Tx)$。判断 $f_{\hat\theta}(x,+1)>1/2$ 则为正类，或 $f_{\hat\theta}(x,-1)>1/2$ 则为负类，也正确。}
+\item （3 分）相较标准动量梯度下降，哪项正确描述 Nesterov 加速梯度下降（AGD）？(1) 在当前迭代点 $\theta_k$ 求梯度；(2) 在由 $\theta_k,\theta_{k-1}$ 组合得到的外推点 $w_k$ 求梯度；(3) AGD 的 $O(1/k)$ 比标准 GD 的 $O(1/k^2)$ 慢；(4) 需要 Hessian（二阶导数）。
+\ans{(2)。}
+\item （5 分，多选）哪些因素增大会倾向于加重过拟合？(1) 数据噪声水平 $\sigma^2$ 高；(2) 训练样本数 $n$ 大；(3) 目标模型复杂度很高；(4) 权重衰减的正则参数 $\lambda$ 大；(5) 假设空间 VC 维高。
+\ans{(1)、(3)、(5)。}
+\item （5 分，多选）选错误陈述：
+(1) $\lambda(\|\theta\|^2+\|\theta\|_1)$、$\lambda>0$ 可惩罚模型复杂度；(2) $-\lambda\|\theta\|^2$、$\lambda>0$ 可惩罚模型复杂度；(3) 验证估计样本外误差以减少过拟合；(4) 数据无限时验证误差可任意精确地近似样本外误差；(5) 可用测试集调整超参数，即做模型选择。
+\ans{(2)、(5)。}
+\item （5 分，多选）假设数据已中心化，哪些优化问题可导出 PCA？令 $S$ 为经验协方差矩阵。
+\begin{enumerate}[label=(\arabic*)]\item $\min_{A:A^TA=I}\sum_i\|x_i-AA^Tx_i\|_2^2$。\item $\max_{A:A^TA=I}\operatorname{trace}(A^TSA)$。\item $\min_{A:A^TA=I}\sum_i\|A^Tx_i\|_2^2$。\item $\min_{A:A^TA=I,\Theta}\|X-A\Theta\|_F^2$。\end{enumerate}
+\ans{(1)、(2)、(4)，三者等价。}
+\item （3 分）判断：k-means 等价于无约束低秩分解 $\min_{B,C}\|X-BC\|_F^2$。
+\ans{错误。$C$ 的每列必须是 one-hot 向量，把对应样本分给恰好一个簇。}
+\item （3 分）选错误陈述：(1) 有非线性隐藏激活的神经网络能表示非线性模型；(2) 网络最后一层在学到的表示上做线性回归或线性分类；(3) BP 包含前向和反向过程；(4) BP 的前向过程无需保存任何信息。
+\ans{(4)。}
+\item （3 分）选错误陈述：(1) 样本数很大的有限和问题中 SGD 每步比 GD 便宜得多；(2) 训练网络时 Adam 往往比 SGD 收敛快；(3) 余弦学习率不需要知道总迭代次数；(4) AdaGrad 对随机梯度做某种逐坐标归一化。
+\ans{(3)。}
+\item （5 分，多选）选错误陈述：(1) 注意力用于捕捉句子的语义结构；(2) 确定第 $i$ 个 token 的 $y_i$ 只使用其自身输入嵌入 $x_i$；(3) 自注意力用 query 与 key 内积算相似分数；(4) 多头注意力各头使用相同的 query、key、value 矩阵；(5) LayerNorm 无可训练参数；(6) 语言模型通常用 Transformer 建模条件概率，再以自回归方式预测下一个 token。
+\ans{(2)、(4)、(5)。}
+\item （3 分）现代 LLM 通常采用何种分词策略？(1) 字符级，以尽量缩小词表；(2) 整词级，给英语词典每个词一个 ID；(3) 无固定词表的随机哈希；(4) 以上都不是。
+\ans{(4)，使用子词分词。}
+\item （3 分）按课堂混合精度设置，用 AdamW 微调 $M$ 十亿参数的 LLM，保存权重、梯度、优化器状态（不含激活）约需多少 GPU 显存？(1) $4M$ GB；(2) $12M$ GB；(3) $16M$ GB；(4) $18M$ GB。
+\ans{(4)：FP16 模型 $2M$，FP32 主模型 $4M$，FP32 梯度 $4M$，优化器状态 $8M$，共 $18M$ GB。}
+\item （5 分，多选）选后训练的正确陈述：(1) SFT 与预训练使用完全不同的损失形式；(2) SFT 用损失 mask 使问题或 prompt token 不计入损失；(3) DPO 相对参考模型降低偏好回答 $y_w$ 的似然、提高被拒回答 $y_l$ 的似然；(4) 数学推理的 pass@k 不会随 $k$ 增大；(5) RLVR（如 GRPO）中 rollout 的优势 $A_i$ 用同组采样输出奖励计算。
+\ans{(2)、(5)。}
+\end{enumerate}
+\section*{第 2 题：机器学习模型的梯度优化（12 分）}
+考虑 $\ell_2$ 正则化二元逻辑回归，$\lambda>0$：
+\[\min_{\theta\in\mathbb R^d}J(\theta)=\underbrace{\frac1n\sum_{i=1}^n\log(1+\exp(-y_i\theta^Tx_i))}_{L(\theta)}+\frac\lambda2\|\theta\|_2^2.\]
+(a)（4 分）计算联合目标 $J$ 的梯度。
+\ans{$\nabla J=\nabla L+\nabla(\lambda\|\theta\|_2^2/2)=-\frac1n\sum_i\frac{y_i\exp(-y_i\theta^Tx_i)}{1+\exp(-y_i\theta^Tx_i)}x_i+\lambda\theta$。对数损失梯度 3 分，正则项梯度 1 分。}
+(b)（4 分）写第 $k$ 步 AdaGrad 与 AdamW 更新。$\theta_k,g_k$ 为参数和随机梯度，$m_k,v_k$ 为动量和自适应学习率状态。
+\ans{AdaGrad：$\theta_{k+1}=\theta_k-\mu_k g_k/\sqrt{\sum_{t=1}^kg_t^2}$，2 分；逐坐标形式或分母加入稳定常数 $\epsilon$ 也接受。AdamW 原解答写作
+$\theta_{k+1}=\theta_k-\mu_k m_k/(\sqrt{v_k}+\epsilon)-\mu_k\lambda\theta_{k-1}$，2 分，其中解耦衰减 1 分，主更新 1 分。$\epsilon=10^{-8}$ 或其他小数可接受。}
+\textbf{译注：}原解答衰减项下标为 $k-1$，与更新起点不一致；标准当前参数形式应为 $-\mu_k\lambda\theta_k$。平方与除法按坐标进行。
+
+(c)（4 分）在 $n=10^7$ 的海量数据上训练深层网络，希望使用 $\ell_2$ 正则（权重衰减）并快速收敛，选 Adam、AdamW 还是 SGD？简述理由。
+\ans{AdamW（1 分）。标准 Adam 将 $\ell_2$ 惩罚加到梯度，使衰减与自适应学习率耦合；AdamW 将衰减解耦，直接作用于参数。原解答将此称为等价于正确的 $\ell_2$ 正则（解释解耦 2 分）；原解答认为该大规模网络场景中 SGD 不如 Adam 收敛快（1 分）。}
+\textbf{译注：}解耦衰减并不数学等价于把 $\lambda\theta$ 加进 Adam 梯度；SGD 更慢也不是一般定理。上段保留参考答案的评分口径。
+\section*{第 3 题：训练与测试（12 分）}
+讨论随模型复杂度（VC 维 $d_{VC}$）变化的训练误差与泛化误差权衡。图 1 见原题第 5 页：虚线 $\operatorname{Er}_{in}$ 下降，黑实线 $\operatorname{Er}_{out}$ 先降后升，灰实线标为 model complexity，最低点横坐标为 $d^*_{VC}$。
+
+(a)（6 分）把样本量由 $n$ 增至 $n'\gg n$：(1) 训练和测试曲线如何移动？(2) 最优复杂度如何变化？
+\ans{训练误差曲线可能略上移（更多点更难完全拟合，1 分），测试误差曲线下移（泛化改善／方差减小，1 分），差距缩小（1 分）。最优复杂度右移（3 分），更多数据允许更复杂模型，而不那么早过拟合，可进一步减小偏差。}
+(b)（6 分）(1) 用大 $O$ 写课程 VC 泛化不等式，联系样本外误差、训练误差和泛化项 $\Omega(n,d_{VC},\delta)$；(2) 图中哪条曲线表示该泛化项？
+\ans{原解答给出 $\operatorname{Er}_{out}(f)\le\operatorname{Er}_{in}(f)+O(\sqrt{d_{VC}\log n\log(1/\delta)/n})$。共 4 分：$n$ 依赖 2 分，$d_{VC}$ 和 $\delta$ 各 1 分；忽略 $\log n$ 也接受。也接受精确形式
+\[\operatorname{Er}_{out}(f)\le\operatorname{Er}_{in}(f)+\sqrt{\frac8n\ln\frac{4((2n)^{d_{VC}}+1)}\delta}.\]
+(2) 标为 model complexity 的灰色实线，2 分。}
+\textbf{译注：}精确式展开的主要对数项是相加的 $d_{VC}\log n+\log(1/\delta)$；优先使用参考答案接受的精确式。曲线变化是典型趋势，不是每个数据集都保证如此。
+\section*{第 4 题：Transformer 与大语言模型（21 分）}
+分析缩放点积注意力及其计算性质。图 2 见原题第 6 页：$X$ 分别经 $W^{(q)},W^{(k)},W^{(v)}$ 得到 $Q,K,V$；$Q,K$ 矩阵乘法后缩放、softmax，再与 $V$ 相乘得到 $Y$。
+
+(a)（5 分）$Q,K,V\in\mathbb R^{n\times d}$，$n$ 是序列长，$d$ 是维数。(1) 写 $Y$ 的公式；(2) 解释 scale 的具体作用。
+\ans{$Y=\operatorname{softmax}(QK^T/\sqrt{d_k})V$（3 分），$d_k$ 换成 $d$ 也正确。缩放 $1/\sqrt{d_k}$ 使梯度和训练过程更稳定（2 分）。}
+(b)（4 分）自回归 LLM（如 GPT、Llama）训练须保证因果性。(1) 为什么需要 causal mask？(2) 定义 $n\times n$ 掩码 $M^{causal}$ 的元素。
+\ans{位置 $t$ 的预测只依赖位置不晚于 $t$ 的 token。不加 mask 会看到未来，导致模型通过复制真值作弊而非学习语言结构（2 分，表达意思即可）。
+$M^{causal}_{ij}=0$ 若 $j\le i$，否则 $-\infty$（2 分）。}
+(c)（4 分）模型维数 $d=512$、$H=8$ 个头，$d_v=d_k=d/H$。(1) 单头查询权重 $W_h^{(q)}$ 的形状？(2) 拼接后输出权重 $W^{(o)}$ 的形状？
+\ans{(1) $512\times64$（2 分）：从 $d$ 维映射到 $d_k=64$ 维。(2) $512\times512$（2 分）：拼接维数 $Hd_v=d$，输出仍为 $d$。}
+(d)（5 分）分析长度 $n$、模型维数 $d$ 的自注意力：(1) 时间复杂度；(2) 存储复杂度。
+\ans{(1) $O(n^2d)$（3 分），来自 $QK^T$ 和加权求和的矩阵乘法。(2) $O(n^2)$（2 分），用于保存 $S=QK^T\in\mathbb R^{n\times n}$。}
+\textbf{译注：}此处是注意力核心和显式分数矩阵的口径；完整模块的投影另有 $O(nd^2)$ 时间。
+
+(e)（3 分）LM head 将特征变成下一个 token 的概率。给 $Z\in\mathbb R^{(n+1)\times d}$：(1) 权重 $W_{lm}$ 的形状？(2) 该最后一层实现了哪一种机器学习分类模型？
+\ans{(1) $d\times V$（2 分），$V$ 为词表大小。(2) 多类逻辑回归（1 分），即线性变换后接 softmax。}
+\end{document}
