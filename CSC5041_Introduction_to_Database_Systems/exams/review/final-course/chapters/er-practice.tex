@@ -1,0 +1,45 @@
+\subsection{往年题型：把二手交易描述画成 Chen 图}
+\example{从题面划出谁发布、谁购买、谁分类}
+用户有唯一编号、生日、年龄、地址（街道、城市）、多个电话。商品有唯一编号和标价，每件由恰好一个用户发布。每件商品至少有一个类别，类别有唯一编号和名称。用户可以买商品，成交记录为编号唯一的订单，保存成交价与时间。假定同一件实物可有取消后重开的订单，所以一件商品可对应多张订单。请画 ER 图。
+
+逐句读出两个方向。商品必须有一个发布人，用户可以暂未发布，故 $1:N$ 且商品全参与。类别可新建后暂未使用，但商品至少要有一类，故参与关系用商品侧双线。每个订单必须关联一个买家和一件商品，把订单当作有独立编号的实体。买家与发布者虽然都是 User，但对应两个不同联系。年龄画虚线椭圆，表示按生日和当前日期计算，本题假定无需保存年龄快照。
+\begin{fig}
+\node[ent](u)at(0,1){User};
+\node[ent](i)at(7,1){Item};
+\node[ent](o)at(3.5,-2.3){Order};
+\node[ent](c)at(7,-2.3){Category};
+\node[rel](p)at(3.5,1){发布};
+\node[rel](b)at(1.3,-2.3){购买};
+\node[rel](f)at(4.8,-.4){对应};
+\node[rel](k)at(7,-.6){归类};
+\draw (u)--node[above]{1}(p);
+\draw ([yshift=.65pt]p.east)--node[above]{N}([yshift=.65pt]i.west);
+\draw ([yshift=-.65pt]p.east)--([yshift=-.65pt]i.west);
+\draw (u)--node[left]{1}(b);
+\draw[draw=black,line width=.42pt,double=white,double distance=1pt](b)--node[above]{N}(o);
+\draw[draw=black,line width=.42pt,double=white,double distance=1pt](o)--node[right]{N}(f);
+\draw (f)--node[above]{1}(i);
+\draw[draw=black,line width=.42pt,double=white,double distance=1pt](i)--node[right]{M}(k);
+\draw (k)--node[right]{N}(c);
+\node[att](uid)at(-2,2){\underline{userID}};
+\node[att,double](tel)at(-2,1){电话};
+\node[att,dashed](age)at(-2,0){年龄};
+\node[att](dob)at(1,2.1){生日};
+\node[att](ad)at(0,3.2){地址};
+\node[att](st)at(-1.1,4.2){街道};
+\node[att](city)at(1.1,4.2){城市};
+\draw(u)--(uid) (u)--(tel) (u)--(age) (u)--(dob) (u)--(ad) (ad)--(st) (ad)--(city);
+\node[att](pid)at(6.4,2.4){\underline{itemID}};
+\node[att](pr)at(8.2,2.4){标价};
+\draw(i)--(pid) (i)--(pr);
+\node[att](oid)at(1.4,-3.6){\underline{orderID}};
+\node[att](amt)at(3.5,-3.6){成交价};
+\node[att](ot)at(5.1,-3.6){时间};
+\draw(o)--(oid) (o)--(amt) (o)--(ot);
+\node[att](cid)at(7.3,-3.6){\underline{categoryID}};
+\node[att](cn)at(9,-3.1){名称};
+\draw(c)--(cid) (c)--(cn);
+\end{fig}
+
+\textbf{原题新增需求如何处理。}咨询和浏览是可重复事件，同一个用户可能对同一商品问两次或看两次。若题目没有保证时间戳唯一，补充假设为事件各加唯一编号。将每个事件分别连到 User、Item，事件端双线且每端指向恰好一个对象。咨询内容属于咨询，停留时长可由退出减进入计算。浏览量、咨询量与近七日平均停留时长在商品端可画派生属性，写明七日筛选的时间依据。评价有自己的编号，连到评价者与订单。若评审要求只允许买家评价，除两条联系外写明业务约束。
+\source{2025--2026 Q1(a) 改编；属性符号和下划线按课程 ER 约定}

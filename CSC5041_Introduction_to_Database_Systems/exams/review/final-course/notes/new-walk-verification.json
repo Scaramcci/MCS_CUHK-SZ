@@ -1,0 +1,809 @@
+{
+  "checks": [
+    {
+      "name": "mock keys",
+      "actual": [
+        "AB"
+      ],
+      "expected": [
+        "AB"
+      ],
+      "passed": true
+    },
+    {
+      "name": "mock NF",
+      "actual": "1NF",
+      "expected": "1NF",
+      "passed": true
+    },
+    {
+      "name": "mock minimal",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "mock equivalent",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "mock subkeys",
+      "actual": [
+        [
+          "AB"
+        ],
+        [
+          "A"
+        ],
+        [
+          "C"
+        ]
+      ],
+      "expected": [
+        [
+          "AB"
+        ],
+        [
+          "A"
+        ],
+        [
+          "C"
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "name": "mock subNF",
+      "actual": [
+        "BCNF",
+        "BCNF",
+        "BCNF"
+      ],
+      "expected": [
+        "BCNF",
+        "BCNF",
+        "BCNF"
+      ],
+      "passed": true
+    },
+    {
+      "name": "mock dep preservation",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "mock intersection B closure",
+      "actual": "B",
+      "expected": "B",
+      "passed": true
+    },
+    {
+      "name": "mock counterexample satisfies F",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "fd walk keys",
+      "actual": [
+        "AC",
+        "AD"
+      ],
+      "expected": [
+        "AC",
+        "AD"
+      ],
+      "passed": true
+    },
+    {
+      "name": "fd walk changed keys",
+      "actual": [
+        "AE"
+      ],
+      "expected": [
+        "AE"
+      ],
+      "passed": true
+    },
+    {
+      "name": "borrow key",
+      "actual": [
+        "B"
+      ],
+      "expected": [
+        "B"
+      ],
+      "passed": true
+    },
+    {
+      "name": "borrow highest NF",
+      "actual": "2NF",
+      "expected": "2NF",
+      "passed": true
+    },
+    {
+      "name": "borrow mincover",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "borrow equiv",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "borrow split BCNF",
+      "actual": [
+        "BCNF",
+        "BCNF",
+        "BCNF"
+      ],
+      "expected": [
+        "BCNF",
+        "BCNF",
+        "BCNF"
+      ],
+      "passed": true
+    },
+    {
+      "name": "borrow preserve",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "borrow noB highest NF",
+      "actual": "1NF",
+      "expected": "1NF",
+      "passed": true
+    },
+    {
+      "name": "mentor keys",
+      "actual": [
+        "MS",
+        "PS"
+      ],
+      "expected": [
+        "MS",
+        "PS"
+      ],
+      "passed": true
+    },
+    {
+      "name": "mentor NF",
+      "actual": "3NF",
+      "expected": "3NF",
+      "passed": true
+    },
+    {
+      "name": "mentorO keys",
+      "actual": [
+        "MS",
+        "PS"
+      ],
+      "expected": [
+        "MS",
+        "PS"
+      ],
+      "passed": true
+    },
+    {
+      "name": "mentorO NF",
+      "actual": "1NF",
+      "expected": "1NF",
+      "passed": true
+    },
+    {
+      "name": "mentor BCNF decomp losesSPM",
+      "actual": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "name": "mock cache order LRU",
+      "actual": [
+        [
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          2,
+          3,
+          1
+        ],
+        [
+          3,
+          1,
+          4
+        ],
+        [
+          1,
+          4,
+          2
+        ],
+        [
+          4,
+          2,
+          1
+        ],
+        [
+          2,
+          1,
+          5
+        ]
+      ],
+      "expected": [
+        [
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          2,
+          3,
+          1
+        ],
+        [
+          3,
+          1,
+          4
+        ],
+        [
+          1,
+          4,
+          2
+        ],
+        [
+          4,
+          2,
+          1
+        ],
+        [
+          2,
+          1,
+          5
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "name": "mock cache hits LRU",
+      "actual": 2,
+      "expected": 2,
+      "passed": true
+    },
+    {
+      "name": "mock cache order MRU",
+      "actual": [
+        [
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          2,
+          3,
+          1
+        ],
+        [
+          2,
+          3,
+          4
+        ],
+        [
+          3,
+          4,
+          2
+        ],
+        [
+          3,
+          4,
+          1
+        ],
+        [
+          3,
+          4,
+          5
+        ]
+      ],
+      "expected": [
+        [
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          2,
+          3,
+          1
+        ],
+        [
+          2,
+          3,
+          4
+        ],
+        [
+          3,
+          4,
+          2
+        ],
+        [
+          3,
+          4,
+          1
+        ],
+        [
+          3,
+          4,
+          5
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "name": "mock cache hits MRU",
+      "actual": 2,
+      "expected": 2,
+      "passed": true
+    },
+    {
+      "name": "mock cache order FIFO",
+      "actual": [
+        [
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          2,
+          3,
+          4
+        ],
+        [
+          2,
+          3,
+          4
+        ],
+        [
+          3,
+          4,
+          1
+        ],
+        [
+          4,
+          1,
+          5
+        ]
+      ],
+      "expected": [
+        [
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          2,
+          3,
+          4
+        ],
+        [
+          2,
+          3,
+          4
+        ],
+        [
+          3,
+          4,
+          1
+        ],
+        [
+          4,
+          1,
+          5
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "name": "mock cache hits FIFO",
+      "actual": 2,
+      "expected": 2,
+      "passed": true
+    },
+    {
+      "name": "mock next page2 hits",
+      "actual": [
+        true,
+        false,
+        false
+      ],
+      "expected": [
+        true,
+        false,
+        false
+      ],
+      "passed": true
+    },
+    {
+      "name": "buffer walk hits",
+      "actual": [
+        1,
+        2,
+        2
+      ],
+      "expected": [
+        1,
+        2,
+        2
+      ],
+      "passed": true
+    },
+    {
+      "name": "mock conflict edges",
+      "actual": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "expected": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "name": "mock RTS after r2",
+      "actual": 9,
+      "expected": 9,
+      "passed": true
+    },
+    {
+      "name": "mock old writer abort",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    }
+  ],
+  "passed": 34,
+  "failed": [],
+  "mock_projections": {
+    "ABC": [
+      [
+        "AB",
+        "C"
+      ]
+    ],
+    "AD": [
+      [
+        "A",
+        "D"
+      ]
+    ],
+    "CE": [
+      [
+        "C",
+        "E"
+      ]
+    ]
+  },
+  "mock_cache": {
+    "LRU": [
+      {
+        "page": 1,
+        "hit": false,
+        "evicted": null,
+        "order": [
+          1
+        ]
+      },
+      {
+        "page": 2,
+        "hit": false,
+        "evicted": null,
+        "order": [
+          1,
+          2
+        ]
+      },
+      {
+        "page": 3,
+        "hit": false,
+        "evicted": null,
+        "order": [
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "page": 1,
+        "hit": true,
+        "evicted": null,
+        "order": [
+          2,
+          3,
+          1
+        ]
+      },
+      {
+        "page": 4,
+        "hit": false,
+        "evicted": 2,
+        "order": [
+          3,
+          1,
+          4
+        ]
+      },
+      {
+        "page": 2,
+        "hit": false,
+        "evicted": 3,
+        "order": [
+          1,
+          4,
+          2
+        ]
+      },
+      {
+        "page": 1,
+        "hit": true,
+        "evicted": null,
+        "order": [
+          4,
+          2,
+          1
+        ]
+      },
+      {
+        "page": 5,
+        "hit": false,
+        "evicted": 4,
+        "order": [
+          2,
+          1,
+          5
+        ]
+      }
+    ],
+    "MRU": [
+      {
+        "page": 1,
+        "hit": false,
+        "evicted": null,
+        "order": [
+          1
+        ]
+      },
+      {
+        "page": 2,
+        "hit": false,
+        "evicted": null,
+        "order": [
+          1,
+          2
+        ]
+      },
+      {
+        "page": 3,
+        "hit": false,
+        "evicted": null,
+        "order": [
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "page": 1,
+        "hit": true,
+        "evicted": null,
+        "order": [
+          2,
+          3,
+          1
+        ]
+      },
+      {
+        "page": 4,
+        "hit": false,
+        "evicted": 1,
+        "order": [
+          2,
+          3,
+          4
+        ]
+      },
+      {
+        "page": 2,
+        "hit": true,
+        "evicted": null,
+        "order": [
+          3,
+          4,
+          2
+        ]
+      },
+      {
+        "page": 1,
+        "hit": false,
+        "evicted": 2,
+        "order": [
+          3,
+          4,
+          1
+        ]
+      },
+      {
+        "page": 5,
+        "hit": false,
+        "evicted": 1,
+        "order": [
+          3,
+          4,
+          5
+        ]
+      }
+    ],
+    "FIFO": [
+      {
+        "page": 1,
+        "hit": false,
+        "evicted": null,
+        "order": [
+          1
+        ]
+      },
+      {
+        "page": 2,
+        "hit": false,
+        "evicted": null,
+        "order": [
+          1,
+          2
+        ]
+      },
+      {
+        "page": 3,
+        "hit": false,
+        "evicted": null,
+        "order": [
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "page": 1,
+        "hit": true,
+        "evicted": null,
+        "order": [
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "page": 4,
+        "hit": false,
+        "evicted": 1,
+        "order": [
+          2,
+          3,
+          4
+        ]
+      },
+      {
+        "page": 2,
+        "hit": true,
+        "evicted": null,
+        "order": [
+          2,
+          3,
+          4
+        ]
+      },
+      {
+        "page": 1,
+        "hit": false,
+        "evicted": 2,
+        "order": [
+          3,
+          4,
+          1
+        ]
+      },
+      {
+        "page": 5,
+        "hit": false,
+        "evicted": 3,
+        "order": [
+          4,
+          1,
+          5
+        ]
+      }
+    ]
+  },
+  "input_hashes": {
+    "mock.tex": "2e609a03d3038b9e62fab3789c340f8176ac13315bf08a25f0f9475d144d3b05",
+    "design-walk.tex": "b916b7f130afa4d6c3c119c246fdaa2bb95b99f5fa388797e841bc080dff7768",
+    "fd-walk.tex": "03b32a496d9fbd087597ad50afe83917b6498c5952bed9bada45ad762f1a4773",
+    "nf-walk.tex": "47a1fff2a6d0c6f961ffd938821a7395a4424dd407d0cafaa99ec4fbd34fe994",
+    "buffer-walk.tex": "1252e6135c577e10a5a4b0ce88b832f4888dd9680572fe2b482fe9fd829079e4",
+    "tx-walk.tex": "2f8c57702a75d13c14187374c81bc7f011a1199a89e1a03dcd7ac9cdd975b90b",
+    "index-walk.tex": "594151bbe9f968ba382a577821305ffd24c8c382d9c365dc696e95c2113bc584",
+    "ra-walk.tex": "2a4dfc5b1db4b02b7f8a4e46e44572718b313f47ebb7f051eee8ce7b17532a54",
+    "mapping-walk.tex": "cca74f512f1babbcc8213fc5f4164135d836bddedc90d55db1f3ac59063c0f89",
+    "er-walk.tex": "4b09d93d656abd608f3463c5a28aa7b931b71574355d8c886f76c1fe8188ad75"
+  }
+}

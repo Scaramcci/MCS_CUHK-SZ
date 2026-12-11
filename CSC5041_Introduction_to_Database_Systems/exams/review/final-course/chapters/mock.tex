@@ -1,0 +1,117 @@
+\chapter{独立练习：把题目做完，再看每一步的答案}{ch:mock}
+这是一套自编练习，题型参考三份跨校卷与本学期小测。先只看题面。写到卡住时，先在草稿上画表头、写下已有数据或列出当前状态，再决定用哪条规则。答案从下一页开始，可分块完成。
+
+\subsection*{题面}
+\textbf{1. 画 ER 并转表。}学生由学号唯一标识，另有姓名、若干电话。设备由设备号唯一标识，记录名称。设备的配件仅在同一台设备内部用配件编号唯一标识，另有配件名称。学生可发起多次借用，一次借用由独立编号标识，必须属于一位学生并涉及一件设备。记录借出、归还时刻，均已归还的借用可计算其时长。设备可以从未借出。画图后写各表的主外键，并回答为什么学生与设备号不能合起来作为借用表的主键。
+
+\textbf{2. 写关系代数。}设学生表 $S(s,n)$，借用表 $B(b,s,d,y)$ 包含事件号、学号、设备号、年份；分类表 $K(d,k)$ 可为每个设备记录多个类别。(a) 求从未借过“摄影”类设备的学生学号，包含从未借用的学生。(b) 求只在 2025 年有借用记录且至少有一次借用的学生姓名。(c) 求在 2025 年借过至少两种不同设备的学号，同时写出一名学生两次借同一设备为何不够。
+
+\textbf{3. 做关系设计。}给 $R(A,B,C,D,E)$ 及 $F=\{AB\to CE,A\to D,C\to E\}$，属性均为原子。(a) 求全部候选键和最高范式。(b) 求最小覆盖。(c) 进行 3NF 综合，给出所获子表、每表候选键，证明无损性和依赖保持。(d) 若另有人建议拆为 ABD 和 BCE，判断是否无损。
+
+\textbf{4. 手算替换并判断索引。}空池有 3 个帧，依次访问 $1,2,3,1,4,2,1,5$。写三种策略完整轨迹与命中率。若多给一次访问页 2，哪几种命中？另有一种查询要按编号找 $[200,350]$ 内的设备，树索引与常规哈希应优先选哪一个，为什么？
+
+\textbf{5. 并发。}(a) 求调度
+$r_1(A),r_2(B),w_1(A),r_3(A),w_2(B),r_1(B),w_3(C)$
+的冲突图，若无环写等价串行序。(b) T1 持 S(X)，T2 持 S(X)。T1 申请 X(X)，T2 申请 X(X)，写推进状态和等待图。(c) 时间戳 T1=5，T2=9。X 初始读写时间戳都是 0；先 $r_2(X)$，后 $w_1(X)$，两步如何处理？(d) 一个用户开着只读事务看旧值，另一个用户已提交新版本。哪种并发思想能让旧事务继续读取旧值？
+\clearpage
+\subsection{答案 1：先把每条线当作一条可读的业务规则}
+先画 Student、Device、Borrow 三个强实体，分别有全局学号、设备号、借用号。Part 的编号只在单个 Device 内唯一，画双矩形，由 Device 通过双菱形识别。Student 的电话用双椭圆。Borrow 的 Duration 用虚线椭圆，在有归还时刻时由归还减借出求得。
+\begin{fig}
+\node[ent](s)at(0,0){Student};
+\node[rel](p)at(2.5,0){发起};
+\node[ent](b)at(5,0){Borrow};
+\node[rel](u)at(7.7,0){涉及};
+\node[ent](d)at(10.3,0){Device};
+\node[rel,double](h)at(10.3,-1.5){拥有};
+\node[ent](t)at(10.3,-3){Part};
+\draw ([xshift=-1pt,yshift=1pt]t.north west) rectangle ([xshift=1pt,yshift=-1pt]t.south east);
+\draw(s)--node[above]{1}(p);
+\draw ([yshift=.65pt]p.east)--node[above]{N}([yshift=.65pt]b.west);
+\draw ([yshift=-.65pt]p.east)--([yshift=-.65pt]b.west);
+\draw ([yshift=.65pt]b.east)--node[above]{N}([yshift=.65pt]u.west);
+\draw ([yshift=-.65pt]b.east)--([yshift=-.65pt]u.west);
+\draw(u)--node[above]{1}(d);
+\draw(d)--node[right]{1}(h);
+\draw ([xshift=-.65pt]h.south)--([xshift=-.65pt,yshift=1pt]t.north);
+\draw ([xshift=.65pt]h.south)--node[right]{N}([xshift=.65pt,yshift=1pt]t.north);
+\node[att](sid)at(-1,1.3){\underline{学号}};
+\node[att](sn)at(1,1.3){姓名};
+\node[att,double](phone)at(0,-1.4){电话};
+\draw(s)--(sid) (s)--(sn) (s)--(phone);
+\node[att](bid)at(5,1.3){\underline{借用号}};
+\node[att](from)at(3.4,-1.6){借出};
+\node[att](back)at(5,-1.9){归还};
+\node[att,dashed](duration)at(6.7,-1.5){时长};
+\draw(b)--(bid) (b)--(from) (b)--(back) (b)--(duration);
+\node[att](did)at(9.1,1.4){\underline{设备号}};
+\node[att](dn)at(11.5,1.4){设备名};
+\draw(d)--(did) (d)--(dn);
+\node[att](pid)at(8.2,-3.45){\textcolor{black}{配件编号}};
+\node[att](partname)at(11.7,-3.8){配件名};
+\draw(t)--(pid) (t)--(partname);
+\draw[dashed] ([yshift=1pt]pid.south west)--([yshift=1pt]pid.south east);
+\end{fig}
+图中配件编号用虚线下划线。转表时补齐所属设备编号。发起和涉及联系都吸收到 Borrow 的多端。如下表，下划线只表示主键；列是否还承担外键由右侧另标。
+\begin{data}{@{}lp{.38\linewidth}p{.38\linewidth}@{}}
+关系 & 记法 & 外键 \\ \midrule
+学生 & $Student(\underline{s},name)$ & 无 \\
+电话 & $Phone(\underline{s,phone})$ & $s$ 指向 Student \\
+设备 & $Device(\underline{d},title)$ & 无 \\
+配件 & $Part(\underline{d,p},name)$ & $d$ 指向 Device \\
+借用 & $Borrow(\underline{b},s,d,out,back)$ & $s,d$ 分别引用 Student 和 Device，且必填 \\
+\end{data}
+学生 S01 周一和周五各借 D01，两行 $(S01,D01)$ 相同。借用号区分事件，因此 $s,d$ 组合不唯一。若答案少了独立的电话表，试着放两个电话号码就会发现原模式缺少位置。题面没有规定每件设备必须至少有一个配件，因此设备到识别联系画单线。
+
+\subsection{答案 2：每做一步，检查集合里的行是什么}
+(a) 先连接 $J=B\bowtie_{B.d=K.d}K$。任何借用记录可能匹配多种类别，所以不能先把不属于摄影的那几行当作答案。找坏证据 $X=\pi_s(\sigma_{k=\text{摄影}}J)$，最终 $\pi_s(S)-X$。从学生出发，S 中没有借用记录的人自然保留。
+
+(b) 令 $B_{25}=\sigma_{y=2025}(B)$，$B_o=\sigma_{y\ne2025}(B)$。合格学号 $G=\pi_s(B_{25})-\pi_s(B_o)$，再返回 $\pi_n(G\bowtie S)$。如果某人有 2024 和 2025 各一条，两边都出现，差集会删掉这个人。这个反例能检验你是否把 only 误写成 exists。
+
+(c) 先投影 $P=\pi_{s,d}(B_{25})$，每对 $(s,d)$ 只出现一次。按 s 分组 $C=\gamma_{s;\operatorname{COUNT}(d)\to m}(P)$，最后 $\pi_s\sigma_{m\ge2}(C)$。若以自连接作答，将 P 改名两份，连接条件为学号相同、设备号不相同，投影任一份的学号。两次借同一台设备无法给出 $d_1\ne d_2$ 的证据。
+
+\subsection{答案 3：从键推到范式，再证明拆表}
+(a) A、B 在所有规则的右侧都没有出现，所以每个键须含 AB。从 AB 用 $AB\to CE$ 得 ABCE，再由 A 得 D，闭包覆盖全表；所以唯一候选键 AB，主属性 A、B。$A\to D$ 左侧只是键的一部分，D 非主属性，违反 2NF。给定属性原子，所以最高 1NF。
+
+(b) 拆成 $AB\to C,AB\to E,A\to D,C\to E$。在不使用 $AB\to E$ 时仍能经 $AB\to C\to E$ 得 E，故删去。$A^+=AD$、$B^+=B$，没有一者能推出 C，所以 $AB\to C$ 的左端不能缩。删该依赖后 $(AB)^+=ABD$，失 C；删 $A\to D$ 后 $A^+=A$，失 D；删 $C\to E$ 后 $C^+=C$，失 E。留下这三条就是最小覆盖。
+
+(c) 由三种左侧各得 ABC、AD、CE，局部键分别 AB、A、C。ABC 已含原表键，不补键表。先合 ABC 和 AD，共同 A 决定 AD；再合 ABCD 和 CE，共同 C 决定 CE，所以无损。三条最小覆盖囊括在三个子表里，局部约束联合推出全部原依赖。AD、CE 各自只有其键参加非平凡决定，ABC 投影也只有超键左端能推出新属性，故这里三个表还同时满足 BCNF。
+
+(d) ABD 与 BCE 的交为 B，$B^+=B$，不能决定 ABD 或 BCE，故有损。反例：两个不同的 A 与同一个 B 配对，分别关联不同的 C。连接时会把某一个 A 及其 D 接到另一个 A 对应的 C、E，产生新行。
+
+\clearpage
+\subsection{答案 4：画框的内容与最近访问顺序}
+LRU、MRU 列按使用旧到新，FIFO 按装入早到晚。H=命中，M=缺页。命中时 LRU 和 MRU 都将页移到末尾，缺页时两者选择相反的端点。FIFO 根本不因命中调整位置。
+\begin{data}{@{}rrlll@{}}
+步 & 页 & LRU & MRU & FIFO \\ \midrule
+1 & 1 & 1 M & 1 M & 1 M \\
+2 & 2 & 1,2 M & 1,2 M & 1,2 M \\
+3 & 3 & 1,2,3 M & 1,2,3 M & 1,2,3 M \\
+4 & 1 & 2,3,1 H & 2,3,1 H & 1,2,3 H \\
+5 & 4 & 3,1,4 M & 2,3,4 M & 2,3,4 M \\
+6 & 2 & 1,4,2 M & 3,4,2 H & 2,3,4 H \\
+7 & 1 & 4,2,1 H & 3,4,1 M & 3,4,1 M \\
+8 & 5 & 2,1,5 M & 3,4,5 M & 4,1,5 M \\
+\end{data}
+三者恰好都是 $2/8=25\%$。若多给一次页 2，只 LRU 命中，因为第8步后只有它还保留 2。前八步命中率相等，状态却不同。范围检索首选树，能找到下界附近的有序叶，再顺序读至上界；常规哈希适合按相等条件进入一个候选桶。
+
+\subsection{答案 5：先完成数据项证据，再写事务顺序}
+(a) A 上 $w_1(A)$ 先于 $r_3(A)$，故 $1\to3$；$r_1(A)$ 与 $r_3(A)$ 都是读，不加边。B 上 $w_2(B)$ 先于 $r_1(B)$，给 $2\to1$。C 只有 T3 访问，无跨事务冲突。两条边拼成 $T_2\to T_1\to T_3$，图无环，等价串行顺序依此读出。
+
+(b) 两个 S 锁可以共存。T1 试图升 X 时受 T2 的 S 阻塞，边 $1\to2$；T2 试图升 X 时也受 T1 的 S 阻塞，边 $2\to1$，形成等待环。两个写均还未获准。若安排 T1 在首次读前直接申请排他锁，T2 会先等，这个双升级环便不会发生。
+
+(c) $r_2(X)$ 合法，9 不小于 WTS=0，令 RTS=9。$w_1(X)$ 要求其 5 不小于 RTS 和 WTS，但 $5<9$，所以是过时写，基本时间戳排序拒绝并中止 T1；没有任何成功写，WTS 仍为 0。
+
+(d) 多版本并发控制保留旧版本，使事务可依快照可见性读到旧值。是否允许旧读、哪个版本可见由系统的可见性规则决定。乐观并发控制描述的是先做再验证，并不能仅凭这个名字推出系统保存了旧版本。
+
+
+\subsection{错了一题，回到哪一步重做}
+先对照第一处与答案不同的步骤，找到产生分歧的地方。把题面中的数字或名字换掉，再做一次。若只是抄错最后的数字，重算那一列即可；若中间表结构就不同，要回到对照的小节。
+\begin{data}{@{}p{.39\linewidth}p{.52\linewidth}@{}}
+你遇到的情况 & 下一次在草稿上先写什么 \\ \midrule
+ER 图把两边全参与画反 & 为每个实体各写一句「固定一个对象，它至少对应几个？」见第\ref{ch:er}章 \\
+代数题用筛选表达 only & 写候选集合和坏证据集合的列名，确保最后二者结构相同。见第\ref{ch:ra}章 \\
+会找一个键，却不知道是否找全 & 先圈从未出现在右侧的属性，再解释其余属性分支。见第\ref{ch:fd}章 \\
+能拆表，但无损和保持依赖都只写「有」 & 各写一份证据：公共列的闭包、子表能检查哪条规则。见第\ref{ch:decomp}章 \\
+缓存三列从某一步以后都错 & 对照第一次满帧缺页与此前最后一次命中。见第\ref{ch:storage}章 \\
+把锁申请写成实际读写 & 明写谁持有锁、谁在等待；阻塞者的后续操作留空。见第\ref{ch:transactions}章 \\
+\end{data}

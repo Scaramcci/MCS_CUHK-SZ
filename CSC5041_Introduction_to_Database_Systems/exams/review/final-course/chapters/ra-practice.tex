@@ -1,0 +1,33 @@
+\subsection{往年题型：否定、多表连接与分组}
+\example{多类别对象中，“不属于 AI”怎样写}
+令 $Course(c,n)$ 保存编号和名称，$Category(c,k)$ 保存课程和类别。
+\begin{data}{ll|ll}
+\multicolumn{2}{c|}{Course} & \multicolumn{2}{c}{Category}\\
+$c$ & $n$ & $c$ & $k$ \\ \midrule
+C1 & 数据分析 & C1 & AI \\
+C2 & 数据分析 & C1 & Statistics \\
+C3 & 操作系统 & C2 & Statistics \\
+\end{data}
+先找有 AI 类别的课程编号 $B=\pi_c(\sigma_{k=\text{AI}}Category)$，然后 $G=\pi_c(Course)-B$，最后 $\pi_n(G\bowtie Course)$。C1 虽还有 Statistics 标签，仍被剔除。无分类的 C3 保留。如果在名称层面做减法，C2 与 C1 同名而被误删。此题对 2023--24 的药品类别与 2024--25 的课程类别完全同构。
+\example{只在指定年份，且没选同类别的其他课}
+令 $E(s,c,d)$ 表示选课，$K(c,k)$ 表示课程类别。称“只在 2023 年”是对学生的全部选课作限制，且至少一次选课；“同类别”指共享任一类别。把 $d\in2023$ 写作 $2023\text{-}01\text{-}01\le d<2024\text{-}01\text{-}01$。
+\[
+E_{23}=\sigma_{d\in2023}E,\quad S=\pi_s E_{23}-\pi_s(\sigma_{d\notin2023}E),\quad
+P=\pi_{s,c}(S\bowtie E_{23}).
+\]
+这里先把跨年学生整个排除，单独筛出 2023 年的记录不会做这一步。下一步在候选对中找到同一人、不同课、同一类别的证据。令 $H=P\bowtie K$，把 $H$ 重命名两份 $H_1,H_2$，则：
+\[
+B=\rho_{s,c}\!\left(\pi_{H_1.s,H_1.c}
+ (H_1\bowtie_{H_1.s=H_2.s\;\land\; H_1.c\ne H_2.c\;\land\;H_1.k=H_2.k}H_2)\right).
+\]
+答案 $P-B$。例如 S1 当年选 C1/C2，两门共享 Statistics，于是两对都有坏证据；S2 当年选 C3 且无其他记录则保留；S3 两年皆有记录，在第一关便出局。如果题目将年份限定在“学生与这门课程”上，第一关改在 $(s,c)$ 上减跨年的配对，自连接的另一份应看该学生所有选课。读题有歧义时，先写出采用的解释。
+\example{先筛客户，再按药品累计数量}
+题意为女性发烧客户购买同一药品的总量大于 5。先筛出客户关系中的相应记录：\[F=\sigma_{gender=\text{female}\land\text{Fever}\;\mathrm{in}\;diagnose}(Customer).\]接着做 $J=F\bowtie_{F.cID=Sale.cID}Sale$，然后 $A=\gamma_{dID;\operatorname{SUM}(quantity)\to q}(J)$，输出 $\pi_{dID}\sigma_{q>5}(A)$。如果两人分别买 2 和 4，单条都不超过 5，总量为 6 仍合格；无关客户的数量不能入组。先投影成 $(dID,quantity)$ 会把不同人的相同数量合并，丢掉真实销量。
+\example{销售综合题：只卖贵商品、三类且总额过线}
+用 $O(o,c,s,d,a)$ 表示订单编号、顾客、销售员、日期、订单总额，$L(o,p,q,u)$ 表示明细，$P(p,k,b)$ 表示商品、类别、目录价，$S(s,n)$ 表示销售员和姓名。假设 “since 2025” 含 2025 年 1 月 1 日，题面的商品价格取目录价 $b$，订单总销售额用每张订单的 $a$。
+\begin{enumerate}
+\item 若需找向顾客 A 卖过 Electronics 的销售员，先用真实顾客编号 $c_A$ 筛订单，再从 $O\bowtie L\bowtie P$ 中筛类别和顾客，投影 $s$ 后取 $n$。若题面只给名字，先连接 Customer，按名字找可能的所有顾客编号。
+\item 求从该日起只卖过价格大于 1000 的销售员。令 $J=\sigma_{d\ge\text{2025-01-01}}(O)\bowtie L\bowtie P$。答案为 $\pi_n\big(S\bowtie(\pi_sJ-\pi_s\sigma_{b\le1000}J)\big)$。有卖 1200 也有卖 800 的销售员会在坏集合中被剔除；该时段没有销售的人也不会凭空进入。
+\item 求卖出至少三种类别且总额超过 50000 的销售员。类别先去重 $D=\pi_{s,k}(O\bowtie L\bowtie P)$，汇总 $C=\gamma_{s;\operatorname{COUNT}(k)\to m}(D)$。金额独立从订单汇总 $A=\gamma_{s;\operatorname{SUM}(a)\to z}(O)$。答案 $\pi_n(S\bowtie\sigma_{m\ge3}C\bowtie\sigma_{z>50000}A)$。一张 30000 元订单有三条明细，连接后若直接加订单总额会算成 90000；如果题目给的是成交明细价，可对每条明细的 $q\times u$ 求和，此时要保持明细粒度。
+\end{enumerate}
+\source{2023--2024 Q2(a)--(c)，2024--2025 Q2(a),(c)，2025--2026 Q2(a)--(c) 同题型；Quiz 1 Q3 用同样方法处理差集和自连接}

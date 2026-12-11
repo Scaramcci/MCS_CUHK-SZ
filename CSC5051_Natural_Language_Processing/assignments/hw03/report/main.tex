@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{iclr2024_conference,times,booktabs,graphicx,hyperref}
+\iclrfinalcopy
+\title{Error-driven financial sentiment classification with Qwen2.5}
+\author{Name: ZhongKunyuan\quad Student ID: 226040255}
+\begin{document}
+\maketitle
+\begin{abstract}
+\input{abstract.tex}
+\end{abstract}
+\section{Research Topic}
+We study the direction of financial news from the investor's perspective. A statement may report a positive profit while describing a decline in earnings. Recognizing this distinction matters for separating negative from neutral and positive news. Our Track B experiment uses Qwen2.5-7B-Instruct and the unanimous-annotator subset of Financial PhraseBank (Malo et al., 2014).
+\section{Experiment Design}
+After deduplicating normalized news sentences, we stratified by sentiment using seed 42. The source ZIP and split hashes are recorded with the code. Exact normalized sentences are disjoint across splits. The training pool contains 1,500 sentences (201 negative, 920 neutral, 379 positive). Development and hidden test each contain 200 (27 negative, 123 neutral, 50 positive). Macro-F1 gives each class equal weight; accuracy summarizes overall correctness. For each sentence we score the next-token logits of the three legal labels. All runs use the same label order. This constrained classifier isolates label choice from spelling and output-format errors.
+\section{Code Implementation}
+The Python programs prepare the data, fit a low-rank adapter, and save per-example predictions with all three label logits. The adapter targets the query, key, value and output projections. Training uses 4-bit NF4 weights, bfloat16 compute, rank 8, scaling parameter 16, dropout 0.05 and AdamW at $10^{-4}$. Each microbatch contains one example, and gradients accumulate over groups of up to 16. The loss is restricted to the label token. The training and baseline evaluation instructions are identical.
+We ran the tutorial and the financial tasks in separate processes on NVIDIA RTX 3090 cards (24 GiB, driver 570.124.04). Python 3.11.18, PyTorch 2.7.1, Transformers 4.57.6, PEFT 0.18.0, and bitsandbytes 0.50.2 were used. The financial pipeline saves each label logit so calibration settings can be compared without additional inference.
+\section{RSI Results}
+\input{results.tex}
+\section{Analysis and Conclusion}
+\input{analysis.tex}
+\paragraph{Tutorial comparison.} \input{tutorial-analysis.tex}
+\section*{Acknowledgment}
+This work uses the teaching materials for CSC6052 / MDS5110 / CSC5051, Fall 2026, The Chinese University of Hong Kong, Shenzhen.
+\paragraph{Data source.} P. Malo et al. (2014), Good Debt or Bad Debt: Detecting Semantic Orientations in Economic Texts. \emph{Journal of the Association for Information Science and Technology}, 65(4), 782--796. \href{https://doi.org/10.1002/asi.23062}{doi:10.1002/asi.23062}.
+\end{document}

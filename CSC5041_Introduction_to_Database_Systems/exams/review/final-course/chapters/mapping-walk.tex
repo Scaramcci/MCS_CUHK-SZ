@@ -1,0 +1,25 @@
+\subsection{把借用图落到三张真正能填的表}
+先看着上一章的「发起」联系想一想。若把 B01 填进学生 S01 那一行，B03 来了应该填在哪里？加“借用号 2”列，只能应付两次；按逗号塞在同一个格子里，也让每次借用难以引用。因此先保存两类对象，再在借用表的一行里写一个学号和一个设备号。
+\begin{data}{@{}ll|ll|lll@{}}
+\multicolumn{2}{c|}{Student} & \multicolumn{2}{c|}{Device} & \multicolumn{3}{c}{Borrow} \\
+\underline{sid} & name & \underline{did} & title & \underline{bid} & sid & did \\ \midrule
+S01 & 林悦 & D01 & 相机 & B01 & S01 & D01 \\
+S02 & 林悦 & D02 & 三脚架 & B02 & S02 & D02 \\
+S03 & 陈宇 & D03 & 平板 & B03 & S01 & D02 \\
+ & & & & B04 & S01 & D01 \\
+\end{data}
+B01 与 B04 学号设备号都相同，但有不同的 $bid$，能分辨两次借用。$sid$ 在 Student 是主键，在 Borrow 是外键，可以重复。这两个身份由列所在的表决定。试着从 B02 的 $did=D02$ 沿箭头去找 Device 的主键，你应当恰好找到一行，其名字是三脚架。这个寻找动作是下一章连接的基础。
+\begin{fig}
+\node[box](s)at(0,0){Student\\\underline{sid}, name};
+\node[box](b)at(4.9,0){Borrow\\\underline{bid}, sid, did};
+\node[box](d)at(9.8,0){Device\\\underline{did}, title};
+\draw[arr](b)--node[above]{sid 引用 sid}(s);
+\draw[arr](b)--node[above]{did 引用 did}(d);
+\end{fig}
+两条外键检查有没有对应对象，两列还须非空，才保证一次借用必有学生和设备。试插 Borrow(B05,S99,D01)，学号 S99 找不到所以应拒绝。反过来，新建 Student(S04,周星)，Borrow 中暂时没有人引用 S04，也完全合法。
+
+\example{同一个编号能重复出现：组合外键要整对检查}
+假设设备 D01 有配件 1、2，设备 D02 只有配件 1。配件表 $Part(\underline{did,no},name)$ 里有 $(D01,1),(D01,2),(D02,1)$ 三个键。报修记录要引用某个配件，就在报修表保存 $did,no$ 并作为\textbf{一条}组合外键指向 $Part(did,no)$。填 $(D02,2)$ 会失败，尽管 D02 存在、2 也在别的设备下出现。你需要找同一行同时匹配两个条件。画考卷关系图时，把这两列看作一组并指向配件表的组合主键。
+
+\skillcheck{两个同学各有多部电话，电话号码只需在同一学生名下不重复。把电话放进哪张表？若 S01 与 S02 都登记家庭电话 5555，是否冲突？}{建 $StudentPhone(\underline{sid,phone})$，$sid$ 引用 Student。$(S01,5555)$ 与 $(S02,5555)$ 是两个不同的完整键，不冲突。如果误把 phone 单独当主键，就会禁止共享电话。}
+\source{Lecture2A，第20--55页，借用与组合外键为教学自编}

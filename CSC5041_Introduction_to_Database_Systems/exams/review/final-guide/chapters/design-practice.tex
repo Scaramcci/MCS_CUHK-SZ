@@ -1,0 +1,47 @@
+\subsection{往年题型：证明隐含依赖与判断指定子表}
+\example{证明 $BE\to G$，再判断另一个问题的子表 3NF}
+2023--24 Q3(a) 给 $AB\to D,B\to C,CDE\to G,C\to A$。从 $BE$ 开始，先用 $B\to C$ 得 $BCE$，再用 $C\to A$ 得 $ABCE$，由 $AB\to D$ 得 $ABCDE$，最后 $CDE\to G$ 得 $ABCDEG$。$G\in(BE)^+$，即原依赖蕴含该结论。
+
+同卷 Q3(b)(1) 给 $F=\{A\to BEG,BC\to D,E\to HI,DG\to AJ,C\to G\}$，问 $ACEJ$ 是否 3NF。先在全表计算闭包，再与子表求交。$A^+\cap ACEJ=AE$，$C^+\cap ACEJ=C$，$AC$ 先得到 $B,G$，再由 $BC$ 得 $D$，由 $DG$ 得 $J$，故 $(AC)^+\cap ACEJ=ACEJ$。任何候选键必含 C（右侧无 C），且在子表内不含 A 时，即使加入 E、J 也无法得到 B 或 A，故唯一候选键为 AC。$A\to E$ 的左端 A 不是超键，右端 E 为非主属性，故违反 3NF。看不见的 B、D、G 可参与推导，最终投影只留 A、C、E、J。
+
+
+\example{同一组依赖，指定四张子表是否无损}
+四张子表分别为 ACEJ、BCDG、EHI、AGH。每一列的标准符号简记作小写的列名；$b_{ij}$ 为第 $i$ 行第 $j$ 列的独有符号（下标这里用列名）。起始表中标准符号位置就是子表所含属性。第一、四行共享 A，应用 $A\to BEG$，统一 B（都用 $b_{1B}$），把第四行 E 变为 e，第一行 G 变为 g。另一条 $C\to G$ 也会将前两行 G 统一。此时第一、三、四行共享 E，应用 $E\to HI$ 后都采用 h、i。得到：
+\begin{data}{@{}l*{9}{c}@{}}
+子表 & A & B & C & D & E & G & H & I & J \\ \midrule
+ACEJ & a & $b_{1B}$ & c & $b_{1D}$ & e & g & h & i & j \\
+BCDG & $b_{2A}$ & b & c & d & $b_{2E}$ & g & $b_{2H}$ & $b_{2I}$ & $b_{2J}$ \\
+EHI & $b_{3A}$ & $b_{3B}$ & $b_{3C}$ & $b_{3D}$ & e & $b_{3G}$ & h & i & $b_{3J}$ \\
+AGH & a & $b_{1B}$ & $b_{4C}$ & $b_{4D}$ & e & g & h & i & $b_{4J}$ \\
+\end{data}
+虽然第一、二行 C 一致，B 不等，$BC\to D$ 不能应用。虽有多行 G 一致，没有另一行同时在 D 一致，$DG\to AJ$ 也不会再改表。停表时无全标准符号行，故有损。第一行只差 B、D 也不能判无损。
+\source{2023--2024 Q3(b)(2)}
+\subsection{往年综合：无损、最小覆盖与 BCNF}
+\example{2025--26 Q3 的三问连续做}
+给 $R(P,Q,L,S,T,U,V,W)$，$F=\{PV\to TU,PL\to SV,QSV\to P,ST\to W,U\to QL,T\to S\}$。题目给出三张子表 UQL、STW、PSTVU，问是否无损，然后求最小覆盖和一种 BCNF 分解。
+
+\textbf{无损。}先用给定三表的构造反推二元切法。切出 UQL，剩 PSTVU 与 W，即 PSTVUW，交集 U，且 $U\to QL$，故第一步无损。第二步把 PSTVUW 切成 STW 与 PSTVU，交集 ST，且 $ST\to W$，故第二步也无损。只看任意两张表的公共列即给出三表结论，少了剩余属性集的推理。
+
+\textbf{最小覆盖。}拆所有右侧。将 $ST\to W$ 简成 $T\to W$，因为 T 得 S 后可以应用原规则；删去 $PL\to S$，因为 $PL\to V$、$PV\to T$、$T\to S$ 能推出它。得
+\[
+F_m=\{PV\to T,PV\to U,PL\to V,QSV\to P,T\to W,U\to Q,U\to L,T\to S\}.
+\]
+删去原 $PL\to S$ 和缩短 $ST\to W$ 后仍能推出每条原规则，反向每条新规则也由原组推出。左侧最小性可从以下停点核查：$P,V,L,S,Q$ 各自的闭包都等于自身；$QS,QV,SV$ 的闭包也各自停在本身。因此多列左侧删一列均不足。逐条删除后有如下闭包：
+\begin{data}{@{}lll@{}}
+删掉 & 此时左侧的闭包 & 缺失目标 \\ \midrule
+$PV\to T$ & $P,V,U,Q,L$ & T \\
+$PV\to U$ & $P,V,T,W,S$ & U \\
+$PL\to V$ & $P,L$ & V \\
+$QSV\to P$ & $Q,S,V$ & P \\
+$T\to W$ & $T,S$ & W \\
+$U\to Q$ & $U,L$ & Q \\
+$U\to L$ & $U,Q$ & L \\
+$T\to S$ & $T,W$ & S \\
+\end{data}
+
+\textbf{BCNF。}从全表切出 UQL（U 不是全表超键）。在剩下的 PSTVUW 中，T 决定 S、W 却不能决定 P、V、U，因此切出 STW，余 PTUV，两步各以交集为决定因素，故无损。UQL 的非平凡依赖最小决定因素为 U，STW 为 T。PTUV 的各单属性在该子表均推不出新属性；六个二元中只有 PU、PV 推出新属性，且两者均能决定整张 PTUV。三个属性的集合若包含 PU 或 PV 已是超键；剩下的 PTU 含 PU，TUV 由 T 得 S、U 得 Q，结合 V 用 $QSV\to P$ 也成为超键。因此所有非平凡投影依赖的左端都是超键。特别注意 $PU\to V$ 要绕经已拆出的 L，不能只看原依赖中包含 PTUV 的箭头。
+\source{2023--2024 Q3(a),(b)(1)；2025--2026 Q3(1)--(3)}
+
+\example{本学期小测题型：从最小覆盖合成 3NF}
+把 StudentID、CourseID、Grade、Instructor、Office 简写为 $s,c,g,i,o$。给 $sc\to g,c\to i,i\to o,c\to o$。删除最后一条，因为 $c\to i\to o$。$s,c$ 均不在右侧且 $(sc)^+$ 覆盖全表，故唯一候选键 $sc$。分别按左侧合成 $R_1(scg)$、$R_2(ci)$、$R_3(io)$，其键是 $sc,c,i$。第一张表包含原表键，不必另补键表。前两表交集 c 决定第二表，与第三表再连接的交集 i 决定第三表，因此无损。最小覆盖每条均落在一张表，故依赖保持。写成三个结论时各给理由：达到范式、无损、依赖保持分别检查。
+\source{Quiz 2 Q3(a)--(c)}

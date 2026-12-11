@@ -1,0 +1,33 @@
+\thispagestyle{empty}
+\includegraphics[width=16mm]{assets/CUHK_Logo.png}\hfill{\sffamily CSC5041 · Personal Study Materials}
+\par\vspace{10mm}{\color{CUHKGold}\rule{\linewidth}{1.5pt}}\vspace{20mm}
+{\Huge\sffamily\bfseries\color{CUHKPurple}数据库系统导论}\par\vspace{8mm}
+{\LARGE 期末从零学懂版}\par\vspace{6mm}
+{\large 从看懂第一行数据到独立完成期末题}\par
+\vfill
+范围依据老师期末复习截图第2、3页。题型依据资料夹内三份往年卷和本学期两次小测参考答案。用同一份借用记录先学图、表与查询，再理解如何判断依赖和拆表。各章配过程表、自测及跨校参考卷型解析。\par
+2026 年 12 月 9 日 · 期末精讲版\par
+\clearpage
+\section*{考试范围与练习顺序}
+\addcontentsline{toc}{section}{考试范围与练习顺序}
+基础薄弱可按目录从「第一课」顺读。先读前半章的短例，再做同章的往年题型。做完一章，合上解析，把刚才的每一步重新写一遍。最后一章提供一套自编综合练习，可先独立做，再看逐题解答。往年卷文末标为 SJTU，题号和分值只用于观察题型。当前考试范围以老师复习截图为准，本次题目与分值未由截图公布。
+\begin{data}{@{}p{.22\linewidth}p{.32\linewidth}p{.37\linewidth}@{}}
+老师列出的范围 & 讲义中的练习重点 & 往年对应题型 \\ \midrule
+ER、关系模型与转换 & 文字画 Chen 图；反向读图，标 PK 和 FK & 三卷 Q1：20、20、26 分 \\
+关系代数 & 差集表达“没有”；自连接表达“另一个”；分组与条件 & 三卷 Q2：均 20 分 \\
+关系设计 & 闭包和全部候选键；子表投影、chase、最小覆盖、3NF/BCNF & 三卷 Q3：均 20 分；3NF 综合另见 Quiz 2 Q3 \\
+磁盘、文件、缓冲替换 & 页与帧，手算 LRU/MRU/FIFO，构造优劣反例 & 三卷 Q4：16、20、12 分 \\
+索引导论 & 范围/等值，聚簇与稀疏，树与哈希的访问路径 & Quiz 2 Q4(c) 给出直接练习 \\
+事务与并发 & ACID、冲突优先图、2PL 与死锁、时间戳；多版本及乐观机制仅基本思想 & 三卷 Q5 有冲突图与锁，并发题与旧卷恢复题的分数合计为 24、20、22 分 \\
+\end{data}
+分值顺序按文件名 2023--24、2024--25、2025--26。讲义删去了 SQL、PL/pgSQL 和图数据库。索引保留入门判断，不展开 B+ 树分裂合并或动态哈希轨迹。2023--24 Q5(c) 和 2025--26 Q5(3) 的日志恢复题未列在本次截图的事务条目中，本版按截图取舍，不收入该题型；截图也未明确说恢复不考。
+\begin{fig}
+\node[box](e)at(0,0){需求与 ER\\画实体、属性、联系};
+\node[box](m)at(4.7,0){关系模式\\写主键和外键};
+\node[box](a)at(9.4,0){关系代数\\按行找证据};
+\node[box](d)at(9.4,-1.8){关系设计\\用闭包检查拆表};
+\node[box](b)at(4.7,-1.8){页、缓冲与索引\\追踪物理访问};
+\node[box](t)at(0,-1.8){事务\\追踪操作和等待};
+\draw[arr](e)--(m);\draw[arr](m)--(a);\draw[arr](a)--(d);\draw[arr](d)--(b);\draw[arr](b)--(t);
+\end{fig}
+\source{复习课截图第2页 Overview: Database Design、第3页 Overview: RDBMS + Other DB；往年卷 2023-2024.doc、2024-2025.doc、2025-2026.doc；Quiz\_1\_Solutions.pdf、Quiz\_2\_Solutions.pdf}

@@ -1,0 +1,20 @@
+{
+  "n": 200,
+  "accuracy": 0.95,
+  "macro_f1": 0.9362622486004711,
+  "class_f1": {
+    "negative": 0.9122807017543859,
+    "neutral": 0.9672131147540983,
+    "positive": 0.9292929292929293
+  },
+  "confusion": {
+    "negative/negative": 26,
+    "negative/positive": 1,
+    "neutral/negative": 3,
+    "neutral/neutral": 118,
+    "neutral/positive": 2,
+    "positive/negative": 1,
+    "positive/neutral": 3,
+    "positive/positive": 46
+  }
+}

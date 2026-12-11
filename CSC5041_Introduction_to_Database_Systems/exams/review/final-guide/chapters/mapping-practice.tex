@@ -1,0 +1,20 @@
+\subsection{往年题型：把抽象 ER 图逐个拆成表}
+\example{一张图同时出现弱实体、三元联系和两种 E1/E2 联系}
+\begin{center}
+\includegraphics[width=.91\linewidth]{assets/mapping-2025.png}
+\end{center}
+识图先处理属性。A6 是派生属性，A11 是多值，A13 分成 A14、A15，A7 是 E3 的部分键。R2 双菱形把 E2 的 A4 带进弱实体主键。原图的 E3 线画作单线，弱实体的标识语义要求其依赖拥有者，这里据双框和双菱形处理。R3 是 E1 到 E4 的 $1:N$，E4 端双线，要把 A1 并入 E4，且非空。
+
+\begin{data}{@{}lp{.48\linewidth}p{.34\linewidth}@{}}
+来源 & 关系（主键有下划线） & 外键及额外要求 \\ \midrule
+强实体 & $E1(\underline{A1},A2)$，$E2(\underline{A4})$ & A6 可推导 \\
+R2/E3 & $E3(\underline{A4,A7},A8)$ & $A4\to E2.A4$ \\
+R3/E4 & $E4(\underline{A10},A1)$ & $A1\to E1.A1$，必填 \\
+多值 & $E4A11(\underline{A10,A11})$ & $A10\to E4.A10$ \\
+复合属性 & $E5(\underline{A12},A14,A15)$ & A13 本身不另存 \\
+R1 & $R1(\underline{A1,A4},A3)$ & $A1\to E1.A1$，$A4\to E2.A4$ \\
+R4 & $R4(\underline{A10,A4,A12},A9)$ & 分别引用 E4、E2、E5 \\
+R5 & $R5(\underline{A1},A4)$ & 引用 E1/E2，A4 必填且唯一 \\
+\end{data}
+R4 三端都是多，A9 属于整个三元组合。R5 两端的“1”只说明至多一个，单线允许没有配对。相同的一对实体可以同时拥有 R1 和 R5 两种含义，必须分别保存。画关系模式图时，按表头把外键箭头从引用列连到目标键；含多个字段的外键是一条组合引用。
+\source{2025-2026.doc Q1(b)，原图截取；Quiz 1 Q2 可练三元一端为 1 的不同情况}

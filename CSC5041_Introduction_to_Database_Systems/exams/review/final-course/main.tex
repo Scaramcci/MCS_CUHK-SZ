@@ -1,0 +1,44 @@
+% !TEX program = xelatex
+\documentclass[11pt,a4paper]{article}
+\input{preamble}
+\renewcommand{\VolumeShort}{期末从零学懂版}
+\renewcommand{\contentsname}{目录}
+\setcounter{secnumdepth}{2}
+\titleformat{\section}{\sffamily\LARGE\bfseries\color{CUHKPurple}}{\thesection}{.6em}{}
+\titleformat{\subsection}{\sffamily\large\bfseries\color{CUHKPurple}}{\thesubsection}{.6em}{}
+\raggedbottom
+\makeatletter
+\renewcommand*{\l@subsection}{\@dottedtocline{2}{1.5em}{3.3em}}
+\makeatother
+\pretocmd{\subsection}{\Needspace{5\baselineskip}}{}{}
+\newcommand{\chapter}[2]{\clearpage\section{#1}\label{#2}}
+\newcommand{\term}[2]{\textbf{#1}（#2）}
+\newcommand{\source}[1]{\par\smallskip{\small\color{Muted}材料定位：#1。}\par}
+\newcounter{example}[section]
+\newcommand{\example}[1]{\refstepcounter{example}\par\Needspace{5\baselineskip}\subsubsection*{例 \thesection.\arabic{example}\quad #1}}
+\newcommand{\selfcheck}[2]{\par\textbf{停下来想一想。}#1\par\textbf{核对思路。}#2\par}
+\newcommand{\skillcheck}[2]{\par\smallskip\textbf{先自己做。}#1\par\smallskip\textbf{对照解法。}#2\par}
+\newcommand{\note}[1]{\par\textbf{课件约定与辨析。}#1\par}
+\newenvironment{data}[1]{\begin{center}\small\begin{tabular}{#1}\toprule}{\bottomrule\end{tabular}\end{center}}
+\DefineVerbatimEnvironment{code}{Verbatim}{fontsize=\small,samepage=true,breaklines=true,breakanywhere=true,frame=single,rulecolor=\color{Rule},framesep=4mm}
+\BeforeBeginEnvironment{code}{\par\noindent\begin{minipage}{\linewidth}}
+\AfterEndEnvironment{code}{\end{minipage}\par}
+\tikzset{box/.style={draw=CUHKPurple,rounded corners=2pt,fill=CUHKPurple!4,align=center,font=\small,inner sep=5pt},arr/.style={-{Stealth},thick,draw=CUHKPurple},ent/.style={draw,minimum height=8mm,align=center},rel/.style={draw,diamond,aspect=2.1,inner sep=2pt,align=center},att/.style={draw,ellipse,font=\small,inner sep=3pt}}
+\newenvironment{fig}{\begin{center}\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}}{\end{tikzpicture}\end{adjustbox}\end{center}}
+\hypersetup{pdftitle={数据库系统导论：期末从零学懂版},bookmarksdepth=2}
+\begin{document}
+\input{chapters/start}
+\clearpage\tableofcontents
+\input{chapters/entry}
+\input{chapters/er}
+\input{chapters/mapping}
+\input{chapters/ra}
+\input{chapters/fd}
+\input{chapters/nf}
+\input{chapters/design}
+\input{chapters/buffer}
+\input{chapters/index}
+\input{chapters/tx}
+\input{chapters/mock}
+\input{chapters/terms}
+\end{document}

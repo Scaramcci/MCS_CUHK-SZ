@@ -1,0 +1,93 @@
+{
+  "base": {
+    "n": 200,
+    "accuracy": 0.95,
+    "macro_f1": 0.9362622486004711,
+    "class_f1": {
+      "negative": 0.9122807017543859,
+      "neutral": 0.9672131147540983,
+      "positive": 0.9292929292929293
+    },
+    "confusion": {
+      "negative/negative": 26,
+      "negative/positive": 1,
+      "neutral/negative": 3,
+      "neutral/neutral": 118,
+      "neutral/positive": 2,
+      "positive/negative": 1,
+      "positive/neutral": 3,
+      "positive/positive": 46
+    }
+  },
+  "sft": {
+    "n": 200,
+    "accuracy": 0.99,
+    "macro_f1": 0.9856944974919156,
+    "class_f1": {
+      "negative": 0.9811320754716981,
+      "neutral": 0.9959514170040485,
+      "positive": 0.98
+    },
+    "confusion": {
+      "negative/negative": 26,
+      "negative/positive": 1,
+      "neutral/neutral": 123,
+      "positive/neutral": 1,
+      "positive/positive": 49
+    }
+  },
+  "prompt": {
+    "n": 200,
+    "accuracy": 0.8,
+    "macro_f1": 0.7832350040978223,
+    "class_f1": {
+      "negative": 0.5977011494252874,
+      "neutral": 0.8256880733944955,
+      "positive": 0.9263157894736842
+    },
+    "confusion": {
+      "negative/negative": 26,
+      "negative/positive": 1,
+      "neutral/negative": 33,
+      "neutral/neutral": 90,
+      "positive/negative": 1,
+      "positive/neutral": 5,
+      "positive/positive": 44
+    }
+  },
+  "calibrated": {
+    "n": 200,
+    "accuracy": 0.8,
+    "macro_f1": 0.7832350040978223,
+    "class_f1": {
+      "negative": 0.5977011494252874,
+      "neutral": 0.8256880733944955,
+      "positive": 0.9263157894736842
+    },
+    "confusion": {
+      "negative/negative": 26,
+      "negative/positive": 1,
+      "neutral/negative": 33,
+      "neutral/neutral": 90,
+      "positive/negative": 1,
+      "positive/neutral": 5,
+      "positive/positive": 44
+    }
+  },
+  "test": {
+    "n": 200,
+    "accuracy": 0.99,
+    "macro_f1": 0.9905091068685539,
+    "class_f1": {
+      "negative": 1.0,
+      "neutral": 0.9919354838709677,
+      "positive": 0.9795918367346939
+    },
+    "confusion": {
+      "negative/negative": 27,
+      "neutral/neutral": 123,
+      "positive/neutral": 2,
+      "positive/positive": 48
+    }
+  }
+}

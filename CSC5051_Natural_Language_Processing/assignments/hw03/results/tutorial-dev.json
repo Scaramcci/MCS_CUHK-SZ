@@ -1,0 +1,6 @@
+{
+ "R0 zero-shot": 0.34,
+ "R1 SFT (method)": 0.34,
+ "R2 +SC (harness)": 0.42,
+ "R3 auto-harness": 0.42
+}

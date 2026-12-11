@@ -1,0 +1,32 @@
+\clearpage
+\section*{中英术语与题面表达}
+\addcontentsline{toc}{section}{中英术语与题面表达}
+\begin{longtable}{@{}p{.36\linewidth}p{.57\linewidth}@{}}
+\toprule 英文 & 中文与读题提示 \\ \midrule\endhead
+entity type / relationship & 实体类型 / 联系。先识别对象，再识别要保存的关联。\\
+cardinality ratio & 基数比。读每端最多几个。\\
+total / partial participation & 全参与 / 部分参与。问是否允许零个联系实例。\\
+weak entity / partial key & 弱实体 / 部分键。在同一拥有者内区分，转表时补上拥有者键。\\
+multivalued / composite attribute & 多值 / 复合属性。前者一件对象可有多值，后者一个值含多个分量。\\
+derived attribute & 派生属性。可从现有事实求出，按题意决定是否记录。\\
+primary / foreign key & 主键 / 外键。识别本行 / 引用目标行。\\
+selection / projection & 选择 / 投影。按条件留行 / 留下所需列并去重。\\
+set difference / self-join & 集合差 / 自连接。先收集反例再减 / 同一关系改名成两份。\\
+only / at least / exactly & 仅 / 至少 / 恰好。分别检查反例、下界、精确数量。\\
+functional dependency / closure & 函数依赖 / 闭包。从相同左侧推出相同右侧 / 反复扩展能推出的属性。\\
+superkey / candidate key / prime attribute & 超键 / 候选键 / 主属性。决定整表 / 最小超键 / 属于任一候选键。\\
+projected dependencies / minimal cover & 投影依赖 / 最小覆盖。限定在子表的所有隐含规则 / 等价且不可再删减的规则集。\\
+lossless join / dependency preserving & 无损连接 / 依赖保持。连接不造假行 / 子表规则联合能推出原规则。\\
+justify / show your working & 给出依据 / 写中间步骤。写闭包的增长、规则或每一步轨迹。\\
+page / frame / hit / miss & 页 / 帧 / 命中 / 缺页。页是数据单位，帧是内存槽位。\\
+least / most recently used & 最近最少 / 最近最多使用。以最后访问时刻选牺牲页。\\
+first in first out & 先进先出。以本次装入时刻排序。\\
+clustered / sparse / dense index & 聚簇 / 稀疏 / 稠密索引。前者与数据排列有关，后两者与入口覆盖有关。\\
+schedule / serial / serializable & 调度 / 串行 / 可串行化。交错次序 / 整个事务依次执行 / 等价于某个串行次序。\\
+precedence graph / wait-for graph & 优先图 / 等待图。冲突的先后 / 当前等待锁的方向。\\
+shared / exclusive lock & 共享锁 / 排他锁。可多读者 / 排斥其他事务的读写锁。\\
+growing / shrinking phase & 增长 / 收缩阶段。第一次释放后不可再获锁或升级。\\
+timestamp ordering / multiversion & 时间戳排序 / 多版本。按逻辑先后控制访问 / 保留多份数据版本供读取。\\
+optimistic concurrency control & 乐观并发控制。先执行，提交前验证冲突。\\
+\bottomrule
+\end{longtable}

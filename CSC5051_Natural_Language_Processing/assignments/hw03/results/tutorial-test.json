@@ -1,0 +1,12 @@
+{
+  "n": 100,
+  "accuracy": 0.25,
+  "correct": 25,
+  "config": {
+    "instruction": "Solve the following math problem. Reason step by step, then give the final numeric answer on a new line in the format '#### <answer>'.",
+    "demo_ids": [
+      3,
+      8
+    ]
+  }
+}
