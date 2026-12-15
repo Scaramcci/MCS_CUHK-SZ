@@ -2,12 +2,14 @@
 
 ## Status
 
+2026-12-11: P2 and the full P3 protocol rerun on the requested Linux server. All five existing tests passed. P2 summary and plots match the original byte for byte; P3 selected epochs, accuracies, and preferred model match, with a maximum reported cross-entropy difference of 3.1e-8. P1's two teacher CSVs are missing from the current copy, so only its unit checks were rerun. The original P1 run evidence and report are retained. The reconstructed candidate v2 passed independent package review; the teacher's student review and own-word requirement still applies.
+
 2026-10-29: all eight permitted TODOs implemented; all three full experiments completed; independent technical verification passed in a fresh pinned environment; seven-page English PDF and local submission candidate assembled. Independent final package review passed the technical candidate, with no technical Critical/Major issues (notes/review.md). School-submission status is Not ready for direct submission solely because the student personal review/own-word step remains outstanding. This is an AI-assisted draft: the teacher requires the student to understand/check the work and express explanations in their own words. That personal step has not been claimed as completed. Nothing has been uploaded, committed or pushed.
 
 ## Teacher sources and requirements
 
 - requirements/DDA5001_HW3.pdf, pp1–7 (all pages read as text and rendered images).
-- requirements/code_source(2).zip, preserved unchanged. Data-bearing archive is ignored in this assignment's .gitignore.
+- requirements/code_source(2).zip was available for the original run and is absent from the current workspace. The assignment's .gitignore excludes it because it contains data.
 - PDF p1: English PDF and .py code in last name-first name-hw3.zip; due Nov 13, 23:59 (year/timezone not printed).
 - P1 pp1–3: 30 points, degree-8 ridge, fixed five folds, all coefficients penalized, validation-selected lambda, train/test MSE and plots.
 - P2 pp3–5: 20 points, original ORL images, centered thin SVD, eigenfaces and k20/k100 reconstructions.
@@ -45,17 +47,22 @@ Do not rerun into these evidence directories: choose a new run ID. P3 uses the s
 
 Report compiled with local XeLaTeX twice per version from report/; actual logs: results/report-build-v3/pass*.stdout.txt and *.exit.txt. App compiler could not download its Tectonic bundle; fallback documented. Current PDF: seven pages, all visually inspected, no overfull/underfull/undefined warnings. Earlier builds retained. Independent Reviewer inspected the exact candidate PDF/ZIP and all seven pages; see notes/review.md.
 
+### Server replay
+
+- Executor: `/root`, 2026-12-11 (Asia/Shanghai). Source revision `f47a535f822f6f09716b1e7aba95b486ecaaaf43`; the server ran the unchanged three scripts. Separate working directory `/root/dda5001-hw03-20261211.Uf2H1p`, Python 3.12.14 on Linux x86-64 (Montage Jintide C6230R), with the original lock versions and one numerical thread.
+- Commands, source/data hashes, setup and run logs, raw outputs and comparison are in [results/run-20261211-server/](results/run-20261211-server/). The first setup attempt failed due to index resolution. The retry with the PyPI and PyTorch CPU indices installed every locked version. The server output comparison is an executor self-check.
+- Recovered all 400 ORL files from the [Cambridge mirror of the AT&T Laboratories Cambridge database](https://www.cl.cam.ac.uk/research/dtg/attarchive/pub/data/att_faces.zip). The archive SHA-256 is `509d763bd2276aa054d260d7f1000e8be212738134f2f83d8ff13bc2adf1c8ec`. 248 files matched the old teacher manifest as downloaded. Converting line endings to CRLF in the other 152 produced exact matches to the recorded teacher bytes, including inside the PGM payloads. The server replay used those hash-verified bytes.
+- The four downloaded MNIST gzip files matched the original input hashes. `mnist.py` used the provided `make_splits` function with those labels and saved the split whose full NPZ SHA-256 matches the teacher manifest. Restore the original two P1 CSVs to `p1/data/` in the extracted package to replay P1.
+
 ## Data provenance and local retention
 
-Keep the unchanged framework-relative paths: src/p1/data/{training,test}.csv, src/p2/data/p2/ORL_faces/, src/p3/data/p3/mnist_split_indices.npz. Source: teacher ZIP; all 403 data files verified byte-for-byte. Hash/size manifest: results/teacher-package-manifest.json. The supplied torchvision loader downloaded MNIST into src/p3/data/mnist; all four gzip checksums independently match torchvision's official references. All 411 local input hashes are in results/input-manifest.json. Data, cached images, environments and weights are excluded from Git; local retention is not an independent backup.
+The original run used framework-relative paths `src/p1/data/{training,test}.csv`, `src/p2/data/p2/ORL_faces/`, `src/p3/data/p3/mnist_split_indices.npz` and the MNIST cache under `src/p3/data/mnist`. Original teacher-file and input hashes are in `results/teacher-package-manifest.json` and `results/input-manifest.json`. Current recovered inputs are in the extracted submission directory and the isolated server directory. Data, cached images, environments and weights are excluded from Git.
 
 ## Submission candidate
 
-- submission/Zhong-Kunyuan-hw3.zip (local only) and matching extracted directory.
-- One PDF, three Python frameworks, original per-problem requirements, exact environment lock, concise reproduction README, and 403 necessary original teacher inputs at the required relative paths. MNIST auto-downloads; its cache is not bundled. No internal role records, experiment logs, environments or checkpoints are included.
-- Exact inventory/hashes: results/submission-manifests/candidate-v1.json (412 files).
-- School-delivery contents are distinct from Git-tracked contents; data remain ignored even inside the extracted candidate.
-- Ready status must refer to the actual reviewed candidate; changes invalidate affected checks. Student personal review and own-word explanation are separate from technical verification. No Blackboard upload is authorized.
+- Current local package: `submission/Zhong-Kunyuan-hw3.zip` and matching extracted directory. Contains the unchanged English PDF and three Python frameworks, pinned dependencies, instructions and 401 verified teacher inputs for P2 and P3. The two P1 CSVs are missing.
+- Current manifest: `results/submission-manifests/candidate-v2.json` (410 files). The manifest of the original 412-file package is retained as `candidate-v1.json`.
+- Independent Reviewer `/root/reviewer` checked candidate v2 on 2026-12-11 and passed its CRC, paths, manifest, exact PDF and three Python scripts. The reviewer confirmed the two CSVs are the only removed files and their absence blocks a stand-alone P1 rerun. The English PDF and Python files required by the teacher are present. Student personal review and own-word explanations remain pending.
 
 ## Roles
 

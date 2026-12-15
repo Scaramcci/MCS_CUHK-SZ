@@ -1,0 +1,335 @@
+% !TEX program = xelatex
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec,xeCJK}
+\setmainfont{texgyretermes}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\setCJKmainfont[AutoFakeBold=2]{Songti SC}
+\setCJKsansfont{Hiragino Sans GB}
+\usepackage[margin=21mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,tabularx,array,enumitem,fancyhdr,xcolor,tikz}
+\usetikzlibrary{shapes.geometric,calc}
+\usepackage[colorlinks,linkcolor=violet,unicode]{hyperref}
+\definecolor{plum}{HTML}{552B64}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\setlist{nosep,leftmargin=1.6em}
+\renewcommand{\arraystretch}{1.23}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\parttitle}[2]{\par{\sffamily\LARGE\bfseries\color{plum}#1\quad #2}\par\vspace{3pt}}
+\newcommand{\keyline}[1]{\par\smallskip{\sffamily\bfseries\color{plum}#1}\par}
+\newcommand{\src}[1]{\par\smallskip{\footnotesize\color{black!65}#1}\par}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small CSC5041 数据库系统}
+\fancyhead[R]{\small 考试速查手册}
+\fancyfoot[R]{\small\thepage}
+\raggedbottom
+\begin{document}
+{\sffamily\Huge\bfseries CSC5041 考试速查手册}\par
+{\small 按 2023--24、2024--25、2025--26 三套跨校参考卷 Q1--Q5 编排，适合按题型查。完整考试范围以老师说明为准。}
+\par\smallskip
+{\small\hyperlink{q1}{1 图与转表}　\hyperlink{q2}{2 关系代数}　\hyperlink{q3}{3 范式与分解}　\hyperlink{q3check}{无损与依赖保持}　\hyperlink{q4}{4 缓冲替换}　\hyperlink{q5}{5 事务与锁}　\hyperlink{recovery}{故障恢复}}
+\hypertarget{q1}{}
+\parttitle{01}{ER 图与关系模式}
+\keyline{见到图形，先查它表达的是对象、属性还是约束}
+\begin{tabularx}{\linewidth}{@{}p{.25\linewidth}YY@{}}
+\toprule 图形 & 含义 & 什么时候画 \\ \midrule
+矩形 / 双矩形 & 强实体 / 弱实体 & 有自己完整键 / 要借拥有者的键才能标识 \\
+菱形 / 双菱形 & 联系 / 识别联系 & 记录实体之间的事实 / 联系负责标识弱实体 \\
+椭圆 / 分叉椭圆 & 普通属性 / 复合属性 & 地址可分成城市、街道时，从地址椭圆接子椭圆 \\
+双椭圆 / 虚线椭圆 & 多值 / 派生属性 & 一人可有多个电话 / 年龄可由出生日期计算 \\
+实线下划线 / 虚线下划线 & 键属性 / 部分键 & 学号可独立标识 / 房间号仅在所属楼内唯一 \\
+单线 / 双线 & 部分参与 / 全参与 & 该侧实体可不参加 / 该侧每个实体必须参加 \\
+$1:N$、$M:N$、$1:1$ & 最大基数 & 固定一端的一个实体，数另一端最多几个，用 1:N 记法在另一端标数字 \\
+\bottomrule
+\end{tabularx}
+\begin{center}
+\begin{tikzpicture}[every node/.style={font=\small}]
+\node[draw] (d) at (0,0) {部门};
+\node[draw,diamond,aspect=2,inner sep=1pt] (r) at (3.6,0) {隶属};
+\node[draw] (e) at (7.2,0) {员工};
+\draw (d)--node[above]{1}(r);
+\draw ([yshift=.7pt]r.east)--node[above]{N}([yshift=.7pt]e.west);
+\draw ([yshift=-.7pt]r.east)--([yshift=-.7pt]e.west);
+\node[right=5pt] at (e.east) {每位员工必须隶属一个部门};
+\end{tikzpicture}
+\end{center}
+\keyline{从图转表，逐个标主键 PK 和外键 FK}
+\begin{tabularx}{\linewidth}{@{}p{.23\linewidth}Y@{}}
+\toprule 构造 & 转表动作 \\ \midrule
+强实体、属性 & 实体一表。复合属性拆列；派生属性通常不落表。多值电话另建 $(\underline{eid,phone})$，$eid$ 是 FK。 \\
+弱实体 & $Room(\underline{buildingID,roomNo},\ldots)$。拥有者键是 FK，也是主键的一部分；弱侧对识别联系全参与。 \\
+$1:N$ / $1:1$ & $1:N$ 把 1 端主键放进 N 端，全参与则 FK 非空。$1:1$ 可放任一端，优先放全参与端并加 UNIQUE；两端都可空也可建联系表。 \\
+$M:N$ / 三元 & 另建联系表，保存参与键与联系属性。全为多时通常各 FK 共同作 PK；如三元的两个角色共同决定第三个，用决定方组合做键。 \\
+\bottomrule
+\end{tabularx}
+\textbf{落笔顺序。}圈对象与编号，标属性类型；每条联系分别问两端的最少与最多；转完表检查 PK、FK、唯一、非空。递归联系两端同一实体，标角色，例如导师、学生。
+
+\newpage\hypertarget{q2}{}
+\parttitle{02}{关系代数：看到题眼就套式}
+设 $S(s,n)$ 为学生、$C(c,t)$ 为课程、$E(s,c,d)$ 为选课（$d$ 为日期）、$K(c,k)$ 为课程分类。大写字母是表，小写字母是列。
+
+\begin{tabularx}{\linewidth}{@{}p{.24\linewidth}Y@{}}
+\toprule 题眼 & 用什么、怎么写 \\ \midrule
+筛符合条件的行 & 选择 $\sigma_{\text{条件}}R$。and 写 $\land$，or 写 $\lor$，否定写 $\neg$。 \\
+只输出学号 / 姓名 & 投影 $\pi_{s}$ / $\pi_n$。集合语义去重；先保留后续连接、筛选还用得上的列。 \\
+跨表取信息 & $E\bowtie_{E.c=C.c}C$。自然连接匹配所有同名列，仅在这些列确实都该匹配时使用。 \\
+合并 / 同时满足 & $A\cup B$ / $A\cap B$。先把两边投影成同样列结构，必要时重命名。 \\
+没有 / 从未 / 不属于 & $\textit{候选}-\textit{坏证据}$。例如未选任何课：$\pi_s S-\pi_s E$。课程有多类时，先减掉有禁用类别的\textbf{课程号}，最后再查课名。 \\
+只在 2023 年选课 & $A=\pi_s\sigma_{d\in I}E,\ B=\pi_s\sigma_{d\notin I}E,\ A-B$，$I$ 为 $[2023\text{-}01\text{-}01,2024\text{-}01\text{-}01)$。有 2023 和其他年份记录的人必须删掉。 \\
+自某日起只买贵商品 & 先把记录限制在该时段；用时段内活跃买家减去买过便宜或等于门槛的买家。与“只在某年发生”检查的时间窗口不同。 \\
+每人至少两门不同课 & 先取 $P=\pi_{s,c}E$，重命名成 $P_1,P_2$；自连接条件为 $s_1=s_2\land c_1\ne c_2$，再取 $s_1$。 \\
+同类的另一门课 & $J=P\bowtie K$，两份 J 按同学生、同类、不同课程连；投影回 $(s,c)$ 得坏配对，再从 $P$ 减。 \\
+选了所有指定课程 & $P(s,c)\div T(c)$。通用写法是从候选学生减去出现漏配对的学生，漏配对由 $(\textit{候选}\times T)-P$ 得出。 \\
+每种药总购买量 $>5$ & 先筛顾客和购买记录，按药号分组求和。设 $Q=\gamma_{did;\mathrm{SUM}(qty)\to q}(J)$，再写 $\pi_{did}\sigma_{q>5}(Q)$。 \\
+至少出现三类 / 总金额 & 数类别前先投影人和类别去重，再按人 COUNT。算总金额保留原交易粒度，避免一笔订单匹配多个商品后把订单金额重复相加。 \\
+\bottomrule
+\end{tabularx}
+\keyline{参考卷组合题：只在某年，且再无同类的另一门}
+先算合格学生 $H$（只在该年选过）。$P=\pi_{s,c}(H\bowtie E)$ 保存合格人的配对。将 $P$ 接分类后，自连接找出同人、同类、不同课的坏配对。坏配对投影并重命名至 $(s,c)$，最后 $P-\textit{Bad}$。答案若要姓名，最后再连接 $S$。题意若限定的是「某个学生与某门课只在某年」而非整个人，明确写出假设，并在 $(s,c)$ 粒度筛年份。
+\src{来源对应：三套参考卷 Q2。题面允许时可用 “in” 表示文本包含；SUM/COUNT 使用扩展关系代数。}
+
+\newpage\hypertarget{q3}{}
+\parttitle{03A}{关系设计：闭包、候选键和范式}
+\keyline{闭包 $X^+$（attribute closure）}
+从 $X$ 开始。每当某条 $U\to V$ 的\textbf{整个}左端 $U$ 已在手上，就加 $V$。反复扫到没有新增。若 $Y\subseteq X^+$，就证明 $F\models X\to Y$。
+\begin{itemize}
+\item $X^+$ 含全表 $\Rightarrow$ 超键。再试从 $X$ 删任一列；都不再是超键，才是候选键。
+\item 求全部键：所有未在右端出现的属性必在每个键里。以它们起步，逐层尝试加列；一旦找到键，不再搜索它的超集。列出各分支为什么足够或失败。
+\item 主属性（prime attribute）是出现在任一候选键里的列，判 3NF 前先圈出来。
+\end{itemize}
+\keyline{判断最高范式：找到第一层被违反的位置}
+\begin{tabularx}{\linewidth}{@{}lY@{}}
+\toprule 范式 & 判定条件 \\ \midrule
+1NF & 每格是其域中的一个值，无重复组。计算题常直接给出。 \\
+2NF & 在 1NF 基础上，任一候选键的真子集都不能决定非主属性。找「复合键少一部分仍能推出非主属性」的反例。 \\
+3NF & 对每条非平凡 $X\to a$，$X$ 是超键\textbf{或} $a$ 是主属性。$a\in X$ 的平凡依赖跳过。 \\
+BCNF & 对每条非平凡 $X\to a$，$X$ 必须是超键。右侧是主属性也不兜底。 \\
+\bottomrule
+\end{tabularx}
+\textbf{例。}设 $R(A,B,C)$，$F=\{AB\to C,C\to B\}$。候选键 AB、AC，三列都是主属性，所以满足 3NF。但 $C^+=BC$ 缺 A；$C\to B$ 违反 BCNF。
+
+\keyline{若题目问某个子表的范式，先投影依赖}
+对 $S\subseteq R$，用\textbf{全局} $F$ 算 $X^+$，再取 $X^+\cap S$（$X\subseteq S$）。超键要覆盖 $S$，主属性按 $S$ 的候选键算。例：全局有 $A\to D,D\to B$，子表只有 $ABC$，仍有 $A\to B$。
+
+\keyline{Minimal cover：拆右、缩左、删整条}
+\begin{enumerate}
+\item 拆右：$X\to AB$ 改成 $X\to A$ 与 $X\to B$。
+\item 缩左：考 $X\to a$ 的某个 $b\in X$，用\textbf{当前依赖集}算 $(X-\{b\})^+$；若能得 $a$，就将左端缩短。
+\item 删整条：暂时\textbf{拿掉待测依赖} $X\to a$ 再算 $X^+$；若还包含 $a$，这一条冗余，可以删。每删一次都刷新当前集合。
+\end{enumerate}
+\textbf{例。}$F=\{A\to BC,AB\to D,B\to C\}$。拆右后，$A$ 能经 $A\to B$ 再触发 $AB\to D$，故 $AB\to D$ 可缩成 $A\to D$。暂删 $A\to C$，仍有 $A\to B\to C$，故可删。留下 $A\to B,A\to D,B\to C$。最后试删各条、再核对新旧规则能互相推出。
+\src{来源对应：三套参考卷 Q3；Quiz 2 的闭包、范式与最小覆盖。}
+
+\newpage
+\parttitle{03B}{怎样分解，怎样证明}
+\keyline{BCNF 分解：每次从一条违规依赖开刀}
+在当前子表 $S$ 找非平凡 $X\to Y$，$X$ 非 $S$ 超键。先取 $Y\subseteq S-X$，分为
+\[
+S_1=X\cup Y,\qquad S_2=S-Y .
+\]
+两张交 $X$，且 $X\to S_1$，因此这一步无损。对两个子表各重算投影依赖，递归到全符合 BCNF。\textbf{每步无损，不保证依赖保持。}上页 ABC 例，按 $C\to B$ 切成 CB 与 AC；原来的 $AB\to C$ 无法靠两表的投影依赖推出。
+
+\keyline{3NF 综合（synthesis）：从最小覆盖生成表}
+\begin{enumerate}
+\item 对最小覆盖，同左端的依赖可合并为 $X\to Y$，生成 $X\cup Y$。
+\item 若一个生成模式被另一个包含，可删小表。
+\item 若无子表包含原关系的任一个候选键，加一张存某个候选键的表。标准 3NF 综合结果无损且保持依赖。
+\end{enumerate}
+例：$R(A,B,C,D)$，$F=\{A\to B,C\to D\}$。生成 AB、CD；原键 AC 不在任何一张中，补 AC。
+
+\keyline{分解做完后，分开验证两件事}
+\textbf{无损连接}问原表拆开再连接会不会多出假记录。\textbf{依赖保持}问只在子表内检查规则，能不能保证原来的每条依赖。下一页用两道结论相反的题演示怎么判。
+
+\keyline{三张以上用 Chase，或展示逐步无损的二元拆分}
+一行一子表，一列一属性。该行有的列放该列统一的 $a_j$，没有的列填独有的 $b_{ij}$。每次用原依赖 $X\to Y$ 找出在 $X$ 上完全相同的两行，统一它们在 $Y$ 上的符号。若一个是标准符号 $a_j$ 就保留它，并在同列替换所有同样的旧符号。重复到不再变化。出现全 $a_j$ 的行即无损；停表仍没有即有损。
+
+\textbf{例。}前面的 AB、AC、CD 用 $F=\{A\to B,C\to D\}$ 做 Chase，初始如下。
+\begin{center}
+\begin{tabular}{lcccc}
+\toprule 子表 & A & B & C & D \\ \midrule
+AB & $a_A$ & $a_B$ & $b_{1C}$ & $b_{1D}$ \\
+AC & $a_A$ & $b_{2B}$ & $a_C$ & $b_{2D}$ \\
+CD & $b_{3A}$ & $b_{3B}$ & $a_C$ & $a_D$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+AB 与 AC 行在 A 同值，按 $A\to B$ 把 AC 行的 B 改为 $a_B$；AC 与 CD 行在 C 同值，按 $C\to D$ 把 AC 行的 D 改为 $a_D$。AC 行已全是标准符号，故无损。若改用二元判据，可以先将 ABCD 按 $A\to B$ 拆成 AB、ACD，再将 ACD 按 $C\to D$ 拆成 AC、CD。
+
+\newpage\hypertarget{q3check}{}
+\parttitle{03C}{无损和保持依赖怎么判}
+\begin{tabularx}{\linewidth}{@{}p{.22\linewidth}YY@{}}
+\toprule 要判什么 & 从什么开始算 & 用哪套依赖 \\ \midrule
+二元无损 & 两个子表的公共列 $I$ & 用原依赖 $F$ 算 $I_F^+$。只要盖住一整张子表就无损，否则有损。 \\
+依赖保持 & 原最小覆盖中每条依赖的左边 $X$ & 用子表投影依赖的并集 $G$ 算 $X_G^+$。每条 $X\to a$ 都能推出 $a$ 才保持。 \\
+\bottomrule
+\end{tabularx}
+
+\keyline{例一：无损，但不保持依赖}
+$R(A,B,C)$，$F=\{AB\to C,C\to B\}$，拆成 $AC$ 和 $BC$。
+\begin{enumerate}
+\item \textbf{无损。}两表交 $C$。用原依赖算 $C_F^+=BC$，覆盖了 $BC$ 整张表，所以无损。
+\item \textbf{不保持。}$AC$ 上没有非平凡投影依赖，$BC$ 上有 $C\to B$。只用 $G=\{C\to B\}$ 从 $AB$ 开始，没有 C 就无法启动任何规则，$(AB)_G^+=AB$，推不出原规则 $AB\to C$，所以不保持。
+\end{enumerate}
+
+\keyline{例二：保持依赖，但有损}
+$R(A,B,C)$，$F=\{A\to B\}$，拆成 $AB$ 和 $BC$。
+\begin{enumerate}
+\item \textbf{有损。}两表交 $B$，$B_F^+=B$，既盖不住 AB，也盖不住 BC。比如原表两行 $(1,x,p),(2,x,q)$，拆开按 B 拼回去还会多出 $(1,x,q)$ 和 $(2,x,p)$。
+\item \textbf{保持。}唯一原规则 $A\to B$ 留在 AB 中，$A_G^+=AB$，因此保持。
+\end{enumerate}
+
+\keyline{画不全子表依赖时，用闭包逐表扩展}
+\textbf{投影要保留间接推出来的规则。}若 $F$ 有 $A\to B,B\to C$，则子表 $AC$ 仍有 $A\to C$。从 $A$ 出发先用原 $F$ 算闭包，再把结果截回 $AC$。B 可以参与推导，但不出现在投影结果中。
+
+检验一条原依赖 $X\to a$ 时，可不显式列出 $G$。先令 $Z=X$；每扫到一个子表 $S_i$，取已经知道且在该子表内的列 $Z\cap S_i$。用原 $F$ 算它的闭包，只将属于 $S_i$ 的结果加回 $Z$：
+\[
+Z\gets Z\cup\bigl((Z\cap S_i)^+_F\cap S_i\bigr).
+\]
+反复扫各子表直至 $Z$ 不再增加。最后 $a\in Z$ 表示这条依赖保持。比如 $F=\{A\to B,B\to C,A\to C\}$，分为 AB、BC。检验 $A\to C$ 时，AB 带来 B，BC 再带来 C。原规则可以靠两张表联合推出。
+
+\src{来源对应：三套参考卷 Q3 的指定分解；判断步骤所用小例为自编。}
+
+\newpage\hypertarget{q4}{}
+\parttitle{04}{缓冲替换：每次只推进一步}
+\begin{tabularx}{\linewidth}{@{}lYY@{}}
+\toprule 策略 & 缺页且满帧时淘汰谁 & 命中后怎样更新 \\ \midrule
+LRU & 最久没访问的页（last-use 最小） & 更新最近使用时刻 \\
+MRU & 刚刚访问过的页（last-use 最大） & 更新最近使用时刻 \\
+FIFO & 最早\textbf{装入}的页（arrival 最小） & 不改装入顺序 \\
+\bottomrule
+\end{tabularx}
+\keyline{先判断 Hit/Miss，再选是否替换}
+\begin{enumerate}
+\item 请求页已在池里，记 H；LRU/MRU 把该页移到尾，FIFO 不动。
+\item 找不到，记 M。有空帧直接装入；满帧才选牺牲者。LRU 从使用顺序的头取，MRU 从使用顺序的尾取，FIFO 从装入队列的头取。
+\item 新页放尾部，填本步状态。三种分别推进。若题面给了 pin，先排除固定页。
+\end{enumerate}
+\keyline{两帧例：请求 $1,2,1,3,2$}
+LRU/MRU 按最后使用从旧到新，FIFO 按装入从早到晚。H 是命中、M 是缺页。
+\begin{center}
+\begin{tabular}{rclll}
+\toprule 步 & 请求 & LRU & MRU & FIFO \\ \midrule
+1 & 1 & 1 M & 1 M & 1 M \\
+2 & 2 & 1,2 M & 1,2 M & 1,2 M \\
+3 & 1 & 2,1 H & 2,1 H & 1,2 H \\
+4 & 3 & 1,3 M（出 2） & 2,3 M（出 1） & 2,3 M（出 1） \\
+5 & 2 & 3,2 M（出 1） & 3,2 H & 2,3 H \\
+\midrule
+\multicolumn{2}{l}{命中率} & $1/5=20\%$ & $2/5=40\%$ & $2/5=40\%$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{两个时间别混。}第 3 步命中 1，最近使用变新，装入时间仍是第 1 步。命中率 = 命中次数 $/$ 总请求数，缺页率 = 缺页次数 $/$ 总请求数。空池的首次装入也记 M。没有策略对所有序列都最优。若问怎样让 LRU 胜过另外两种，把例子的最后一次改为访问 1：第 4 步状态不变，末步仅 LRU 命中。
+\keyline{三套卷校对值}
+\begin{tabularx}{\linewidth}{@{}Yrrr@{}}
+\toprule 参考卷 Q4 & LRU & MRU & FIFO \\ \midrule
+2023--24（15 次，4 帧） & $0/15$ & $5/15$ & $0/15$ \\
+2024--25（15 次，4 帧） & $0/15$ & $4/15$ & $0/15$ \\
+2025--26（14 次，3 帧） & $1/14$ & $2/14$ & $1/14$ \\
+\bottomrule
+\end{tabularx}
+
+\newpage\hypertarget{q5}{}
+\parttitle{05}{事务：画图、加锁与查死锁}
+\keyline{两张图：同是一个箭头，两种证据}
+\begin{tabularx}{\linewidth}{@{}p{.18\linewidth}YY@{}}
+\toprule 图 & $T_i\to T_j$ 何时画 & 有环意味着什么 \\ \midrule
+优先图 & $T_i$ 的操作在 $T_j$ 冲突操作之前。异事务、同数据项、至少一个写。 & 非冲突可串行化。无环则拓扑排序给等价串行顺序。 \\
+等待图 & $T_i$ 正在申请锁，被 $T_j$ 已持有的不兼容锁挡住。方向是等待者 $\to$ 持锁者。 & 在本题常用的锁模型下，实际等待环即死锁。只有一人等待不能判死锁。 \\
+\bottomrule
+\end{tabularx}
+例：$r_1(A),w_2(A),w_1(A)$ 给 $1\to2$ 与 $2\to1$，是优先图环。它本身不说明两个事务正在等锁。
+
+\keyline{锁加在哪里：读前 S，写前 X，释放有阶段}
+\begin{enumerate}
+\item $r_i(X)$ 前拿 $S_i(X)$（题面也常记 $RL_i(X)$）；$w_i(X)$ 前拿 $X_i(X)$（$WL_i(X)$）。已有 X 可读也可写；已有 S 要写，先升级成功。
+\item 同项不同事务 S/S 兼容；S/X、X/S、X/X 都不兼容。拿不到就等待；该事务尚未执行对应读写，也不能执行它后面的操作。
+\item 基本 2PL：先取得或升级锁，第一次释放或降级后不再取得或升级。题面未刻意要求提前释放时，可在提交或中止时统一释放所有锁。严格 2PL 至少把写锁持到结束；rigorous 2PL 把读写锁都持到结束。以题目定义为准。
+\end{enumerate}
+
+\keyline{死锁速判：把锁请求与实际执行分开}
+\begin{tabularx}{\linewidth}{@{}lYY@{}}
+\toprule 时刻 & 实际状态 & 等待图 \\ \midrule
+1 & $T_1$ 成功拿 X(A)，$T_2$ 成功拿 X(B) & 无边 \\
+2 & $T_1$ 请求 X(B)，被挡住 & $T_1\to T_2$，暂时没有环 \\
+3 & $T_2$ 请求 X(A)，也被挡住 & $T_2\to T_1$，与上一边成环 \\
+\bottomrule
+\end{tabularx}
+升级也会死锁：两事务均持 S(A)，随后都要升 X(A)，各被对方的 S 挡住。答题写出谁持有什么、谁申请什么、哪一步形成环。若要求构造可串行化的执行，先保证锁请求能获准，再用优先图验证；按相同数据项顺序加锁可以避免上述反序取锁的环。
+
+\textbf{要求「可串行化但非串行」。}若题面允许改交错顺序，先试在一个事务中间插入另一个事务对不同项的操作，再检查锁与优先图。可串行化只要求等价次序存在；非串行还要求实际操作交错。若指定保持给定次序，加锁可令操作等待，但不能把等待写成实际执行。
+
+\newpage
+\parttitle{05B}{加锁例题：在原时间表里插锁}
+\textbf{2023--2024 Q5(b)。}按题面给出的顺序，采用「读前申请共享锁、写前升级为排他锁」的做法，统一在事务提交或回滚时释放。$RL_i$ 是读锁请求，$WL_i$ 是写锁请求。结果如下。
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}lp{.22\linewidth}YY@{}}
+\toprule 时刻 & 原操作 & 在操作前插入 & 实际结果 \\ \midrule
+$t_1$ & $T_2$ 读 Y & $RL_2(Y)$ & 成功，持 S(Y) \\
+$t_2$ & $T_2$ 读 Z & $RL_2(Z)$ & 成功，持 S(Z) \\
+$t_3$ & $T_1$ 读 Z & $RL_1(Z)$ & 成功，两把 S(Z) 兼容 \\
+$t_4$ & $T_1$ 读 X & $RL_1(X)$ & 成功，持 S(X) \\
+$t_5$ & $T_2$ 读 X & $RL_2(X)$ & 成功，两把 S(X) 兼容 \\
+$t_6$ & $T_2$ 用局部值计算 & 无 & 还未写数据库 \\
+$t_7$ & $T_1$ 读 Y & $RL_1(Y)$ & 成功，两把 S(Y) 兼容 \\
+$t_8$ & $T_1$ 用局部值计算 & 无 & 还未写数据库 \\
+$t_9$ & $T_1$ 要写 Y & $WL_1(Y)$，S 升 X & 被 $T_2$ 持有的 S(Y) 挡住，写未执行 \\
+$t_{10}$ & $T_2$ 要写 X & $WL_2(X)$，S 升 X & 被 $T_1$ 持有的 S(X) 挡住，写未执行 \\
+\bottomrule
+\end{tabularx}
+\end{center}
+\begin{center}
+\begin{tikzpicture}
+\node[draw,rounded corners] (a) at (0,0) {$T_1$};
+\node[draw,rounded corners] (b) at (6,0) {$T_2$};
+\draw[->,bend left=18] (a) to node[above]{等 Y 锁，$t_9$} (b);
+\draw[->,bend left=18] (b) to node[below]{等 X 锁，$t_{10}$} (a);
+\end{tikzpicture}
+\end{center}
+\textbf{卷面结论。}在 $t_9$ 仅有 $T_1\to T_2$，还没死锁。在 $t_{10}$ 新增 $T_2\to T_1$，形成环，故死锁。两个事务等待时都没有放掉已经持有的 S 锁。可中止其中一个并释放其锁，让对方继续。基本 2PL 约束拿锁与释放的先后，仍可能死锁。
+
+\keyline{没有冲突时，锁如何完整加进去}
+例如题面只有 $r_1(A),w_1(A),c_1$，可写
+$RL_1(A),r_1(A),WL_1(A),w_1(A),c_1,UL_1(A)$。
+这里 $WL$ 是升级，$c_1$ 是提交，$UL$ 是解锁；也可在首读前直接拿 X(A)，后面无需升级。
+
+\newpage\hypertarget{recovery}{}
+\parttitle{05C}{Crash Recovery：谁重做，谁撤销}
+按参考卷常用的简化 Undo/Redo 模型解答。检查点前已经结束的事务，若更新在检查点保证落盘，就可跳过。若题目另给落盘策略，按题意调整。
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}p{.39\linewidth}Y@{}}
+\toprule 崩溃时看到什么 & 答题动作 \\ \midrule
+崩溃前已提交，更新可能还没写盘 & \textbf{REDO}，按日志正序重放写入的\textbf{新值}。 \\
+崩溃前已开始但还没提交，更新可能已经写盘 & \textbf{UNDO}，按日志逆序恢复写入的\textbf{旧值}。 \\
+崩溃前已提交，更新由检查点保证落盘 & \textbf{跳过}，写清检查点提供的保证。 \\
+首次 START 在崩溃点之后 & \textbf{无操作}，该事务尚未开始。 \\
+\bottomrule
+\end{tabularx}
+\end{center}
+\textbf{做题顺序。}先在日志划出崩溃线，再圈每个事务在线前的 START、COMMIT，最后抄需要处理的 WRITE。READ 不改数据。跨检查点的事务按崩溃时的提交状态分类，必要时回查检查点之前的写记录。
+
+\keyline{2023--2024 Q5(c)：在 $t_{12}$ 后立即崩溃}
+每条 WRITE 的括号内依次为旧值和新值。下表保留用来判断的 START、WRITE、COMMIT 与检查点。
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}p{.15\linewidth}Yp{.23\linewidth}@{}}
+\toprule 时刻 & 记录 & 崩溃时是否已发生 \\ \midrule
+$t_1,t_3$ & 先 START $T_1$，再 START $T_2$ & 是 \\
+$t_4,t_6$ & $T_1$ 写 X $(2,4)$，随后 COMMIT & 是 \\
+$t_8$ & CHECKPOINT（此时 $T_2$ 仍活跃） & 是 \\
+$t_9$ & START $T_3$ & 是 \\
+$t_{10},t_{11}$ & $T_2$ 写 Y $(5,7)$，随后 COMMIT & 是 \\
+$t_{12}$ & $T_3$ 写 Z $(15,20)$ & 是，随后崩溃 \\ \midrule
+$t_{13},t_{14},t_{15}$ & START $T_4$，$T_4$ 写 X $(4,8)$，$T_3$ COMMIT & 否，均在线后 \\
+\bottomrule
+\end{tabularx}
+\end{center}
+\begin{enumerate}
+\item \textbf{$T_1$ 跳过。}按简化模型，$t_6$ 提交且 $t_8$ 检查点已保证 X=4 落盘。
+\item \textbf{$T_2$ REDO，Y 写成 7。}虽在检查点之前开始，但在其后提交，且 COMMIT 在崩溃线前。
+\item \textbf{$T_3$ UNDO，Z 恢复 15。}写发生在崩溃前，提交记录在崩溃线后。
+\item \textbf{$T_4$ 无操作。}崩溃前还没 START，X 不会因 $T_4$ 改成 8。
+\end{enumerate}
+\textbf{多次写怎样处理？}若同一未提交事务把 Z 先从 15 改成 20，再改成 30，UNDO 要先还原 20，再还原 15。反过来重放已提交事务，则先写 20，再写 30。
+
+\src{来源：2023--2024 参考卷 Q5(c)。日志恢复曾出现在旧卷，本学期复习截图未单列。}
+\end{document}

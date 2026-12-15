@@ -1,0 +1,70 @@
+{
+  "p2": {
+    "20": 0.007347315824327826,
+    "100": 0.0027157677082419646
+  },
+  "p3": [
+    {
+      "model": "A",
+      "seed": 666,
+      "width": 0,
+      "parameters": 7850,
+      "best_epoch": 9,
+      "validation_ce": 0.3183046493530273,
+      "validation_accuracy": 0.9145,
+      "test_ce": 0.27724192810058595,
+      "test_accuracy": 0.9145,
+      "test_accuracy_percent": 91.45
+    },
+    {
+      "model": "B",
+      "seed": 666,
+      "width": 64,
+      "parameters": 50890,
+      "best_epoch": 4,
+      "validation_ce": 0.3366292037963867,
+      "validation_accuracy": 0.905,
+      "test_ce": 0.2900937957763672,
+      "test_accuracy": 0.908,
+      "test_accuracy_percent": 90.8
+    },
+    {
+      "model": "C",
+      "seed": 666,
+      "width": 64,
+      "parameters": 50890,
+      "best_epoch": 14,
+      "validation_ce": 0.1862192268371582,
+      "validation_accuracy": 0.9485,
+      "test_ce": 0.1705026149749756,
+      "test_accuracy": 0.952,
+      "test_accuracy_percent": 95.19999999999999
+    }
+  ],
+  "p3_preferred": "C",
+  "p3_absolute_ce_differences": {
+    "A": {
+      "validation_ce": 1.5258789065608624e-08,
+      "test_ce": 0.0
+    },
+    "B": {
+      "validation_ce": 7.629394505048737e-09,
+      "test_ce": 3.814697280279944e-09
+    },
+    "C": {
+      "validation_ce": 3.0517578103461673e-08,
+      "test_ce": 1.7166137705748596e-08
+    }
+  },
+  "artifacts_byte_equal": {
+    "p2/summary.json": true,
+    "p2/eigenfaces.png": true,
+    "p2/reconstruction.png": true,
+    "p3/architecture_curves.png": false,
+    "p3/selection_before_test.json": false
+  },
+  "tests_passed": 5,
+  "exact_orl_inputs": 400,
+  "exact_mnist_split": true,
+  "p1_full_run": "blocked: original training.csv and test.csv are missing"
+}

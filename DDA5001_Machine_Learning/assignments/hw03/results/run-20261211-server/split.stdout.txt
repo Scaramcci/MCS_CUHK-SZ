@@ -1,0 +1,13 @@
+train-labels-idx1-ubyte.gz 3552534a0a558bbed6aed32b30c495cca23d567ec52cac8be1a0730e8010255c
+train-images-idx3-ubyte.gz 440fcabf73cc546fa21475e81ea370265605f56be210a4024d2ca8f203523609
+t10k-images-idx3-ubyte.gz 8d422c7b0a1c1c79245a5bcf07fe86e33eeafee792b84584aec276f5a2dbc4e6
+t10k-labels-idx1-ubyte.gz f7ae60f92e00ec6debd23a6088c31dbd2371eca3ffa0defaefb259924204aec6
+{
+  "split_sha256": {
+    "train": "134a3c150e72967775f7dfaa07ca0a7096b4e3ab18914316a73db8c44753a92b",
+    "validation": "aa4e4b4552e06e6912f9689526458fb6951a2c491c1c7efc608aa25c7c44d2b1",
+    "test": "8f8d3f005645446de8b91bb1ed10d48ecff1ca22c795c9fdc3ed3c4d0bc0f36f"
+  },
+  "npz_sha256": "830dc556bffcacfeef36dc6828e9d42d0a1588b830199c6759906d73fdbb60e2",
+  "matches_teacher_npz": true
+}

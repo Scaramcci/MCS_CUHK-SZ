@@ -1,0 +1,2 @@
+CPU(s):                          104
+Model name:                      Montage Jintide(R) C6230R

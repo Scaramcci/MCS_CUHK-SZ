@@ -1,0 +1,1 @@
+.venv/bin/python -c import\ platform\;\ print\(platform.platform\(\)\)\;\ print\(platform.python_version\(\)\) 
