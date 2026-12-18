@@ -1,0 +1,83 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=20mm,top=18mm,bottom=19mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,booktabs,xcolor,microtype}
+\definecolor{ink}{HTML}{143750}
+\definecolor{teal}{HTML}{006B68}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\renewcommand{\arraystretch}{1.14}
+\newcommand{\heading}[1]{\par\medskip{\color{teal}\large\bfseries #1}\par}
+\newcommand{\banner}[1]{{\small\color{ink}\bfseries DDA5001 \quad FINAL PROJECT \quad / \quad PART III \hfill #1}\par
+{\color{teal}\hrule height 1pt}\vspace{6pt}}
+\begin{document}
+\banner{GRPO \quad / \quad 01}
+{\LARGE\bfseries\color{ink} More reliable answers, modest coverage gains\par}
+After one epoch of GRPO, single-draw accuracy rose by 0.53 percentage points on MATH-500 and 1.94 on pooled AIME. With eight tries, each benchmark gained just one solved question on balance. Individual gains and losses were much larger than those net changes suggest.
+
+\heading{1 \quad Which questions supplied a learning signal?}
+We trained a rank-16 LoRA adapter on Qwen3-4B-Instruct-2507 using verl, a learning rate of $3\times10^{-6}$ and four responses per DeepScaleR question. Of 128 groups, \textbf{66 were mixed (51.56\%)}, 41 all correct (32.03\%) and 21 all wrong (16.41\%). Only mixed groups provided a within-question contrast in correctness.
+
+\textbf{Step 30, \texttt{dsr-945}.} The cycling problem produced rewards $(1,1,0,0)$. Rollouts 1 and 3 both computed Penny's time as $2/3+3/2+1/4$ hours. Rollout 1 added the numerators correctly, obtaining $29/12$ hours and a 65-minute gap. Rollout 3 wrote $8+18+3=30$ and got 60 minutes. Subtracting the group mean gives $(0.5,0.5,-0.5,-0.5)$. Division by $s_r+\epsilon>0$ preserves the signs, favoring the first two responses and discouraging the last two.
+
+\textbf{Step 16, \texttt{dsr-501}.} All four mileage estimates failed, giving $(0,0,0,0)$. Rollouts 2--4 counted the initial six gallons in the trip's consumption. Between full tanks, the 860 miles required $12+20=32$ gallons, yielding 26.9 mpg. With zero centered rewards, all four advantages vanish. The KL penalty ($\beta=0.001$) can still affect the update. Hard questions offer little corrective information when no attempt succeeds.
+
+\heading{2 \quad Reliability and coverage at fixed sampling budgets}
+For $c$ correct draws out of eight we averaged $1-\binom{8-c}{k}/\binom{8}{k}$ over questions, counting impossible subsets as zero. We paired seed 42 by benchmark, ID and draw (0--7), with a 4,096-token response limit. AIME pools 30 questions per year from 2024 through 2026.
+
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrr@{}}
+\toprule
+Benchmark & Checkpoint & pass@1 (\%) & pass@4 (\%) & pass@8 (\%)\\
+\midrule
+MATH-500 & Original, paired &87.15&91.94&93.40\\
+&\textbf{GRPO}&\textbf{87.68}&\textbf{92.46}&\textbf{93.60}\\
+& Original, five seeds & $87.39\pm0.25$ & $92.32\pm0.36$ & $93.76\pm0.41$\\
+\midrule
+AIME & Original, paired &29.44&41.11&45.56\\
+&\textbf{GRPO}&\textbf{31.39}&\textbf{42.84}&\textbf{46.67}\\
+& Original, five seeds & $30.50\pm0.75$ & $41.36\pm0.85$ & $45.78\pm0.93$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+The advantage shrank at $k=8$ on both sets. MATH's 0.20-point coverage gain was smaller than the original model's 0.41-point sampling SD. AIME's paired pass@1 gain exceeded twice its 0.75-point SD, yet 31.39\% falls within the original five-run range (29.44--31.53\%). The paired baseline was low. These SDs measure inference variability only. Estimating training variability requires repeated GRPO runs.
+\newpage
+\banner{EVIDENCE AND COST \quad / \quad 02}
+{\LARGE\bfseries\color{ink} What changed within eight draws?\par}
+A question counts as covered if at least one response passes. Retained questions passed at both checkpoints, gained questions only after training, and lost questions only before it.
+\begin{center}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Benchmark & Retained & Gained & Lost & Neither & Covered before / after\\
+\midrule
+MATH-500 &462&6&5&27&467 / 468\\
+AIME &37&5&4&44&41 / 42\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\textbf{A gain that hinged on one draw.} On MATH-500 \texttt{test/algebra/2159.json}, all eight original responses failed. Only GRPO draw 2 passed. Both versions of draw 2 initially read $(3x-2)(4x+1)-(3x-2)4x+1$ as two identical products and boxed zero. The original stopped there. The adapted response revisited precedence, kept the final $+1$ separate and simplified to $3x-1=11$ at $x=4$. The verifier took its last boxed answer. This is a concrete self-correction, but the other seven failures make it weak evidence of a lasting improvement in algebra.
+
+\heading{3 \quad When does training pay for itself?}
+The quality comparison uses all eight draws to estimate each pass rate. The cost columns count all original draws and only GRPO draw 0. Seconds cover timed vLLM generation batches, excluding loading, merging, warm-up and grading.
+
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrr@{}}
+\toprule
+Benchmark & Policy & Pass (\%) & Tokens & Recorded s & A6000 s\\
+\midrule
+MATH-500 & Original @8 &93.40&5,116,534&1,943.78&3,126.04\\
+& GRPO @1 &87.68&624,839&384.29&384.29\\
+AIME & Original @8 &45.56&2,537,497&1,554.78&2,622.06\\
+& GRPO @1 &31.39&318,264&329.19&329.19\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\textbf{Timing difficulty.} The supplied original timings came from different hardware. We retained the designated answers, tokens and recorded times and repeated original generation on our RTX A6000 with the same seeds, 96-sequence limit and CUDA graphs. The last column substitutes only that repeat's baseline times. The CUDA 12.8 driver required a local compatibility library for the pinned CUDA 13 environment.
+
+\textbf{Workload decision.} Training took 9,731 seconds. For a 590-question workload in the same mix, eight original draws took 5,748.10 seconds on the A6000 versus 713.48 for one adapted draw. Including training, the latter takes 10,444.48 seconds for one workload. At constant throughput, $9{,}731/(5{,}748.10-713.48)=1.93$ workloads recover the training time. For occasional use, skip training. At scale, a single adapted response cuts generation latency but sacrifices 5.73 and 14.17 points of oracle coverage respectively. This comparison does not establish savings over a single original draw.
+
+\textbf{Selection without labels.} Pass@8 assumes access to the correct answer. An application could normalize the boxed answers and select the most frequent one, using symbolic substitution to resolve ties where feasible. Repeated mistakes can outvote a lone correct response.
+\par\small{\color{ink}Source: Part III handbook, Eqs.\ 1--3 and Table 1. Paired run and supplementary A6000 timings.}
+\par\textbf{Member 1 / contribution}\enspace\hrulefill\par
+\textbf{Member 2 / contribution}\enspace\hrulefill
+\end{document}

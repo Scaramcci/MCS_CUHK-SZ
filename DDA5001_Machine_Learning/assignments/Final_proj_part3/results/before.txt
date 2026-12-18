@@ -1,0 +1,27 @@
+EE
+======================================================================
+ERROR: test_coverage_uses_matching_ids_and_sorted_lists (__main__.AnalysisExercises.test_coverage_uses_matching_ids_and_sorted_lists)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "src/check_analysis.py", line 20, in test_coverage_uses_matching_ids_and_sorted_lists
+    self.assertEqual(coverage_transitions(base, grpo), {
+                     ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "src/exercises.py", line 21, in coverage_transitions
+    raise NotImplementedError("TODO 2: align question-level coverage before and after GRPO")
+NotImplementedError: TODO 2: align question-level coverage before and after GRPO
+
+======================================================================
+ERROR: test_group_counts_by_step (__main__.AnalysisExercises.test_group_counts_by_step)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "src/check_analysis.py", line 12, in test_group_counts_by_step
+    self.assertEqual(group_signal(groups), {
+                     ~~~~~~~~~~~~^^^^^^^^
+  File "src/exercises.py", line 11, in group_signal
+    raise NotImplementedError("TODO 1: summarize each step's GRPO groups")
+NotImplementedError: TODO 1: summarize each step's GRPO groups
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.001s
+
+FAILED (errors=2)
