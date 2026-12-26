@@ -9,6 +9,8 @@
 - [assignments/](assignments/)：已有作业要求，尚未开始作答。
 - [assignments/hw01/](assignments/hw01/README.md)：DDA5001 Homework 1。
 
-带 `(1)` 与不带后缀的同章课件全部保留，未擅自选择版本或去重。`Composition_of_Score.jpg` 实际文件格式为 HEIF；本次无法解码预览，依据原目录和文件名归入 syllabus，保持文件名与内容不变。
+`slides/` 按第 01–26 讲排列，优先保留批注版，最后是 [Quick Final Review](slides/27%20-%20Quick%20Final%20Review.pdf)。[其他版本](resources/alternate-slides/)和 [Tutorial](resources/tutorials/) 单独归档。
+
+`Composition_of_Score.jpg` 实际文件格式为 HEIF；本次无法解码预览，依据原目录和文件名归入 syllabus，保持文件名与内容不变。
 
 遵循[根目录规范](../README.md)。没有实际材料时不创建空的 projects、notes 或 exams 目录。
